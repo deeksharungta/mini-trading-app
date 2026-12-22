@@ -1,3 +1,5 @@
 package-lock.json
 .expo
 dist
+.next
+next-env.d.ts
