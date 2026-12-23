@@ -139,3 +139,11 @@ Every check passed, but the reviewer agent still found real problems, including:
 - The loading screen was shorter than the real list, so rows jumped when prices arrived.
 
 All three were fixed. The work had also grown to about 500 lines, so it was split into two pull requests.
+
+### A missing digit looks like a real price
+
+> Improve the empty screens and add animations, the same as our web version.
+
+On the website, a changed digit fades in. Copied to the phone, that left digits blank for a moment while a tab was opening, so $440.99 read as $440.9. Every check passed. It only showed when the screen was recorded and read frame by frame.
+
+Digits now stay visible while they move, and `apps/mobile/AGENTS.md` has a rule for it.
