@@ -14,6 +14,7 @@ Review the uncommitted changes. Do not edit files.
    - Anything in the spec that is missing
    - Missing loading, empty, error or offline states
    - Code that repeats something in `packages/shared`
+   - Unnecessary code: anything unused, options nobody sets, checks that can't fail, wrappers that add nothing, tests that repeat each other, or a simpler way to do the same thing
    - Broken rules from `AGENTS.md`
 
 Confirm each problem in the code before reporting it. For each one give the file and line, what goes wrong for the user, and the fix. Put the worst first. If nothing is wrong, say so.

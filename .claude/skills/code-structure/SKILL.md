@@ -1,6 +1,6 @@
 ---
 name: code-structure
-description: Use whenever writing, editing or reviewing code in this repo. Covers reuse, folders, comments and file size.
+description: Use whenever writing, editing or reviewing code in this repo. Covers reuse, simplicity, folders, comments and file size.
 ---
 
 # Code structure
@@ -9,7 +9,14 @@ description: Use whenever writing, editing or reviewing code in this repo. Cover
 
 - Search the repo before creating a component, hook, function, type or constant. Extend what exists if it is close.
 - Extract anything used twice. Two pieces that differ only by a value or label become one with a parameter.
-- Leave code used once where it is. Don't build for needs we don't have.
+- Leave code used once where it is.
+
+## Keep it simple
+
+- Write the plainest version that works. Every line should be easy to explain.
+- Don't build for needs we don't have: no unused code, options nobody sets, checks that can't fail, or wrappers that add nothing.
+- Keep tests simple too: one behaviour each, easy to read, and no two tests that check the same thing. Test our code, not the library.
+- Before finishing, read the change again and remove what isn't needed.
 
 ## Folders
 
