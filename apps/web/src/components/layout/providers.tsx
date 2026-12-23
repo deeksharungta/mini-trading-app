@@ -7,6 +7,11 @@ import { SERVER_URL } from '@/lib/server-url';
 const browserStorage: DeviceStorage = {
   getItem: async (key) => localStorage.getItem(key),
   setItem: async (key, value) => localStorage.setItem(key, value),
+  onChange(key, listener) {
+    const onStorage = (event: StorageEvent) => event.key === key && listener(event.newValue);
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  },
 };
 
 export function Providers({ children }: { children: ReactNode }) {

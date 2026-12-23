@@ -1,31 +1,40 @@
 import { z } from 'zod';
 import type { AppStore } from './store';
-import { watchlistLoaded } from './watchlist-slice';
+import { watchlistLoaded, watchlistReplaced } from './watchlist-slice';
 
 const KEY = 'watchlist';
 const savedSchema = z.array(z.string());
+const parseSymbols = (saved: string | null) => savedSchema.parse(JSON.parse(saved ?? '[]'));
 
 // The browser and the phone each pass in their own storage.
 export interface DeviceStorage {
   getItem(key: string): Promise<string | null>;
   setItem(key: string, value: string): Promise<void>;
+  // Only a browser has this, for changes made in another tab.
+  onChange?(key: string, listener: (value: string | null) => void): () => void;
 }
 
 export async function loadWatchlist(store: AppStore, storage: DeviceStorage) {
   try {
-    const saved = savedSchema.parse(JSON.parse((await storage.getItem(KEY)) ?? '[]'));
-    store.dispatch(watchlistLoaded(saved));
+    store.dispatch(watchlistLoaded(parseSymbols(await storage.getItem(KEY))));
   } catch {
     // Nothing usable was saved, so the watchlist starts empty.
   }
 }
 
-export function saveWatchlistChanges(store: AppStore, storage: DeviceStorage) {
+export function syncWatchlist(store: AppStore, storage: DeviceStorage) {
   let saved = store.getState().watchlist;
-  return store.subscribe(() => {
+  const stopSaving = store.subscribe(() => {
     const { watchlist } = store.getState();
     if (watchlist === saved) return;
     saved = watchlist;
     storage.setItem(KEY, JSON.stringify(watchlist)).catch(() => {});
   });
+  const stopListening = storage.onChange?.(KEY, (value) => {
+    store.dispatch(watchlistReplaced(parseSymbols(value)));
+  });
+  return () => {
+    stopSaving();
+    stopListening?.();
+  };
 }
