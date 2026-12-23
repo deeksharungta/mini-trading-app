@@ -16,14 +16,15 @@ const pricesSlice = createSlice({
   initialState,
   reducers: {
     pricesReceived(state, action: PayloadAction<{ source: PriceSourceName; quotes: Quote[] }>) {
+      state.connection = 'connected';
       state.source = action.payload.source;
       for (const quote of action.payload.quotes) state.quotes[quote.symbol] = quote;
     },
-    connectionChanged(state, action: PayloadAction<Connection>) {
-      state.connection = action.payload;
+    connectionLost(state) {
+      state.connection = 'reconnecting';
     },
   },
 });
 
-export const { pricesReceived, connectionChanged } = pricesSlice.actions;
+export const { pricesReceived, connectionLost } = pricesSlice.actions;
 export const pricesReducer = pricesSlice.reducer;

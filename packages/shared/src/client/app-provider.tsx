@@ -4,7 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useEffect, type ReactNode } from 'react';
 import { Provider } from 'react-redux';
 import { followPrices } from './dummy/server';
-import { connectionChanged, pricesReceived } from './store/prices-slice';
+import { pricesReceived } from './store/prices-slice';
 import { loadWatchlist, saveWatchlistChanges, type DeviceStorage } from './store/saved-watchlist';
 import { createStore } from './store/store';
 
@@ -27,14 +27,7 @@ export function AppProvider({ storage, children }: AppProviderProps) {
     return saveWatchlistChanges(store, storage);
   }, [storage]);
 
-  useEffect(
-    () =>
-      followPrices((update) => {
-        store.dispatch(connectionChanged('connected'));
-        store.dispatch(pricesReceived(update));
-      }),
-    [],
-  );
+  useEffect(() => followPrices((update) => store.dispatch(pricesReceived(update))), []);
 
   return (
     <Provider store={store} serverState={startState}>
