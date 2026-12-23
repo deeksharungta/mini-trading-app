@@ -19,17 +19,21 @@
   --font-sans: var(--font-figtree);
   --font-heading: var(--font-dm-serif);
 
-  --text-label: 13px;
-  --text-row: 15px;
-  --text-stat: 17px;
-  --text-brand-size: 19px;
-  --text-price: 40px;
-  --text-price-wide: 54px;
+  --text-label: 0.8125rem;
+  --text-row: 0.9375rem;
+  --text-stat: 1.0625rem;
+  --text-brand-size: 1.1875rem;
+  --text-price: min(2.5rem, 15vw);
+  --text-price-wide: 3.375rem;
   --radius-card: 18px;
 
+  /* Only text grows with the browser's text size, so there is still room for it on a phone. */
+  --spacing: 4px;
+  --breakpoint-phone: 23.4375rem;
   --breakpoint-wide: 90rem;
   --grid-template-columns-page: 408px 1fr;
-  --grid-template-columns-stock-row: 40px 1fr 68px 76px 44px;
+  --grid-template-columns-stock-row: 40px 1fr 68px 4.75rem 44px;
+  --grid-template-columns-stock-row-narrow: 40px 1fr auto 44px;
   --inset-shadow-selected: inset 3px 0 0 var(--brand);
 
   --animate-price-up: price-up 700ms ease-out;

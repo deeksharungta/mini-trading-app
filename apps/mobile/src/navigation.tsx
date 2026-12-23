@@ -22,6 +22,8 @@ const Tabs = createBottomTabNavigator<TabParams>({
       fontFamily: navigation.isFocused() ? FONTS.semibold : FONTS.medium,
       fontSize: FONT_SIZES.tab,
     },
+    // Large text doesn't fit in the bar.
+    tabBarAllowFontScaling: false,
     tabBarInactiveTintColor: COLORS.muted,
     freezeOnBlur: true,
   }),

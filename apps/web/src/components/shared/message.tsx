@@ -10,10 +10,10 @@ export function Message({ title, picture, children }: MessageProps) {
   return (
     <div
       role="status"
-      className="flex h-full animate-enter flex-col items-center justify-center px-8 py-14 text-center text-sm text-balance text-muted"
+      className="flex h-full animate-enter flex-col items-center justify-center px-8 py-14 text-center text-sm text-balance wrap-anywhere text-muted"
     >
       {picture}
-      <p className="mb-1.5 text-base font-semibold wrap-anywhere text-ink">{title}</p>
+      <h2 className="mb-1.5 text-base font-semibold text-ink">{title}</h2>
       {children}
     </div>
   );

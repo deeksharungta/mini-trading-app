@@ -11,7 +11,7 @@ export function ListSkeleton() {
             <Skeleton className="h-3.5 w-24 rounded" />
             <Skeleton className="h-3 w-12 rounded" />
           </div>
-          <Skeleton className="h-5 rounded" />
+          <Skeleton className="h-5 rounded max-phone:hidden" />
           <div className="space-y-2 justify-self-end">
             <Skeleton className="h-3.5 w-16 rounded" />
             <Skeleton className="ml-auto h-3 w-12 rounded" />

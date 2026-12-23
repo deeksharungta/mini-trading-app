@@ -8,7 +8,7 @@ export function DayStats({ quote }: { quote: Quote }) {
     { label: 'Low', price: quote.low },
   ];
   return (
-    <dl className="flex gap-4 divide-x divide-line lg:gap-6">
+    <dl className="flex flex-wrap gap-x-4 gap-y-2 divide-x divide-line lg:gap-x-6">
       {stats.map(({ label, price }) => (
         <div key={label} className="pr-4 whitespace-nowrap last:pr-0 lg:pr-6">
           <dt className="text-label text-muted">{label}</dt>

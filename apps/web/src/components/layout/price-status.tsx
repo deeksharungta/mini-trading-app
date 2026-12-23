@@ -14,7 +14,7 @@ export function PriceStatus() {
   const { status, label } = usePriceStatus();
   return (
     <p role="status" className="flex items-center gap-2 text-label text-muted">
-      <span className={`size-2 rounded-full ring-3 ${DOT_COLORS[status]}`} />
+      <span className={`size-2 shrink-0 rounded-full ring-3 ${DOT_COLORS[status]}`} />
       {label}
     </p>
   );

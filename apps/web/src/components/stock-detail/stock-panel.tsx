@@ -31,7 +31,7 @@ export function StockPanel({ stock }: { stock: Stock }) {
             price={quote.price}
             className="text-price leading-none font-semibold tracking-tight lg:text-price-wide"
           />
-          <p className="mt-2 flex h-6 items-center gap-2 font-semibold">
+          <p className="mt-2 flex min-h-6 flex-wrap items-center gap-x-2 font-semibold">
             {!points && !hasFailed && <Skeleton className="h-4 w-36 rounded" />}
             {change && (
               <>
