@@ -15,7 +15,7 @@ Built with Claude Code. This log shows how the work was directed, what AI got wr
 | File                         | What it does                                  |
 | ---------------------------- | --------------------------------------------- |
 | `AGENTS.md`                  | Main rules, plus one short file per app       |
-| `.claude/skills/`            | Six repeatable tasks, from spec to deploy     |
+| `.claude/skills/`            | Seven repeatable tasks, from spec to deploy   |
 | `.claude/agents/reviewer.md` | Reviews a change without editing it           |
 | `.claude/settings.json`      | Formats after edits and blocks reading `.env` |
 | `docs/decisions.md`          | Why things are the way they are               |

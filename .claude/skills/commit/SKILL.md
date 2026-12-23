@@ -22,8 +22,4 @@ description: Use when asked to commit. Runs the checks and writes a Conventional
 
 One change per commit. No AI co-author line: AI use is described in `docs/ai-log.md`.
 
-## Pull requests
-
-- One branch and one pull request per feature, such as `feat/live-prices`.
-- Describe what changed, why, and how it was tested. Add a screenshot for UI and link the spec.
-- Never merge. A person reads it and merges it.
+For pull requests, use the `pull-request` skill.
