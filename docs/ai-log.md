@@ -167,3 +167,11 @@ The check was run again with the new code, and `apps/mobile/AGENTS.md` has a rul
 Every test passed, but two rules didn't really work: skipping old prices on a slow connection, and keeping the day's high and low all day. Breaking the code on purpose showed that the tests missed both. The first fix for slow connections wasn't enough either: a stalled connection still collected 771 old updates.
 
 Both now work, with tests that fail when the code is broken. `AGENTS.md` has a rule for it.
+
+### Large text checked in only one app
+
+> Check that the review fixes still follow our skills and keep the code simple. Fix anything that doesn't.
+
+The change that made both apps handle large text was only tried on Android. On the website, doubling the text size hid company names and split the big price over two lines.
+
+Now only the text grows, and the spacing stays the same. `apps/web/AGENTS.md` has a rule for it.
