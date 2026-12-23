@@ -1,7 +1,6 @@
 import { COLORS, usePriceStatus, type PriceStatus as Status } from '@mini-trading/shared/client';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '@/components/shared/text';
-import { useAnnounce } from '@/hooks/use-announce';
 import { RADII, space } from '@/theme';
 
 const DOT_COLORS: Record<Status, string> = {
@@ -13,7 +12,6 @@ const DOT_COLORS: Record<Status, string> = {
 
 export function PriceStatus() {
   const { status, label } = usePriceStatus();
-  useAnnounce(label);
   const backgroundColor = DOT_COLORS[status];
   return (
     <View accessible style={styles.status}>

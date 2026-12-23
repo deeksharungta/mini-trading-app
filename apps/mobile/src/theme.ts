@@ -8,12 +8,27 @@ export const FONTS = {
   regular: 'Figtree_400Regular',
   medium: 'Figtree_500Medium',
   semibold: 'Figtree_600SemiBold',
+  heading: 'DMSerifDisplay_400Regular',
 } as const;
 
-export const FONT_SIZES = { small: 12, label: 13, body: 14, row: 15, link: 16, brand: 19 } as const;
+export const FONT_SIZES = {
+  tab: 11,
+  small: 12,
+  label: 13,
+  body: 14,
+  row: 15,
+  link: 16,
+  section: 17,
+  brand: 19,
+  title: 28,
+} as const;
+
+// Lets people have larger text, up to the point where a stock row would break.
+export const LARGEST_TEXT = 1.4;
 
 export const RADII = { skeleton: 4, button: 8, card: 14, round: 999 } as const;
 
+export const SCREEN_MARGIN = space(3);
 export const SPARKLINE = { width: space(15), height: space(7), lineHeight: space(5.5) } as const;
 
 export const DIRECTION_COLORS: Record<Direction, string> = {
