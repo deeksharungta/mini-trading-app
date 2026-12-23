@@ -54,7 +54,10 @@ test('keeps the last prices while reconnecting, then reloads the charts once', (
   FakeSocket.latest.receive(pricesAt(102));
   FakeSocket.latest.receive(pricesAt(103));
   expect(state().connection).toBe('connected');
-  expect(reloadCharts).toHaveBeenCalledOnce();
+  expect(reloadCharts).toHaveBeenCalledExactlyOnceWith(
+    { queryKey: ['history'] },
+    expect.anything(),
+  );
 });
 
 test('disconnects in the background and catches up on return', () => {
