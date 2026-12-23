@@ -24,7 +24,7 @@ On the socket, the app sends the list of symbols it wants and can change it at a
 **What can go wrong:**
 
 - Unknown stock or period: a clear 404 or 400
-- A slow connection: skip a batch instead of queueing old prices
+- A slow connection: send new prices only after the last ones have arrived, so old prices never queue
 - Many people open the same chart: real history is cached for a minute, to stay inside Alpaca's limits
 - Bad, oversized or too many socket messages: an error or a closed connection, and the server keeps running
 - A phone that disappears without disconnecting: found with a regular ping, then cleaned up

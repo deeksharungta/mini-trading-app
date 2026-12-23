@@ -48,12 +48,10 @@
   from {
     color: var(--gain);
     transform: translateY(20%);
-    opacity: 0;
   }
   30% {
     color: var(--gain);
     transform: none;
-    opacity: 1;
   }
 }
 
@@ -61,12 +59,10 @@
   from {
     color: var(--loss);
     transform: translateY(-20%);
-    opacity: 0;
   }
   30% {
     color: var(--loss);
     transform: none;
-    opacity: 1;
   }
 }
 
