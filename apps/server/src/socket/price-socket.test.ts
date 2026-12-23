@@ -20,6 +20,14 @@ describe('live prices', () => {
     await vi.waitFor(() => expect(messages[1]).toMatchObject({ quotes: [{ price: 101 }] }));
   });
 
+  test('sends a new previous close even when the price stays the same', async () => {
+    const server = await startTestServer();
+    const { messages } = await server.connectAndSubscribe('AAPL');
+
+    server.market.previousClose = 95;
+    await vi.waitFor(() => expect(messages[1]).toMatchObject({ quotes: [{ previousClose: 95 }] }));
+  });
+
   test('sends every price again when the source changes', async () => {
     const server = await startTestServer();
     const { messages } = await server.connectAndSubscribe('AAPL', 'TSLA');

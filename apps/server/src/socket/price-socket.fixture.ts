@@ -8,13 +8,13 @@ import WebSocket, { type ClientOptions } from 'ws';
 import { buildServer } from '../server';
 
 export async function startTestServer() {
-  const market = { price: 100, source: 'simulated' as PriceSourceName };
+  const market = { price: 100, previousClose: 90, source: 'simulated' as PriceSourceName };
   const getQuotes = vi.fn((symbols: readonly string[]) => ({
     source: market.source,
     quotes: symbols.map((symbol) => ({
       symbol,
       price: market.price,
-      previousClose: 90,
+      previousClose: market.previousClose,
       high: 200,
       low: 80,
     })),
