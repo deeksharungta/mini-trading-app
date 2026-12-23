@@ -10,6 +10,12 @@ describe('live prices', () => {
     await vi.waitFor(() => expect(symbolsIn(messages[0])).toEqual(['AAPL', 'TSLA']));
   });
 
+  test('sends a stock once even when it is asked for twice', async () => {
+    const server = await startTestServer();
+    const { messages } = await server.connectAndSubscribe('AAPL', 'AAPL');
+    expect(symbolsIn(messages[0])).toEqual(['AAPL']);
+  });
+
   test('sends a price again only when it changes', async () => {
     const server = await startTestServer();
     const { messages } = await server.connectAndSubscribe('AAPL');
@@ -18,6 +24,14 @@ describe('live prices', () => {
 
     server.market.price = 101;
     await vi.waitFor(() => expect(messages[1]).toMatchObject({ quotes: [{ price: 101 }] }));
+  });
+
+  test('sends a new previous close even when the price stays the same', async () => {
+    const server = await startTestServer();
+    const { messages } = await server.connectAndSubscribe('AAPL');
+
+    server.market.previousClose = 95;
+    await vi.waitFor(() => expect(messages[1]).toMatchObject({ quotes: [{ previousClose: 95 }] }));
   });
 
   test('sends every price again when the source changes', async () => {

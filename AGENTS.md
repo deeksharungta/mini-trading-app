@@ -29,6 +29,7 @@ Run `npm test` before changing anything, so you know what already works.
 - Check data from the server at runtime before using it.
 - Keep every digit of a price visible while it animates. A price with a missing digit looks like a different price.
 - Put tests in the same commit as the code they cover.
+- After writing a test, break the code once to check that the test fails.
 - Run `npm run check` before saying something is done, and report what failed.
 
 ## Ask first
