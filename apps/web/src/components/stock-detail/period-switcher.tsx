@@ -7,11 +7,11 @@ export function PeriodSwitcher() {
     <div
       role="group"
       aria-label="Chart period"
-      className="relative mx-3 flex rounded-xl bg-tint p-1 lg:mx-auto lg:w-[420px]"
+      className="relative mx-3 flex rounded-xl bg-tint p-1 lg:mx-auto lg:w-105"
     >
       <span
         style={{
-          width: `calc((100% - 8px) / ${PERIODS.length})`,
+          width: `calc((100% - var(--spacing) * 2) / ${PERIODS.length})`,
           transform: `translateX(${PERIODS.indexOf(period) * 100}%)`,
         }}
         className="absolute inset-y-1 left-1 rounded-lg bg-brand transition-transform duration-300 ease-out"

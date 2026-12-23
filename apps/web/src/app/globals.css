@@ -27,10 +27,16 @@
   --text-price-wide: 54px;
   --radius-card: 18px;
 
+  --breakpoint-wide: 90rem;
+  --grid-template-columns-page: 408px 1fr;
+  --grid-template-columns-stock-row: 40px 1fr 68px 76px 44px;
+  --inset-shadow-selected: inset 3px 0 0 var(--brand);
+
   --animate-price-up: price-up 700ms ease-out;
   --animate-price-down: price-down 700ms ease-out;
   --animate-enter: enter 300ms ease-out;
   --animate-star-pop: star-pop 500ms ease-out;
+  --animate-star-land: star-pop 500ms ease-out 250ms backwards;
   --animate-look: look 1100ms ease-in-out;
   --animate-spark: spark 500ms ease-out;
 

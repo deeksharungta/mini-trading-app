@@ -5,7 +5,7 @@ description: Use when building or changing any screen or component on web or mob
 
 # UI build
 
-1. Use the colours, type and spacing from the theme. Never write raw values in a component.
+1. Use the colours, type and spacing from the theme. Never write raw values in a component, such as `size-[7px]`.
 2. Build every state: loading, empty, error, offline, and long company names.
 3. Show price changes with a sign as well as a colour, so they work for colour-blind people.
 4. Use tabular numbers, so prices don't shift as they change.

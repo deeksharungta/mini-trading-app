@@ -14,7 +14,7 @@ export function PanelLayout({ price, stats, chart }: PanelLayoutProps) {
         <div>{price}</div>
         {stats}
       </div>
-      <div className="my-3.5 h-[280px] pr-3 pl-1 md:h-[440px] lg:h-auto lg:min-h-0 lg:flex-1 lg:pl-4">
+      <div className="my-3.5 h-70 pr-3 pl-1 md:h-110 lg:h-auto lg:min-h-0 lg:flex-1 lg:pl-4">
         {chart}
       </div>
       <PeriodSwitcher />

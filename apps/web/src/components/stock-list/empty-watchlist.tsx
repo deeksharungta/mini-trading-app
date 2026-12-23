@@ -32,10 +32,7 @@ function StarredRow() {
             strokeLinejoin="round"
           />
         </svg>
-        <Icon
-          name="star"
-          className="size-6 animate-star-pop fill-star text-star-edge [animation-delay:250ms] [animation-fill-mode:backwards]"
-        />
+        <Icon name="star" className="size-6 animate-star-land fill-star text-star-edge" />
       </div>
     </div>
   );
