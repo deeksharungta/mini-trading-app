@@ -147,3 +147,9 @@ All three were fixed. The work had also grown to about 500 lines, so it was spli
 On the website, a changed digit fades in. Copied to the phone, that left digits blank for a moment while a tab was opening, so $440.99 read as $440.9. Every check passed. It only showed when the screen was recorded and read frame by frame.
 
 Digits now stay visible while they move, and `apps/mobile/AGENTS.md` has a rule for it.
+
+### A socket Android couldn't close
+
+The tests passed, but the reviewer agent found that Android ignores a request to close a socket that is still connecting. It would open late and stay open next to the new one.
+
+The app now closes it as soon as it opens, and the fake socket in the tests behaves like Android. `apps/mobile/AGENTS.md` has a rule for it.
