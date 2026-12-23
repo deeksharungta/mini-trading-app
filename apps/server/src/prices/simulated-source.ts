@@ -1,5 +1,5 @@
 import type { Period, Quote } from '@mini-trading/shared';
-import { CATALOG } from '../stocks/catalog';
+import { findStock } from '../stocks/catalog';
 import { PERIOD_RANGES, periodTimes } from './periods';
 import { curveAt, seedFrom } from './price-curve';
 import type { History, PriceSource, Quotes } from './price-source';
@@ -14,7 +14,6 @@ interface DayRange {
 }
 
 export class SimulatedSource implements PriceSource {
-  private readonly startPrices = new Map(CATALOG.map((s) => [s.symbol, s.startPrice]));
   private readonly dayRanges = new Map<string, DayRange>();
 
   constructor(private readonly now: () => number = Date.now) {}
@@ -41,8 +40,7 @@ export class SimulatedSource implements PriceSource {
   }
 
   private priceAt(symbol: string, time: number) {
-    const startPrice = this.startPrices.get(symbol);
-    if (startPrice === undefined) throw new Error(`Unknown symbol: ${symbol}`);
+    const { startPrice } = findStock(symbol)!;
     const seed = seedFrom(symbol);
     const change = Math.exp(curveAt(seed, time) - curveAt(seed, START_TIME));
     return Math.round(startPrice * change * 100) / 100;
@@ -51,13 +49,11 @@ export class SimulatedSource implements PriceSource {
   private dayRange(symbol: string, now: number): DayRange {
     const bucket = Math.floor(now / PERIOD_RANGES['1D'].step);
     const cached = this.dayRanges.get(symbol);
-    if (cached?.bucket === bucket) {
-      return cached;
-    }
+    if (cached?.bucket === bucket) return cached;
     const prices = this.points(symbol, '1D', now).map((point) => point.price);
     const range = {
       bucket,
-      previousClose: this.priceAt(symbol, periodTimes('1D', now)[0] ?? now),
+      previousClose: prices[0]!,
       high: Math.max(...prices),
       low: Math.min(...prices),
     };

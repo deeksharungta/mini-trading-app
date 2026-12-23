@@ -1,21 +1,19 @@
+import type { WebSocket } from '@fastify/websocket';
 import {
   clientMessageSchema,
   type PriceSourceName,
-  type Quote,
   type ServerMessage,
 } from '@mini-trading/shared';
-import type WebSocket from 'ws';
 import type { PriceSource } from '../prices/price-source';
-import { isKnownSymbol } from '../stocks/catalog';
+import { findStock } from '../stocks/catalog';
 
 const MAX_WAITING_BYTES = 64 * 1024;
 const MAX_MESSAGES = 20;
 const MESSAGE_WINDOW_MS = 10_000;
-const POLICY_VIOLATION = 1008;
 
 export class PriceClient {
   private symbols: string[] = [];
-  private lastSent = new Map<string, Quote>();
+  private lastPrices = new Map<string, number>();
   private lastSource?: PriceSourceName;
   private messageTimes: number[] = [];
   private isAlive = true;
@@ -29,14 +27,13 @@ export class PriceClient {
   }
 
   sendChanges() {
-    if (!this.isOpen || this.symbols.length === 0 || this.socket.bufferedAmount > MAX_WAITING_BYTES)
-      return;
+    if (this.socket.bufferedAmount > MAX_WAITING_BYTES) return;
     const { source, quotes } = this.prices.getQuotes(this.symbols);
-    const changed =
-      source === this.lastSource ? quotes.filter((quote) => this.hasChanged(quote)) : quotes;
+    if (source !== this.lastSource) this.lastPrices.clear();
+    const changed = quotes.filter(({ symbol, price }) => this.lastPrices.get(symbol) !== price);
     if (changed.length === 0) return;
     this.lastSource = source;
-    changed.forEach((quote) => this.lastSent.set(quote.symbol, quote));
+    changed.forEach(({ symbol, price }) => this.lastPrices.set(symbol, price));
     this.send({ type: 'prices', source, quotes: changed });
   }
 
@@ -46,36 +43,25 @@ export class PriceClient {
     this.socket.ping();
   }
 
-  private get isOpen() {
-    return this.socket.readyState === this.socket.OPEN;
-  }
-
-  private hasChanged(quote: Quote) {
-    const last = this.lastSent.get(quote.symbol);
-    return last?.price !== quote.price || last.previousClose !== quote.previousClose;
-  }
-
   private receive(text: string) {
-    if (!this.isOpen) return;
-    if (this.isSendingTooMuch()) {
-      return this.socket.close(POLICY_VIOLATION, 'Too many messages');
-    }
+    if (this.isSendingTooMuch()) return this.socket.terminate();
     const message = clientMessageSchema.safeParse(parseJson(text));
     if (!message.success) return this.send({ type: 'error', message: 'Invalid message' });
-    const unknown = message.data.symbols.find((symbol) => !isKnownSymbol(symbol));
+    const unknown = message.data.symbols.find((symbol) => !findStock(symbol));
     if (unknown !== undefined) {
       return this.send({ type: 'error', message: `Unknown stock: ${unknown}` });
     }
-    this.symbols = [...new Set(message.data.symbols)];
-    this.lastSent.clear();
+    this.symbols = message.data.symbols;
+    this.lastPrices.clear();
     this.sendChanges();
   }
 
   private isSendingTooMuch() {
     const now = Date.now();
     this.messageTimes = this.messageTimes.filter((time) => now - time < MESSAGE_WINDOW_MS);
+    if (this.messageTimes.length >= MAX_MESSAGES) return true;
     this.messageTimes.push(now);
-    return this.messageTimes.length > MAX_MESSAGES;
+    return false;
   }
 
   private send(message: ServerMessage) {

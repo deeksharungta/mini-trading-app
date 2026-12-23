@@ -11,6 +11,12 @@ const sourceAt = (time: number) => new SimulatedSource(() => time);
 const quotesAt = (time: number) => sourceAt(time).getQuotes(SYMBOLS).quotes;
 
 describe('SimulatedSource', () => {
+  test('always labels its prices as simulated', async () => {
+    const source = sourceAt(NOW);
+    expect(source.getQuotes(SYMBOLS).source).toBe('simulated');
+    expect((await source.getHistory('AAPL', '1D')).source).toBe('simulated');
+  });
+
   test('gives the same prices after a restart', () => {
     expect(quotesAt(NOW)).toEqual(quotesAt(NOW));
   });

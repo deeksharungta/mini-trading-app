@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { priceSourceNameSchema, quoteSchema } from './stocks';
 
-export const MAX_SUBSCRIBED_SYMBOLS = 50;
+const MAX_SUBSCRIBED_SYMBOLS = 50;
 
 export const clientMessageSchema = z.strictObject({
   type: z.literal('subscribe'),
