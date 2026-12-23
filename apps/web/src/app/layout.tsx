@@ -5,7 +5,7 @@ import { Suspense, type CSSProperties } from 'react';
 import { Footer } from '@/components/layout/footer';
 import { Header } from '@/components/layout/header';
 import { Providers } from '@/components/layout/providers';
-import { StockList } from '@/features/stock-list/stock-list';
+import { StockList } from '@/components/stock-list/stock-list';
 import './globals.css';
 
 const figtree = Figtree({ subsets: ['latin'], variable: '--font-figtree' });

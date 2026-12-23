@@ -1,4 +1,4 @@
-import { StockDetail } from '@/features/stock-detail/stock-detail';
+import { StockDetail } from '@/components/stock-detail/stock-detail';
 import { DEFAULT_SYMBOL } from '@/lib/routes';
 
 // Wide screens have room for a stock next to the list. Small screens show the list only.
