@@ -9,6 +9,7 @@
     "typecheck": "tsc"
   },
   "dependencies": {
+    "@fastify/cors": "^11.4.3",
     "@mini-trading/shared": "*",
     "fastify": "^5.12.10"
   },
