@@ -31,3 +31,19 @@ AI's first server spec moved real prices to "later", although this was already d
 > Show real prices on the public link whenever they are available. Use simulated prices only when they are not.
 
 The spec now has both price sources, and the server switches between them.
+
+### A second look at the spec before building
+
+> Review the spec once more before building. Check that it covers tests, and look for anything missing.
+
+The second read added limits on socket messages, a rule for slow connections, a one-minute cache for real price history, and tests that never need the internet or an API key. It also split the work into two pull requests: simulated prices first, then real ones.
+
+### Bugs the reviewer agent found in the price server
+
+All 32 tests passed, but the reviewer agent still found problems in code AI had written:
+
+- The day's high could rise, then drop back a second later.
+- Simulated prices could be labelled as live while the server switched source.
+- Nothing tested that price updates stop when the server shuts down.
+
+All three were fixed, with new tests for the first and last. The price label now comes with the prices, so the two can't get out of step.
