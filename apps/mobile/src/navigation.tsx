@@ -1,0 +1,45 @@
+import { COLORS, usePriceStatus } from '@mini-trading/shared/client';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { createStaticNavigation, DefaultTheme } from '@react-navigation/native';
+import { HomeScreen } from '@/components/home/home-screen';
+import { Header } from '@/components/layout/header';
+import { TabIcon } from '@/components/layout/tab-icon';
+import type { TabParams } from '@/hooks/use-app-navigation';
+import { useAnnounce } from '@/hooks/use-announce';
+import { FONT_SIZES, FONTS } from '@/theme';
+
+const Tabs = createBottomTabNavigator<TabParams>({
+  screenOptions: ({ route, navigation }) => ({
+    header: () => <Header title={route.name} />,
+    tabBarIcon: ({ color, focused }) => (
+      <TabIcon name={route.name} color={color} isActive={focused} />
+    ),
+    tabBarLabelStyle: {
+      fontFamily: navigation.isFocused() ? FONTS.semibold : FONTS.medium,
+      fontSize: FONT_SIZES.tab,
+    },
+    tabBarInactiveTintColor: COLORS.muted,
+    freezeOnBlur: true,
+  }),
+  screens: {
+    Home: { screen: HomeScreen, options: { header: () => <Header /> } },
+  },
+});
+
+const Navigation = createStaticNavigation(Tabs);
+
+const theme = {
+  ...DefaultTheme,
+  colors: {
+    ...DefaultTheme.colors,
+    primary: COLORS.brand,
+    background: COLORS.page,
+    card: COLORS.card,
+    border: COLORS.line,
+  },
+};
+
+export function AppNavigation() {
+  useAnnounce(usePriceStatus().label);
+  return <Navigation theme={theme} />;
+}

@@ -32,8 +32,8 @@ If it doesn't run on this Expo version or doesn't zoom smoothly, the replacement
 **What can go wrong:**
 
 - The list or chart doesn't load: a message with a "Try again" button
-- Nothing matches a search: a message with a button to clear it
-- The watchlist is empty: a star, "No stocks yet" and a "Browse stocks" button
+- Nothing matches a search: the same picture, animation and words as the website, with a button to clear it
+- The watchlist is empty: the same picture, animation and words as the website, with a button to all stocks
 - A period has no prices: a message in place of the chart
 - A logo doesn't load: the first letter of the symbol
 - The saved watchlist is broken: start with an empty one
@@ -66,9 +66,11 @@ If it doesn't run on this Expo version or doesn't zoom smoothly, the replacement
 
 **Pull requests**, each about 400 lines of code at most. Navigation and chart packages are added in the pull request that first uses them.
 
-| Pull request               | Commits                                                                                                                                                                                                                            |
-| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1. Setup                   | `docs: add mobile spec`, `chore(mobile): add storage, font and SVG packages`, `chore(mobile): add animation packages`, `refactor(shared): share the logo address and price arrows`, `feat(mobile): add theme, fonts and app shell` |
-| 2. Stock list              | `feat(mobile): add the stock list`                                                                                                                                                                                                 |
-| 3. Home, Search, Watchlist | `chore(mobile): add navigation packages`, `feat(mobile): add tabs with home`, `feat(mobile): add search`, `feat(mobile): add watchlist`                                                                                            |
-| 4. Stock page              | `chore(mobile): add chart packages`, `feat(mobile): add stock page`, `feat(mobile): add a chart that zooms`                                                                                                                        |
+| Pull request  | Commits                                                                                                                                                                                                                            |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1. Setup      | `docs: add mobile spec`, `chore(mobile): add storage, font and SVG packages`, `chore(mobile): add animation packages`, `refactor(shared): share the logo address and price arrows`, `feat(mobile): add theme, fonts and app shell` |
+| 2. Stock list | `feat(mobile): add the stock list`                                                                                                                                                                                                 |
+| 3. Home       | `chore(mobile): add navigation packages`, `refactor(shared): share the watched stocks and empty screen drawings`, `perf(shared): update the price status only when it changes`, `feat(mobile): add tabs with home`                 |
+| 4. Search     | `feat(mobile): add search`                                                                                                                                                                                                         |
+| 5. Watchlist  | `feat(mobile): add the watchlist`                                                                                                                                                                                                  |
+| 6. Stock page | `chore(mobile): add chart packages`, `feat(mobile): add stock page`, `feat(mobile): add a chart that zooms`                                                                                                                        |

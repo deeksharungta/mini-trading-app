@@ -1,12 +1,11 @@
 import { COLORS } from '@mini-trading/shared/client';
 import { Text as NativeText, type TextProps as NativeTextProps } from 'react-native';
-import { FONTS, FONT_SIZES } from '@/theme';
+import { FONTS, FONT_SIZES, LARGEST_TEXT } from '@/theme';
 
-// Lets people have larger text, up to the point where a stock row would break.
-const LARGEST_TEXT = 1.4;
+export type TextSize = keyof typeof FONT_SIZES;
 
 interface TextProps extends NativeTextProps {
-  size?: keyof typeof FONT_SIZES;
+  size?: TextSize;
   font?: keyof typeof FONTS;
   color?: string;
 }
