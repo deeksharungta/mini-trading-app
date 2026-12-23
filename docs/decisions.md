@@ -10,9 +10,9 @@ Next.js for web and Expo for mobile, instead of one Expo app for both. Each feel
 
 Both apps and the server share types and logic, so one change updates all of them. npm workspaces need no extra tool. **Cost:** no build caching. Turborepo would be the next step if checks got slow.
 
-## 3. Simulated prices by default, real prices with a key
+## 3. Real prices when available, simulated otherwise
 
-The app must run right after cloning, and markets are closed most of the day. The server simulates prices unless a market data key is set. The public link always uses simulated prices, because the provider's free plan doesn't allow sharing its data. **Cost:** two price sources to maintain, behind one interface.
+With an Alpaca API key and an open market, prices are real. Without a key, or when the market is closed, the server simulates them, so the app runs right after cloning and always shows live updates. The app says which one it is showing. **Cost:** two price sources to maintain, behind one interface.
 
 ## 4. Redux for live data, TanStack Query for requested data
 

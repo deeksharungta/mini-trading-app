@@ -14,7 +14,7 @@ Report each item as pass, fail or not applicable.
 - [ ] Every variable in `.env.example` is set on the host. Compare names only, never print values
 - [ ] No `NEXT_PUBLIC_` variable holds a secret
 - [ ] The server accepts requests from the live website address
-- [ ] The public server has no market data key, so it uses simulated prices
+- [ ] The market data key is set on the server only, and the app shows the right price label
 
 ## After
 
