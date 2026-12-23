@@ -6,6 +6,5 @@
 - Keep `react` on the same version as `apps/web`. React Native decides which one.
 - Never create or edit `ios/` or `android/` by hand. Use `app.json`.
 - Use `FlatList` for stock lists, and re-render only the row whose price changed.
-- Keep every digit of a price visible while it animates. A price with a missing digit looks like a different price.
 - Pause the price socket in the background and reconnect when the app returns.
 - Check safe areas, large text, and both iOS and Android.
