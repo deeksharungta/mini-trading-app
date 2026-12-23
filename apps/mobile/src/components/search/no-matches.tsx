@@ -20,8 +20,7 @@ export function NoMatches({ query, onClear }: { query: string; onClear: () => vo
     <Message
       title={`No match for “${query.trim()}”`}
       text="Check the spelling, or try a symbol like AAPL."
-      buttonLabel="Clear search"
-      onPress={onClear}
+      button={{ label: 'Clear search', onPress: onClear }}
       picture={<MissingLogo />}
     />
   );

@@ -1,7 +1,7 @@
 import { COLORS } from '@mini-trading/shared/client';
-import { useEffect } from 'react';
-import Animated, { useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
+import { View } from 'react-native';
 import { RADII } from '@/theme';
+import { Pulse } from './pulse';
 
 interface SkeletonProps {
   width: number;
@@ -10,15 +10,9 @@ interface SkeletonProps {
 }
 
 export function Skeleton({ width, height, radius = RADII.skeleton }: SkeletonProps) {
-  const opacity = useSharedValue(1);
-
-  useEffect(() => {
-    opacity.set(withRepeat(withTiming(0.5, { duration: 1000 }), -1, true));
-  }, [opacity]);
-
   return (
-    <Animated.View
-      style={{ width, height, borderRadius: radius, backgroundColor: COLORS.line, opacity }}
-    />
+    <Pulse>
+      <View style={{ width, height, borderRadius: radius, backgroundColor: COLORS.line }} />
+    </Pulse>
   );
 }

@@ -10,12 +10,11 @@ import { Text } from './text';
 interface MessageProps {
   title: string;
   text: string;
-  buttonLabel: string;
-  onPress: () => void;
+  button?: { label: string; onPress: () => void };
   picture?: ReactNode;
 }
 
-export function Message({ title, text, buttonLabel, onPress, picture }: MessageProps) {
+export function Message({ title, text, button, picture }: MessageProps) {
   useAnnounce(title);
   return (
     <Animated.View entering={ENTER} style={styles.message}>
@@ -26,7 +25,7 @@ export function Message({ title, text, buttonLabel, onPress, picture }: MessageP
       <Text color={COLORS.muted} style={styles.text}>
         {text}
       </Text>
-      <Button label={buttonLabel} onPress={onPress} />
+      {button && <Button {...button} />}
     </Animated.View>
   );
 }

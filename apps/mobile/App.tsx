@@ -6,6 +6,7 @@ import { AppProvider } from '@mini-trading/shared/client';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { AppNavigation } from '@/navigation';
 
 export default function App() {
@@ -19,9 +20,11 @@ export default function App() {
   if (!areFontsLoaded && !fontError) return null;
 
   return (
-    <AppProvider storage={AsyncStorage}>
-      <AppNavigation />
-      <StatusBar style="dark" />
-    </AppProvider>
+    <GestureHandlerRootView>
+      <AppProvider storage={AsyncStorage}>
+        <AppNavigation />
+        <StatusBar style="dark" />
+      </AppProvider>
+    </GestureHandlerRootView>
   );
 }

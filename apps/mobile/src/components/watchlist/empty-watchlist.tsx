@@ -13,8 +13,7 @@ export function EmptyWatchlist({ onBrowse }: { onBrowse: () => void }) {
     <Message
       title="Your watchlist is empty"
       text="Star the stocks you follow, and their live prices will show up here."
-      buttonLabel="Browse all stocks"
-      onPress={onBrowse}
+      button={{ label: 'Browse all stocks', onPress: onBrowse }}
       picture={<StarredRow />}
     />
   );

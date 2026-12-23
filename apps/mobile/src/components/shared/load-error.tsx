@@ -5,8 +5,7 @@ export function LoadError({ title, onRetry }: { title: string; onRetry: () => vo
     <Message
       title={title}
       text="Check your connection, then try again."
-      buttonLabel="Try again"
-      onPress={onRetry}
+      button={{ label: 'Try again', onPress: onRetry }}
     />
   );
 }
