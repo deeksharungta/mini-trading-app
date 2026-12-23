@@ -11,7 +11,6 @@ export function EmptyWatchlist({ onBrowse }: { onBrowse: () => void }) {
   );
 }
 
-// A small drawing of a stock row with its star on, over two blank ones.
 function StarredRow() {
   return (
     <div aria-hidden="true" className="relative mb-7 h-24 w-60">

@@ -3,7 +3,7 @@ import { Icon } from './icon';
 
 const SPARK_ANGLES = [0, 60, 120, 180, 240, 300];
 
-// Pops and throws sparks when a stock is added. The button around it needs the class `group/star`.
+// The button around it needs the class `group/star`.
 export function StarIcon({ isWatched, className }: { isWatched: boolean; className: string }) {
   const [star, setStar] = useState({ isWatched, isNew: false });
   if (star.isWatched !== isWatched) setStar({ isWatched, isNew: isWatched });

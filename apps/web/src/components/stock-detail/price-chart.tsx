@@ -13,8 +13,7 @@ import { ChartBubble } from './chart-bubble';
 
 const PADDING = { top: 24, right: 80, bottom: 28, left: 12 };
 
-// Liveline leaves 5% of the width empty on the right, so longer periods are widened to fit.
-// 1D and 1W stay exact, because anything longer changes their time labels.
+// Fills the 5% Liveline leaves empty on the right. 1D and 1W stay exact to keep their time labels.
 const windowSeconds = (days: number) => (days * 86_400) / (days > 7 ? 0.95 : 1);
 
 interface PriceChartProps {

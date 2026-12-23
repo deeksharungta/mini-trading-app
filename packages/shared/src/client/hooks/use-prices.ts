@@ -6,7 +6,6 @@ import { formatPrice } from '../lib/format';
 import { useAppSelector } from './use-app-selector';
 import { useStocks } from './use-stocks';
 
-// The live price once one has arrived, and the price the list loaded with until then.
 export const useQuote = (stock: Stock): Quote =>
   useAppSelector((state) => state.prices.quotes[stock.symbol]) ?? stock;
 
@@ -25,7 +24,6 @@ export function usePriceStatus(): { status: PriceStatus; label: string } {
   return { status: source, label: SOURCE_LABELS[source] };
 }
 
-// Splits the price into characters and marks the ones that just changed, so only those flash.
 export function usePriceDigits(price: number) {
   const [change, setChange] = useState({ price, previous: price });
   if (change.price !== price) setChange({ price, previous: change.price });

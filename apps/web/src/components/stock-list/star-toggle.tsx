@@ -2,7 +2,7 @@ import { useWatched } from '@mini-trading/shared/client';
 import type { Stock } from '@mini-trading/shared';
 import { StarIcon } from '@/components/shared/star-icon';
 
-// Stars are always visible on touch screens. With a mouse, unstarred ones appear on hover.
+// Touch screens can't hover, so the star is always visible there.
 export function StarToggle({ stock }: { stock: Stock }) {
   const { isWatched, toggle } = useWatched(stock.symbol);
   return (
