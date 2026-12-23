@@ -1,6 +1,6 @@
 'use client';
 
-import { searchStocks, useStocks, useWatchlist } from '@mini-trading/shared/client';
+import { searchStocks, useStocks, useWatchedStocks } from '@mini-trading/shared/client';
 import { useParams } from 'next/navigation';
 import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { LoadError } from '@/components/shared/load-error';
@@ -15,7 +15,7 @@ import { StockRow } from './stock-row';
 export function StockList() {
   const symbol = useParams<{ symbol?: string }>().symbol?.toUpperCase();
   const { stocks, isError, refetch } = useStocks();
-  const watchlist = useWatchlist();
+  const watched = useWatchedStocks();
   const [query, setQuery] = useState('');
   const [tab, setTab] = useState<ListTab>('all');
   const savedScroll = useRef(0);
@@ -25,7 +25,6 @@ export function StockList() {
     if (!symbol && savedScroll.current) window.scrollTo(0, savedScroll.current);
   }, [symbol]);
 
-  const watched = stocks?.filter((stock) => watchlist.includes(stock.symbol));
   const matches = searchStocks(stocks ?? [], query);
   const found = tab === 'all' ? matches : matches.filter((stock) => watched?.includes(stock));
 

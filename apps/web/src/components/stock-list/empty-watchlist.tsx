@@ -1,3 +1,4 @@
+import { DRAWINGS } from '@mini-trading/shared/client';
 import { Button } from '@/components/shared/button';
 import { Icon } from '@/components/shared/icon';
 import { Message } from '@/components/shared/message';
@@ -24,7 +25,7 @@ function StarredRow() {
         </span>
         <svg viewBox="0 0 56 24" fill="none" className="ml-auto h-6 w-14 text-gain">
           <path
-            d="M1 19 9 14l7 4 9-9 8 4 9-8 6 3 7-6"
+            d={DRAWINGS.chartLine}
             stroke="currentColor"
             strokeWidth={2}
             strokeLinecap="round"

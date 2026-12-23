@@ -1,3 +1,4 @@
+import { DRAWINGS } from '@mini-trading/shared/client';
 import { Button } from '@/components/shared/button';
 import { Message } from '@/components/shared/message';
 
@@ -37,9 +38,9 @@ function MissingLogo() {
         <circle cx={222} cy={38} r={16} opacity={0.6} />
       </g>
       <g className="fill-muted/35">
-        <path d="m18 31 7 12H11Z" opacity={0.6} />
-        <path d="M58 40h4v6h-4zm6-6h4v12h-4zm6-5h4v17h-4z" />
-        <path d="M174 29a9 9 0 0 1 9 9h-9zm-1 1v9h9a9 9 0 1 1-9-9" />
+        <path d={DRAWINGS.triangleLogo} opacity={0.6} />
+        <path d={DRAWINGS.barsLogo} />
+        <path d={DRAWINGS.pieLogo} />
         <rect x={216} y={32} width={12} height={12} rx={3} opacity={0.6} />
       </g>
       <circle
@@ -52,7 +53,12 @@ function MissingLogo() {
         className="stroke-muted/60"
       />
       <g className="animate-look">
-        <path d="m142 60 16 16" strokeWidth={7} strokeLinecap="round" className="stroke-brand" />
+        <path
+          d={DRAWINGS.magnifierHandle}
+          strokeWidth={7}
+          strokeLinecap="round"
+          className="stroke-brand"
+        />
         <circle cx={120} cy={38} r={30} strokeWidth={3} className="fill-card/40 stroke-brand" />
       </g>
     </svg>
