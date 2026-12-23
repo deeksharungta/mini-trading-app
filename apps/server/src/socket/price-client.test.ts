@@ -1,17 +1,18 @@
 import { EventEmitter } from 'node:events';
 import type { WebSocket } from '@fastify/websocket';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
+import type { PriceSource } from '../prices/price-source';
 import { SimulatedSource } from '../prices/simulated-source';
 import { PriceClient } from './price-client';
 
-function connect() {
+function connect(prices: PriceSource = new SimulatedSource()) {
   const socket = Object.assign(new EventEmitter(), {
     send: vi.fn(),
     ping: vi.fn(),
     terminate: vi.fn(),
     bufferedAmount: 0,
   });
-  const client = new PriceClient(socket as unknown as WebSocket, new SimulatedSource());
+  const client = new PriceClient(socket as unknown as WebSocket, prices);
   const subscribe = () => socket.emit('message', '{"type":"subscribe","symbols":["AAPL","MSFT"]}');
   return { client, socket, subscribe };
 }
@@ -54,4 +55,18 @@ test('counts only the messages of the last ten seconds', () => {
   expect(socket.terminate).not.toHaveBeenCalled();
   subscribe();
   expect(socket.terminate).toHaveBeenCalledOnce();
+});
+
+test('sends the same prices again after 15 quiet seconds', () => {
+  const closedAt = Date.now();
+  const { client, socket, subscribe } = connect(new SimulatedSource(() => closedAt));
+  subscribe();
+  socket.emit('pong');
+  vi.advanceTimersByTime(14_999);
+  client.sendChanges();
+  expect(socket.send).toHaveBeenCalledOnce();
+  vi.advanceTimersByTime(1);
+  client.sendChanges();
+  expect(socket.send).toHaveBeenCalledTimes(2);
+  expect(socket.send.mock.calls[1]).toEqual(socket.send.mock.calls[0]);
 });

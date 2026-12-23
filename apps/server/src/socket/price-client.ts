@@ -12,11 +12,14 @@ import { parseJson } from './parse-json';
 
 const MAX_MESSAGES = 20;
 const MESSAGE_WINDOW_MS = 10_000;
+// The apps reconnect after 30 seconds without prices, so a quiet market sends them again.
+const LONGEST_QUIET_MS = 15_000;
 
 export class PriceClient {
   private symbols: string[] = [];
   private lastQuotes = new Map<string, Quote>();
   private lastSource?: PriceSourceName;
+  private lastSentAt = 0;
   private messageTimes: number[] = [];
   private isAlive = true;
   private hasArrived = true;
@@ -36,13 +39,15 @@ export class PriceClient {
     // A pong can be faked, so unsent data stops new prices too.
     if (!this.hasArrived || this.socket.bufferedAmount > 0) return;
     const { source, quotes } = this.prices.getQuotes(this.symbols);
+    const isQuiet = Date.now() - this.lastSentAt >= LONGEST_QUIET_MS;
     // After a change of source, every price is sent again with the new label.
-    if (source !== this.lastSource) this.lastQuotes.clear();
+    if (source !== this.lastSource || isQuiet) this.lastQuotes.clear();
     const changed = quotes.filter(
       (quote) => !isDeepStrictEqual(this.lastQuotes.get(quote.symbol), quote),
     );
     if (changed.length === 0) return;
     this.lastSource = source;
+    this.lastSentAt = Date.now();
     changed.forEach((quote) => this.lastQuotes.set(quote.symbol, quote));
     this.send({ type: 'prices', source, quotes: changed });
     // The answer to this ping means the prices arrived. Until then a slow connection gets no more.
