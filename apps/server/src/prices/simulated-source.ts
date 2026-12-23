@@ -4,10 +4,11 @@ import { PERIOD_RANGES, periodTimes } from './periods';
 import { curveAt, seedFrom } from './price-curve';
 import type { History, PriceSource, Quotes } from './price-source';
 
+// Each stock is at its catalog start price at this moment, and moves from there.
 const START_TIME = Date.UTC(2026, 11, 23);
 
 interface DayRange {
-  bucket: number;
+  chartPoint: number;
   previousClose: number;
   high: number;
   low: number;
@@ -46,13 +47,14 @@ export class SimulatedSource implements PriceSource {
     return Math.round(startPrice * change * 100) / 100;
   }
 
+  // Worked out once per 1D chart point. Until the next one it only widens, so a high never drops back.
   private dayRange(symbol: string, now: number): DayRange {
-    const bucket = Math.floor(now / PERIOD_RANGES['1D'].step);
+    const chartPoint = Math.floor(now / PERIOD_RANGES['1D'].step);
     const cached = this.dayRanges.get(symbol);
-    if (cached?.bucket === bucket) return cached;
+    if (cached?.chartPoint === chartPoint) return cached;
     const prices = this.points(symbol, '1D', now).map((point) => point.price);
     const range = {
-      bucket,
+      chartPoint,
       previousClose: prices[0]!,
       high: Math.max(...prices),
       low: Math.min(...prices),

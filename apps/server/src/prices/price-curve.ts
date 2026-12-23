@@ -1,9 +1,16 @@
 const YEAR_SECONDS = 365 * 24 * 60 * 60;
+// A year-long wave moves a price by up to 15%.
+const YEARLY_MOVE = 0.15;
+// The shortest waves would be too small to change a price by a cent, so they get this size instead.
+const SMALLEST_MOVE = 0.0002;
 
-// Waves from a few seconds to a few years long. Longer waves move the price more.
+// Waves from seconds to years long. Size grows with the square root of length, like real price moves.
 const WAVES = Array.from({ length: 16 }, (_, index) => {
   const seconds = 3 ** (index + 1);
-  return { seconds, size: Math.max(0.15 * Math.sqrt(seconds / YEAR_SECONDS), 0.0002) };
+  return {
+    seconds,
+    size: Math.max(YEARLY_MOVE * Math.sqrt(seconds / YEAR_SECONDS), SMALLEST_MOVE),
+  };
 });
 
 // A different number for each stock, so their prices don't move together.

@@ -14,6 +14,7 @@ export const PERIOD_RANGES: Record<Period, { length: number; step: number }> = {
 
 export function periodTimes(period: Period, now: number) {
   const { length, step } = PERIOD_RANGES[period];
+  // Points sit on fixed clock times, so a chart keeps the same points each time it loads.
   const first = Math.floor((now - length) / step) * step;
   const times: number[] = [];
   for (let time = first; time < now; time += step) times.push(time);
