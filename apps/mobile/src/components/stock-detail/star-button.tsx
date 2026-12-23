@@ -1,22 +1,22 @@
 import { COLORS, useWatched } from '@mini-trading/shared/client';
 import { useState } from 'react';
-import { StyleSheet } from 'react-native';
-import Animated, { Keyframe } from 'react-native-reanimated';
+import Animated, { css, useReducedMotion } from 'react-native-reanimated';
 import { Icon } from '@/components/shared/icon';
 import { PressScale } from '@/components/shared/press-scale';
 import { RADII, space, starPop } from '@/theme';
 
 const SPARKS = ['0deg', '60deg', '120deg', '180deg', '240deg', '300deg'].map((rotate) => ({
   rotate,
-  fly: new Keyframe({
-    0: { opacity: 1, transform: [{ rotate }, { translateY: -space(2) }, { scale: 1 }] },
-    100: { opacity: 0, transform: [{ rotate }, { translateY: -space(5.5) }, { scale: 0.2 }] },
-  }).duration(500),
+  fly: css.keyframes({
+    from: { opacity: 1, transform: [{ rotate }, { translateY: -space(2) }, { scale: 1 }] },
+    to: { opacity: 0, transform: [{ rotate }, { translateY: -space(5.5) }, { scale: 0.2 }] },
+  }),
 }));
 
 export function StarButton({ symbol }: { symbol: string }) {
   const { isWatched, toggle } = useWatched(symbol);
   const [isNew, setIsNew] = useState(false);
+  const hasLessMotion = useReducedMotion();
 
   function press() {
     toggle();
@@ -39,14 +39,15 @@ export function StarButton({ symbol }: { symbol: string }) {
         />
       </Animated.View>
       {isNew &&
+        !hasLessMotion &&
         SPARKS.map(({ rotate, fly }) => (
-          <Animated.View key={rotate} entering={fly} style={styles.spark} />
+          <Animated.View key={rotate} style={[styles.spark, { animationName: fly }]} />
         ))}
     </PressScale>
   );
 }
 
-const styles = StyleSheet.create({
+const styles = css.create({
   button: {
     width: space(11),
     height: space(11),
@@ -65,5 +66,6 @@ const styles = StyleSheet.create({
     borderRadius: RADII.round,
     backgroundColor: COLORS.star,
     opacity: 0,
+    animationDuration: 500,
   },
 });

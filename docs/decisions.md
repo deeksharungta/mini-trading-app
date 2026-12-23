@@ -20,7 +20,7 @@ Data we request, such as the stock list and price history, goes in TanStack Quer
 
 ## 5. React Navigation on mobile
 
-It is part of the stack this project is built for, and with about three screens, listing them in code is simple. Expo Router is Expo's default and would also work. **Cost:** links such as `/stock/AAPL` need a small setup, which Expo Router does automatically.
+It is part of the stack this project is built for, and with about three screens, listing them in code is simple. Expo Router is Expo's default and would also work. **Cost:** links such as `/stock/AAPL` don't open in the phone app yet. They need a small setup, which Expo Router does automatically.
 
 ## 6. No buying, selling, login or database
 

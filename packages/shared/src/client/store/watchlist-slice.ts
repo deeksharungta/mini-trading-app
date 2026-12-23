@@ -8,6 +8,7 @@ const watchlistSlice = createSlice({
     watchlistLoaded: (state, action: PayloadAction<string[]>) => [
       ...new Set([...action.payload, ...state]),
     ],
+    watchlistReplaced: (_, action: PayloadAction<string[]>) => action.payload,
     watchToggled(state, action: PayloadAction<string>) {
       const index = state.indexOf(action.payload);
       if (index === -1) state.push(action.payload);
@@ -16,5 +17,5 @@ const watchlistSlice = createSlice({
   },
 });
 
-export const { watchlistLoaded, watchToggled } = watchlistSlice.actions;
+export const { watchlistLoaded, watchlistReplaced, watchToggled } = watchlistSlice.actions;
 export const watchlistReducer = watchlistSlice.reducer;

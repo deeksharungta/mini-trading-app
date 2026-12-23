@@ -1,7 +1,7 @@
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
 import type { Quote } from '../../stocks';
 import { pricesReceived } from './prices-slice';
-import { loadWatchlist, saveWatchlistChanges, type DeviceStorage } from './saved-watchlist';
+import { loadWatchlist, syncWatchlist, type DeviceStorage } from './saved-watchlist';
 import { createStore } from './store';
 import { watchToggled } from './watchlist-slice';
 
@@ -45,12 +45,43 @@ test('starring a stock twice removes it', () => {
 test('the watchlist is still there next time', async () => {
   const storage = memoryStorage();
   const first = createStore();
-  saveWatchlistChanges(first, storage);
+  syncWatchlist(first, storage);
   first.dispatch(watchToggled('NVDA'));
 
   const next = createStore();
   await loadWatchlist(next, storage);
   expect(next.getState().watchlist).toEqual(['NVDA']);
+});
+
+test('leaves the saved watchlist alone when it cannot be read', async () => {
+  const storage = memoryStorage('["NVDA"]');
+  const store = createStore();
+  syncWatchlist(store, storage);
+  await loadWatchlist(store, { ...storage, getItem: () => Promise.reject(new Error('locked')) });
+  expect(storage.items.get('watchlist')).toBe('["NVDA"]');
+});
+
+test('follows a change made in another tab', () => {
+  let changeInOtherTab = (_: string | null) => {};
+  const stopListening = vi.fn();
+  const storage: DeviceStorage = {
+    ...memoryStorage(),
+    onChange: (_, listener) => {
+      changeInOtherTab = listener;
+      return stopListening;
+    },
+  };
+  const store = createStore();
+  const stop = syncWatchlist(store, storage);
+  store.dispatch(watchToggled('AAPL'));
+  changeInOtherTab('["AAPL","MSFT"]');
+  expect(store.getState().watchlist).toEqual(['AAPL', 'MSFT']);
+  changeInOtherTab('["MSFT"]');
+  expect(store.getState().watchlist).toEqual(['MSFT']);
+  changeInOtherTab('not json');
+  expect(store.getState().watchlist).toEqual(['MSFT']);
+  stop();
+  expect(stopListening).toHaveBeenCalledOnce();
 });
 
 test('keeps a star added before the saved watchlist has loaded', async () => {

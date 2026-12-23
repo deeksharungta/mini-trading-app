@@ -7,7 +7,7 @@ import { ServerUrlContext, useServerUrl } from './hooks/use-server-url';
 import { useStocks } from './hooks/use-stocks';
 import { startPriceFeed } from './server/price-feed';
 import { createQueryClient } from './server/queries';
-import { loadWatchlist, saveWatchlistChanges, type DeviceStorage } from './store/saved-watchlist';
+import { loadWatchlist, syncWatchlist, type DeviceStorage } from './store/saved-watchlist';
 import { createStore } from './store/store';
 
 // Next.js can't create these while rendering. Sharing them is safe, because a server never changes them.
@@ -24,7 +24,7 @@ interface AppProviderProps {
 export function AppProvider({ serverUrl, storage, children }: AppProviderProps) {
   useEffect(() => {
     loadWatchlist(store, storage);
-    return saveWatchlistChanges(store, storage);
+    return syncWatchlist(store, storage);
   }, [storage]);
 
   return (

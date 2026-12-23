@@ -1,6 +1,6 @@
 import { COLORS } from '@mini-trading/shared/client';
 import { StyleSheet } from 'react-native';
-import Animated, { Keyframe } from 'react-native-reanimated';
+import Animated, { css, Keyframe } from 'react-native-reanimated';
 import { EASE_OUT, space } from '@/theme';
 import { Text, type TextSize } from './text';
 
@@ -11,12 +11,6 @@ const rollFrom = (translateY: number) =>
     100: { transform: [{ translateY: 0 }], easing: EASE_OUT },
   }).duration(200);
 const ROLLS = { gain: rollFrom(space(1)), loss: rollFrom(-space(1)) };
-
-const FADE = new Keyframe({
-  0: { opacity: 1 },
-  30: { opacity: 1 },
-  100: { opacity: 0 },
-}).duration(700);
 
 interface ChangedDigitProps {
   digit: string;
@@ -30,7 +24,7 @@ export function ChangedDigit({ digit, flash, size }: ChangedDigitProps) {
       <Text size={size} font="semibold">
         {digit}
       </Text>
-      <Animated.View entering={FADE} style={[StyleSheet.absoluteFill, styles.faded]}>
+      <Animated.View style={[StyleSheet.absoluteFill, styles.fading]}>
         <Text size={size} font="semibold" color={COLORS[flash]}>
           {digit}
         </Text>
@@ -39,4 +33,10 @@ export function ChangedDigit({ digit, flash, size }: ChangedDigitProps) {
   );
 }
 
-const styles = StyleSheet.create({ faded: { opacity: 0 } });
+const styles = css.create({
+  fading: {
+    opacity: 0,
+    animationName: { from: { opacity: 1 }, '30%': { opacity: 1 }, to: { opacity: 0 } },
+    animationDuration: 700,
+  },
+});

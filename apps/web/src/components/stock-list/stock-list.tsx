@@ -6,6 +6,7 @@ import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { LoadError } from '@/components/shared/load-error';
 import { DEFAULT_SYMBOL } from '@/lib/routes';
 import { EmptyWatchlist } from './empty-watchlist';
+import { ListGuard } from './list-guard';
 import { ListSkeleton } from './list-skeleton';
 import { ListTabs, type ListTab } from './list-tabs';
 import { NoMatches } from './no-matches';
@@ -71,7 +72,9 @@ export function StockList() {
       </h2>
       <SearchBox value={query} onChange={setQuery} />
       <ListTabs selected={tab} onSelect={setTab} watchlistCount={watched?.length} />
-      <div className="min-h-0 flex-1 border-t border-line lg:overflow-y-auto">{renderStocks()}</div>
+      <div className="min-h-0 flex-1 border-t border-line lg:overflow-y-auto">
+        <ListGuard>{renderStocks()}</ListGuard>
+      </div>
     </section>
   );
 }
