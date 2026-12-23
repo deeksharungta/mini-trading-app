@@ -1,4 +1,4 @@
-import type { Stock } from '../stocks';
+import type { Stock } from '../../stocks';
 
 export function searchStocks(stocks: Stock[], query: string) {
   const text = query.trim().toLowerCase();

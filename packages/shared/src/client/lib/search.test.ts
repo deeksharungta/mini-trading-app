@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import type { Stock } from '../stocks';
+import type { Stock } from '../../stocks';
 import { searchStocks } from './search';
 
 const quote = { exchange: 'Nasdaq', price: 1, previousClose: 1, high: 1, low: 1 };

@@ -1,5 +1,5 @@
-import type { HistoryPoint, Period } from '../history';
-import type { Quote } from '../stocks';
+import type { HistoryPoint, Period } from '../../history';
+import type { Quote } from '../../stocks';
 
 type TimeFormat = Intl.DateTimeFormatOptions;
 

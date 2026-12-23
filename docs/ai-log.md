@@ -102,3 +102,9 @@ All four were fixed.
 > Each feature folder should sit directly inside `components`, with no separate `features` folder. Fix the skill that produced this too.
 
 The `code-structure` skill told AI to put each feature in `features/<name>/`, so the website's two features went there. They are now `components/stock-list` and `components/stock-detail`, next to `shared` and `layout`, and the skill says so. The mobile app will use the same layout.
+
+### Sorting the shared package and looking for unused code
+
+> What about the shared folder? Search for unused code too.
+
+AI had put all 22 client files in one flat folder, with every hook in one file. They are now grouped into `store`, `hooks`, `lib` and `theme`, and the skill names those folders. The search found one leftover image and one type that didn't need to be exported.

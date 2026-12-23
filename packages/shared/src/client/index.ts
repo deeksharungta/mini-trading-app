@@ -1,20 +1,14 @@
 export { AppProvider } from './app-provider';
-export * from './chart';
-export * from './colors';
-export * from './format';
-export {
-  useDayHistory,
-  usePeriod,
-  usePriceDigits,
-  usePriceStatus,
-  useQuote,
-  useStocks,
-  useWatched,
-  useWatchlist,
-  type PriceStatus,
-} from './hooks';
-export * from './icons';
-export type { DeviceStorage } from './saved-watchlist';
-export * from './search';
-export * from './sparkline';
-export { useChart } from './use-chart';
+export { useChart } from './hooks/use-chart';
+export { useDayHistory } from './hooks/use-history';
+export { usePeriod } from './hooks/use-period';
+export { usePriceDigits, usePriceStatus, useQuote, type PriceStatus } from './hooks/use-prices';
+export { useStocks } from './hooks/use-stocks';
+export { useWatched, useWatchlist } from './hooks/use-watchlist';
+export * from './lib/chart';
+export * from './lib/format';
+export * from './lib/search';
+export * from './lib/sparkline';
+export type { DeviceStorage } from './store/saved-watchlist';
+export * from './theme/colors';
+export * from './theme/icons';
