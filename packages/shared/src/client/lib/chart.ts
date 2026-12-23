@@ -35,8 +35,7 @@ export const formatTime = (time: number, format: TimeFormat) =>
 export const startPrice = (period: Period, quote: Quote, points: HistoryPoint[]) =>
   (period === '1D' ? undefined : points[0]?.price) ?? quote.previousClose;
 
-// Joins the loaded periods into one line, so the chart can zoom from one period to another.
-// Goes from the shortest period to the longest, so recent prices keep the most detail.
+// Starts with the shortest period, so recent prices keep the most detail.
 export function joinHistories(histories: HistoryPoint[][]) {
   let line: HistoryPoint[] = [];
   for (const points of histories) {

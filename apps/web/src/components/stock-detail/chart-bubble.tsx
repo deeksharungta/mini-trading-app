@@ -1,9 +1,9 @@
 import type { HoverPoint } from 'liveline';
 import { formatPrice } from '@mini-trading/shared/client';
 
+// Half of the bubble's width (w-32), which keeps it inside the chart.
 const HALF_WIDTH = 64;
 
-// The bubble stops at the chart's edges, and its tip keeps pointing at the price.
 export function ChartBubble({ point, time }: { point: HoverPoint; time: string }) {
   return (
     <div className="pointer-events-none absolute left-0 w-full" style={{ top: point.y - 14 }}>
