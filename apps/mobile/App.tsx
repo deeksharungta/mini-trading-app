@@ -5,10 +5,10 @@ import { AppProvider, COLORS } from '@mini-trading/shared/client';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { Header } from '@/components/layout/header';
-import { Footer } from '@/components/shared/footer';
+import { StockList } from '@/components/shared/stock-list';
 
 export default function App() {
   const [areFontsLoaded, fontError] = useFonts({
@@ -24,8 +24,7 @@ export default function App() {
       <AppProvider storage={AsyncStorage}>
         <SafeAreaView style={styles.screen}>
           <Header />
-          <View style={styles.content} />
-          <Footer />
+          <StockList />
         </SafeAreaView>
       </AppProvider>
       <StatusBar style="dark" />
@@ -35,5 +34,4 @@ export default function App() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: COLORS.page },
-  content: { flex: 1 },
 });
