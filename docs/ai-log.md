@@ -22,4 +22,12 @@ Built with Claude Code. This log shows how the work was directed, what AI got wr
 
 ## Prompts and corrections
 
-Entries start after this setup was committed. Prompts are quoted as they were typed. Some are shortened.
+Entries start after this setup was committed.
+
+### Real prices left out of the spec
+
+AI's first server spec moved real prices to "later", although this was already decided.
+
+> Show real prices on the public link whenever they are available. Use simulated prices only when they are not.
+
+The spec now has both price sources, and the server switches between them.
