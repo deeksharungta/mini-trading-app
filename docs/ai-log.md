@@ -59,3 +59,13 @@ The design went through six versions before any website code.
 > Keep Sarwa's branding, add a logo for each stock, and use Liveline for the chart.
 
 The approved version became the website. Why Liveline was chosen is in `docs/decisions.md`.
+
+### A bug only the browser showed
+
+The saved watchlist loaded before the page was ready, so the browser's first render didn't match the server's and React reported an error. No test caught it. Saved data now waits until the page is ready, and `apps/web/AGENTS.md` has a rule for it.
+
+### Better loading and empty screens
+
+> Add skeleton loaders, and make the empty states better, including the drawing.
+
+The empty watchlist and "no match" screens were very plain. Each now has a small drawing and a button for the next step. The skeleton loaders have the same layout as the real content, so nothing jumps when it arrives.

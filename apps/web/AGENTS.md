@@ -5,6 +5,7 @@
 - Every stock has its own link, such as `/stock/AAPL`.
 - Everything works with a keyboard and shows a visible focus state.
 - Re-render only the row whose price changed.
+- Show saved or loaded data only after the page has hydrated, so the server and browser render the same thing first.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
