@@ -127,3 +127,15 @@ All 53 tests passed, but the reviewer agent still found smaller problems, includ
 - A star added before the saved watchlist had loaded was lost.
 
 All four were fixed. The rule for the live and simulated labels is now a plain function with tests, and the `ui-build` skill says to stop the loading state when a request fails.
+
+### First mobile screens
+
+> The mobile spec looks good. Build it in small pull requests, one part at a time.
+
+Every check passed, but the reviewer agent still found real problems, including:
+
+- The logo credit link was too small to tap easily.
+- The end of the list sat under the phone's system bar.
+- The loading screen was shorter than the real list, so rows jumped when prices arrived.
+
+All three were fixed. The work had also grown to about 500 lines, so it was split into two pull requests.
