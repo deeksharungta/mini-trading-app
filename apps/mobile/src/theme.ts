@@ -1,4 +1,5 @@
 import { COLORS, type Direction } from '@mini-trading/shared/client';
+import { Easing, FadeInDown } from 'react-native-reanimated';
 
 // The same steps as Tailwind on the website, so space(3) is 12.
 export const space = (steps: number) => steps * 4;
@@ -20,3 +21,9 @@ export const DIRECTION_COLORS: Record<Direction, string> = {
   down: COLORS.loss,
   flat: COLORS.muted,
 };
+
+export const EASE_OUT = Easing.out(Easing.quad);
+
+export const ENTER = FadeInDown.duration(300)
+  .easing(EASE_OUT)
+  .withInitialValues({ opacity: 0, transform: [{ translateY: space(2) }] });
