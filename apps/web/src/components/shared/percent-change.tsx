@@ -1,7 +1,5 @@
-import { formatPercent, type Change } from '@mini-trading/shared/client';
+import { ARROWS, formatPercent, type Change } from '@mini-trading/shared/client';
 import { DIRECTION_COLORS } from '@/lib/direction-colors';
-
-const ARROWS = { up: 'M4 0 8 7H0Z', down: 'M4 7 0 0h8Z' };
 
 export function PercentChange({ change }: { change: Change }) {
   const { direction, percent } = change;
