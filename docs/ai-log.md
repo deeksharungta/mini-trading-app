@@ -146,7 +146,7 @@ All three were fixed. The work had also grown to about 500 lines, so it was spli
 
 On the website, a changed digit fades in. Copied to the phone, that left digits blank for a moment while a tab was opening, so $440.99 read as $440.9. Every check passed. It only showed when the screen was recorded and read frame by frame.
 
-Digits now stay visible while they move, and `apps/mobile/AGENTS.md` has a rule for it.
+Digits now stay visible while they move, and `AGENTS.md` has a rule for it.
 
 ### A socket Android couldn't close
 
@@ -159,3 +159,11 @@ The app now closes it as soon as it opens, and the fake socket in the tests beha
 A check of the production build looked fine, but its prices didn't match the server's. Expo Go had reused a saved copy from before the change.
 
 The check was run again with the new code, and `apps/mobile/AGENTS.md` has a rule for it.
+
+### Tests that passed without checking the rule
+
+> Review the current changes and the rest of the codebase before we open the pull requests. Check that prices stay correct, lost and slow connections recover, both apps fit small screens, and the tests catch real bugs. Fix everything you find.
+
+Every test passed, but two rules didn't really work: skipping old prices on a slow connection, and keeping the day's high and low all day. Breaking the code on purpose showed that the tests missed both. The first fix for slow connections wasn't enough either: a stalled connection still collected 771 old updates.
+
+Both now work, with tests that fail when the code is broken. `AGENTS.md` has a rule for it.
