@@ -10,3 +10,4 @@
 - Pause the price socket in the background and reconnect when the app returns.
 - Android can't close a WebSocket that is still connecting. Close it once it opens.
 - Check safe areas, large text, and both iOS and Android.
+- Expo Go can reuse an old production build. Check that the phone reaches the server before trusting a test.
