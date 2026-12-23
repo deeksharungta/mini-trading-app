@@ -1,4 +1,4 @@
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
 import type { Quote } from '../../stocks';
 import { pricesReceived } from './prices-slice';
 import { loadWatchlist, syncWatchlist, type DeviceStorage } from './saved-watchlist';
@@ -63,20 +63,25 @@ test('leaves the saved watchlist alone when it cannot be read', async () => {
 
 test('follows a change made in another tab', () => {
   let changeInOtherTab = (_: string | null) => {};
+  const stopListening = vi.fn();
   const storage: DeviceStorage = {
     ...memoryStorage(),
     onChange: (_, listener) => {
       changeInOtherTab = listener;
-      return () => {};
+      return stopListening;
     },
   };
   const store = createStore();
-  syncWatchlist(store, storage);
+  const stop = syncWatchlist(store, storage);
   store.dispatch(watchToggled('AAPL'));
   changeInOtherTab('["AAPL","MSFT"]');
   expect(store.getState().watchlist).toEqual(['AAPL', 'MSFT']);
   changeInOtherTab('["MSFT"]');
   expect(store.getState().watchlist).toEqual(['MSFT']);
+  changeInOtherTab('not json');
+  expect(store.getState().watchlist).toEqual(['MSFT']);
+  stop();
+  expect(stopListening).toHaveBeenCalledOnce();
 });
 
 test('keeps a star added before the saved watchlist has loaded', async () => {

@@ -31,7 +31,11 @@ export function syncWatchlist(store: AppStore, storage: DeviceStorage) {
     storage.setItem(KEY, JSON.stringify(watchlist)).catch(() => {});
   });
   const stopListening = storage.onChange?.(KEY, (value) => {
-    store.dispatch(watchlistReplaced(parseSymbols(value)));
+    try {
+      store.dispatch(watchlistReplaced(parseSymbols(value)));
+    } catch {
+      // Something unusable was saved, so this tab keeps its own watchlist.
+    }
   });
   return () => {
     stopSaving();
