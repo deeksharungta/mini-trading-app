@@ -20,7 +20,7 @@ description: Use whenever writing, editing or reviewing code in this repo. Cover
 
 ## Folders
 
-- `features/<name>/`: code used by one feature
+- `components/<feature>/`: code used by one feature
 - `components/shared/`: UI used by two or more features
 - `components/layout/`: page shells
 - `packages/shared`: code used by both apps

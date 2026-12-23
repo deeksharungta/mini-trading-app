@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { StockDetail } from '@/features/stock-detail/stock-detail';
+import { StockDetail } from '@/components/stock-detail/stock-detail';
 
 type StockPageProps = PageProps<'/stock/[symbol]'>;
 
