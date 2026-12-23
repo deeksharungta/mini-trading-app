@@ -34,10 +34,17 @@ test('passes on prices and ignores everything else', () => {
   const { latest } = FakeSocket;
   latest.receive('not json');
   latest.receive({ type: 'prices', source: 'simulated', quotes: [{ symbol: 'AAPL' }] });
-  latest.receive({ type: 'error', message: 'Invalid message' });
   expect(onPrices).not.toHaveBeenCalled();
   latest.receive(prices);
   expect(onPrices).toHaveBeenCalledExactlyOnceWith(prices);
+});
+
+test('says why the server refused a request', () => {
+  const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+  follow();
+  FakeSocket.latest.receive({ type: 'error', message: 'Unknown stock: NOPE' });
+  expect(warn).toHaveBeenCalledWith(expect.stringContaining('Unknown stock: NOPE'));
+  expect(onPrices).not.toHaveBeenCalled();
 });
 
 test('waits longer after each failed try, up to 30 seconds', () => {
