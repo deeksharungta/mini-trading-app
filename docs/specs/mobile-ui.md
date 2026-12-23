@@ -66,8 +66,8 @@ If it doesn't run on this Expo version or doesn't zoom smoothly, the replacement
 
 **Pull requests**, each about 400 lines of code at most. Packages are added in the pull request that first uses them.
 
-| Pull request               | Commits                                                                                                                                 |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| 1. Setup                   | `docs: add mobile spec`, `chore(mobile): add storage, font and SVG packages`, `feat(mobile): add theme, fonts and shared components`    |
-| 2. Home, Search, Watchlist | `chore(mobile): add navigation packages`, `feat(mobile): add tabs with home`, `feat(mobile): add search`, `feat(mobile): add watchlist` |
-| 3. Stock page              | `chore(mobile): add chart packages`, `feat(mobile): add stock page`, `feat(mobile): add a chart that zooms`                             |
+| Pull request               | Commits                                                                                                                                                                       |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1. Setup                   | `docs: add mobile spec`, `chore(mobile): add storage, font and SVG packages`, `chore(mobile): add animation packages`, `feat(mobile): add theme, fonts and shared components` |
+| 2. Home, Search, Watchlist | `chore(mobile): add navigation packages`, `feat(mobile): add tabs with home`, `feat(mobile): add search`, `feat(mobile): add watchlist`                                       |
+| 3. Stock page              | `chore(mobile): add chart packages`, `feat(mobile): add stock page`, `feat(mobile): add a chart that zooms`                                                                   |
