@@ -1,5 +1,5 @@
 import { COLORS, type Direction } from '@mini-trading/shared/client';
-import { Easing, FadeInDown } from 'react-native-reanimated';
+import { Easing, FadeInDown, Keyframe } from 'react-native-reanimated';
 
 // The same steps as Tailwind on the website, so space(3) is 12.
 export const space = (steps: number) => steps * 4;
@@ -20,7 +20,9 @@ export const FONT_SIZES = {
   link: 16,
   section: 17,
   brand: 19,
+  name: 24,
   title: 28,
+  price: 36,
 } as const;
 
 // Lets people have larger text, up to the point where a stock row would break.
@@ -28,6 +30,12 @@ export const LARGEST_TEXT = 1.4;
 
 export const RADII = { skeleton: 4, button: 8, input: 10, card: 14, round: 999 } as const;
 
+export const CARD = {
+  borderWidth: 1,
+  borderColor: COLORS.line,
+  borderRadius: RADII.card,
+  backgroundColor: COLORS.card,
+} as const;
 export const CARD_SHADOW = `0 10px 15px ${COLORS.brand}0d`;
 
 export const SCREEN_MARGIN = space(3);
@@ -46,3 +54,10 @@ export const EASE_OUT = Easing.out(Easing.quad);
 export const ENTER = FadeInDown.duration(300)
   .easing(EASE_OUT)
   .withInitialValues({ opacity: 0, transform: [{ translateY: space(2) }] });
+
+export const starPop = () =>
+  new Keyframe({
+    0: { transform: [{ scale: 0.3 }, { rotate: '-70deg' }] },
+    50: { transform: [{ scale: 1.35 }, { rotate: '10deg' }], easing: EASE_OUT },
+    100: { transform: [{ scale: 1 }, { rotate: '0deg' }], easing: EASE_OUT },
+  }).duration(500);

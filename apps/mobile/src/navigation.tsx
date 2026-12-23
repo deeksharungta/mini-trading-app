@@ -1,10 +1,12 @@
 import { COLORS, usePriceStatus } from '@mini-trading/shared/client';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createStaticNavigation, DefaultTheme } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { HomeScreen } from '@/components/home/home-screen';
 import { Header } from '@/components/layout/header';
 import { TabIcon } from '@/components/layout/tab-icon';
 import { SearchScreen } from '@/components/search/search-screen';
+import { StockScreen } from '@/components/stock-detail/stock-screen';
 import { WatchlistScreen } from '@/components/watchlist/watchlist-screen';
 import type { TabParams } from '@/hooks/use-app-navigation';
 import { useAnnounce } from '@/hooks/use-announce';
@@ -30,7 +32,12 @@ const Tabs = createBottomTabNavigator<TabParams>({
   },
 });
 
-const Navigation = createStaticNavigation(Tabs);
+const Stack = createNativeStackNavigator({
+  screenOptions: { headerShown: false },
+  screens: { Tabs, Stock: StockScreen },
+});
+
+const Navigation = createStaticNavigation(Stack);
 
 const theme = {
   ...DefaultTheme,
