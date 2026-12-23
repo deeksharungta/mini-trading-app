@@ -17,19 +17,21 @@
     "test": "vitest run",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "npm run format:check && npm run lint && npm run typecheck && npm test",
+    "check": "npm run format:check && npm run lint && npm run duplicates && npm run typecheck && npm test",
     "dev:web": "npm run dev -w @mini-trading/web",
     "dev:mobile": "npm start -w @mini-trading/mobile",
-    "build:web": "npm run build -w @mini-trading/web"
+    "build:web": "npm run build -w @mini-trading/web",
+    "duplicates": "jscpd apps packages --min-lines 5 --threshold 0 --reporters console --ignore '**/node_modules/**,**/.next/**,**/dist/**,**/.expo/**,**/*.json,**/*.md'"
   },
   "devDependencies": {
     "concurrently": "^10.1.0",
     "eslint": "^9.39.5",
     "eslint-config-expo": "^58.0.4",
+    "eslint-config-next": "16.5.3",
     "eslint-config-prettier": "^10.2.0",
+    "jscpd": "^5.4.4",
     "prettier": "^3.10.3",
     "typescript": "~6.0.3",
-    "vitest": "^5.1.2",
-    "eslint-config-next": "16.5.3"
+    "vitest": "^5.1.2"
   }
 }
