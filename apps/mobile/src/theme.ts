@@ -41,6 +41,7 @@ export const CARD_SHADOW = `0 10px 15px ${COLORS.brand}0d`;
 export const SCREEN_MARGIN = space(3);
 export const CARD_WIDTH = space(34);
 export const ICON_SIZE = space(6);
+export const CHART_HEIGHT = space(50);
 export const SPARKLINE = { width: space(15), height: space(7), lineHeight: space(5.5) } as const;
 
 export const DIRECTION_COLORS: Record<Direction, string> = {
