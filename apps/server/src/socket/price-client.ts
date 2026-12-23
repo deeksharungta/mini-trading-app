@@ -7,7 +7,6 @@ import {
 import type { PriceSource } from '../prices/price-source';
 import { findStock } from '../stocks/catalog';
 
-const MAX_WAITING_BYTES = 64 * 1024;
 const MAX_MESSAGES = 20;
 const MESSAGE_WINDOW_MS = 10_000;
 
@@ -17,18 +16,21 @@ export class PriceClient {
   private lastSource?: PriceSourceName;
   private messageTimes: number[] = [];
   private isAlive = true;
+  private hasArrived = true;
 
   constructor(
     private readonly socket: WebSocket,
     private readonly prices: PriceSource,
   ) {
-    socket.on('pong', () => (this.isAlive = true));
+    socket.on('pong', () => {
+      this.isAlive = true;
+      this.hasArrived = true;
+    });
     socket.on('message', (data) => this.receive(data.toString()));
   }
 
   sendChanges() {
-    // A slow connection skips this batch, so it never gets a queue of old prices.
-    if (this.socket.bufferedAmount > MAX_WAITING_BYTES) return;
+    if (!this.hasArrived) return;
     const { source, quotes } = this.prices.getQuotes(this.symbols);
     // After a change of source, every price is sent again with the new label.
     if (source !== this.lastSource) this.lastPrices.clear();
@@ -37,6 +39,9 @@ export class PriceClient {
     this.lastSource = source;
     changed.forEach(({ symbol, price }) => this.lastPrices.set(symbol, price));
     this.send({ type: 'prices', source, quotes: changed });
+    // The answer to this ping means the prices arrived. Until then a slow connection gets no more.
+    this.hasArrived = false;
+    this.socket.ping();
   }
 
   checkAlive() {
