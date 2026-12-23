@@ -1,4 +1,3 @@
-import type { PriceSourceName } from '../../stocks';
 import type { PriceUpdate } from './price-socket';
 
 // Stands in for the browser's WebSocket, so a test decides when it opens, answers or drops.
@@ -12,6 +11,7 @@ export class FakeSocket {
   onmessage: ((event: { data: string }) => void) | null = null;
   onclose: (() => void) | null = null;
   sent: unknown[] = [];
+  isOpen = false;
   isClosed = false;
 
   constructor(readonly url: string) {
@@ -22,11 +22,15 @@ export class FakeSocket {
     this.sent.push(JSON.parse(text));
   }
 
+  // Like Android, this can't close a socket that is still connecting.
   close() {
+    if (!this.isOpen) return;
     this.isClosed = true;
+    this.onclose?.();
   }
 
   open() {
+    this.isOpen = true;
     this.onopen?.();
   }
 
@@ -39,8 +43,8 @@ export class FakeSocket {
   }
 }
 
-export const prices = (price = 100, source: PriceSourceName = 'simulated'): PriceUpdate => ({
+export const prices: PriceUpdate = {
   type: 'prices',
-  source,
-  quotes: [{ symbol: 'AAPL', price, previousClose: 90, high: 200, low: 80 }],
-});
+  source: 'simulated',
+  quotes: [{ symbol: 'AAPL', price: 100, previousClose: 90, high: 200, low: 80 }],
+};

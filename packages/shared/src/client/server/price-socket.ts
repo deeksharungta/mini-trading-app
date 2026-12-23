@@ -43,15 +43,18 @@ export function followPrices({ serverUrl, symbols, onPrices, onLost }: PriceSock
 
   function reconnect() {
     disconnect();
-    onLost();
     timer = setTimeout(connect, waitTime(failures));
     failures += 1;
+    onLost();
   }
 
   function disconnect() {
     clearTimeout(timer);
-    socket.onopen = socket.onmessage = socket.onclose = null;
-    socket.close();
+    const old = socket;
+    old.onmessage = old.onclose = null;
+    // Android can't close a socket that is still connecting, so this closes it once it opens.
+    old.onopen = () => old.close();
+    old.close();
   }
 
   connect();
