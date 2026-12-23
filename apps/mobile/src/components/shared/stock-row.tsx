@@ -2,19 +2,19 @@ import type { Stock } from '@mini-trading/shared';
 import { COLORS } from '@mini-trading/shared/client';
 import { memo } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated from 'react-native-reanimated';
 import { useStockSummary } from '@/hooks/use-stock-summary';
-import { ENTER, space } from '@/theme';
+import { space } from '@/theme';
 import { LivePrice } from './live-price';
 import { PercentChange } from './percent-change';
 import { Sparkline } from './sparkline';
+import { StockLink } from './stock-link';
 import { StockLogo } from './stock-logo';
 import { Text } from './text';
 
 export const StockRow = memo(function StockRow({ stock }: { stock: Stock }) {
   const { quote, change, label } = useStockSummary(stock);
   return (
-    <Animated.View entering={ENTER} accessible accessibilityLabel={label} style={rowStyles.row}>
+    <StockLink symbol={stock.symbol} label={label} style={rowStyles.row}>
       <StockLogo symbol={stock.symbol} size={space(10)} />
       <View style={rowStyles.name}>
         <Text size="row" font="semibold" numberOfLines={1}>
@@ -29,7 +29,7 @@ export const StockRow = memo(function StockRow({ stock }: { stock: Stock }) {
         <LivePrice price={quote.price} />
         <PercentChange change={change} />
       </View>
-    </Animated.View>
+    </StockLink>
   );
 });
 

@@ -1,18 +1,12 @@
 import { COLORS, DRAWINGS } from '@mini-trading/shared/client';
 import { StyleSheet, View } from 'react-native';
-import Animated, { Keyframe } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
 import { Icon } from '@/components/shared/icon';
 import { Message } from '@/components/shared/message';
-import { CARD_SHADOW, EASE_OUT, RADII, space } from '@/theme';
+import { CARD, CARD_SHADOW, RADII, space, starPop } from '@/theme';
 
-const STAR_LANDS = new Keyframe({
-  0: { transform: [{ scale: 0.3 }, { rotate: '-70deg' }] },
-  50: { transform: [{ scale: 1.35 }, { rotate: '10deg' }], easing: EASE_OUT },
-  100: { transform: [{ scale: 1 }, { rotate: '0deg' }], easing: EASE_OUT },
-})
-  .duration(500)
-  .delay(250);
+const STAR_LANDS = starPop().delay(250);
 
 export function EmptyWatchlist({ onBrowse }: { onBrowse: () => void }) {
   return (
@@ -57,14 +51,7 @@ function StarredRow() {
 
 const styles = StyleSheet.create({
   picture: { width: space(60), height: space(24), marginBottom: space(7) },
-  card: {
-    position: 'absolute',
-    height: space(14),
-    borderWidth: 1,
-    borderColor: COLORS.line,
-    borderRadius: RADII.card,
-    backgroundColor: COLORS.card,
-  },
+  card: { ...CARD, position: 'absolute', height: space(14) },
   back: { left: space(8), right: space(8), opacity: 0.5 },
   middle: { top: space(3), left: space(4), right: space(4), opacity: 0.8 },
   front: {
