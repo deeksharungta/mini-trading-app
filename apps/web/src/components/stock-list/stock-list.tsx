@@ -21,9 +21,9 @@ export function StockList() {
   const [tab, setTab] = useState<ListTab>('all');
   const savedScroll = useRef(0);
 
-  // On small screens other pages cover the list, so coming back returns to the same place.
+  // On small screens a stock covers the list. It opens at its top, and coming back returns to the same place.
   useLayoutEffect(() => {
-    if (isHome && savedScroll.current) window.scrollTo(0, savedScroll.current);
+    if (savedScroll.current) window.scrollTo(0, isHome ? savedScroll.current : 0);
   }, [isHome]);
 
   const matches = searchStocks(stocks ?? [], query);
