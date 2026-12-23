@@ -63,7 +63,7 @@ export class PriceClient {
     if (unknown !== undefined) {
       return this.send({ type: 'error', message: `Unknown stock: ${unknown}` });
     }
-    this.symbols = message.data.symbols;
+    this.symbols = [...new Set(message.data.symbols)];
     this.lastQuotes.clear();
     this.sendChanges();
   }

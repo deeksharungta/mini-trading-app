@@ -10,6 +10,12 @@ describe('live prices', () => {
     await vi.waitFor(() => expect(symbolsIn(messages[0])).toEqual(['AAPL', 'TSLA']));
   });
 
+  test('sends a stock once even when it is asked for twice', async () => {
+    const server = await startTestServer();
+    const { messages } = await server.connectAndSubscribe('AAPL', 'AAPL');
+    expect(symbolsIn(messages[0])).toEqual(['AAPL']);
+  });
+
   test('sends a price again only when it changes', async () => {
     const server = await startTestServer();
     const { messages } = await server.connectAndSubscribe('AAPL');
