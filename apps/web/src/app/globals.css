@@ -1,1 +1,120 @@
 @import 'tailwindcss';
+
+/* The values come from COLORS in packages/shared, set on <html> in layout.tsx. */
+@theme inline {
+  --color-*: initial;
+  --color-brand: var(--brand);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-tint: var(--tint);
+  --color-line: var(--line);
+  --color-gain: var(--gain);
+  --color-loss: var(--loss);
+  --color-star: var(--star);
+  --color-star-edge: var(--starEdge);
+  --color-star-tint: var(--starTint);
+
+  --font-sans: var(--font-figtree);
+  --font-heading: var(--font-dm-serif);
+
+  --text-label: 13px;
+  --text-row: 15px;
+  --text-stat: 17px;
+  --text-brand-size: 19px;
+  --text-price: 40px;
+  --text-price-wide: 54px;
+  --radius-card: 18px;
+
+  --animate-price-up: price-up 700ms ease-out;
+  --animate-price-down: price-down 700ms ease-out;
+  --animate-enter: enter 300ms ease-out;
+  --animate-star-pop: star-pop 500ms ease-out;
+  --animate-look: look 1100ms ease-in-out;
+  --animate-spark: spark 500ms ease-out;
+
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* A changed digit rolls in the direction the price moved, then fades back to black. */
+@keyframes price-up {
+  from {
+    color: var(--gain);
+    transform: translateY(20%);
+    opacity: 0;
+  }
+  30% {
+    color: var(--gain);
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes price-down {
+  from {
+    color: var(--loss);
+    transform: translateY(-20%);
+    opacity: 0;
+  }
+  30% {
+    color: var(--loss);
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes enter {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+}
+
+@keyframes star-pop {
+  from {
+    transform: scale(0.3) rotate(-70deg);
+  }
+  50% {
+    transform: scale(1.35) rotate(10deg);
+  }
+}
+
+@keyframes look {
+  from {
+    transform: translateX(-102px);
+  }
+  40%,
+  55% {
+    transform: translateX(-54px);
+  }
+}
+
+@keyframes spark {
+  from {
+    transform: rotate(var(--angle)) translateY(-8px);
+    opacity: 1;
+  }
+  to {
+    transform: rotate(var(--angle)) translateY(-22px) scale(0.2);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--gain);
+    outline-offset: 2px;
+  }
+
+  button:enabled {
+    cursor: pointer;
+  }
+}
