@@ -23,6 +23,7 @@
 **What can go wrong:**
 
 - The server is off, answers with an error, or sends a list or chart in the wrong shape: the "Try again" message that is already built
+- The stock list can't load: the label says "Not connected". The website tries again by itself when the internet returns
 - A request takes more than 10 seconds: it counts as failed. A failed request is tried once more, so "Try again" shows after about 20 seconds at most
 - The connection is lost while prices are on screen: they stay, and the label says "Reconnecting", or "Simulated, reconnecting"
 - A socket message in the wrong shape: it is ignored, and the app keeps working

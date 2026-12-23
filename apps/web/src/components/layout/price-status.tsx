@@ -7,6 +7,7 @@ const DOT_COLORS: Record<Status, string> = {
   simulated: 'bg-muted ring-muted/15',
   connecting: 'bg-star ring-star/20',
   reconnecting: 'bg-star ring-star/20',
+  offline: 'bg-loss ring-loss/15',
 };
 
 export function PriceStatus() {

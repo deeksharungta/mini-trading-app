@@ -21,8 +21,9 @@ export function usePriceSource() {
 
 export function usePriceStatus() {
   const source = usePriceSource();
+  const { isError } = useStocks();
   const connection = useAppSelector((state) => state.prices.connection);
-  return priceStatus(source, connection);
+  return priceStatus(source, connection, isError);
 }
 
 export function usePriceDigits(price: number) {
