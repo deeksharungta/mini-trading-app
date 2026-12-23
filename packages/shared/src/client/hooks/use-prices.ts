@@ -7,8 +7,12 @@ import { priceStatus } from '../lib/price-status';
 import { useAppSelector } from './use-app-selector';
 import { useStocks } from './use-stocks';
 
-export const useQuote = (stock: Stock): Quote =>
-  useAppSelector((state) => state.prices.quotes[stock.symbol]) ?? stock;
+const keepLast = () => true;
+
+// A paused quote keeps its last price, so a hidden list doesn't redraw every second.
+export const useQuote = (stock: Stock, isPaused = false): Quote =>
+  useAppSelector((state) => state.prices.quotes[stock.symbol], isPaused ? keepLast : undefined) ??
+  stock;
 
 export function usePriceSource() {
   const { source: listSource } = useStocks();
