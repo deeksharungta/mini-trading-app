@@ -1,4 +1,4 @@
-import { describe, expect, test, vi } from 'vitest';
+import { describe, expect, onTestFinished, test, vi } from 'vitest';
 import WebSocket from 'ws';
 import { closed, pause, startTestServer, symbolsIn } from './price-socket.fixture';
 
@@ -34,6 +34,24 @@ describe('price socket connections', () => {
     const largeClosed = closed(large.socket);
     large.socket.send('x'.repeat(5000));
     expect(await largeClosed).toBe(1009);
+  });
+
+  test('ignores a client that keeps sending after it was cut off', async () => {
+    const server = await startTestServer();
+    const { socket, subscribe } = await server.connect();
+    // A paused client never answers the close, so the server is left waiting for it.
+    socket.pause();
+    for (let count = 0; count < 21; count++) subscribe('AAPL');
+    await pause(20);
+
+    const later = Date.now() + 11_000;
+    const clock = vi.spyOn(Date, 'now').mockReturnValue(later);
+    onTestFinished(() => clock.mockRestore());
+    server.getQuotes.mockClear();
+    subscribe('AAPL');
+    await pause(30);
+    socket.terminate();
+    expect(server.getQuotes).not.toHaveBeenCalled();
   });
 
   test('drops a connection that stops answering pings', async () => {
