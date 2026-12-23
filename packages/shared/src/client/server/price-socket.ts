@@ -70,7 +70,8 @@ function waitTime(failures: number) {
 function readPrices(data: unknown) {
   try {
     const message = serverMessageSchema.parse(JSON.parse(String(data)));
-    return message.type === 'prices' ? message : undefined;
+    if (message.type === 'prices') return message;
+    console.warn(`The price server refused a request: ${message.message}`);
   } catch {
     return undefined;
   }
