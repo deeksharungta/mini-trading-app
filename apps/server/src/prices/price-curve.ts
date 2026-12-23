@@ -4,7 +4,7 @@ const YEARLY_MOVE = 0.06;
 // The shortest waves would be too small to change a price by a cent, so they get this size instead.
 const SMALLEST_MOVE = 0.0002;
 
-// Waves from 20 seconds to 9 years long. Size grows with the square root of length, like real price moves.
+// Waves from 20 seconds to 9 years long, before a stock stretches them. Size grows with the square root of length, like real price moves.
 const WAVES = Array.from({ length: 16 }, (_, index) => {
   const seconds = 20 * 3 ** index;
   return {
