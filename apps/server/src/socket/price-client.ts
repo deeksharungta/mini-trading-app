@@ -27,8 +27,10 @@ export class PriceClient {
   }
 
   sendChanges() {
+    // A slow connection skips this batch, so it never gets a queue of old prices.
     if (this.socket.bufferedAmount > MAX_WAITING_BYTES) return;
     const { source, quotes } = this.prices.getQuotes(this.symbols);
+    // After a change of source, every price is sent again with the new label.
     if (source !== this.lastSource) this.lastPrices.clear();
     const changed = quotes.filter(({ symbol, price }) => this.lastPrices.get(symbol) !== price);
     if (changed.length === 0) return;
