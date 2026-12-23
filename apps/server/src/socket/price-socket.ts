@@ -15,41 +15,16 @@ export function registerPriceSocket(
   prices: PriceSource,
   { updateMs = 1000, pingMs = 30_000 }: PriceSocketOptions = {},
 ) {
-  const clients = new Set<PriceClient>();
-  let timers: NodeJS.Timeout[] = [];
-
-  function sendChanges() {
-    try {
-      clients.forEach((client) => client.sendChanges());
-    } catch (error) {
-      server.log.error({ error }, 'Could not send prices');
-    }
-  }
-
-  function start() {
-    timers = [
-      setInterval(sendChanges, updateMs),
-      setInterval(() => clients.forEach((client) => client.checkAlive()), pingMs),
-    ];
-  }
-
-  function stop() {
-    timers.forEach(clearInterval);
-    timers = [];
-  }
-
   server.register(websocket, { options: { maxPayload: MAX_MESSAGE_BYTES } });
+  // A nested register runs after the plugin above has loaded, which the socket route needs.
   server.register(async (scope) => {
     scope.get('/prices', { websocket: true }, (socket) => {
       const client = new PriceClient(socket, prices);
-      clients.add(client);
-      if (clients.size === 1) start();
-      socket.on('error', (error) => server.log.warn({ error }, 'Price socket error'));
-      socket.on('close', () => {
-        clients.delete(client);
-        if (clients.size === 0) stop();
-      });
+      const timers = [
+        setInterval(() => client.sendChanges(), updateMs),
+        setInterval(() => client.checkAlive(), pingMs),
+      ];
+      socket.on('close', () => timers.forEach(clearInterval));
     });
   });
-  server.addHook('onClose', async () => stop());
 }

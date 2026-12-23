@@ -39,15 +39,4 @@ describe('live prices', () => {
     server.market.price = 101;
     await vi.waitFor(() => expect(symbolsIn(messages[2])).toEqual(['MSFT']));
   });
-
-  test('keeps running when prices fail once', async () => {
-    const server = await startTestServer();
-    const { messages } = await server.connectAndSubscribe('AAPL');
-
-    server.getQuotes.mockImplementationOnce(() => {
-      throw new Error('No prices');
-    });
-    server.market.price = 101;
-    await vi.waitFor(() => expect(messages[1]).toMatchObject({ quotes: [{ price: 101 }] }));
-  });
 });

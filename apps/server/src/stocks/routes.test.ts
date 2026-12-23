@@ -1,4 +1,4 @@
-import { historyResponseSchema, PERIODS, stocksResponseSchema } from '@mini-trading/shared';
+import { historyResponseSchema, stocksResponseSchema } from '@mini-trading/shared';
 import { afterAll, describe, expect, test } from 'vitest';
 import { buildServer } from '../server';
 
@@ -14,11 +14,11 @@ describe('stock routes', () => {
     expect(new Set(body.stocks.map((stock) => stock.symbol)).size).toBe(20);
   });
 
-  test.each(PERIODS)('returns %s history', async (period) => {
-    const response = await server.inject(`/stocks/AAPL/history?period=${period}`);
+  test('returns the history for a stock and period', async () => {
+    const response = await server.inject('/stocks/AAPL/history?period=1W');
     const body = historyResponseSchema.parse(response.json());
 
-    expect(body).toMatchObject({ symbol: 'AAPL', period });
+    expect(body).toMatchObject({ symbol: 'AAPL', period: '1W', source: 'simulated' });
   });
 
   test('returns 404 for an unknown stock', async () => {

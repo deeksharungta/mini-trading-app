@@ -4,12 +4,7 @@ const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 
-interface PeriodRange {
-  length: number;
-  step: number;
-}
-
-export const PERIOD_RANGES: Record<Period, PeriodRange> = {
+export const PERIOD_RANGES: Record<Period, { length: number; step: number }> = {
   '1D': { length: DAY, step: 5 * MINUTE },
   '1W': { length: 7 * DAY, step: HOUR },
   '1M': { length: 30 * DAY, step: 6 * HOUR },
@@ -22,5 +17,6 @@ export function periodTimes(period: Period, now: number) {
   const first = Math.floor((now - length) / step) * step;
   const times: number[] = [];
   for (let time = first; time < now; time += step) times.push(time);
-  return [...times, now];
+  times.push(now);
+  return times;
 }

@@ -1,12 +1,5 @@
-export interface CatalogStock {
-  symbol: string;
-  name: string;
-  exchange: 'Nasdaq' | 'NYSE';
-  startPrice: number;
-}
-
 // Start prices are rough and only used for simulated prices.
-export const CATALOG: readonly CatalogStock[] = [
+export const CATALOG = [
   { symbol: 'AAPL', name: 'Apple', exchange: 'Nasdaq', startPrice: 232.14 },
   { symbol: 'MSFT', name: 'Microsoft', exchange: 'Nasdaq', startPrice: 441.58 },
   { symbol: 'NVDA', name: 'NVIDIA', exchange: 'Nasdaq', startPrice: 138.42 },
@@ -29,6 +22,4 @@ export const CATALOG: readonly CatalogStock[] = [
   { symbol: 'UBER', name: 'Uber', exchange: 'NYSE', startPrice: 60.85 },
 ];
 
-const symbols = new Set(CATALOG.map((stock) => stock.symbol));
-
-export const isKnownSymbol = (symbol: string) => symbols.has(symbol);
+export const findStock = (symbol: string) => CATALOG.find((stock) => stock.symbol === symbol);
