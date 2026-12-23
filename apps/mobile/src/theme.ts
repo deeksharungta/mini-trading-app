@@ -26,9 +26,10 @@ export const FONT_SIZES = {
 // Lets people have larger text, up to the point where a stock row would break.
 export const LARGEST_TEXT = 1.4;
 
-export const RADII = { skeleton: 4, button: 8, card: 14, round: 999 } as const;
+export const RADII = { skeleton: 4, button: 8, input: 10, card: 14, round: 999 } as const;
 
 export const SCREEN_MARGIN = space(3);
+export const ICON_SIZE = space(6);
 export const SPARKLINE = { width: space(15), height: space(7), lineHeight: space(5.5) } as const;
 
 export const DIRECTION_COLORS: Record<Direction, string> = {
