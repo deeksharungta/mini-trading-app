@@ -1,15 +1,18 @@
 'use client';
 
-import { queryOptions, useQuery } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import type { Period } from '../../history';
-import { fetchHistory } from '../dummy/server';
+import { historyQuery } from '../server/queries';
+import { usePriceSource } from './use-prices';
+import { useServerUrl } from './use-server-url';
 
-export const historyQuery = (symbol: string, period: Period) =>
-  queryOptions({
-    queryKey: ['history', symbol, period],
-    queryFn: () => fetchHistory(symbol, period),
-    select: (response) => response.points,
-  });
+export function useHistoryQuery(symbol: string) {
+  const serverUrl = useServerUrl();
+  const source = usePriceSource();
+  return (period: Period) => historyQuery(serverUrl, source, symbol, period);
+}
 
-export const useDayHistory = (symbol: string) =>
-  useQuery({ ...historyQuery(symbol, '1D'), refetchInterval: 5 * 60_000 });
+export function useDayHistory(symbol: string) {
+  const queryFor = useHistoryQuery(symbol);
+  return useQuery({ ...queryFor('1D'), refetchInterval: 5 * 60_000 });
+}

@@ -5,17 +5,18 @@ import { useEffect, useState } from 'react';
 import { PERIODS } from '../../history';
 import type { Quote } from '../../stocks';
 import { joinHistories, periodChange } from '../lib/chart';
-import { historyQuery } from './use-history';
+import { useHistoryQuery } from './use-history';
 import { usePeriod } from './use-period';
 
 const ZOOM_TIME = 800;
 
 export function useChart(quote: Quote) {
   const { period } = usePeriod();
+  const historyQuery = useHistoryQuery(quote.symbol);
   const [shown, setShown] = useState({ period, isZooming: false });
   const histories = useQueries({
     queries: PERIODS.map((item) => ({
-      ...historyQuery(quote.symbol, item),
+      ...historyQuery(item),
       enabled: item === period,
       refetchInterval: 60_000,
     })),

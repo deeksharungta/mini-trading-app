@@ -23,6 +23,7 @@
 **What can go wrong:**
 
 - The server is off, answers with an error, or sends a list or chart in the wrong shape: the "Try again" message that is already built
+- The stock list can't load: the label says "Not connected". The website tries again by itself when the internet returns
 - A request takes more than 10 seconds: it counts as failed. A failed request is tried once more, so "Try again" shows after about 20 seconds at most
 - The connection is lost while prices are on screen: they stay, and the label says "Reconnecting", or "Simulated, reconnecting"
 - A socket message in the wrong shape: it is ignored, and the app keeps working
@@ -33,12 +34,14 @@
 
 **Done when:**
 
-- [ ] Both apps show the same prices from the server
-- [ ] Every period looks right and zooms smoothly with the server's prices, which have fewer points than the dummy ones
-- [ ] Stopping and starting the server shows the reconnecting label, then both apps carry on by themselves
-- [ ] The phone disconnects in the background and catches up when it returns
+- [x] Both apps show the same prices from the server
+- [x] Every period looks right and zooms smoothly with the server's prices, which have fewer points than the dummy ones
+- [x] Stopping and starting the server shows the reconnecting label, then both apps carry on by themselves
+- [x] The phone disconnects in the background and catches up when it returns
 - [ ] Each row in the table, and each failure above, has a test
-- [ ] No dummy data is left
+- [x] No dummy data is left
+
+**Result:** checked by hand on the website and an Android emulator, not on an iPhone. The loading shape when prices switch between real and simulated has no test yet, because the switch can only be seen once real prices are in.
 
 **Pull requests:** the shared code with its tests first, then both apps using it.
 

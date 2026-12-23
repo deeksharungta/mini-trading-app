@@ -1,44 +1,54 @@
 'use client';
 
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { QueryClientProvider } from '@tanstack/react-query';
 import { useEffect, type ReactNode } from 'react';
 import { Provider } from 'react-redux';
-import { followPrices } from './dummy/server';
-import { connectionChanged, pricesReceived } from './store/prices-slice';
+import { ServerUrlContext, useServerUrl } from './hooks/use-server-url';
+import { useStocks } from './hooks/use-stocks';
+import { startPriceFeed } from './server/price-feed';
+import { createQueryClient } from './server/queries';
 import { loadWatchlist, saveWatchlistChanges, type DeviceStorage } from './store/saved-watchlist';
 import { createStore } from './store/store';
 
 // Next.js can't create these while rendering. Sharing them is safe, because a server never changes them.
 const store = createStore();
 const startState = store.getState();
-const queryClient = new QueryClient({
-  // Without networkMode, a request made while offline waits silently instead of showing an error.
-  defaultOptions: { queries: { networkMode: 'always', staleTime: 60_000 } },
-});
+const queryClient = createQueryClient();
 
 interface AppProviderProps {
+  serverUrl: string;
   storage: DeviceStorage;
   children: ReactNode;
 }
 
-export function AppProvider({ storage, children }: AppProviderProps) {
+export function AppProvider({ serverUrl, storage, children }: AppProviderProps) {
   useEffect(() => {
     loadWatchlist(store, storage);
     return saveWatchlistChanges(store, storage);
   }, [storage]);
 
-  useEffect(
-    () =>
-      followPrices((update) => {
-        store.dispatch(connectionChanged('connected'));
-        store.dispatch(pricesReceived(update));
-      }),
-    [],
-  );
-
   return (
-    <Provider store={store} serverState={startState}>
-      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
-    </Provider>
+    <ServerUrlContext value={serverUrl}>
+      <Provider store={store} serverState={startState}>
+        <QueryClientProvider client={queryClient}>
+          <PriceFeed />
+          {children}
+        </QueryClientProvider>
+      </Provider>
+    </ServerUrlContext>
   );
+}
+
+function PriceFeed() {
+  const serverUrl = useServerUrl();
+  const { stocks } = useStocks();
+  // As text, it stays the same when the list loads again with new prices.
+  const symbols = stocks?.map((stock) => stock.symbol).join();
+
+  useEffect(() => {
+    if (!symbols) return;
+    return startPriceFeed({ serverUrl, symbols: symbols.split(','), store, queryClient });
+  }, [serverUrl, symbols]);
+
+  return null;
 }

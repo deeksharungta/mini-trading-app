@@ -8,6 +8,7 @@ const DOT_COLORS: Record<Status, string> = {
   simulated: COLORS.muted,
   connecting: COLORS.star,
   reconnecting: COLORS.star,
+  offline: COLORS.loss,
 };
 
 export function PriceStatus() {

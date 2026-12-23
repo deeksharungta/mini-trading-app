@@ -153,3 +153,9 @@ Digits now stay visible while they move, and `apps/mobile/AGENTS.md` has a rule 
 The tests passed, but the reviewer agent found that Android ignores a request to close a socket that is still connecting. It would open late and stay open next to the new one.
 
 The app now closes it as soon as it opens, and the fake socket in the tests behaves like Android. `apps/mobile/AGENTS.md` has a rule for it.
+
+### Testing an old copy of the app
+
+A check of the production build looked fine, but its prices didn't match the server's. Expo Go had reused a saved copy from before the change.
+
+The check was run again with the new code, and `apps/mobile/AGENTS.md` has a rule for it.
