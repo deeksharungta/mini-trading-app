@@ -14,17 +14,36 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: read
-      pull-requests: read
-      issues: read
+      pull-requests: write
       id-token: write
     steps:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 1
-      - uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
+      - id: claude
+        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          plugin_marketplaces: 'https://github.com/anthropics/claude-plugins-official.git'
-          plugins: 'code-review@claude-plugins-official'
-          prompt: '/code-review:code-review --comment ${{ github.repository }}/pull/${{ github.event.pull_request.number }}'
-          claude_args: '--allowedTools "mcp__github_inline_comment__create_inline_comment"'
+          prompt: |
+            Review pull request ${{ github.event.pull_request.number }}. Its code is already checked out. Read the change with `gh pr diff ${{ github.event.pull_request.number }}`.
+
+            Follow `.claude/agents/reviewer.md`. Return the review in Markdown: first what you checked, then the problems.
+
+            The author's description:
+
+            ${{ github.event.pull_request.body }}
+          claude_args: |
+            --model opus
+            --permission-mode default
+            --allowedTools "Bash(gh pr diff:*)"
+            --disallowedTools "Agent"
+            --json-schema '{"type":"object","properties":{"review":{"type":"string"}},"required":["review"]}'
+      - name: Post the review, or fail if there is none
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVIEW: ${{ fromJSON(steps.claude.outputs.structured_output || '{}').review }}
+          PR: ${{ github.event.pull_request.html_url }}
+          COMMIT: ${{ github.event.pull_request.head.sha }}
+        run: |
+          [ -n "$REVIEW" ] || { echo "::error::Claude did not review this commit"; exit 1; }
+          gh pr comment "$PR" --body "**Claude's review of $COMMIT**"$'\n\n'"$REVIEW"
