@@ -11,4 +11,5 @@ export const historyQuery = (symbol: string, period: Period) =>
     select: (response) => response.points,
   });
 
-export const useDayHistory = (symbol: string) => useQuery(historyQuery(symbol, '1D'));
+export const useDayHistory = (symbol: string) =>
+  useQuery({ ...historyQuery(symbol, '1D'), refetchInterval: 5 * 60_000 });
