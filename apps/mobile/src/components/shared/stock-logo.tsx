@@ -1,0 +1,36 @@
+import { COLORS, logoUrl } from '@mini-trading/shared/client';
+import { useState } from 'react';
+import { Image, StyleSheet, View } from 'react-native';
+import { RADII } from '@/theme';
+import { Text } from './text';
+
+export function StockLogo({ symbol, size }: { symbol: string; size: number }) {
+  const [hasFailed, setHasFailed] = useState(false);
+  return (
+    <View style={[styles.logo, { width: size, height: size }]}>
+      {hasFailed ? (
+        <Text font="semibold" color={COLORS.brand}>
+          {symbol[0]}
+        </Text>
+      ) : (
+        <Image
+          source={{ uri: logoUrl(symbol) }}
+          onError={() => setHasFailed(true)}
+          style={{ width: size, height: size }}
+        />
+      )}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  logo: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: COLORS.line,
+    borderRadius: RADII.round,
+    backgroundColor: COLORS.tint,
+  },
+});

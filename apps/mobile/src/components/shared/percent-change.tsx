@@ -1,0 +1,25 @@
+import { ARROWS, formatPercent, type Change } from '@mini-trading/shared/client';
+import { StyleSheet, View } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
+import { DIRECTION_COLORS, space } from '@/theme';
+import { Text } from './text';
+
+export function PercentChange({ change: { direction, percent } }: { change: Change }) {
+  const color = DIRECTION_COLORS[direction];
+  return (
+    <View style={styles.change}>
+      {direction !== 'flat' && (
+        <Svg width={space(2)} height={space(1.75)} viewBox="0 0 8 7">
+          <Path d={ARROWS[direction]} fill={color} />
+        </Svg>
+      )}
+      <Text size="label" font="medium" color={color}>
+        {formatPercent(percent)}
+      </Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  change: { flexDirection: 'row', alignItems: 'center', gap: space(1) },
+});
