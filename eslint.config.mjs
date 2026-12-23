@@ -10,6 +10,10 @@ export default defineConfig([
   globalIgnores(['**/node_modules', '**/dist', '**/.expo', '**/.next', '**/next-env.d.ts']),
   { ignores: WEB_FILES, extends: [expo] },
   {
+    files: ['apps/mobile/**/*.{ts,tsx}'],
+    settings: { 'import/resolver': { typescript: { project: 'apps/mobile/tsconfig.json' } } },
+  },
+  {
     files: WEB_FILES,
     extends: [nextVitals, nextTypescript],
     settings: { next: { rootDir: 'apps/web' } },

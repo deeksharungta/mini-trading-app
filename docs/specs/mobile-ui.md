@@ -64,10 +64,11 @@ If it doesn't run on this Expo version or doesn't zoom smoothly, the replacement
 | Saved watchlist     | `@react-native-async-storage/async-storage`                                                                                                                   |
 | Fonts               | `expo-font`, `@expo-google-fonts/figtree`, `@expo-google-fonts/dm-serif-display`                                                                              |
 
-**Pull requests**, each about 400 lines of code at most. Packages are added in the pull request that first uses them.
+**Pull requests**, each about 400 lines of code at most. Navigation and chart packages are added in the pull request that first uses them.
 
-| Pull request               | Commits                                                                                                                                                                       |
-| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1. Setup                   | `docs: add mobile spec`, `chore(mobile): add storage, font and SVG packages`, `chore(mobile): add animation packages`, `feat(mobile): add theme, fonts and shared components` |
-| 2. Home, Search, Watchlist | `chore(mobile): add navigation packages`, `feat(mobile): add tabs with home`, `feat(mobile): add search`, `feat(mobile): add watchlist`                                       |
-| 3. Stock page              | `chore(mobile): add chart packages`, `feat(mobile): add stock page`, `feat(mobile): add a chart that zooms`                                                                   |
+| Pull request               | Commits                                                                                                                                                                                                                            |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1. Setup                   | `docs: add mobile spec`, `chore(mobile): add storage, font and SVG packages`, `chore(mobile): add animation packages`, `refactor(shared): share the logo address and price arrows`, `feat(mobile): add theme, fonts and app shell` |
+| 2. Stock list              | `feat(mobile): add the stock list`                                                                                                                                                                                                 |
+| 3. Home, Search, Watchlist | `chore(mobile): add navigation packages`, `feat(mobile): add tabs with home`, `feat(mobile): add search`, `feat(mobile): add watchlist`                                                                                            |
+| 4. Stock page              | `chore(mobile): add chart packages`, `feat(mobile): add stock page`, `feat(mobile): add a chart that zooms`                                                                                                                        |
