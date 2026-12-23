@@ -22,8 +22,6 @@ Built with Claude Code. This log shows how the work was directed, what AI got wr
 
 ## Prompts and corrections
 
-Entries start after this setup was committed.
-
 ### Real prices left out of the spec
 
 AI's first server spec moved real prices to "later", although this was already decided.
@@ -47,3 +45,9 @@ All 32 tests passed, but the reviewer agent still found problems in code AI had 
 - Nothing tested that price updates stop when the server shuts down.
 
 All three were fixed, with new tests for the first and last. The price label now comes with the prices, so the two can't get out of step.
+
+### Removing code we didn't need
+
+> AI tends to add unnecessary code. Check everything it wrote and keep it simple, tests included.
+
+A review looking only for unnecessary code made the server about 100 lines shorter. Shared timers, repeated lookups and hard-to-explain price maths became simpler versions, and tests that repeated each other were removed.
