@@ -1,15 +1,48 @@
+import { COLORS } from '@mini-trading/shared/client';
 import type { Metadata } from 'next';
+import { DM_Serif_Display, Figtree } from 'next/font/google';
+import { Suspense, type CSSProperties } from 'react';
+import { Footer } from '@/components/layout/footer';
+import { Header } from '@/components/layout/header';
+import { Providers } from '@/components/layout/providers';
+import { StockList } from '@/features/stock-list/stock-list';
 import './globals.css';
 
+const figtree = Figtree({ subsets: ['latin'], variable: '--font-figtree' });
+const dmSerif = DM_Serif_Display({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-dm-serif',
+});
+
+const colorVariables = Object.fromEntries(
+  Object.entries(COLORS).map(([name, value]) => [`--${name}`, value]),
+) as CSSProperties;
+
 export const metadata: Metadata = {
-  title: 'Mini Trading App',
+  title: { default: 'Sarwa Trade', template: '%s · Sarwa Trade' },
   description: 'Live stock prices, charts and a watchlist',
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" style={colorVariables} className={`${figtree.variable} ${dmSerif.variable}`}>
+      <body className="bg-page font-sans text-ink tabular-nums antialiased">
+        <Providers>
+          <div className="mx-auto flex min-h-dvh max-w-[1440px] flex-col border-line lg:h-dvh lg:min-h-[640px] min-[1440px]:border-x">
+            <Header />
+            <main className="flex min-h-0 flex-1 flex-col lg:grid lg:grid-cols-[408px_1fr]">
+              <div className="min-h-0 border-line bg-card not-has-[>.hidden]:grow lg:border-r">
+                <Suspense>
+                  <StockList />
+                </Suspense>
+              </div>
+              <div className="min-w-0 lg:overflow-y-auto">{children}</div>
+            </main>
+            <Footer />
+          </div>
+        </Providers>
+      </body>
     </html>
   );
 }
