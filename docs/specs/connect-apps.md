@@ -41,7 +41,7 @@
 - [ ] Each row in the table, and each failure above, has a test
 - [x] No dummy data is left
 
-**Result:** checked by hand on the website and an Android emulator, not on an iPhone. Two things have no test yet: trying a failed request once more, and the loading shape when prices switch between real and simulated. The switch can only be seen once real prices are in.
+**Result:** checked by hand on the website and an Android emulator, not on an iPhone. The loading shape when prices switch between real and simulated has no test yet, because the switch can only be seen once real prices are in.
 
 **Pull requests:** the shared code with its tests first, then both apps using it.
 
