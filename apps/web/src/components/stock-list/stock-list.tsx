@@ -1,7 +1,7 @@
 'use client';
 
 import { searchStocks, useStocks, useWatchedStocks } from '@mini-trading/shared/client';
-import { useParams } from 'next/navigation';
+import { useParams, usePathname } from 'next/navigation';
 import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { LoadError } from '@/components/shared/load-error';
 import { DEFAULT_SYMBOL } from '@/lib/routes';
@@ -14,16 +14,17 @@ import { StockRow } from './stock-row';
 
 export function StockList() {
   const symbol = useParams<{ symbol?: string }>().symbol?.toUpperCase();
+  const isHome = usePathname() === '/';
   const { stocks, isError, refetch } = useStocks();
   const watched = useWatchedStocks();
   const [query, setQuery] = useState('');
   const [tab, setTab] = useState<ListTab>('all');
   const savedScroll = useRef(0);
 
-  // On small screens a stock covers the list, so coming back returns to the same place.
+  // On small screens other pages cover the list, so coming back returns to the same place.
   useLayoutEffect(() => {
-    if (!symbol && savedScroll.current) window.scrollTo(0, savedScroll.current);
-  }, [symbol]);
+    if (isHome && savedScroll.current) window.scrollTo(0, savedScroll.current);
+  }, [isHome]);
 
   const matches = searchStocks(stocks ?? [], query);
   const found = tab === 'all' ? matches : matches.filter((stock) => watched?.includes(stock));
@@ -52,7 +53,7 @@ export function StockList() {
           <StockRow
             key={stock.symbol}
             stock={stock}
-            isSelected={stock.symbol === (symbol ?? DEFAULT_SYMBOL)}
+            isSelected={stock.symbol === (isHome ? DEFAULT_SYMBOL : symbol)}
             isCurrentPage={stock.symbol === symbol}
           />
         ))}
@@ -63,7 +64,7 @@ export function StockList() {
   return (
     <section
       aria-label="Stocks"
-      className={`${symbol ? 'hidden' : 'flex'} h-full flex-col pt-4 lg:flex lg:pt-5`}
+      className={`${isHome ? 'flex' : 'hidden'} h-full flex-col pt-4 lg:flex lg:pt-5`}
     >
       <SearchBox value={query} onChange={setQuery} />
       <ListTabs selected={tab} onSelect={setTab} watchlistCount={watched?.length} />
