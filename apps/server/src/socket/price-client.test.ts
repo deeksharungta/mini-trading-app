@@ -9,6 +9,7 @@ function connect() {
     send: vi.fn(),
     ping: vi.fn(),
     terminate: vi.fn(),
+    bufferedAmount: 0,
   });
   const client = new PriceClient(socket as unknown as WebSocket, new SimulatedSource());
   const subscribe = () => socket.emit('message', '{"type":"subscribe","symbols":["AAPL","MSFT"]}');
@@ -33,6 +34,16 @@ test('sends no more prices until the last ones have arrived', () => {
   socket.emit('pong');
   client.sendChanges();
   expect(socket.send).toHaveBeenCalledTimes(2);
+});
+
+test('sends no more prices to a connection that only pretends to read them', () => {
+  const { client, socket, subscribe } = connect();
+  subscribe();
+  vi.advanceTimersByTime(60_000);
+  socket.bufferedAmount = 1;
+  socket.emit('pong');
+  client.sendChanges();
+  expect(socket.send).toHaveBeenCalledOnce();
 });
 
 test('counts only the messages of the last ten seconds', () => {

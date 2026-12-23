@@ -30,7 +30,8 @@ export class PriceClient {
   }
 
   sendChanges() {
-    if (!this.hasArrived) return;
+    // A pong can be faked, so unsent data stops new prices too.
+    if (!this.hasArrived || this.socket.bufferedAmount > 0) return;
     const { source, quotes } = this.prices.getQuotes(this.symbols);
     // After a change of source, every price is sent again with the new label.
     if (source !== this.lastSource) this.lastPrices.clear();
