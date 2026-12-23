@@ -17,7 +17,8 @@ export function StockScreen({ route }: StaticScreenProps<{ symbol: string }>) {
   if (!stock) return null;
 
   return (
-    <View style={[styles.screen, { paddingTop: top }]}>
+    // The key gives each stock a fresh page, so nothing is left over from the last one.
+    <View key={stock.symbol} style={[styles.screen, { paddingTop: top }]}>
       <BackButton />
       <ScrollView contentContainerStyle={[styles.content, { paddingBottom: bottom }]}>
         <StockHeader stock={stock} />
