@@ -29,6 +29,13 @@ export class LiveSource implements PriceSource {
     this.quotes.set(symbol, { ...quote, price, high, low });
   }
 
+  // Undefined until prices have loaded once.
+  lastPrices() {
+    if (this.quotes.size === 0) return undefined;
+    const prices = new Map([...this.quotes].map(([symbol, { price }]) => [symbol, price]));
+    return { time: Date.now(), prices };
+  }
+
   getQuotes(symbols: readonly string[]): Quotes {
     return { source: 'live', quotes: symbols.map((symbol) => this.quotes.get(symbol)!) };
   }
