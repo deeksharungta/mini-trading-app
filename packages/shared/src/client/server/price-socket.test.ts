@@ -74,7 +74,9 @@ test('varies the wait, so the apps do not all return at once', () => {
   vi.mocked(Math.random).mockReturnValue(1);
   follow();
   FakeSocket.latest.drop();
-  vi.advanceTimersByTime(750);
+  vi.advanceTimersByTime(749);
+  expect(FakeSocket.all).toHaveLength(1);
+  vi.advanceTimersByTime(1);
   expect(FakeSocket.all).toHaveLength(2);
 });
 
@@ -99,6 +101,14 @@ test('ignores the old connection after reconnecting', () => {
   first!.receive(prices);
   first!.drop();
   expect(onPrices).not.toHaveBeenCalled();
+  expect(onLost).toHaveBeenCalledOnce();
+});
+
+test('reconnects when only broken messages arrive', () => {
+  follow();
+  vi.advanceTimersByTime(20_000);
+  FakeSocket.latest.receive('not json');
+  vi.advanceTimersByTime(10_000);
   expect(onLost).toHaveBeenCalledOnce();
 });
 
