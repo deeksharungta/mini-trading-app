@@ -1,0 +1,45 @@
+# Real prices
+
+**Goal:** both apps show real US stock prices while the market is open, and simulated prices the rest of the time, with a label that is always right.
+
+**Approach:**
+
+1. One Alpaca client does all the talking to Alpaca: current prices, price history, market hours and the live trade stream. Every answer is checked with a zod schema.
+2. A live `PriceSource` keeps the latest price of each stock in memory, so requests and sockets never wait for Alpaca.
+3. A third `PriceSource` chooses between live and simulated. Routes, sockets and both apps stay as they are.
+4. Simulated prices start from the last real price, or from the catalog price if there has never been one.
+
+| When                                                      | The app shows                                                                |
+| --------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| The key works, the market is open and trades are arriving | Real prices, "Live from IEX"                                                 |
+| No key, a wrong key, or a closed market                   | Simulated prices                                                             |
+| The connection to Alpaca drops                            | The last real prices for 30 seconds while it reconnects, then simulated ones |
+| Alpaca is back, or the market opens                       | Real prices again                                                            |
+
+**Charts:** history comes from the same place as live prices (IEX), adjusted for stock splits in every period. 1D is still the last 24 hours. After a weekend it starts from the last close, so it is never empty.
+
+**Limits:** the free plan allows 200 history calls a minute, 30 stocks and one live connection for each key. One call loads a period for all 20 stocks and is kept for a minute. Market hours are checked once a minute.
+
+**Not included:** trading before the market opens or after it closes, prices from other exchanges, a database.
+
+**What can go wrong:**
+
+- A quiet market: the server sends current prices again every 15 seconds, so the apps don't think the connection is lost
+- The same key is used on two computers: Alpaca refuses the second one, which shows simulated prices and keeps trying
+- A wrong key: the server logs the error once, without the key, and shows simulated prices
+- History fails while live prices work: the chart shows "Try again", never a simulated line
+- Bad data from Alpaca: it is ignored, and the last good price stays
+
+**Done when:**
+
+- [ ] Each row in the table, and each failure above, has a test
+- [ ] No test needs the internet or a key
+- [ ] With a real key and an open market, both apps show "Live from IEX", and every chart ends at the live price
+- [ ] The label and charts change when the market closes, without a reload
+- [ ] The key never appears in a log or a response
+
+**To check first with the key:** whether free history includes the last 15 minutes. If not, the chart joins its last point to the live price with a straight line.
+
+**Pull requests:** the Alpaca client and live source first, then choosing between the two.
+
+**New packages:** none. The server now uses `zod` directly, and Node already has a WebSocket client and can read `.env` files.
