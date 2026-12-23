@@ -38,7 +38,9 @@ export const StockRow = memo(function StockRow({
         </Link>
         <p className="text-xs text-muted">{stock.symbol}</p>
       </div>
-      <Sparkline quote={quote} change={change} />
+      <div className="max-phone:hidden">
+        <Sparkline quote={quote} change={change} />
+      </div>
       <div className="text-right text-label font-medium">
         <LivePrice price={quote.price} className="text-row font-semibold" />
         <PercentChange change={change} />
