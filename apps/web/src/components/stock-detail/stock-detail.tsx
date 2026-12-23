@@ -1,9 +1,8 @@
 'use client';
 
 import { useStocks } from '@mini-trading/shared/client';
-import Link from 'next/link';
 import { LoadError } from '@/components/shared/load-error';
-import { Message } from '@/components/shared/message';
+import { NotFound } from '@/components/shared/not-found';
 import { StockLogo } from '@/components/shared/stock-logo';
 import { DetailSkeleton } from './detail-skeleton';
 import { StockLayout } from './stock-layout';
@@ -20,12 +19,7 @@ export function StockDetail({ symbol }: { symbol: string }) {
   const stock = stocks.find((item) => item.symbol === symbol);
   if (!stock) {
     return (
-      <Message title="Stock not found">
-        We don&apos;t have a stock with the symbol {symbol}.{' '}
-        <Link href="/" className="font-semibold text-brand underline">
-          See all stocks
-        </Link>
-      </Message>
+      <NotFound title="Stock not found" text={`We don't have a stock with the symbol ${symbol}.`} />
     );
   }
 
