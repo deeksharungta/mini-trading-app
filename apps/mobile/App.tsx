@@ -7,6 +7,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { SERVER_URL } from '@/lib/server-url';
 import { AppNavigation } from '@/navigation';
 
 export default function App() {
@@ -21,7 +22,7 @@ export default function App() {
 
   return (
     <GestureHandlerRootView>
-      <AppProvider storage={AsyncStorage}>
+      <AppProvider serverUrl={SERVER_URL} storage={AsyncStorage}>
         <AppNavigation />
         <StatusBar style="dark" />
       </AppProvider>
