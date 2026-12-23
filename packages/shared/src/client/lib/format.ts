@@ -28,3 +28,12 @@ export function formatAmount(amount: number) {
   if (price === '$0.00') return price;
   return (amount > 0 ? '+' : '−') + price;
 }
+
+export function markChangedDigits(before: number, after: number) {
+  const digitsBefore = formatPrice(before);
+  const flash = after > before ? ('gain' as const) : ('loss' as const);
+  return [...formatPrice(after)].map((digit, index) => ({
+    digit,
+    flash: digit === digitsBefore[index] ? undefined : flash,
+  }));
+}
