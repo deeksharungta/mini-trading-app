@@ -1,11 +1,11 @@
-import { PERIODS } from '@mini-trading/shared';
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test, vi } from 'vitest';
 import { CATALOG } from '../stocks/catalog';
 import { SimulatedSource } from './simulated-source';
 
 const SYMBOLS = CATALOG.map((stock) => stock.symbol);
 const NOW = Date.UTC(2026, 11, 25, 9, 30, 12);
-const DAY = 24 * 60 * 60 * 1000;
+const HOUR = 60 * 60 * 1000;
+const DAY = 24 * HOUR;
 
 const sourceAt = (time: number) => new SimulatedSource(() => time);
 const quotesAt = (time: number) => sourceAt(time).getQuotes(SYMBOLS).quotes;
@@ -17,8 +17,12 @@ describe('SimulatedSource', () => {
     expect((await source.getHistory('AAPL', '1D')).source).toBe('simulated');
   });
 
-  test('gives the same prices after a restart', () => {
-    expect(quotesAt(NOW)).toEqual(quotesAt(NOW));
+  test('gives the same prices after a restart', async () => {
+    const before = quotesAt(NOW);
+    vi.resetModules();
+    const restarted = await import('./simulated-source');
+    const source = new restarted.SimulatedSource(() => NOW);
+    expect(source.getQuotes(SYMBOLS).quotes).toEqual(before);
   });
 
   test('moves most prices within ten seconds, by less than one percent', () => {
@@ -30,11 +34,17 @@ describe('SimulatedSource', () => {
     expect(Math.max(...changes.map(Math.abs))).toBeLessThan(0.01);
   });
 
+  test('moves some stocks up while others go down', () => {
+    const changes = quotesAt(NOW).map(({ price, previousClose }) => price - previousClose);
+    expect(Math.max(...changes)).toBeGreaterThan(0);
+    expect(Math.min(...changes)).toBeLessThan(0);
+  });
+
   test('keeps the price between the low and the high', () => {
     let time = NOW;
     const source = new SimulatedSource(() => time);
     for (let hour = 0; hour < 48; hour++) {
-      time = NOW + hour * 60 * 60 * 1000;
+      time = NOW + hour * HOUR;
       for (const { price, low, high, previousClose } of source.getQuotes(SYMBOLS).quotes) {
         expect(low).toBeLessThanOrEqual(Math.min(price, previousClose));
         expect(high).toBeGreaterThanOrEqual(Math.max(price, previousClose));
@@ -42,22 +52,36 @@ describe('SimulatedSource', () => {
     }
   });
 
-  test('never takes back a high or low within five minutes', () => {
-    let time = NOW - 12_000;
+  test('keeps every price of the last hour between the low and the high', () => {
+    let time = NOW;
     const source = new SimulatedSource(() => time);
-    let before = source.getQuotes(SYMBOLS).quotes;
-    for (let second = 1; second < 300; second++) {
-      time += 1000;
-      const after = source.getQuotes(SYMBOLS).quotes;
-      after.forEach(({ high, low }, index) => {
-        expect(high).toBeGreaterThanOrEqual(before[index]!.high);
-        expect(low).toBeLessThanOrEqual(before[index]!.low);
-      });
-      before = after;
+    const seen = new Map(SYMBOLS.map((symbol) => [symbol, [] as number[]]));
+    for (; time < NOW + HOUR; time += 5000) {
+      source
+        .getQuotes(SYMBOLS)
+        .quotes.forEach(({ symbol, price }) => seen.get(symbol)!.push(price));
+    }
+    for (const { symbol, low, high } of source.getQuotes(SYMBOLS).quotes) {
+      expect(low).toBeLessThanOrEqual(Math.min(...seen.get(symbol)!));
+      expect(high).toBeGreaterThanOrEqual(Math.max(...seen.get(symbol)!));
     }
   });
 
-  test.each(PERIODS)('ends the %s chart at the live price, in time order', async (period) => {
+  test('forgets a high or low after a day', () => {
+    let time = NOW;
+    const source = new SimulatedSource(() => time);
+    source.getQuotes(SYMBOLS);
+    time += 2 * DAY;
+    expect(source.getQuotes(SYMBOLS).quotes).toEqual(quotesAt(time));
+  });
+
+  test.each([
+    ['1D', 1],
+    ['1W', 7],
+    ['1M', 30],
+    ['1Y', 365],
+    ['5Y', 1825],
+  ] as const)('covers all of %s, in time order, up to the live price', async (period, days) => {
     const source = sourceAt(NOW);
     const [quote] = source.getQuotes(['AAPL']).quotes;
     const { points } = await source.getHistory('AAPL', period);
@@ -66,6 +90,8 @@ describe('SimulatedSource', () => {
     expect(points.at(-1)).toEqual({ time: NOW, price: quote!.price });
     expect(times).toEqual([...new Set(times)].sort((a, b) => a - b));
     expect(points.length).toBeGreaterThan(100);
+    expect(Math.round((NOW - times[0]!) / DAY)).toBeGreaterThanOrEqual(days);
+    expect(NOW - times[1]!).toBeLessThan(days * DAY);
   });
 
   test('starts the 1D chart at the previous close, a day ago', async () => {
