@@ -3,13 +3,13 @@ export type ListTab = 'all' | 'watchlist';
 interface ListTabsProps {
   selected: ListTab;
   onSelect: (tab: ListTab) => void;
-  watchlistCount: number;
+  watchlistCount?: number;
 }
 
 export function ListTabs({ selected, onSelect, watchlistCount }: ListTabsProps) {
   const tabs = [
     { id: 'all', label: 'All stocks' },
-    { id: 'watchlist', label: `Watchlist ${watchlistCount}` },
+    { id: 'watchlist', label: `Watchlist ${watchlistCount ?? ''}` },
   ] as const;
   return (
     <div className="flex shrink-0 gap-1 px-4 py-3 lg:px-5">

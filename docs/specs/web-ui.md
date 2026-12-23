@@ -6,7 +6,7 @@
 
 1. Everything that isn't a screen goes in `packages/shared/src/client`, so the mobile app can use it too: colours, icons, price and date formats, search, Redux state, saved watchlist and the hooks that load data.
 2. The website only draws. Each part is small: a stock list feature, a stock page feature, and a few shared pieces.
-3. This pull request uses dummy data with the same shape as the server's. Connecting to the server comes next and replaces one file.
+3. This pull request uses dummy data with the same shape as the server's. Connecting to the server comes next and replaces it.
 
 **Screens:**
 

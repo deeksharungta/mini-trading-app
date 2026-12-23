@@ -13,9 +13,14 @@ import { StarToggle } from './star-toggle';
 interface StockRowProps {
   stock: Stock;
   isSelected: boolean;
+  isCurrentPage: boolean;
 }
 
-export const StockRow = memo(function StockRow({ stock, isSelected }: StockRowProps) {
+export const StockRow = memo(function StockRow({
+  stock,
+  isSelected,
+  isCurrentPage,
+}: StockRowProps) {
   const quote = useQuote(stock);
   const change = changeBetween(quote.previousClose, quote.price);
   return (
@@ -26,7 +31,7 @@ export const StockRow = memo(function StockRow({ stock, isSelected }: StockRowPr
       <div className="min-w-0">
         <Link
           href={stockPath(stock.symbol)}
-          aria-current={isSelected ? 'page' : undefined}
+          aria-current={isCurrentPage ? 'page' : undefined}
           className="block truncate text-row font-semibold outline-none after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-gain"
         >
           {stock.name}

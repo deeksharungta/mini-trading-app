@@ -25,16 +25,16 @@ export function StockList() {
     if (!symbol && savedScroll.current) window.scrollTo(0, savedScroll.current);
   }, [symbol]);
 
-  const watched = stocks?.filter((stock) => watchlist.includes(stock.symbol)) ?? [];
+  const watched = stocks?.filter((stock) => watchlist.includes(stock.symbol));
   const matches = searchStocks(stocks ?? [], query);
-  const found = tab === 'all' ? matches : matches.filter((stock) => watched.includes(stock));
+  const found = tab === 'all' ? matches : matches.filter((stock) => watched?.includes(stock));
 
   function renderStocks() {
     if (!stocks) {
       if (!isError) return <ListSkeleton />;
       return <LoadError title="Couldn't load stocks" onRetry={refetch} />;
     }
-    if (tab === 'watchlist' && watched.length === 0) {
+    if (tab === 'watchlist' && watched?.length === 0) {
       return <EmptyWatchlist onBrowse={() => setTab('all')} />;
     }
     if (found.length === 0) {
@@ -54,6 +54,7 @@ export function StockList() {
             key={stock.symbol}
             stock={stock}
             isSelected={stock.symbol === (symbol ?? DEFAULT_SYMBOL)}
+            isCurrentPage={stock.symbol === symbol}
           />
         ))}
       </ul>
@@ -66,7 +67,7 @@ export function StockList() {
       className={`${symbol ? 'hidden' : 'flex'} h-full flex-col pt-4 lg:flex lg:pt-5`}
     >
       <SearchBox value={query} onChange={setQuery} />
-      <ListTabs selected={tab} onSelect={setTab} watchlistCount={watched.length} />
+      <ListTabs selected={tab} onSelect={setTab} watchlistCount={watched?.length} />
       <div className="min-h-0 flex-1 border-t border-line lg:overflow-y-auto">{renderStocks()}</div>
     </section>
   );
