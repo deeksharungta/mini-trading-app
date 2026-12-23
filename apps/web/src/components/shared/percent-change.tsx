@@ -12,7 +12,7 @@ export function PercentChange({ change }: { change: Change }) {
           viewBox="0 0 8 7"
           role="img"
           aria-label={direction}
-          className="h-[7px] w-2 fill-current"
+          className="h-1.75 w-2 fill-current"
         >
           <path d={ARROWS[direction]} />
         </svg>

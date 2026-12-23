@@ -22,7 +22,7 @@ export function DetailSkeleton() {
         <PanelLayout
           price={
             <>
-              <Skeleton className="h-10 w-44 rounded-lg lg:h-[54px] lg:w-56" />
+              <Skeleton className="h-10 w-44 rounded-lg lg:h-13.5 lg:w-56" />
               <Skeleton className="mt-3 h-4 w-36 rounded" />
             </>
           }

@@ -29,9 +29,9 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     <html lang="en" style={colorVariables} className={`${figtree.variable} ${dmSerif.variable}`}>
       <body className="bg-page font-sans text-ink tabular-nums antialiased">
         <Providers>
-          <div className="mx-auto flex min-h-dvh max-w-[1440px] flex-col border-line lg:h-dvh lg:min-h-[640px] min-[1440px]:border-x">
+          <div className="mx-auto flex min-h-dvh max-w-360 flex-col border-line lg:h-dvh lg:min-h-160 wide:border-x">
             <Header />
-            <main className="flex min-h-0 flex-1 flex-col lg:grid lg:grid-cols-[408px_1fr]">
+            <main className="flex min-h-0 flex-1 flex-col lg:grid lg:grid-cols-page">
               <div className="min-h-0 border-line bg-card not-has-[>.hidden]:grow lg:border-r">
                 <Suspense>
                   <StockList />

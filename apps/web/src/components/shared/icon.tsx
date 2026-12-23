@@ -1,6 +1,6 @@
 import { ICONS, type IconName } from '@mini-trading/shared/client';
 
-export function Icon({ name, className = 'size-[22px]' }: { name: IconName; className?: string }) {
+export function Icon({ name, className = 'size-5.5' }: { name: IconName; className?: string }) {
   return (
     <svg
       viewBox="0 0 24 24"

@@ -8,7 +8,7 @@ export function ChartBubble({ point, time }: { point: HoverPoint; time: string }
   return (
     <div className="pointer-events-none absolute left-0 w-full" style={{ top: point.y - 14 }}>
       <span
-        className="absolute -top-[5px] size-2.5 -translate-x-1/2 rotate-45 rounded-xs bg-brand"
+        className="absolute top-0 size-2.5 -translate-1/2 rotate-45 rounded-xs bg-brand"
         style={{ left: point.x }}
       />
       <p

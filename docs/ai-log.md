@@ -108,3 +108,9 @@ The `code-structure` skill told AI to put each feature in `features/<name>/`, so
 > What about the shared folder? Search for unused code too.
 
 AI had put all 22 client files in one flat folder, with every hook in one file. They are now grouped into `store`, `hooks`, `lib` and `theme`, and the skill names those folders. The search found one leftover image and one type that didn't need to be exported.
+
+### Hard-coded sizes in the website
+
+> We don't accept hard-coded sizes like `size-[7px]`, right?
+
+Right. The `ui-build` skill already banned raw values, but AI had still written them in 17 places. They now come from Tailwind's scale or the theme, and the rule has an example.
