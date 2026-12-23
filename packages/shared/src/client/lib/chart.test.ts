@@ -1,5 +1,12 @@
 import { expect, test } from 'vitest';
-import { chartSummary, joinHistories, periodChange, windowSeconds } from './chart';
+import {
+  chartSummary,
+  formatTime,
+  joinHistories,
+  PERIOD_INFO,
+  periodChange,
+  windowSeconds,
+} from './chart';
 
 const quote = { symbol: 'AAPL', price: 110, previousClose: 100, high: 112, low: 99 };
 const points = [
@@ -23,6 +30,12 @@ test('long periods are widened to show their oldest prices, short ones are not',
   const day = 86_400;
   expect(windowSeconds('1W', 0.05)).toBe(7 * day);
   expect(windowSeconds('1M', 0.05) * 0.95).toBeCloseTo(30 * day);
+});
+
+test('shows the time on short periods and the year on long ones', () => {
+  const time = new Date(2026, 11, 23, 14, 5).getTime();
+  expect(formatTime(time, PERIOD_INFO['1D'].pointTime)).toBe('14:05');
+  expect(formatTime(time, PERIOD_INFO['1Y'].pointTime)).toBe('23 Dec 2026');
 });
 
 test('describes the chart for screen readers', () => {

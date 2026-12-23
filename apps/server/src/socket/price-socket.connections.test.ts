@@ -1,5 +1,6 @@
 import { describe, expect, test, vi } from 'vitest';
 import WebSocket from 'ws';
+import { PriceClient } from './price-client';
 import { closed, pause, startTestServer, symbolsIn } from './price-socket.fixture';
 
 interface Connection {
@@ -52,7 +53,8 @@ describe('price socket connections', () => {
   test.each([
     ['nobody is connected', ({ socket }: Connection) => socket.close()],
     ['the server shuts down', ({ server }: Connection) => void server.close()],
-  ])('stops working out prices when %s', async (_, stop) => {
+  ])('stops all work for a connection when %s', async (_, stop) => {
+    const checkAlive = vi.spyOn(PriceClient.prototype, 'checkAlive');
     const server = await startTestServer();
     const { socket } = await server.connectAndSubscribe('AAPL');
     const socketClosed = closed(socket);
@@ -61,7 +63,9 @@ describe('price socket connections', () => {
     await pause(20);
 
     server.getQuotes.mockClear();
-    await pause(50);
+    checkAlive.mockClear();
+    await pause(60);
     expect(server.getQuotes).not.toHaveBeenCalled();
+    expect(checkAlive).not.toHaveBeenCalled();
   });
 });
