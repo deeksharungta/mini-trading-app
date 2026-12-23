@@ -1,5 +1,6 @@
 import { DRAWINGS } from '@mini-trading/shared/client';
 import { Button } from '@/components/shared/button';
+import { CardStack } from '@/components/shared/card-stack';
 import { Icon } from '@/components/shared/icon';
 import { Message } from '@/components/shared/message';
 
@@ -14,26 +15,17 @@ export function EmptyWatchlist({ onBrowse }: { onBrowse: () => void }) {
 
 function StarredRow() {
   return (
-    <div aria-hidden="true" className="relative mb-7 h-24 w-60">
-      <div className="absolute inset-x-8 top-0 h-14 rounded-xl border border-line bg-card opacity-50" />
-      <div className="absolute inset-x-4 top-3 h-14 rounded-xl border border-line bg-card opacity-80" />
-      <div className="absolute inset-x-0 top-7 flex h-16 items-center gap-3 rounded-xl border border-line bg-card px-3.5 shadow-lg shadow-brand/5">
-        <span className="size-9 rounded-full bg-tint" />
-        <span className="space-y-2">
-          <span className="block h-2.5 w-14 rounded-full bg-line" />
-          <span className="block h-2 w-8 rounded-full bg-tint" />
-        </span>
-        <svg viewBox="0 0 56 24" fill="none" className="ml-auto h-6 w-14 text-gain">
-          <path
-            d={DRAWINGS.chartLine}
-            stroke="currentColor"
-            strokeWidth={2}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-        <Icon name="star" className="size-6 animate-star-land fill-star text-star-edge" />
-      </div>
-    </div>
+    <CardStack logo={<span className="size-9 rounded-full bg-tint" />}>
+      <svg viewBox="0 0 56 24" fill="none" className="ml-auto h-6 w-14 text-gain">
+        <path
+          d={DRAWINGS.chartLine}
+          stroke="currentColor"
+          strokeWidth={2}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+      <Icon name="star" className="size-6 animate-star-land fill-star text-star-edge" />
+    </CardStack>
   );
 }
