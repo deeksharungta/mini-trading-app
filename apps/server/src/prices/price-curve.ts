@@ -13,16 +13,20 @@ const WAVES = Array.from({ length: 16 }, (_, index) => {
   };
 });
 
-// A different number for each stock, so their prices don't move together.
 export function seedFrom(symbol: string) {
   return [...symbol].reduce((seed, char) => seed * 31 + char.charCodeAt(0), 0);
 }
 
+// Each stock makes its waves up to twice as long, so no two stocks move together.
+function stretch(seed: number, wave: number) {
+  const scattered = 10_000 * Math.sin(seed + wave);
+  return 1 + scattered - Math.floor(scattered);
+}
+
 // The same time always gives the same value, so charts and live prices agree even after a restart.
 export function curveAt(seed: number, timeMs: number) {
-  return WAVES.reduce(
-    (total, { seconds, size }, index) =>
-      total + size * Math.sin((2 * Math.PI * timeMs) / 1000 / seconds + seed * (index + 1)),
-    0,
-  );
+  return WAVES.reduce((total, { seconds, size }, index) => {
+    const length = seconds * stretch(seed, index);
+    return total + size * Math.sin((2 * Math.PI * timeMs) / 1000 / length);
+  }, 0);
 }

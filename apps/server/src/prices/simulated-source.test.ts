@@ -40,6 +40,20 @@ describe('SimulatedSource', () => {
     expect(Math.min(...changes)).toBeLessThan(0);
   });
 
+  test('never moves two stocks together', async () => {
+    const source = sourceAt(NOW);
+    const charts = await Promise.all(SYMBOLS.map((symbol) => source.getHistory(symbol, '1D')));
+    const rises = charts.map(({ points }) =>
+      points.slice(1).map(({ price }, index) => price > points[index]!.price),
+    );
+    rises.forEach((rise, stock) => {
+      for (const other of rises.slice(stock + 1)) {
+        const same = rise.filter((isUp, index) => isUp === other[index]).length;
+        expect(same / rise.length).toBeLessThan(0.7);
+      }
+    });
+  });
+
   test('keeps the price between the low and the high', () => {
     let time = NOW;
     const source = new SimulatedSource(() => time);
