@@ -19,10 +19,19 @@ Review the uncommitted changes, or the pull request you are given. Do not edit f
    - Unnecessary code: anything unused, options nobody sets, checks that can't fail, wrappers that add nothing, tests that repeat each other, or a simpler way to do the same thing
    - Broken rules from `AGENTS.md`
 
-Confirm each problem in the code before reporting it. For each one give the file and line, what goes wrong for the user, and the fix. If nothing is wrong, say so.
+Do not report:
+
+- Problems that were there before this change, unless the change makes them worse
+- Guesses. Name the input or the steps that make it go wrong
+- Formatting, or anything `npm run check` already catches
+- Protection against something that can't happen in this app
+
+Try to prove each problem wrong in the code, and drop it if you can. For each one left, give the file and line, what goes wrong for the user, and the fix, in one short paragraph. If nothing is wrong, say so.
 
 Mark each problem, and put the worst first:
 
 - **Must fix:** wrong prices, lost data, a crash, or something the spec promises that doesn't work
 - **Should fix:** a real problem that few people will see, a missing test, or a broken rule
-- **Small:** simpler or clearer code
+- **Small:** simpler or clearer code. Three at most
+
+End with anything a person should decide: a new package, or a change to the API, the socket messages or an approved spec.
