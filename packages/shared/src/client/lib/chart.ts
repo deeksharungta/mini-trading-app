@@ -1,4 +1,4 @@
-import type { HistoryPoint, Period } from '../../history';
+import { PERIOD_DAYS, type HistoryPoint, type Period } from '../../history';
 import type { Quote } from '../../stocks';
 import { changeBetween, formatPercent, formatPrice, type Change } from './format';
 
@@ -10,19 +10,17 @@ const FULL_DATE: TimeFormat = { ...DAY, year: 'numeric' };
 
 export const PERIOD_INFO: Record<
   Period,
-  { days: number; label: string; axisTime: TimeFormat; pointTime: TimeFormat }
+  { label: string; axisTime: TimeFormat; pointTime: TimeFormat }
 > = {
-  '1D': { days: 1, label: 'today', axisTime: TIME, pointTime: TIME },
+  '1D': { label: 'today', axisTime: TIME, pointTime: TIME },
   '1W': {
-    days: 7,
     label: 'past week',
     axisTime: { weekday: 'short' },
     pointTime: { weekday: 'short', ...TIME },
   },
-  '1M': { days: 30, label: 'past month', axisTime: DAY, pointTime: { ...DAY, ...TIME } },
-  '1Y': { days: 365, label: 'past year', axisTime: DAY, pointTime: FULL_DATE },
+  '1M': { label: 'past month', axisTime: DAY, pointTime: { ...DAY, ...TIME } },
+  '1Y': { label: 'past year', axisTime: DAY, pointTime: FULL_DATE },
   '5Y': {
-    days: 1825,
     label: 'past 5 years',
     axisTime: { month: 'short', year: 'numeric' },
     pointTime: FULL_DATE,
@@ -37,7 +35,7 @@ export function formatTime(time: number, format: TimeFormat) {
 
 // Both charts cut off their oldest prices. Making 1D or 1W longer would break their time labels.
 export function windowSeconds(period: Period, cutOff: number) {
-  const { days } = PERIOD_INFO[period];
+  const days = PERIOD_DAYS[period];
   return (days * 86_400) / (days > 7 ? 1 - cutOff : 1);
 }
 

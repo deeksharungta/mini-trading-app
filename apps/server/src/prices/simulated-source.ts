@@ -1,6 +1,6 @@
 import type { Period, Quote } from '@mini-trading/shared';
 import { findStock } from '../stocks/catalog';
-import { PERIOD_RANGES, periodTimes } from './periods';
+import { PERIOD_STEPS, periodTimes } from './periods';
 import { curveAt, seedFrom } from './price-curve';
 import type { History, PriceSource, Quotes } from './price-source';
 
@@ -49,7 +49,7 @@ export class SimulatedSource implements PriceSource {
 
   // Worked out once per 1D chart point. Until the next one it only widens, so a high never drops back.
   private dayRange(symbol: string, now: number): DayRange {
-    const chartPoint = Math.floor(now / PERIOD_RANGES['1D'].step);
+    const chartPoint = Math.floor(now / PERIOD_STEPS['1D']);
     const cached = this.dayRanges.get(symbol);
     if (cached?.chartPoint === chartPoint) return cached;
     const prices = this.points(symbol, '1D', now).map((point) => point.price);
