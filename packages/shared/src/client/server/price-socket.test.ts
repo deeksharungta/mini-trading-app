@@ -88,6 +88,18 @@ test('reconnects after 30 seconds without prices, even while still connecting', 
   first!.open();
   expect(first).toMatchObject({ isClosed: true, sent: [] });
   expect(FakeSocket.latest.isClosed).toBe(false);
+  expect(onLost).toHaveBeenCalledOnce();
+});
+
+test('ignores the old connection after reconnecting', () => {
+  follow();
+  const [first] = FakeSocket.all;
+  first!.drop();
+  vi.advanceTimersByTime(1000);
+  first!.receive(prices);
+  first!.drop();
+  expect(onPrices).not.toHaveBeenCalled();
+  expect(onLost).toHaveBeenCalledOnce();
 });
 
 test('stays connected while prices keep arriving', () => {
