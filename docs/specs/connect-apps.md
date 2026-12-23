@@ -33,12 +33,14 @@
 
 **Done when:**
 
-- [ ] Both apps show the same prices from the server
-- [ ] Every period looks right and zooms smoothly with the server's prices, which have fewer points than the dummy ones
-- [ ] Stopping and starting the server shows the reconnecting label, then both apps carry on by themselves
-- [ ] The phone disconnects in the background and catches up when it returns
+- [x] Both apps show the same prices from the server
+- [x] Every period looks right and zooms smoothly with the server's prices, which have fewer points than the dummy ones
+- [x] Stopping and starting the server shows the reconnecting label, then both apps carry on by themselves
+- [x] The phone disconnects in the background and catches up when it returns
 - [ ] Each row in the table, and each failure above, has a test
-- [ ] No dummy data is left
+- [x] No dummy data is left
+
+**Result:** checked by hand on the website and an Android emulator, not on an iPhone. Two things have no test yet: trying a failed request once more, and the loading shape when prices switch between real and simulated. The switch can only be seen once real prices are in.
 
 **Pull requests:** the shared code with its tests first, then both apps using it.
 
