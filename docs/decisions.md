@@ -29,3 +29,7 @@ The brief asks for a list, a stock page and a watchlist. The time goes into doin
 ## 7. A separate Fastify server
 
 Live prices need a connection that stays open, and both apps need the same data, so the server is separate from Next.js. Fastify is small and includes route testing, logging and TypeScript types, with an official socket plugin. Hono or Express would also work. **Cost:** one more thing to deploy.
+
+## 8. Liveline for the website's chart
+
+It is made for prices that change live: the line moves smoothly with each new price and zooms between periods. A general chart library would need that built by hand. **Cost:** it is a young library (0.0.7) with few options, so the price bubble on hover is our own.

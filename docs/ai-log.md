@@ -4,7 +4,7 @@ Built with Claude Code. This log shows how the work was directed, what AI got wr
 
 ## The workflow
 
-1. **Spec:** AI writes a short spec, and it is approved before any code.
+1. **Spec:** AI writes a short spec or design, and it is checked and approved before any code.
 2. **Build:** shared code first, then server, web and mobile.
 3. **Check:** formatting runs after every edit. `npm run check` covers the rest.
 4. **Review:** a separate reviewer agent reads the change.
@@ -51,3 +51,11 @@ All three were fixed, with new tests for the first and last. The price label now
 > AI tends to add unnecessary code. Check everything it wrote and keep it simple, tests included.
 
 A review looking only for unnecessary code made the server about 100 lines shorter. Shared timers, repeated lookups and hard-to-explain price maths became simpler versions, and tests that repeated each other were removed.
+
+### Designing the website before building it
+
+The design went through six versions before any website code.
+
+> Keep Sarwa's branding, add a logo for each stock, and use Liveline for the chart.
+
+The approved version became the website. Why Liveline was chosen is in `docs/decisions.md`.
