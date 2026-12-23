@@ -2,7 +2,7 @@ import { COLORS } from '@mini-trading/shared/client';
 import { StyleSheet } from 'react-native';
 import Animated, { Keyframe } from 'react-native-reanimated';
 import { EASE_OUT, space } from '@/theme';
-import { Text } from './text';
+import { Text, type TextSize } from './text';
 
 // It doesn't fade in, because a price with a missing digit looks like a different price.
 const rollFrom = (translateY: number) =>
@@ -18,14 +18,20 @@ const FADE = new Keyframe({
   100: { opacity: 0 },
 }).duration(700);
 
-export function ChangedDigit({ digit, flash }: { digit: string; flash: 'gain' | 'loss' }) {
+interface ChangedDigitProps {
+  digit: string;
+  flash: 'gain' | 'loss';
+  size: TextSize;
+}
+
+export function ChangedDigit({ digit, flash, size }: ChangedDigitProps) {
   return (
     <Animated.View entering={ROLLS[flash]}>
-      <Text size="row" font="semibold">
+      <Text size={size} font="semibold">
         {digit}
       </Text>
       <Animated.View entering={FADE} style={[StyleSheet.absoluteFill, styles.faded]}>
-        <Text size="row" font="semibold" color={COLORS[flash]}>
+        <Text size={size} font="semibold" color={COLORS[flash]}>
           {digit}
         </Text>
       </Animated.View>
