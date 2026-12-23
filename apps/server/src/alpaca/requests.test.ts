@@ -1,0 +1,73 @@
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
+import { AlpacaRequests } from './requests';
+
+const TODAY = '2026-12-23T05:00:00Z';
+const YESTERDAY = '2026-12-22T05:00:00Z';
+const bar = (t: string, c: number) => ({ t, h: c + 5, l: c - 5, c });
+const alpaca = new AlpacaRequests({ id: 'my-id', secret: 'my-secret' });
+
+function alpacaAnswers(...answers: Response[]) {
+  const fakeFetch = vi.fn(async (_url: string, _options: RequestInit) => answers.shift()!);
+  vi.stubGlobal('fetch', fakeFetch);
+  return fakeFetch;
+}
+
+beforeEach(() => {
+  vi.useFakeTimers({ now: Date.UTC(2026, 11, 23, 15) });
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+});
+
+test('says if the market is open, and keeps the key out of the address', async () => {
+  const fakeFetch = alpacaAnswers(Response.json({ is_open: true }));
+  expect(await alpaca.isMarketOpen()).toBe(true);
+  const [url, options] = fakeFetch.mock.calls[0]!;
+  expect(options.headers).toEqual({
+    'APCA-API-KEY-ID': 'my-id',
+    'APCA-API-SECRET-KEY': 'my-secret',
+  });
+  expect(url).not.toContain('my-');
+});
+
+test("takes the previous close from yesterday, even before today's first trade", async () => {
+  const latestTrade = { p: 232 };
+  const AAPL = { latestTrade, dailyBar: bar(TODAY, 231), prevDailyBar: bar(YESTERDAY, 230) };
+  const MSFT = { latestTrade, dailyBar: bar(YESTERDAY, 230), prevDailyBar: bar(YESTERDAY, 220) };
+  alpacaAnswers(Response.json({ AAPL, MSFT }));
+  expect(await alpaca.getQuotes(['AAPL', 'MSFT'])).toEqual([
+    { symbol: 'AAPL', price: 232, previousClose: 230, high: 236, low: 226 },
+    { symbol: 'MSFT', price: 232, previousClose: 230, high: 232, low: 232 },
+  ]);
+});
+
+test('joins every page of history', async () => {
+  const fakeFetch = alpacaAnswers(
+    Response.json({ bars: { AAPL: [bar(YESTERDAY, 230)] }, next_page_token: 'page-2' }),
+    Response.json({
+      bars: { AAPL: [bar(TODAY, 231)], MSFT: [bar(TODAY, 440)] },
+      next_page_token: null,
+    }),
+  );
+  expect(await alpaca.getHistories(['AAPL', 'MSFT'], '1Y')).toEqual({
+    AAPL: [
+      { time: Date.parse(YESTERDAY), price: 230 },
+      { time: Date.parse(TODAY), price: 231 },
+    ],
+    MSFT: [{ time: Date.parse(TODAY), price: 440 }],
+  });
+  expect(fakeFetch.mock.calls[1]![0]).toContain('page_token=page-2');
+});
+
+test('fails on an error, a missing stock or a broken price', async () => {
+  alpacaAnswers(
+    new Response('no', { status: 401 }),
+    Response.json({}),
+    Response.json({ bars: { AAPL: [bar(TODAY, 0)] }, next_page_token: null }),
+  );
+  await expect(alpaca.isMarketOpen()).rejects.toThrow('Alpaca answered with 401');
+  await expect(alpaca.getQuotes(['AAPL'])).rejects.toThrow('Alpaca has no price for AAPL');
+  await expect(alpaca.getHistories(['AAPL'], '1D')).rejects.toThrow();
+});

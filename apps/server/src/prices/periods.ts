@@ -13,10 +13,12 @@ export const PERIOD_STEPS: Record<Period, number> = {
   '5Y': 14 * DAY,
 };
 
+export const periodStart = (period: Period, now: number) => now - PERIOD_DAYS[period] * DAY;
+
 export function periodTimes(period: Period, now: number) {
   const step = PERIOD_STEPS[period];
   // Points sit on fixed clock times, so a chart keeps the same points each time it loads.
-  const first = Math.floor((now - PERIOD_DAYS[period] * DAY) / step) * step;
+  const first = Math.floor(periodStart(period, now) / step) * step;
   const times: number[] = [];
   for (let time = first; time < now; time += step) times.push(time);
   times.push(now);

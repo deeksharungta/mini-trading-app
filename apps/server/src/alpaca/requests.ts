@@ -1,0 +1,84 @@
+import type { HistoryPoint, Period, Quote } from '@mini-trading/shared';
+import { periodStart } from '../prices/periods';
+import { isToday } from './market-day';
+import { barsSchema, clockSchema, snapshotsSchema, type Snapshot } from './schemas';
+
+const STOCKS_URL = 'https://data.alpaca.markets/v2/stocks';
+const CLOCK_URL = 'https://paper-api.alpaca.markets/v2/clock';
+const TIMEOUT_MS = 10_000;
+
+const TIMEFRAMES: Record<Period, string> = {
+  '1D': '5Min',
+  '1W': '1Hour',
+  '1M': '4Hour',
+  '1Y': '1Day',
+  '5Y': '1Week',
+};
+
+export interface AlpacaKeys {
+  id: string;
+  secret: string;
+}
+
+export type Histories = Record<string, HistoryPoint[]>;
+
+export class AlpacaRequests {
+  constructor(private readonly keys: AlpacaKeys) {}
+
+  async isMarketOpen() {
+    return clockSchema.parse(await this.get(CLOCK_URL)).is_open;
+  }
+
+  async getQuotes(symbols: string[]): Promise<Quote[]> {
+    const query = new URLSearchParams({ symbols: symbols.join(), feed: 'iex' });
+    const snapshots = snapshotsSchema.parse(await this.get(`${STOCKS_URL}/snapshots?${query}`));
+    return symbols.map((symbol) => {
+      const snapshot = snapshots[symbol];
+      if (!snapshot) throw new Error(`Alpaca has no price for ${symbol}`);
+      return quoteFrom(symbol, snapshot);
+    });
+  }
+
+  async getHistories(symbols: string[], period: Period): Promise<Histories> {
+    const query = new URLSearchParams({
+      symbols: symbols.join(),
+      feed: 'iex',
+      timeframe: TIMEFRAMES[period],
+      start: new Date(periodStart(period, Date.now())).toISOString(),
+      adjustment: 'split',
+      limit: '10000',
+    });
+    const histories: Histories = {};
+    let nextPage: string | null;
+    do {
+      const page = barsSchema.parse(await this.get(`${STOCKS_URL}/bars?${query}`));
+      for (const [symbol, bars] of Object.entries(page.bars)) {
+        const points = bars.map((bar) => ({ time: bar.t.getTime(), price: bar.c }));
+        histories[symbol] = [...(histories[symbol] ?? []), ...points];
+      }
+      nextPage = page.next_page_token;
+      if (nextPage) query.set('page_token', nextPage);
+    } while (nextPage);
+    return histories;
+  }
+
+  private async get(url: string): Promise<unknown> {
+    const response = await fetch(url, {
+      headers: { 'APCA-API-KEY-ID': this.keys.id, 'APCA-API-SECRET-KEY': this.keys.secret },
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    if (!response.ok) throw new Error(`Alpaca answered with ${response.status}`);
+    return response.json();
+  }
+}
+
+function quoteFrom(symbol: string, { latestTrade, dailyBar, prevDailyBar }: Snapshot): Quote {
+  const price = latestTrade.p;
+  // Until a stock's first trade of the day, its daily bar is still from the last market day.
+  if (!isToday(dailyBar.t)) {
+    return { symbol, price, previousClose: dailyBar.c, high: price, low: price };
+  }
+  const high = Math.max(dailyBar.h, price);
+  const low = Math.min(dailyBar.l, price);
+  return { symbol, price, previousClose: prevDailyBar.c, high, low };
+}
