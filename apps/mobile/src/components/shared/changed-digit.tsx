@@ -1,40 +1,30 @@
 import { COLORS } from '@mini-trading/shared/client';
-import { useEffect } from 'react';
 import { StyleSheet } from 'react-native';
-import Animated, {
-  interpolate,
-  useAnimatedStyle,
-  useSharedValue,
-  withTiming,
-} from 'react-native-reanimated';
+import Animated, { Keyframe } from 'react-native-reanimated';
 import { EASE_OUT, space } from '@/theme';
 import { Text } from './text';
 
-// The digit rolls in for the first part, then its colour fades for the rest.
-const ROLLED_IN = 0.3;
+// It doesn't fade in, because a price with a missing digit looks like a different price.
+const rollFrom = (translateY: number) =>
+  new Keyframe({
+    0: { transform: [{ translateY }] },
+    100: { transform: [{ translateY: 0 }], easing: EASE_OUT },
+  }).duration(200);
+const ROLLS = { gain: rollFrom(space(1)), loss: rollFrom(-space(1)) };
+
+const FADE = new Keyframe({
+  0: { opacity: 1 },
+  30: { opacity: 1 },
+  100: { opacity: 0 },
+}).duration(700);
 
 export function ChangedDigit({ digit, flash }: { digit: string; flash: 'gain' | 'loss' }) {
-  const progress = useSharedValue(0);
-  const start = flash === 'gain' ? space(1) : -space(1);
-
-  useEffect(() => {
-    progress.set(withTiming(1, { duration: 700, easing: EASE_OUT }));
-  }, [progress]);
-
-  const roll = useAnimatedStyle(() => ({
-    opacity: interpolate(progress.get(), [0, ROLLED_IN], [0, 1], 'clamp'),
-    transform: [{ translateY: interpolate(progress.get(), [0, ROLLED_IN], [start, 0], 'clamp') }],
-  }));
-  const fade = useAnimatedStyle(() => ({
-    opacity: interpolate(progress.get(), [ROLLED_IN, 1], [1, 0], 'clamp'),
-  }));
-
   return (
-    <Animated.View style={roll}>
+    <Animated.View entering={ROLLS[flash]}>
       <Text size="row" font="semibold">
         {digit}
       </Text>
-      <Animated.View style={[StyleSheet.absoluteFill, fade]}>
+      <Animated.View entering={FADE} style={[StyleSheet.absoluteFill, styles.faded]}>
         <Text size="row" font="semibold" color={COLORS[flash]}>
           {digit}
         </Text>
@@ -42,3 +32,5 @@ export function ChangedDigit({ digit, flash }: { digit: string; flash: 'gain' | 
     </Animated.View>
   );
 }
+
+const styles = StyleSheet.create({ faded: { opacity: 0 } });
