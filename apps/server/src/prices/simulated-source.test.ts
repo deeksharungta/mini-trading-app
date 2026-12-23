@@ -4,7 +4,8 @@ import { SimulatedSource } from './simulated-source';
 
 const SYMBOLS = CATALOG.map((stock) => stock.symbol);
 const NOW = Date.UTC(2026, 11, 25, 9, 30, 12);
-const HOUR = 60 * 60 * 1000;
+const MINUTE = 60 * 1000;
+const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 
 const sourceAt = (time: number) => new SimulatedSource(() => time);
@@ -66,18 +67,20 @@ describe('SimulatedSource', () => {
     }
   });
 
-  test('keeps every price of the last hour between the low and the high', () => {
+  test('keeps every price of the last day between the low and the high', () => {
     let time = NOW;
     const source = new SimulatedSource(() => time);
-    const seen = new Map(SYMBOLS.map((symbol) => [symbol, [] as number[]]));
-    for (; time < NOW + HOUR; time += 5000) {
-      source
-        .getQuotes(SYMBOLS)
-        .quotes.forEach(({ symbol, price }) => seen.get(symbol)!.push(price));
-    }
-    for (const { symbol, low, high } of source.getQuotes(SYMBOLS).quotes) {
-      expect(low).toBeLessThanOrEqual(Math.min(...seen.get(symbol)!));
-      expect(high).toBeGreaterThanOrEqual(Math.max(...seen.get(symbol)!));
+    const seen: { time: number; prices: number[] }[] = [];
+    for (; time < NOW + 2 * DAY; time += MINUTE) {
+      const { quotes } = source.getQuotes(SYMBOLS.slice(0, 4));
+      seen.push({ time, prices: quotes.map(({ price }) => price) });
+      if (time % HOUR >= MINUTE) continue;
+      const lastDay = seen.filter((minute) => minute.time >= time - DAY);
+      quotes.forEach(({ low, high }, stock) => {
+        const prices = lastDay.map((minute) => minute.prices[stock]!);
+        expect(low).toBeLessThanOrEqual(Math.min(...prices));
+        expect(high).toBeGreaterThanOrEqual(Math.max(...prices));
+      });
     }
   });
 

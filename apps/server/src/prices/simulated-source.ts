@@ -1,4 +1,4 @@
-import type { HistoryPoint, Period, Quote } from '@mini-trading/shared';
+import type { Period, Quote } from '@mini-trading/shared';
 import { findStock } from '../stocks/catalog';
 import { PERIOD_STEPS, periodTimes } from './periods';
 import { curveAt, seedFrom } from './price-curve';
@@ -7,11 +7,16 @@ import type { History, PriceSource, Quotes } from './price-source';
 // Each stock is at its catalog start price at this moment, and moves from there.
 const START_TIME = Date.UTC(2026, 11, 23);
 
-interface DayRange {
+interface Range {
+  high: number;
+  low: number;
+}
+
+interface DayRange extends Range {
   chartPoint: number;
   previousClose: number;
-  high: HistoryPoint;
-  low: HistoryPoint;
+  // The chart can miss a high or low between two of its points, so each five minutes are kept too.
+  parts: (Range & { start: number })[];
 }
 
 export class SimulatedSource implements PriceSource {
@@ -31,10 +36,12 @@ export class SimulatedSource implements PriceSource {
   private quote(symbol: string, time: number): Quote {
     const price = this.priceAt(symbol, time);
     const day = this.dayRange(symbol, time);
-    if (price > day.high.price) day.high = { time, price };
-    if (price < day.low.price) day.low = { time, price };
+    for (const range of [day, day.parts.at(-1)!]) {
+      range.high = Math.max(range.high, price);
+      range.low = Math.min(range.low, price);
+    }
     const { previousClose, high, low } = day;
-    return { symbol, price, previousClose, high: high.price, low: low.price };
+    return { symbol, price, previousClose, high, low };
   }
 
   private points(symbol: string, period: Period, now: number) {
@@ -55,14 +62,16 @@ export class SimulatedSource implements PriceSource {
     if (cached?.chartPoint === chartPoint) return cached;
     const points = this.points(symbol, '1D', now);
     const start = points[0]!;
-    // The chart can miss a high or low between two of its points, so today's are kept.
-    const seen = cached ? [cached.high, cached.low].filter(({ time }) => time >= start.time) : [];
-    const byPrice = [...points, ...seen].sort((a, b) => a.price - b.price);
+    const { price } = points.at(-1)!;
+    const parts = (cached?.parts ?? []).filter((part) => part.start >= start.time);
+    parts.push({ start: now, high: price, low: price });
+    const prices = points.map((point) => point.price);
     const range = {
       chartPoint,
       previousClose: start.price,
-      high: byPrice.at(-1)!,
-      low: byPrice[0]!,
+      high: Math.max(...prices, ...parts.map((part) => part.high)),
+      low: Math.min(...prices, ...parts.map((part) => part.low)),
+      parts,
     };
     this.dayRanges.set(symbol, range);
     return range;
