@@ -29,7 +29,8 @@ export class PriceClient {
   }
 
   sendChanges() {
-    if (this.symbols.length === 0 || this.socket.bufferedAmount > MAX_WAITING_BYTES) return;
+    if (!this.isOpen || this.symbols.length === 0 || this.socket.bufferedAmount > MAX_WAITING_BYTES)
+      return;
     const { source, quotes } = this.prices.getQuotes(this.symbols);
     const changed =
       source === this.lastSource ? quotes.filter((quote) => this.hasChanged(quote)) : quotes;
@@ -45,12 +46,17 @@ export class PriceClient {
     this.socket.ping();
   }
 
+  private get isOpen() {
+    return this.socket.readyState === this.socket.OPEN;
+  }
+
   private hasChanged(quote: Quote) {
     const last = this.lastSent.get(quote.symbol);
     return last?.price !== quote.price || last.previousClose !== quote.previousClose;
   }
 
   private receive(text: string) {
+    if (!this.isOpen) return;
     if (this.isSendingTooMuch()) {
       return this.socket.close(POLICY_VIOLATION, 'Too many messages');
     }
