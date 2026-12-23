@@ -1,0 +1,50 @@
+# Website
+
+**Goal:** people can see live prices for 20 stocks, open one to see its chart, and star the ones they follow.
+
+**Approach:**
+
+1. Everything that isn't a screen goes in `packages/shared/src/client`, so the mobile app can use it too: colours, icons, price and date formats, search, Redux state, saved watchlist and the hooks that load data.
+2. The website only draws. Each part is small: a stock list feature, a stock page feature, and a few shared pieces.
+3. This pull request uses dummy data with the same shape as the server's. Connecting to the server comes next and replaces one file.
+
+**Screens:**
+
+| Width        | What shows                                                                     |
+| ------------ | ------------------------------------------------------------------------------ |
+| 1024px or up | The list and the stock side by side. `/` opens Apple.                          |
+| Below 1024px | One at a time: `/` is the list, `/stock/AAPL` is the stock, with a back button |
+
+- **List:** logo, name, today's small chart, live price and change. Search by name or symbol, and a tab for the watchlist.
+- **Stock:** live price, change over the chosen period, previous close, high, low, a chart for 1D, 1W, 1M, 1Y and 5Y, and a watchlist button.
+- **Header:** says whether prices are live or simulated.
+
+**Motion:** changing the period zooms the chart in or out. Changed digits roll up or down with the price, the period highlight slides, a new stock eases in, and a star pops when it is added. Apart from the chart, it is all CSS, so it needs no package.
+
+**How the zoom works:** the chart moves smoothly only if it keeps the same line and changes how much of it is shown. So while it zooms, the loaded periods are joined into one line. When it stops, it shows only the chosen period's own points.
+
+**While loading:** grey shapes in the same places as the real content, so nothing jumps when it arrives.
+
+**What can go wrong:**
+
+- The list or chart doesn't load: a message with a "Try again" button
+- Nothing matches a search: a message with a button to clear it, or to search all stocks when the match isn't in the watchlist
+- The watchlist is empty: a small drawing of a starred stock and a button to browse all stocks
+- A period has no prices: a message in place of the chart
+- A link to a stock we don't have: "Stock not found", with a link home
+- A logo doesn't load: the first letter of the symbol
+- The saved watchlist is broken: start with an empty one
+
+**Accessibility:** works with a keyboard, arrow keys move through the list and Enter opens a stock, a rise or fall has an arrow as well as a colour, the chart has a text summary, and animations respect the reduced motion setting.
+
+**Not included:** buying, selling, and links to news.
+
+**Done when:**
+
+- [x] It works at 375, 768 and 1280px, in Chrome and Safari
+- [x] Only the row whose price changed updates
+- [x] The watchlist is still there after a reload
+- [x] Every state above has been seen working
+- [x] Shared logic has tests
+
+**New packages:** `@reduxjs/toolkit`, `react-redux`, `@tanstack/react-query` and `liveline` for the chart.
