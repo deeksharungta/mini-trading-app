@@ -1,3 +1,5 @@
+import { DRAWINGS } from '@mini-trading/shared/client';
+
 export function ChartSkeleton() {
   return (
     <svg
@@ -7,12 +9,9 @@ export function ChartSkeleton() {
       aria-label="Loading chart"
       className="size-full animate-pulse px-3 py-6"
     >
+      <path d={`${DRAWINGS.chartSkeleton}V40H0Z`} className="fill-tint" />
       <path
-        d="M0 28C8 28 10 20 18 21S30 32 38 30 48 14 56 15 68 26 76 23 88 8 100 10V40H0Z"
-        className="fill-tint"
-      />
-      <path
-        d="M0 28C8 28 10 20 18 21S30 32 38 30 48 14 56 15 68 26 76 23 88 8 100 10"
+        d={DRAWINGS.chartSkeleton}
         fill="none"
         strokeWidth={2}
         vectorEffect="non-scaling-stroke"

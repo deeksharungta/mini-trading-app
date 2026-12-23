@@ -1,10 +1,11 @@
 import type { HistoryPoint, Period, Quote } from '@mini-trading/shared';
 import {
+  chartSummary,
   COLORS,
-  formatPercent,
   formatPrice,
   formatTime,
   PERIOD_INFO,
+  windowSeconds,
   type Change,
 } from '@mini-trading/shared/client';
 import { Liveline, type HoverPoint } from 'liveline';
@@ -13,8 +14,8 @@ import { ChartBubble } from './chart-bubble';
 
 const PADDING = { top: 24, right: 80, bottom: 28, left: 12 };
 
-// Shows the oldest 5%, which Liveline cuts off. Doing it for 1D and 1W breaks their time labels.
-const windowSeconds = (days: number) => (days * 86_400) / (days > 7 ? 0.95 : 1);
+// Liveline hides this much of the start.
+const CUT_OFF = 0.05;
 
 interface PriceChartProps {
   name: string;
@@ -27,13 +28,12 @@ interface PriceChartProps {
 export function PriceChart({ name, quote, period, line, change }: PriceChartProps) {
   const [hovered, setHovered] = useState<HoverPoint | null>(null);
   const touchStart = useRef({ clientX: 0, clientY: 0 });
-  const { days, label, axisTime, pointTime } = PERIOD_INFO[period];
+  const { axisTime, pointTime } = PERIOD_INFO[period];
   // Liveline counts time in seconds.
   const data = useMemo(
     () => line.map(({ time, price }) => ({ time: time / 1000, value: price })),
     [line],
   );
-  const summary = `${name} chart, ${label}: ${change.direction} ${formatPercent(change.percent)}, now ${formatPrice(quote.price)}`;
 
   // Liveline doesn't say when the pointer moves from the line to the price labels.
   function hideOverLabels({ clientX, currentTarget }: PointerEvent) {
@@ -57,7 +57,7 @@ export function PriceChart({ name, quote, period, line, change }: PriceChartProp
   return (
     <div
       role="img"
-      aria-label={summary}
+      aria-label={chartSummary(name, period, change, quote.price)}
       onPointerMove={hideOverLabels}
       onTouchStart={saveTouchStart}
       onTouchMoveCapture={letPageScroll}
@@ -66,7 +66,7 @@ export function PriceChart({ name, quote, period, line, change }: PriceChartProp
       <Liveline
         data={data}
         value={quote.price}
-        window={windowSeconds(days)}
+        window={windowSeconds(period, CUT_OFF)}
         color={change.direction === 'down' ? COLORS.loss : COLORS.gain}
         theme="light"
         badgeVariant="minimal"

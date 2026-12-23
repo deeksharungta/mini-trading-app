@@ -1,12 +1,5 @@
 import type { Stock } from '@mini-trading/shared';
-import {
-  changeBetween,
-  formatAmount,
-  PERIOD_INFO,
-  startPrice,
-  useChart,
-  useQuote,
-} from '@mini-trading/shared/client';
+import { formatAmount, PERIOD_INFO, useChart, useQuote } from '@mini-trading/shared/client';
 import { LivePrice } from '@/components/shared/live-price';
 import { LoadError } from '@/components/shared/load-error';
 import { Message } from '@/components/shared/message';
@@ -19,10 +12,7 @@ import { PriceChart } from './price-chart';
 
 export function StockPanel({ stock }: { stock: Stock }) {
   const quote = useQuote(stock);
-  const { period, points, line, hasFailed, retry } = useChart(stock.symbol);
-  const change = points?.length
-    ? changeBetween(startPrice(period, quote, points), quote.price)
-    : undefined;
+  const { period, points, line, change, hasFailed, retry } = useChart(quote);
 
   function renderChart() {
     if (hasFailed) return <LoadError title="Couldn't load the chart" onRetry={retry} />;
