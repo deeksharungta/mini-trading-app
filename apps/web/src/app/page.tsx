@@ -1,3 +1,11 @@
-export default function Home() {
-  return <h1>Mini Trading App</h1>;
+import { StockDetail } from '@/features/stock-detail/stock-detail';
+import { DEFAULT_SYMBOL } from '@/lib/routes';
+
+// Wide screens have room for a stock next to the list. Small screens show the list only.
+export default function HomePage() {
+  return (
+    <div className="hidden h-full lg:block">
+      <StockDetail symbol={DEFAULT_SYMBOL} />
+    </div>
+  );
 }
