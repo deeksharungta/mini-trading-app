@@ -1,3 +1,11 @@
+# Web
+
+- Render on the server by default. Add `'use client'` only where live prices or interaction need it.
+- Desktop shows the list and the stock side by side. Mobile shows one at a time.
+- Every stock has its own link, such as `/stock/AAPL`.
+- Everything works with a keyboard and shows a visible focus state.
+- Re-render only the row whose price changed.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

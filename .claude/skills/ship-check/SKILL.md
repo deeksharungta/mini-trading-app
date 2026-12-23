@@ -1,0 +1,28 @@
+---
+name: ship-check
+description: Use before and after deploying the website or server.
+---
+
+# Ship check
+
+Report each item as pass, fail or not applicable.
+
+## Before
+
+- [ ] Everything is committed and pushed, and `npm run check` passes
+- [ ] `npm run build:web` passes
+- [ ] Every variable in `.env.example` is set on the host. Compare names only, never print values
+- [ ] No `NEXT_PUBLIC_` variable holds a secret
+- [ ] The server accepts requests from the live website address
+- [ ] The public server has no market data key, so it uses simulated prices
+
+## After
+
+- [ ] `/health` responds on the live server
+- [ ] The list loads and prices move
+- [ ] A stock page opens from its link, and every chart period works
+- [ ] A starred stock is still starred after a refresh
+- [ ] The app recovers after the network drops
+- [ ] The browser console has no errors
+
+If something fails, roll back to the last working deployment first, then fix it.
