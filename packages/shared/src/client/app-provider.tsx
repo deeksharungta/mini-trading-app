@@ -13,8 +13,16 @@ import { createStore } from './store/store';
 const store = createStore();
 const startState = store.getState();
 const queryClient = new QueryClient({
-  // Without networkMode, a request made while offline waits silently instead of showing an error.
-  defaultOptions: { queries: { networkMode: 'always', staleTime: 60_000, retry: 1 } },
+  defaultOptions: {
+    queries: {
+      // Without this, a request made while offline waits silently instead of showing an error.
+      networkMode: 'always',
+      // The line above turns this off.
+      refetchOnReconnect: true,
+      staleTime: 60_000,
+      retry: 1,
+    },
+  },
 });
 
 interface AppProviderProps {
