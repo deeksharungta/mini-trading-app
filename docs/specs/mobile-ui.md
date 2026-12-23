@@ -48,11 +48,12 @@ If it doesn't run on this Expo version or doesn't zoom smoothly, the replacement
 
 **Done when:**
 
-- [ ] It runs on iOS and Android
-- [ ] Only the row whose price changed re-renders
-- [ ] The watchlist is still there after the app is closed and opened again
+- [x] It runs on Android
+- [ ] It runs on iOS
+- [x] Only the row whose price changed re-renders
+- [x] The watchlist is still there after the app is closed and opened again
 - [ ] Every state above has been seen working
-- [ ] `npm run check` passes
+- [x] `npm run check` passes
 
 **New packages**, all added with `npx expo install` so they match Expo 58:
 
@@ -64,14 +65,4 @@ If it doesn't run on this Expo version or doesn't zoom smoothly, the replacement
 | Saved watchlist     | `@react-native-async-storage/async-storage`                                                                                                                   |
 | Fonts               | `expo-font`, `@expo-google-fonts/figtree`, `@expo-google-fonts/dm-serif-display`                                                                              |
 
-**Pull requests**, each about 400 lines of code at most. Navigation and chart packages are added in the pull request that first uses them.
-
-| Pull request  | Commits                                                                                                                                                                                                                            |
-| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1. Setup      | `docs: add mobile spec`, `chore(mobile): add storage, font and SVG packages`, `chore(mobile): add animation packages`, `refactor(shared): share the logo address and price arrows`, `feat(mobile): add theme, fonts and app shell` |
-| 2. Stock list | `feat(mobile): add the stock list`                                                                                                                                                                                                 |
-| 3. Home       | `chore(mobile): add navigation packages`, `refactor(shared): share the watched stocks and empty screen drawings`, `perf(shared): update the price status only when it changes`, `feat(mobile): add tabs with home`                 |
-| 4. Search     | `feat(mobile): add search`                                                                                                                                                                                                         |
-| 5. Watchlist  | `feat(mobile): add the watchlist`                                                                                                                                                                                                  |
-| 6. Stock page | `chore(mobile): add the stack navigator`, `feat(mobile): add the stock page`                                                                                                                                                       |
-| 7. Chart      | `chore(mobile): add chart packages`, `feat(mobile): add a chart that zooms`                                                                                                                                                        |
+**Pull requests**, each about 400 lines of code at most: setup, stock list, home, search, watchlist, stock page, then the chart. Navigation and chart packages are added in the pull request that first uses them.
