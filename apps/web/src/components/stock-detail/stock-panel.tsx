@@ -42,7 +42,7 @@ export function StockPanel({ stock }: { stock: Stock }) {
             className="text-price leading-none font-semibold tracking-tight lg:text-price-wide"
           />
           <p className="mt-2 flex h-6 items-center gap-2 font-semibold">
-            {!points && <Skeleton className="h-4 w-36 rounded" />}
+            {!points && !hasFailed && <Skeleton className="h-4 w-36 rounded" />}
             {change && (
               <>
                 {formatAmount(change.amount)}

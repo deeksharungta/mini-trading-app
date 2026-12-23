@@ -10,9 +10,9 @@ const LINE_HEIGHT = 22;
 
 export function Sparkline({ quote, change }: { quote: Quote; change: Change }) {
   const gradientId = useId();
-  const { data: points } = useDayHistory(quote.symbol);
-  if (!points) return <Skeleton className="h-5 rounded" />;
-  if (points.length === 0) return <span />;
+  const { data: points, isPending } = useDayHistory(quote.symbol);
+  if (isPending) return <Skeleton className="h-5 rounded" />;
+  if (!points?.length) return <span />;
   const prices = [...points.map((point) => point.price), quote.price];
   const line = sparklinePath(prices, WIDTH, LINE_HEIGHT);
   return (

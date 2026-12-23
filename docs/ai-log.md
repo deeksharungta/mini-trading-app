@@ -114,3 +114,16 @@ AI had put all 22 client files in one flat folder, with every hook in one file. 
 > We don't accept hard-coded sizes like `size-[7px]`, right?
 
 Right. The `ui-build` skill already banned raw values, but AI had still written them in 17 places. They now come from Tailwind's scale or the theme, and the rule has an example.
+
+### A second review of the website
+
+> Review the code once more.
+
+All 53 tests passed, but the reviewer agent still found smaller problems, including:
+
+- When a chart failed to load, its loading shape kept moving, in the list and under the price.
+- On a phone, swiping up or down on the chart didn't scroll the page.
+- The tab said "Watchlist 0" until the stocks had loaded.
+- A star added before the saved watchlist had loaded was lost.
+
+All four were fixed. The rule for the live and simulated labels is now a plain function with tests, and the `ui-build` skill says to stop the loading state when a request fails.

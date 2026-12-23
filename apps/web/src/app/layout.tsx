@@ -5,6 +5,7 @@ import { Suspense, type CSSProperties } from 'react';
 import { Footer } from '@/components/layout/footer';
 import { Header } from '@/components/layout/header';
 import { Providers } from '@/components/layout/providers';
+import { ListFallback } from '@/components/stock-list/list-fallback';
 import { StockList } from '@/components/stock-list/stock-list';
 import './globals.css';
 
@@ -33,7 +34,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
             <Header />
             <main className="flex min-h-0 flex-1 flex-col lg:grid lg:grid-cols-page">
               <div className="min-h-0 border-line bg-card not-has-[>.hidden]:grow lg:border-r">
-                <Suspense>
+                <Suspense fallback={<ListFallback />}>
                   <StockList />
                 </Suspense>
               </div>
