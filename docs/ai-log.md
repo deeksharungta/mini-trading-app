@@ -69,3 +69,30 @@ The saved watchlist loaded before the page was ready, so the browser's first ren
 > Add skeleton loaders, and make the empty states better, including the drawing.
 
 The empty watchlist and "no match" screens were very plain. Each now has a small drawing and a button for the next step. The skeleton loaders have the same layout as the real content, so nothing jumps when it arrives.
+
+### A chart that zooms instead of redrawing
+
+AI's first chart drew a completely new line each time the period changed.
+
+> When I change the period, the chart should zoom in or out. It should not redraw.
+
+Liveline's code showed that it zooms smoothly when the line stays the same and only the visible time changes. So the loaded periods are now joined into one line while the chart zooms. The dummy prices also changed: each period had its own random line, and now they all come from one curve.
+
+### Questioning what was on the screen
+
+> Is the "Previous close" line on the chart needed?
+
+It wasn't. The same price was already shown above the chart, so the line was removed.
+
+The back button and the watchlist button were also improved after feedback like this.
+
+### Bugs the reviewer agent found in the website
+
+Every check passed, but the reviewer agent still found real problems, including:
+
+- When offline, the chart kept loading forever instead of showing an error.
+- The stock page crashed when a period had no prices.
+- Small price changes lost their plus or minus sign.
+- Longer periods cut off the oldest 5% of the chart.
+
+All four were fixed.
