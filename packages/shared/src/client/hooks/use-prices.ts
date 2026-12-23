@@ -11,7 +11,8 @@ export const useQuote = (stock: Stock): Quote =>
   useAppSelector((state) => state.prices.quotes[stock.symbol]) ?? stock;
 
 export function usePriceStatus() {
-  const { source, connection } = useAppSelector((state) => state.prices);
+  const source = useAppSelector((state) => state.prices.source);
+  const connection = useAppSelector((state) => state.prices.connection);
   const { source: listSource } = useStocks();
   return priceStatus(source ?? listSource, connection);
 }
