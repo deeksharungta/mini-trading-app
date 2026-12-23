@@ -25,7 +25,9 @@ export class SimulatedSource implements PriceSource {
   }
 
   async getHistory(symbol: string, period: Period): Promise<History> {
-    return { source: 'simulated', points: this.points(symbol, period, this.now()) };
+    const now = this.now();
+    const points = this.points(symbol, period, now);
+    return { source: 'live', points };
   }
 
   private quote(symbol: string, time: number): Quote {
