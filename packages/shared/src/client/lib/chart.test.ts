@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { joinHistories, startPrice } from './chart';
+import { chartSummary, joinHistories, periodChange, windowSeconds } from './chart';
 
 const quote = { symbol: 'AAPL', price: 110, previousClose: 100, high: 112, low: 99 };
 const points = [
@@ -8,11 +8,28 @@ const points = [
 ];
 
 test("today is measured from yesterday's close", () => {
-  expect(startPrice('1D', quote, points)).toBe(100);
+  expect(periodChange('1D', quote, points)?.amount).toBe(10);
 });
 
 test('longer periods are measured from their first price', () => {
-  expect(startPrice('1Y', quote, points)).toBe(80);
+  expect(periodChange('1Y', quote, points)?.amount).toBe(30);
+});
+
+test('a period without prices has no change', () => {
+  expect(periodChange('1Y', quote, [])).toBeUndefined();
+});
+
+test('long periods are widened to show their oldest prices, short ones are not', () => {
+  const day = 86_400;
+  expect(windowSeconds('1W', 0.05)).toBe(7 * day);
+  expect(windowSeconds('1M', 0.05) * 0.95).toBeCloseTo(30 * day);
+});
+
+test('describes the chart for screen readers', () => {
+  const change = { amount: 10, percent: 10, direction: 'up' as const };
+  expect(chartSummary('Apple', '1D', change, 110)).toBe(
+    'Apple chart, today: up 10.00%, now $110.00',
+  );
 });
 
 test('joins periods into one line, keeping the detail of the shorter one', () => {

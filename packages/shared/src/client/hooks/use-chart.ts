@@ -3,18 +3,19 @@
 import { useQueries } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { PERIODS } from '../../history';
-import { joinHistories } from '../lib/chart';
+import type { Quote } from '../../stocks';
+import { joinHistories, periodChange } from '../lib/chart';
 import { historyQuery } from './use-history';
 import { usePeriod } from './use-period';
 
 const ZOOM_TIME = 800;
 
-export function useChart(symbol: string) {
+export function useChart(quote: Quote) {
   const { period } = usePeriod();
   const [shown, setShown] = useState({ period, isZooming: false });
   const histories = useQueries({
     queries: PERIODS.map((item) => ({
-      ...historyQuery(symbol, item),
+      ...historyQuery(quote.symbol, item),
       enabled: item === period,
       refetchInterval: 60_000,
     })),
@@ -33,6 +34,7 @@ export function useChart(symbol: string) {
   return {
     period: shown.period,
     points,
+    change: periodChange(shown.period, quote, points),
     // A zoom passes through several periods, so it needs all of them joined together.
     line: shown.isZooming ? joinHistories(histories.map(({ data }) => data ?? [])) : (points ?? []),
     hasFailed: selected.isError && !selected.data,

@@ -1,5 +1,6 @@
 import type { HistoryPoint, Period } from '../../history';
 import type { Quote } from '../../stocks';
+import { changeBetween, formatPercent, formatPrice, type Change } from './format';
 
 type TimeFormat = Intl.DateTimeFormatOptions;
 
@@ -28,12 +29,27 @@ export const PERIOD_INFO: Record<
   },
 };
 
-export const formatTime = (time: number, format: TimeFormat) =>
-  new Date(time).toLocaleString('en-GB', format);
+// The mobile chart calls this on the UI thread, which needs the 'worklet' line.
+export function formatTime(time: number, format: TimeFormat) {
+  'worklet';
+  return new Date(time).toLocaleString('en-GB', format);
+}
+
+// Both charts cut off their oldest prices. Making 1D or 1W longer would break their time labels.
+export function windowSeconds(period: Period, cutOff: number) {
+  const { days } = PERIOD_INFO[period];
+  return (days * 86_400) / (days > 7 ? 1 - cutOff : 1);
+}
 
 // Today's change is measured from yesterday's close. Longer periods start at their first price.
-export const startPrice = (period: Period, quote: Quote, points: HistoryPoint[]) =>
-  (period === '1D' ? undefined : points[0]?.price) ?? quote.previousClose;
+export function periodChange(period: Period, quote: Quote, points: HistoryPoint[] = []) {
+  const [first] = points;
+  if (!first) return undefined;
+  return changeBetween(period === '1D' ? quote.previousClose : first.price, quote.price);
+}
+
+export const chartSummary = (name: string, period: Period, change: Change, price: number) =>
+  `${name} chart, ${PERIOD_INFO[period].label}: ${change.direction} ${formatPercent(change.percent)}, now ${formatPrice(price)}`;
 
 // Starts with the shortest period, so recent prices keep the most detail.
 export function joinHistories(histories: HistoryPoint[][]) {
