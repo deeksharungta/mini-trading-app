@@ -1,4 +1,5 @@
 import { serverMessageSchema, type ClientMessage, type ServerMessage } from '../../messages';
+import { addressOf } from './address';
 
 const FIRST_WAIT_MS = 1000;
 const LONGEST_WAIT_MS = 30_000;
@@ -20,7 +21,7 @@ export function followPrices({ serverUrl, symbols, onPrices, onLost }: PriceSock
   let failures = 0;
 
   function connect() {
-    socket = new WebSocket(`${serverUrl.replace(/^http/, 'ws')}/prices`);
+    socket = new WebSocket(addressOf(serverUrl, '/prices').replace(/^http/, 'ws'));
     socket.onopen = () => {
       socket.send(JSON.stringify({ type: 'subscribe', symbols } satisfies ClientMessage));
     };

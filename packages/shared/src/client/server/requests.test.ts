@@ -48,9 +48,16 @@ test('fails when the server answers with an error', async () => {
   await expect(fetchStocks(SERVER)).rejects.toThrow('404');
 });
 
+test('fails when the server is off', async () => {
+  vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('fetch failed')));
+  await expect(fetchStocks(SERVER)).rejects.toThrow('fetch failed');
+});
+
 test('fails when a price is missing', async () => {
   serverAnswers({ source: 'simulated', stocks: [{ ...apple, price: undefined }] });
   await expect(fetchStocks(SERVER)).rejects.toThrow();
+  serverAnswers({ ...history, points: [{ time: 1 }] });
+  await expect(fetchHistory(SERVER, 'simulated', 'AAPL', '1W')).rejects.toThrow();
 });
 
 test('never returns simulated history as live', async () => {
