@@ -24,6 +24,7 @@
     "duplicates": "jscpd apps packages --min-lines 5 --threshold 0 --reporters console --ignore '**/node_modules/**,**/.next/**,**/dist/**,**/.expo/**,**/*.json,**/*.md'"
   },
   "devDependencies": {
+    "@types/ws": "^8.18.2",
     "concurrently": "^10.1.0",
     "eslint": "^9.39.5",
     "eslint-config-expo": "^58.0.4",
