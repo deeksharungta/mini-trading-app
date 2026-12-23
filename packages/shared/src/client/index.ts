@@ -7,6 +7,7 @@ export { useStocks } from './hooks/use-stocks';
 export { useWatched, useWatchlist } from './hooks/use-watchlist';
 export * from './lib/chart';
 export * from './lib/format';
+export * from './lib/logo';
 export type { PriceStatus } from './lib/price-status';
 export * from './lib/search';
 export * from './lib/sparkline';

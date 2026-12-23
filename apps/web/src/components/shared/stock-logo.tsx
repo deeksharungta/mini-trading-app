@@ -1,5 +1,6 @@
 'use client';
 
+import { logoUrl } from '@mini-trading/shared/client';
 import Image from 'next/image';
 import { useState } from 'react';
 
@@ -13,7 +14,7 @@ export function StockLogo({ symbol, className }: { symbol: string; className: st
         symbol[0]
       ) : (
         <Image
-          src={`https://api.elbstream.com/logos/symbol/${symbol}?format=png&size=200`}
+          src={logoUrl(symbol)}
           alt=""
           fill
           // Elbstream's free plan needs the logos to come straight from its servers.
