@@ -5,6 +5,7 @@ import { HomeScreen } from '@/components/home/home-screen';
 import { Header } from '@/components/layout/header';
 import { TabIcon } from '@/components/layout/tab-icon';
 import { SearchScreen } from '@/components/search/search-screen';
+import { WatchlistScreen } from '@/components/watchlist/watchlist-screen';
 import type { TabParams } from '@/hooks/use-app-navigation';
 import { useAnnounce } from '@/hooks/use-announce';
 import { FONT_SIZES, FONTS } from '@/theme';
@@ -25,6 +26,7 @@ const Tabs = createBottomTabNavigator<TabParams>({
   screens: {
     Home: { screen: HomeScreen, options: { header: () => <Header /> } },
     Search: SearchScreen,
+    Watchlist: WatchlistScreen,
   },
 });
 

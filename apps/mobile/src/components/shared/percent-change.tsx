@@ -2,9 +2,15 @@ import { ARROWS, formatPercent, type Change } from '@mini-trading/shared/client'
 import { StyleSheet, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { DIRECTION_COLORS, space } from '@/theme';
-import { Text } from './text';
+import { Text, type TextSize } from './text';
 
-export function PercentChange({ change: { direction, percent } }: { change: Change }) {
+interface PercentChangeProps {
+  change: Change;
+  size?: TextSize;
+}
+
+export function PercentChange({ change, size = 'label' }: PercentChangeProps) {
+  const { direction, percent } = change;
   const color = DIRECTION_COLORS[direction];
   return (
     <View style={styles.change}>
@@ -13,7 +19,7 @@ export function PercentChange({ change: { direction, percent } }: { change: Chan
           <Path d={ARROWS[direction]} fill={color} />
         </Svg>
       )}
-      <Text size="label" font="medium" color={color}>
+      <Text size={size} font="medium" color={color}>
         {formatPercent(percent)}
       </Text>
     </View>
