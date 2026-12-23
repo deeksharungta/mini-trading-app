@@ -53,6 +53,14 @@ test('the watchlist is still there next time', async () => {
   expect(next.getState().watchlist).toEqual(['NVDA']);
 });
 
+test('keeps a star added before the saved watchlist has loaded', async () => {
+  const store = createStore();
+  const loading = loadWatchlist(store, memoryStorage('["NVDA","KO"]'));
+  store.dispatch(watchToggled('AAPL'));
+  await loading;
+  expect(store.getState().watchlist).toEqual(['NVDA', 'KO', 'AAPL']);
+});
+
 test.each(['not json', '{"a":1}', '[1,2]'])(
   'ignores a broken saved watchlist: %s',
   async (saved) => {
