@@ -9,7 +9,7 @@ description: Use when building or changing any screen or component on web or mob
 2. Build every state: loading, empty, error, offline, and long company names.
 3. Show price changes with a sign as well as a colour, so they work for colour-blind people.
 4. Use tabular numbers, so prices don't shift as they change.
-5. Animate only `transform` and `opacity`, and respect reduced motion.
+5. Animate `transform` and `opacity`. Short colour changes are fine too. Respect reduced motion.
 6. Use real buttons and links, label icon buttons (such as the star), and keep tap targets at least 44×44.
 
 ## Before calling it done
