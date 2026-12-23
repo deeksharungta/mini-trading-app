@@ -2,9 +2,10 @@
 
 import { useQueries } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
-import { PERIODS } from '../history';
-import { joinHistories } from './chart';
-import { historyQuery, usePeriod } from './hooks';
+import { PERIODS } from '../../history';
+import { joinHistories } from '../lib/chart';
+import { historyQuery } from './use-history';
+import { usePeriod } from './use-period';
 
 const ZOOM_TIME = 800;
 

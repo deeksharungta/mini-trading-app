@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import type { Quote } from '../stocks';
+import type { Quote } from '../../stocks';
 import { pricesReceived } from './prices-slice';
 import { loadWatchlist, saveWatchlistChanges, type DeviceStorage } from './saved-watchlist';
 import { createStore } from './store';

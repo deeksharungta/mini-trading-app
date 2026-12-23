@@ -1,5 +1,5 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
-import type { Period } from '../history';
+import type { Period } from '../../history';
 
 // Kept outside the stock page, so opening another stock keeps the same period.
 const periodSlice = createSlice({

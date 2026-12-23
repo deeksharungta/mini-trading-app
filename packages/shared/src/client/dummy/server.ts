@@ -1,7 +1,7 @@
-import type { HistoryResponse, Period } from '../history';
-import type { PriceSourceName, Quote, Stock, StocksResponse } from '../stocks';
-import { PERIOD_INFO } from './chart';
-import dummyStocks from './dummy-stocks.json';
+import type { HistoryResponse, Period } from '../../history';
+import type { PriceSourceName, Quote, Stock, StocksResponse } from '../../stocks';
+import { PERIOD_INFO } from '../lib/chart';
+import dummyStocks from './stocks.json';
 
 // Stands in for the server until the apps are connected to it. The data has the same shape.
 const DAY = 24 * 60 * 60 * 1000;

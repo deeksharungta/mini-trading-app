@@ -1,7 +1,7 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
-import type { PriceSourceName, Quote } from '../stocks';
+import type { PriceSourceName, Quote } from '../../stocks';
 
-export type Connection = 'connecting' | 'connected' | 'reconnecting';
+type Connection = 'connecting' | 'connected' | 'reconnecting';
 
 interface PricesState {
   connection: Connection;
