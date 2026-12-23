@@ -33,3 +33,11 @@ Live prices need a connection that stays open, and both apps need the same data,
 ## 8. Liveline for the website's chart
 
 It is made for prices that change live: the line moves smoothly with each new price and zooms between periods. A general chart library would need that built by hand. **Cost:** it is a young library (0.0.7) with few options, so the price bubble on hover is our own.
+
+## 9. react-native-livechart for the phone's chart
+
+Liveline only runs in a browser. This library draws the same kind of moving line on a phone, on the thread that runs animations, so it stays smooth while prices arrive. **Cost:** two chart libraries. What the chart shows is worked out once in the shared package, so they stay in step.
+
+## 10. Alpaca for real prices
+
+One free account gives live trades over a socket and years of history, for all 20 stocks. **Cost:** the free plan only has trades from one exchange, IEX, so a price can be slightly different from other apps. Each key allows one live connection, so only one server can show real prices at a time.
