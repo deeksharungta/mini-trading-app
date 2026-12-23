@@ -8,7 +8,8 @@ import {
 } from '@mini-trading/shared/client';
 import { memo } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { space } from '@/theme';
+import Animated from 'react-native-reanimated';
+import { ENTER, space } from '@/theme';
 import { LivePrice } from './live-price';
 import { PercentChange } from './percent-change';
 import { Sparkline } from './sparkline';
@@ -19,7 +20,8 @@ export const StockRow = memo(function StockRow({ stock }: { stock: Stock }) {
   const quote = useQuote(stock);
   const change = changeBetween(quote.previousClose, quote.price);
   return (
-    <View
+    <Animated.View
+      entering={ENTER}
       accessible
       accessibilityLabel={`${stock.name}, ${formatPrice(quote.price)}, ${change.direction} ${formatPercent(change.percent)} today`}
       style={rowStyles.row}
@@ -38,7 +40,7 @@ export const StockRow = memo(function StockRow({ stock }: { stock: Stock }) {
         <LivePrice price={quote.price} />
         <PercentChange change={change} />
       </View>
-    </View>
+    </Animated.View>
   );
 });
 
