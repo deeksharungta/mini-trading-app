@@ -23,7 +23,7 @@ description: Use whenever writing, editing or reviewing code in this repo. Cover
 - `components/<feature>/`: code used by one feature
 - `components/shared/`: UI used by two or more features
 - `components/layout/`: page shells
-- `packages/shared`: code used by both apps, grouped into `store/`, `hooks/`, `lib/` and `theme/`
+- `packages/shared`: code used by both apps, grouped into `server/`, `store/`, `hooks/`, `lib/` and `theme/`
 
 Features never import from each other, and shared code never imports from a feature.
 
