@@ -1,3 +1,4 @@
+export { focusManager } from '@tanstack/react-query';
 export { AppProvider } from './app-provider';
 export { useChart } from './hooks/use-chart';
 export { useDayHistory } from './hooks/use-history';

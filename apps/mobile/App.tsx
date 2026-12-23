@@ -7,6 +7,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { usePauseInBackground } from '@/hooks/use-pause-in-background';
 import { SERVER_URL } from '@/lib/server-url';
 import { AppNavigation } from '@/navigation';
 
@@ -17,6 +18,8 @@ export default function App() {
     Figtree_600SemiBold,
     DMSerifDisplay_400Regular,
   });
+  usePauseInBackground();
+
   // If a font fails to load, the phone's own font is used instead.
   if (!areFontsLoaded && !fontError) return null;
 
