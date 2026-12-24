@@ -88,22 +88,28 @@ test('a line that starts later or ends earlier keeps its first and last price', 
 });
 
 const settled = { period: '1D', labelPeriod: '1D', isZooming: false } as const;
+const day = [{ time: 1, price: 100 }];
+const week = [{ time: 0, price: 90 }];
 
 test('zooms from the old period to the new one', () => {
-  expect(showPeriod(settled, '1W', true)).toEqual({
+  expect(showPeriod(settled, '1W', [day, week])).toEqual({
     period: '1W',
     labelPeriod: '1D',
     isZooming: true,
   });
 });
 
+test('keeps the old period until the new one has loaded', () => {
+  expect(showPeriod(settled, '1W', [day, undefined])).toBe(settled);
+});
+
 test('lets a running zoom finish first', () => {
   const zooming = { ...settled, isZooming: true };
-  expect(showPeriod(zooming, '1W', true)).toBe(zooming);
+  expect(showPeriod(zooming, '1W', [day, week])).toBe(zooming);
 });
 
 test('shows the new period without a zoom when the old one never loaded', () => {
-  expect(showPeriod(settled, '1W', false)).toEqual({
+  expect(showPeriod(settled, '1W', [undefined, week])).toEqual({
     period: '1W',
     labelPeriod: '1W',
     isZooming: false,

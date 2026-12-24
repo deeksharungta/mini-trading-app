@@ -9,13 +9,11 @@ import {
 import { Liveline, type HoverPoint } from 'liveline';
 import { useRef, useState, type PointerEvent, type TouchEvent } from 'react';
 import { useChartData } from '@/hooks/use-chart-data';
-import { CUT_OFF, WINDOW } from '@/lib/chart-scale';
+import { CUT_OFF, PADDING, WINDOW } from '@/lib/chart-scale';
 import { ChartBubble } from './chart-bubble';
 import { LivePriceLabel } from './live-price-label';
 import { PriceLabels } from './price-labels';
 import { TimeLabels } from './time-labels';
-
-const PADDING = { top: 24, right: 88, bottom: 28, left: 12 };
 
 export function PriceChart({ name, quote, chart, change }: PriceChartProps) {
   const { period, labelPeriod, isZooming, labelLine } = chart;
