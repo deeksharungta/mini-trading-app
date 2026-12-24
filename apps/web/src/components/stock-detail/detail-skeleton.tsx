@@ -15,7 +15,7 @@ export function DetailSkeleton() {
             <Skeleton className="h-6 w-36 rounded" />
             <Skeleton className="h-3.5 w-24 rounded" />
           </div>
-          <Skeleton className="ml-auto size-11 rounded-lg sm:w-40" />
+          <Skeleton className="ml-auto size-11 rounded-lg lg:w-40" />
         </>
       }
       panel={
