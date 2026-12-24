@@ -2,7 +2,7 @@ import type { HistoryPoint, Period, Quote } from '@mini-trading/shared';
 import {
   chartSummary,
   COLORS,
-  formatPrice,
+  formatNumber,
   formatTime,
   PERIOD_INFO,
   windowSeconds,
@@ -72,7 +72,7 @@ export function PriceChart({ name, quote, period, line, change }: PriceChartProp
         badgeVariant="minimal"
         momentum={false}
         padding={PADDING}
-        formatValue={formatPrice}
+        formatValue={formatNumber}
         formatTime={(seconds) => formatTime(seconds * 1000, axisTime)}
         onHover={setHovered}
         // Moves Liveline's own tooltip out of view, because ChartBubble replaces it.

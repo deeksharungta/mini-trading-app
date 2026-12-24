@@ -3,7 +3,7 @@ import type { HistoryPoint, Period, Quote } from '@mini-trading/shared';
 import {
   chartSummary,
   COLORS,
-  formatPrice,
+  formatNumber,
   formatTime,
   PERIOD_INFO,
   windowSeconds,
@@ -69,7 +69,7 @@ export function PriceChart({ name, quote, period, line, change }: PriceChartProp
       smoothing={isMotionReduced ? 1 : undefined}
       badge={BADGE}
       yAxis
-      formatValue={formatPrice}
+      formatValue={formatNumber}
       momentum={false}
       formatTime={formatAxisTime}
       scrub={SCRUB}
