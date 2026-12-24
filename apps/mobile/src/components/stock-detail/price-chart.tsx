@@ -3,6 +3,7 @@ import type { HistoryPoint, Period, Quote } from '@mini-trading/shared';
 import {
   chartSummary,
   COLORS,
+  formatPrice,
   formatTime,
   PERIOD_INFO,
   windowSeconds,
@@ -13,12 +14,13 @@ import { StyleSheet } from 'react-native';
 import { LiveChart } from 'react-native-livechart';
 import { useDerivedValue, useReducedMotion, withTiming } from 'react-native-reanimated';
 import { useZoom } from '@/hooks/use-zoom';
-import { FONT_SIZES, space } from '@/theme';
+import { FONT_SIZES } from '@/theme';
 import { ChartBubble } from './chart-bubble';
 
 const FONT = { typeface: Figtree_500Medium, fontSize: FONT_SIZES.tab };
-const INSETS = { left: 0, right: space(2) };
-const PALETTE = { timeLabel: COLORS.muted };
+const INSETS = { left: 0 };
+const BADGE = { variant: 'minimal', borderColor: COLORS.line, textColor: COLORS.ink } as const;
+const PALETTE = { timeLabel: COLORS.muted, gridLabel: COLORS.muted };
 const SCRUB = { tooltipPlacement: 'point' } as const;
 // Without this space at the end, the live dot is hidden.
 const END_SPACE = 0.02;
@@ -65,8 +67,9 @@ export function PriceChart({ name, quote, period, line, change }: PriceChartProp
       windowBuffer={END_SPACE}
       pulse={!isMotionReduced}
       smoothing={isMotionReduced ? 1 : undefined}
-      badge={false}
-      yAxis={false}
+      badge={BADGE}
+      yAxis
+      formatValue={formatPrice}
       momentum={false}
       formatTime={formatAxisTime}
       scrub={SCRUB}

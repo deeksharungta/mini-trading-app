@@ -19,7 +19,11 @@ export function changeBetween(from: number, to: number): Change {
   return { amount, percent, direction: percent > 0 ? 'up' : 'down' };
 }
 
-export const formatPrice = (price: number) => `$${twoDecimals.format(price)}`;
+// The mobile chart calls this on the UI thread, which can't use the number formatter above.
+export function formatPrice(price: number) {
+  'worklet';
+  return `$${price.toFixed(2).replace(/\B(?=(\d{3})+\.)/g, ',')}`;
+}
 
 export const formatPercent = (percent: number) => `${twoDecimals.format(Math.abs(percent))}%`;
 
