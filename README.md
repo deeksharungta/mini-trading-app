@@ -29,7 +29,7 @@ Open http://localhost:3000. This starts the price server on port 4000 and the we
 npm run dev:mobile
 ```
 
-Scan the code with [Expo Go](https://expo.dev/go). The phone and the computer must be on the same Wi-Fi. For an Android emulator, press `a` instead.
+Scan the code with [Expo Go](https://expo.dev/go). The phone and the computer must be on the same Wi-Fi. For an Android emulator, press `a` instead, or `i` for an iPhone simulator. A real iPhone also needs the same Expo account in Expo Go and on the computer (`npx expo login`).
 
 ### Real prices (optional)
 
@@ -119,13 +119,13 @@ This project was built with Claude Code.
 
 [docs/ai-log.md](docs/ai-log.md) has the prompts, what AI got wrong, and what changed because of it.
 
-**Other tools:** GitHub Actions for checks and reviews, an Android emulator and Expo Go for the phone app.
+**Other tools:** GitHub Actions for checks and reviews, an iPhone simulator, an Android emulator and Expo Go for the phone app.
 
 ## Known limits
 
 - **One server.** Prices are kept in memory. To run many servers, one price service would send prices to all of them through Redis.
 - **One exchange.** Alpaca's free plan only has trades from IEX, so a price can be slightly different from other apps. It also allows one live connection for each key.
-- **iPhone is not tested.** The phone app was checked on an Android emulator only.
+- **No real phone was tested.** The phone app was checked on an iPhone simulator and an Android emulator.
 - **The watchlist stays on one device,** because there are no accounts.
 
 Logos come from [Elbstream](https://elbstream.com).

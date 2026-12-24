@@ -49,7 +49,7 @@ If it doesn't run on this Expo version or doesn't zoom smoothly, the replacement
 **Done when:**
 
 - [x] It runs on Android
-- [ ] It runs on iOS
+- [x] It runs on iOS
 - [x] Only the row whose price changed re-renders
 - [x] The watchlist is still there after the app is closed and opened again
 - [ ] Every state above has been seen working
