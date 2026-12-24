@@ -182,4 +182,4 @@ Now only the text grows, and the spacing stays the same. `apps/web/AGENTS.md` ha
 
 > Let's try the app on the iPhone simulator. How would you rate the design and what would make it a 10? The top of the stock page can be better so start there.
 
-It had only been seen on Android. On a large iPhone, the back arrow took a whole row and the bottom third of the page was empty. Now back, name and star share one row, and the chart fills the space.
+It had only been seen on Android. On a large iPhone, the back arrow took a whole row and the bottom third of the page was empty. Now back, logo, name and star share one row, and the chart fills the space.
