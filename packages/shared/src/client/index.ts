@@ -3,7 +3,7 @@ export { AppProvider } from './app-provider';
 export { useChart } from './hooks/use-chart';
 export { useDayHistory } from './hooks/use-history';
 export { usePeriod } from './hooks/use-period';
-export { usePriceDigits, usePriceStatus, useQuote } from './hooks/use-prices';
+export { usePriceDigits, usePriceFlash, usePriceStatus, useQuote } from './hooks/use-prices';
 export { useStocks } from './hooks/use-stocks';
 export { useWatched, useWatchedStocks, useWatchlist } from './hooks/use-watchlist';
 export * from './lib/chart';

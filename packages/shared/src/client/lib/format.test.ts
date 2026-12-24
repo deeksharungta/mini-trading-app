@@ -5,6 +5,7 @@ import {
   formatPercent,
   formatPrice,
   markChangedDigits,
+  priceFlash,
 } from './format';
 
 test('prices have a comma for thousands and two decimals', () => {
@@ -42,4 +43,10 @@ test('marks only the digits that changed', () => {
   expect(flashes(138.95, 138.97)).toEqual([...same, 'gain']);
   expect(flashes(138.95, 138.92)).toEqual([...same, 'loss']);
   expect(flashes(138.95, 138.95)).toEqual([...same, undefined]);
+});
+
+test('a price flashes in the direction it moved, but only when the shown price changes', () => {
+  expect(priceFlash(138.95, 138.97)).toBe('gain');
+  expect(priceFlash(138.95, 138.92)).toBe('loss');
+  expect(priceFlash(138.951, 138.953)).toBeUndefined();
 });

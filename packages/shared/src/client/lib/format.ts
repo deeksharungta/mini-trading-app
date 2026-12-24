@@ -37,3 +37,9 @@ export function markChangedDigits(before: number, after: number) {
     flash: digit === digitsBefore[index] ? undefined : flash,
   }));
 }
+
+// A change too small to show doesn't flash.
+export function priceFlash(before: number, after: number) {
+  if (formatPrice(before) === formatPrice(after)) return undefined;
+  return after > before ? 'gain' : 'loss';
+}
