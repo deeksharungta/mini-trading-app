@@ -6,24 +6,24 @@ import { Text } from './text';
 export function Footer() {
   return (
     <View style={styles.footer}>
-      <Text size="small" color={COLORS.muted}>
-        Take-home demo, not a Sarwa product
-      </Text>
       <Pressable
         accessibilityRole="link"
-        onPress={() => Linking.openURL('https://elbstream.com')}
-        style={styles.link}
+        hitSlop={space(3)}
+        onPress={() => Linking.openURL('https://elbstream.com/logos')}
       >
-        {/* Elbstream asks for a visible link of at least 16px wherever its logos are shown. */}
-        <Text size="link" color={COLORS.muted}>
+        {/* Elbstream asks for a visible link of at least 12 points. */}
+        <Text size="label" color={COLORS.muted} style={styles.link}>
           Logos by Elbstream
         </Text>
       </Pressable>
+      <Text size="label" color={COLORS.muted}>
+        Take-home demo, not a Sarwa product
+      </Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  footer: { alignItems: 'center', paddingTop: space(5) },
-  link: { minHeight: space(11), justifyContent: 'center' },
+  footer: { alignItems: 'center', gap: space(1), paddingVertical: space(5) },
+  link: { textDecorationLine: 'underline' },
 });
