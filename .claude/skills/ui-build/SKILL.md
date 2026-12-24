@@ -9,8 +9,11 @@ description: Use when building or changing any screen or component on web or mob
 2. Build every state: loading, empty, error, offline, and long company names. Stop the loading state when a request fails.
 3. Show price changes with a sign as well as a colour, so they work for colour-blind people.
 4. Use tabular numbers, so prices don't shift as they change.
-5. Animate `transform` and `opacity`. Short colour changes are fine too. Respect reduced motion.
-6. Use real buttons and links, label icon buttons (such as the star), and keep tap targets at least 44×44.
+5. Don't animate what people do all the time, such as searching, switching tabs or opening a stock. Animate a press, a change of state, or a rare moment such as an empty screen.
+6. A press takes up to 150ms and other motion up to 300ms. Only the chart's zoom and rare moments take longer. Animate `transform` and `opacity`. Short colour changes are fine too. Respect reduced motion.
+7. Use real buttons and links, label icon buttons (such as the star), and keep tap targets at least 44×44.
+
+Rules 5 and 6 come from [Emil Kowalski's animation skills](https://github.com/emilkowalski/skills).
 
 ## Before calling it done
 
