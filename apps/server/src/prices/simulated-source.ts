@@ -1,11 +1,18 @@
 import type { Period, Quote } from '@mini-trading/shared';
-import { findStock } from '../stocks/catalog';
+import { CATALOG } from '../stocks/catalog';
 import { PERIOD_STEPS, periodTimes } from './periods';
 import { curveAt, seedFrom } from './price-curve';
 import type { History, PriceSource, Quotes } from './price-source';
 
-// Each stock is at its catalog start price at this moment, and moves from there.
-const START_TIME = Date.UTC(2026, 11, 23);
+interface Start {
+  time: number;
+  prices: Map<string, number>;
+}
+
+const CATALOG_START: Start = {
+  time: Date.UTC(2026, 11, 23),
+  prices: new Map(CATALOG.map((stock) => [stock.symbol, stock.startPrice])),
+};
 
 interface Range {
   high: number;
@@ -22,7 +29,11 @@ interface DayRange extends Range {
 export class SimulatedSource implements PriceSource {
   private readonly dayRanges = new Map<string, DayRange>();
 
-  constructor(private readonly now: () => number = Date.now) {}
+  // Each stock is at its start price at the start time, and moves from there.
+  constructor(
+    private readonly now: () => number = Date.now,
+    private readonly start: Start = CATALOG_START,
+  ) {}
 
   getQuotes(symbols: readonly string[]): Quotes {
     const time = this.now();
@@ -49,10 +60,9 @@ export class SimulatedSource implements PriceSource {
   }
 
   private priceAt(symbol: string, time: number) {
-    const { startPrice } = findStock(symbol)!;
     const seed = seedFrom(symbol);
-    const change = Math.exp(curveAt(seed, time) - curveAt(seed, START_TIME));
-    return Math.round(startPrice * change * 100) / 100;
+    const change = Math.exp(curveAt(seed, time) - curveAt(seed, this.start.time));
+    return Math.round(this.start.prices.get(symbol)! * change * 100) / 100;
   }
 
   // Worked out once per 1D chart point. Prices in between can only widen it.
