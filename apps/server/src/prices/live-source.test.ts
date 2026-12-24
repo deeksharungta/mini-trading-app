@@ -55,6 +55,23 @@ test('1D starts from the last close when nothing was traded yesterday', async ()
   expect(points[0]).toEqual({ time: NOW - DAY, price: 230 });
 });
 
+test('1D is a line from the last close when there are no trades yet', async () => {
+  const { source, alpaca } = await createSource();
+  alpaca.getHistories.mockResolvedValue({});
+  const { points } = await source.getHistory('AAPL', '1D');
+  expect(points).toEqual([
+    { time: NOW - DAY, price: 230 },
+    { time: NOW, price: 232 },
+  ]);
+});
+
+test('keeps the last prices when loading them again fails', async () => {
+  const { source, alpaca } = await createSource();
+  alpaca.getQuotes.mockRejectedValueOnce(new Error('Alpaca answered with 500'));
+  await expect(source.loadQuotes()).rejects.toThrow();
+  expect(source.getQuotes(['AAPL']).quotes).toEqual([apple]);
+});
+
 test('asks for each history once a minute, or again after it fails', async () => {
   const { source, alpaca } = await createSource();
   alpaca.getHistories.mockRejectedValueOnce(new Error('Alpaca answered with 500'));
