@@ -35,7 +35,7 @@ jobs:
           claude_args: |
             --model opus
             --permission-mode default
-            --allowedTools "Bash(gh pr diff:*),Bash(gh pr view:*)"
+            --allowedTools "Bash(gh pr diff ${{ github.event.pull_request.number }}),Bash(gh pr view ${{ github.event.pull_request.number }} --json comments,commits)"
             --disallowedTools "Agent"
             --json-schema '{"type":"object","properties":{"review":{"type":"string"}},"required":["review"]}'
       - name: Post the review, or fail if there is none
