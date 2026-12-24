@@ -44,6 +44,20 @@ test("takes the previous close from yesterday, even before today's first trade",
   expect(fakeFetch.mock.calls[0]![0]).toContain('feed=iex');
 });
 
+test("stretches the day's high and low to a newer trade", async () => {
+  const day = { dailyBar: bar(TODAY, 231), prevDailyBar: bar(YESTERDAY, 230) };
+  alpacaAnswers(
+    Response.json({
+      AAPL: { ...day, latestTrade: { p: 240 } },
+      MSFT: { ...day, latestTrade: { p: 220 } },
+    }),
+  );
+  expect(await alpaca.getQuotes(['AAPL', 'MSFT'])).toMatchObject([
+    { high: 240, low: 226 },
+    { high: 236, low: 220 },
+  ]);
+});
+
 test('joins every page of history', async () => {
   const fakeFetch = alpacaAnswers(
     Response.json({ bars: { AAPL: [bar(YESTERDAY, 230)] }, next_page_token: 'page-2' }),

@@ -59,14 +59,16 @@ test('says when the connection drops, but not when we close it', async () => {
   expect(closed.onLost).not.toHaveBeenCalled();
 });
 
-test('counts 30 seconds of silence as a lost connection', () => {
+test('counts 30 seconds without a message as a lost connection', () => {
   vi.useFakeTimers();
-  const socket = { close: vi.fn() };
+  const socket = { close: vi.fn(), onmessage: (_event: { data: string }) => {} };
   vi.stubGlobal('WebSocket', function FakeWebSocket() {
     return socket;
   });
   const onLost = vi.fn();
   openTradeStream({ keys, symbols: [], onReady: vi.fn(), onTrade: vi.fn(), onLost });
+  vi.advanceTimersByTime(20_000);
+  socket.onmessage({ data: '[]' });
   vi.advanceTimersByTime(29_999);
   expect(onLost).not.toHaveBeenCalled();
   vi.advanceTimersByTime(1);
