@@ -1,9 +1,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import phone from './_screens/phone.webp';
+import web from './_screens/web.webp';
 
 const SCREENS = [
-  { file: 'web', label: 'Website', width: 1920, height: 1272 },
-  { file: 'phone', label: 'Phone', width: 1888, height: 1248 },
+  { picture: web, label: 'Website' },
+  { picture: phone, label: 'Phone' },
 ];
 
 const CHOICES = [
@@ -45,13 +47,11 @@ export function TheApp() {
   return (
     <>
       <div className="grid gap-5 lg:grid-cols-2">
-        {SCREENS.map(({ file, label, width, height }) => (
-          <figure key={file} className="rounded-card border border-line bg-tint p-3">
+        {SCREENS.map(({ picture, label }) => (
+          <figure key={label} className="rounded-card border border-line bg-tint p-3">
             <Image
-              src={`/design/${file}.webp`}
+              src={picture}
               alt={`The app, ${label.toLowerCase()}`}
-              width={width}
-              height={height}
               sizes="(min-width: 1024px) 540px, 100vw"
               className="rounded-lg"
               preload
