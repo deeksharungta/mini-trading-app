@@ -61,7 +61,8 @@ export function PriceChart({ name, quote, period, line, change }: PriceChartProp
       onPointerMove={hideOverLabels}
       onTouchStart={saveTouchStart}
       onTouchMoveCapture={letPageScroll}
-      className="relative h-full"
+      // Liveline has no option for the colors of its price label.
+      className="relative h-full [&_path]:fill-brand [&_svg+span]:text-card!"
     >
       <Liveline
         data={data}

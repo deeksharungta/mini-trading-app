@@ -19,7 +19,7 @@ import { ChartBubble } from './chart-bubble';
 
 const FONT = { typeface: Figtree_500Medium, fontSize: FONT_SIZES.tab };
 const INSETS = { left: 0 };
-const BADGE = { variant: 'minimal', borderColor: COLORS.line, textColor: COLORS.ink } as const;
+const BADGE = { background: COLORS.brand, borderColor: COLORS.brand, textColor: COLORS.card };
 const PALETTE = { timeLabel: COLORS.muted, gridLabel: COLORS.muted };
 const SCRUB = { tooltipPlacement: 'point' } as const;
 // Without this space at the end, the live dot is hidden.
