@@ -60,10 +60,10 @@ export interface ShownPeriod {
 }
 
 // What to show once the chosen period has loaded. Any running zoom finishes first.
-export function showPeriod(shown: ShownPeriod, period: Period, hasOldLine: boolean): ShownPeriod {
+export function showPeriod(shown: ShownPeriod, period: Period, hasLoaded: boolean): ShownPeriod {
   if (shown.isZooming || shown.period === period) return shown;
-  // With no old line on screen, there is nothing to zoom from.
-  if (!hasOldLine) return { period, labelPeriod: period, isZooming: false };
+  // If the old period never loaded, there is nothing to zoom from.
+  if (!hasLoaded) return { period, labelPeriod: period, isZooming: false };
   return { ...shown, period, isZooming: true };
 }
 

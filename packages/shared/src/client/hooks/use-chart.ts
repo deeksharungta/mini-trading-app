@@ -37,8 +37,9 @@ export function useChart(quote: Quote) {
   // On its own, so choosing a period that failed or is out of date loads it again.
   const selected = useQuery({ ...historyQuery(period), refetchInterval: REFRESH_TIME });
   const line = lines[PERIODS.indexOf(shown.period)]!;
+  const points = histories[PERIODS.indexOf(shown.period)]!.data;
   // The last period stays on screen until the new one has loaded.
-  const next = selected.data ? showPeriod(shown, period, line.length > 0) : shown;
+  const next = selected.data ? showPeriod(shown, period, !!points) : shown;
   if (next !== shown) setShown(next);
 
   useEffect(() => {
@@ -55,7 +56,6 @@ export function useChart(quote: Quote) {
     [shown.isZooming, labelLine, line],
   );
 
-  const points = histories[PERIODS.indexOf(shown.period)]!.data;
   return {
     ...shown,
     line,
