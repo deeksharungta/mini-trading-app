@@ -2,6 +2,10 @@
 
 A small trading app for the web and for phones. It has a live list of 20 US stocks, a page for each stock with a chart, and a watchlist.
 
+**Try it:** https://mini-trading-app.vercel.app
+
+The website runs on Vercel and the price server on Railway.
+
 - **Stock list:** names, logos and prices that update live over a socket. You can search it.
 - **Stock page:** the live price, the day's high and low, and a chart for 1D, 1W, 1M, 1Y and 5Y.
 - **Watchlist:** star a stock anywhere and it shows everywhere. It is saved on the device.
