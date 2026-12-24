@@ -14,7 +14,7 @@ export function DayStats({ stock }: { stock: Stock }) {
           <Text size="label" color={COLORS.muted} style={styles.label}>
             {label}
           </Text>
-          <Text size="link" font="semibold">
+          <Text size="link" font="semibold" numberOfLines={1} adjustsFontSizeToFit>
             {formatPrice(price)}
           </Text>
         </View>
