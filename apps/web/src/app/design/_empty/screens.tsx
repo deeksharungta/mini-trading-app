@@ -5,10 +5,9 @@ import { HeadShake } from '@/components/stock-list/no-matches';
 import type { Option } from '../picker';
 import { MissingLogo, StarredRow, UnfinishedCard } from './earlier-pictures';
 import { NumberLine, OffTheEdge, Torn } from './missing-pictures';
-import { FlatLine, Signal, Squiggle, Unplugged } from './offline-pictures';
-import { CloudOff, Hop, LastPrice, Trying, WaitingRows } from './researched-pictures';
-import { Eyes, Radar, TurnedCards } from './search-pictures';
-import { Coin, Constellation, Falling, OneByOne, Orbit } from './watchlist-pictures';
+import { LastPrice, Squiggle, Trying, WaitingRows } from './offline-pictures';
+import { TurnedCards } from './search-pictures';
+import { Coin, Falling, OneByOne } from './watchlist-pictures';
 
 export interface EmptyOption extends Option<string> {
   picture: ReactNode;
@@ -39,10 +38,8 @@ export const EMPTY_SCREENS: EmptyScreen[] = [
       option('current', 'Tap the star', 'A pointer shows what to press.', <TapTheStar />),
       option('row', 'Starred row', 'A star lands on a stock.', <StarredRow />),
       option('coin', 'Coin', 'The star turns over and comes back gold.', <Coin />),
-      option('sky', 'Constellation', 'Five points join up into a star.', <Constellation />),
       option('fall', 'Falling stars', 'Stars drop in and bounce.', <Falling />),
       option('rows', 'One by one', 'Three stocks get their star in turn.', <OneByOne />),
-      option('orbit', 'Orbit', 'Company logos go round a star.', <Orbit />),
     ],
   },
   {
@@ -53,8 +50,6 @@ export const EMPTY_SCREENS: EmptyScreen[] = [
     options: [
       option('current', 'Head shake', 'The search box shakes its head.', <HeadShake />),
       option('logos', 'Magnifier', 'It looks along the logos and finds a gap.', <MissingLogo />),
-      option('eyes', 'Eyes', 'They look left, then right, then blink.', <Eyes />),
-      option('radar', 'Radar', 'One sweep, and nothing stays on the screen.', <Radar />),
       option('cards', 'Turned cards', 'Three cards turn over, all blank.', <TurnedCards />),
     ],
   },
@@ -81,13 +76,8 @@ export const OFFLINE_SCREEN: EmptyScreen = {
   options: [
     option('current', 'Text only', 'The words ease in, with no picture.', null),
     option('last', 'Last price', 'The line stops at the last price it got.', <LastPrice />),
-    option('cloud', 'Cloud off', 'The icon Google uses for this.', <CloudOff />),
-    option('hop', 'Hop', 'The live dot jumps bars, like Chrome’s dinosaur.', <Hop />),
     option('trying', 'Trying', 'Two dots leave the phone and never arrive.', <Trying />),
     option('rows', 'Waiting rows', 'The rows that are missing, in grey.', <WaitingRows />),
     option('squiggle', 'Squiggle', 'Matches the chart that failed to load.', <Squiggle />),
-    option('plug', 'Unplugged', 'The plug almost reaches the socket.', <Unplugged />),
-    option('signal', 'Signal', 'Three bars light up, then get crossed out.', <Signal />),
-    option('flat', 'Flat line', 'One last beat, then nothing.', <FlatLine />),
   ],
 };

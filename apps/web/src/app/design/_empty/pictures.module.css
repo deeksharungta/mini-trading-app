@@ -3,12 +3,10 @@
 .fall,
 .coinBack,
 .coinFront,
-.blink,
 .turnOver,
 .turnAway,
 .tearLeft,
-.tearRight,
-.sweep {
+.tearRight {
   transform-box: fill-box;
   transform-origin: center;
 }
@@ -44,31 +42,6 @@
   animation-duration: 1300ms;
 }
 
-.turn {
-  animation: turn 1400ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
-}
-
-.turnBack {
-  animation: turn-back 1400ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
-}
-
-.look {
-  animation: look 1700ms ease-in-out;
-}
-
-.blink {
-  animation: blink 200ms ease-in-out 1750ms;
-}
-
-.sweep {
-  animation: turn 1500ms linear;
-}
-
-.blip {
-  opacity: 0.2;
-  animation: blip 900ms ease-out var(--wait) backwards;
-}
-
 .turnAway {
   transform: scaleX(0);
   animation: turn-away 200ms ease-in calc(var(--wait) + 250ms) backwards;
@@ -92,20 +65,6 @@
   animation: whole 500ms cubic-bezier(0.34, 1.56, 0.64, 1) 350ms backwards;
 }
 
-.pullLeft {
-  animation: push 620ms ease-in-out;
-}
-
-.pullRight {
-  --from: -1;
-  animation: push 620ms ease-in-out;
-}
-
-.flash {
-  opacity: 0;
-  animation: blip 260ms ease-out var(--wait);
-}
-
 .light {
   opacity: 0;
   animation: light 900ms ease-out var(--wait);
@@ -121,36 +80,6 @@
 
 .drawPart {
   animation: draw-part 900ms ease-out;
-}
-
-.approach {
-  animation: approach 2000ms linear;
-}
-
-.hop {
-  animation: hop 2000ms;
-}
-
-@keyframes approach {
-  from {
-    transform: translateX(150px);
-  }
-}
-
-/* The dot is highest when a bar is right under it. */
-@keyframes hop {
-  0%,
-  32%,
-  58%,
-  86% {
-    transform: none;
-    animation-timing-function: ease-out;
-  }
-  47%,
-  74% {
-    transform: translateY(-36px);
-    animation-timing-function: ease-in;
-  }
 }
 
 @keyframes star-land {
@@ -225,44 +154,6 @@
   }
 }
 
-@keyframes turn {
-  from {
-    transform: rotate(-360deg);
-  }
-}
-
-@keyframes turn-back {
-  from {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes look {
-  15%,
-  35% {
-    transform: translateX(-12px);
-  }
-  55%,
-  78% {
-    transform: translateX(12px);
-  }
-}
-
-@keyframes blink {
-  50% {
-    transform: scaleY(0.08);
-  }
-}
-
-@keyframes blip {
-  from {
-    opacity: 0;
-  }
-  30% {
-    opacity: 1;
-  }
-}
-
 @keyframes tumble {
   from {
     transform: translate(-42px, -64px);
@@ -284,12 +175,6 @@
 @keyframes whole {
   from {
     transform: none;
-  }
-}
-
-@keyframes push {
-  60% {
-    transform: translateX(calc(var(--from, 1) * 15px));
   }
 }
 

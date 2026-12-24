@@ -1,7 +1,70 @@
 import { Picture, wait } from '@/components/shared/picture';
 import styles from './pictures.module.css';
 
-const SPARKS = ['M120 30v-12', 'M108 34l-8-9', 'M132 34l8-9'];
+export function LastPrice() {
+  return (
+    <Picture>
+      <path
+        d="M24 66l16-12 12 8 18-26 14 14 16-22 20 12"
+        strokeWidth={4}
+        pathLength={1}
+        className={`stroke-muted/50 ${styles.draw}`}
+      />
+      <path
+        d="M134 40h82"
+        strokeWidth={4}
+        strokeDasharray="1 11"
+        className={`stroke-muted/50 ${styles.fadeIn}`}
+        style={wait(800)}
+      />
+      <circle cx={120} cy={40} r={7} className={`fill-brand ${styles.pop}`} style={wait(600)} />
+    </Picture>
+  );
+}
+
+export function Trying() {
+  return (
+    <Picture>
+      <rect x={52} y={18} width={34} height={60} rx={8} strokeWidth={4} className="stroke-brand" />
+      <path d="M65 68h8" strokeWidth={4} className="stroke-brand" />
+      {[108, 126, 144].map((x, index) => (
+        <g key={x}>
+          <circle cx={x} cy={48} r={4} className="fill-line" />
+          {index < 2 && (
+            <circle
+              cx={x}
+              cy={48}
+              r={4}
+              className={`fill-gain ${styles.light}`}
+              style={wait(200 + index * 200)}
+            />
+          )}
+        </g>
+      ))}
+      <g strokeWidth={4} className="stroke-muted/40">
+        <rect x={164} y={24} width={40} height={20} rx={6} />
+        <rect x={164} y={52} width={40} height={20} rx={6} />
+        <path d="M174 34h1M174 62h1" />
+      </g>
+    </Picture>
+  );
+}
+
+export function WaitingRows() {
+  return (
+    <Picture>
+      {[14, 48, 82].map((y, index) => (
+        <g key={y} opacity={1 - index * 0.32}>
+          <g className={styles.fadeIn} style={wait(index * 150)}>
+            <circle cx={62} cy={y} r={11} className="fill-line" />
+            <path d={`M86 ${y - 5}h44M86 ${y + 6}h24`} strokeWidth={6} className="stroke-line" />
+            <path d={`M164 ${y}h22`} strokeWidth={6} className="stroke-line" />
+          </g>
+        </g>
+      ))}
+    </Picture>
+  );
+}
 
 export function Squiggle() {
   return (
@@ -12,59 +75,6 @@ export function Squiggle() {
         pathLength={1}
         className={`stroke-line ${styles.draw}`}
       />
-    </Picture>
-  );
-}
-
-export function Unplugged() {
-  return (
-    <Picture>
-      <g className={styles.pullLeft}>
-        <path d="M8 74c26 0 20-26 46-26h10" strokeWidth={4} className="stroke-muted/50" />
-        <rect x={62} y={32} width={30} height={32} rx={8} className="fill-brand" />
-        <path d="M94 41h11M94 55h11" strokeWidth={4} className="stroke-brand" />
-      </g>
-      <g className={styles.pullRight}>
-        <path d="M232 22c-26 0-20 26-46 26h-10" strokeWidth={4} className="stroke-muted/50" />
-        <rect x={138} y={28} width={40} height={40} rx={10} className="fill-card stroke-brand" />
-        <path d="M145 41h9M145 55h9" strokeWidth={4} className="stroke-brand" />
-      </g>
-      {SPARKS.map((d) => (
-        <path key={d} d={d} className={`stroke-star ${styles.flash}`} style={wait(520)} />
-      ))}
-    </Picture>
-  );
-}
-
-export function Signal() {
-  const arcs = ['M106 64a20 20 0 0 1 28 0', 'M92 50a40 40 0 0 1 56 0', 'M78 36a60 60 0 0 1 84 0'];
-  return (
-    <Picture>
-      {arcs.map((d, index) => (
-        <g key={d} strokeWidth={6}>
-          <path d={d} className="stroke-line" />
-          <path d={d} className={`stroke-gain ${styles.light}`} style={wait(index * 160)} />
-        </g>
-      ))}
-      <circle cx={120} cy={80} r={6} className="fill-muted/60" />
-      <path
-        d="M84 12l72 76"
-        strokeWidth={5}
-        pathLength={1}
-        className={`stroke-loss ${styles.draw}`}
-        style={wait(800)}
-      />
-    </Picture>
-  );
-}
-
-export function FlatLine() {
-  const line = 'M4 48h48l8-10 8 10h8l10-34 14 62 10-28h126';
-  return (
-    <Picture>
-      <path d={line} strokeWidth={3} className="stroke-line" />
-      <path d={line} strokeWidth={3} pathLength={1} className={`stroke-gain ${styles.drawSlow}`} />
-      <circle cx={236} cy={48} r={5} className={`fill-gain ${styles.pop}`} style={wait(1200)} />
     </Picture>
   );
 }
