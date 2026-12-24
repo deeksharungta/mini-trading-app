@@ -1,9 +1,8 @@
-import { Picture, wait } from './picture';
+import { Picture, wait } from '@/components/shared/picture';
 import styles from './pictures.module.css';
 
 const NUMBER =
   'M4 80H62V18L32 62H76M98 49C98 28 106 17 120 17S142 28 142 49S134 81 120 81S98 70 98 49M194 80V18L164 62H236';
-const ROUTE = 'M22 70C54 6 84 98 112 48S156 6 164 46S122 92 150 82S196 74 214 42';
 
 export function NumberLine() {
   return (
@@ -53,20 +52,6 @@ export function Torn() {
         />
         <path d="m140 56 14-10 12 6 14-14 12 6 12-10" className="stroke-gain" />
       </g>
-    </Picture>
-  );
-}
-
-export function Wandering() {
-  return (
-    <Picture>
-      <path d={ROUTE} strokeDasharray="0.1 7" className="stroke-muted/60" />
-      <circle cx={22} cy={70} r={5} className="fill-card stroke-muted/60" />
-      <circle
-        r={7}
-        className={`fill-gain stroke-card ${styles.wander}`}
-        style={{ offsetPath: `path('${ROUTE}')` }}
-      />
     </Picture>
   );
 }

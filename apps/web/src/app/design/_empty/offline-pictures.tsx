@@ -1,4 +1,4 @@
-import { Picture, wait } from './picture';
+import { Picture, wait } from '@/components/shared/picture';
 import styles from './pictures.module.css';
 
 const SPARKS = ['M120 30v-12', 'M108 34l-8-9', 'M132 34l8-9'];

@@ -1,6 +1,9 @@
-import { DRAWINGS } from '@mini-trading/shared/client';
 import { Button } from '@/components/shared/button';
 import { Message } from '@/components/shared/message';
+import { Picture, wait } from '@/components/shared/picture';
+import styles from '@/components/shared/pictures.module.css';
+
+const LETTERS = [0, 1, 2, 3, 4];
 
 interface NoMatchesProps {
   query: string;
@@ -11,7 +14,7 @@ interface NoMatchesProps {
 
 export function NoMatches({ query, isInAllStocks, onSearchAll, onClear }: NoMatchesProps) {
   return (
-    <Message title={`No match for “${query.trim()}”`} picture={<MissingLogo />}>
+    <Message title={`No match for “${query.trim()}”`} picture={<HeadShake />}>
       {isInAllStocks ? (
         <>
           <p>It isn&apos;t in your watchlist, but we found it in all stocks.</p>
@@ -27,40 +30,28 @@ export function NoMatches({ query, isInAllStocks, onSearchAll, onClear }: NoMatc
   );
 }
 
-// A row of company logos. The magnifier slides along it and stops at the empty place.
-export function MissingLogo() {
+// A search box that shakes its head.
+export function HeadShake() {
   return (
-    <svg viewBox="0 0 240 88" fill="none" aria-hidden="true" className="mb-6 h-22 w-60">
-      <g className="fill-tint">
-        <circle cx={18} cy={38} r={16} opacity={0.6} />
-        <circle cx={66} cy={38} r={18} />
-        <circle cx={174} cy={38} r={18} />
-        <circle cx={222} cy={38} r={16} opacity={0.6} />
+    <Picture>
+      <g className={styles.shake}>
+        <rect x={24} y={24} width={192} height={48} rx={14} className="fill-card stroke-muted/40" />
+        <circle cx={50} cy={46} r={8} className="stroke-brand" />
+        <path d="m56 52 6 6" className="stroke-brand" />
+        {LETTERS.map((index) => (
+          <rect
+            key={index}
+            x={78 + index * 20}
+            y={41}
+            width={13}
+            height={14}
+            rx={4}
+            className={`fill-muted/40 ${styles.type}`}
+            style={wait(150 + index * 110)}
+          />
+        ))}
+        <path d="M182 38v20" className={`stroke-gain ${styles.caret}`} />
       </g>
-      <g className="fill-muted/35">
-        <path d={DRAWINGS.triangleLogo} opacity={0.6} />
-        <path d={DRAWINGS.barsLogo} />
-        <path d={DRAWINGS.pieLogo} />
-        <rect x={216} y={32} width={12} height={12} rx={3} opacity={0.6} />
-      </g>
-      <circle
-        cx={120}
-        cy={38}
-        r={18}
-        strokeWidth={2}
-        strokeDasharray="5 4.4"
-        strokeLinecap="round"
-        className="stroke-muted/60"
-      />
-      <g className="animate-look">
-        <path
-          d={DRAWINGS.magnifierHandle}
-          strokeWidth={7}
-          strokeLinecap="round"
-          className="stroke-brand"
-        />
-        <circle cx={120} cy={38} r={30} strokeWidth={3} className="fill-card/40 stroke-brand" />
-      </g>
-    </svg>
+    </Picture>
   );
 }

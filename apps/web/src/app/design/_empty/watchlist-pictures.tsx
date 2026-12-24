@@ -1,5 +1,5 @@
 import { StockLogo } from '@/components/shared/stock-logo';
-import { Picture, Star, wait } from './picture';
+import { Picture, Star, wait } from '@/components/shared/picture';
 import styles from './pictures.module.css';
 
 const TIPS = [
@@ -21,26 +21,6 @@ const LOGOS = [
   { symbol: 'NVDA', angle: 120 },
   { symbol: 'AMZN', angle: 240 },
 ];
-
-export function Tap() {
-  return (
-    <Picture>
-      <rect x={20} y={20} width={200} height={56} rx={14} className="fill-card stroke-line" />
-      <circle cx={48} cy={48} r={15} className="fill-tint" />
-      <path d="M76 42h42M76 55h22" strokeWidth={7} className="stroke-line" />
-      <Star x={190} y={48} size={28} isOutline />
-      <Star x={190} y={48} size={28} className={styles.pop} style={wait(650)} />
-      <circle
-        cx={190}
-        cy={48}
-        r={22}
-        className={`stroke-star ${styles.ripple}`}
-        style={wait(650)}
-      />
-      <path d="M192 52l6 22 5-8 9-3z" className={`fill-brand stroke-card ${styles.pointer}`} />
-    </Picture>
-  );
-}
 
 export function Coin() {
   return (

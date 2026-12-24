@@ -1,7 +1,5 @@
-import { Picture, wait } from './picture';
+import { Picture, wait } from '@/components/shared/picture';
 import styles from './pictures.module.css';
-
-const LETTERS = [0, 1, 2, 3, 4];
 
 export function Eyes() {
   return (
@@ -57,31 +55,6 @@ export function TurnedCards() {
           </g>
         </g>
       ))}
-    </Picture>
-  );
-}
-
-export function Refused() {
-  return (
-    <Picture>
-      <g className={styles.shake}>
-        <rect x={24} y={24} width={192} height={48} rx={14} className="fill-card stroke-muted/40" />
-        <circle cx={50} cy={46} r={8} className="stroke-brand" />
-        <path d="m56 52 6 6" className="stroke-brand" />
-        {LETTERS.map((index) => (
-          <rect
-            key={index}
-            x={78 + index * 20}
-            y={41}
-            width={13}
-            height={14}
-            rx={4}
-            className={`fill-muted/40 ${styles.type}`}
-            style={wait(150 + index * 110)}
-          />
-        ))}
-        <path d="M182 38v20" className={`stroke-gain ${styles.caret}`} />
-      </g>
     </Picture>
   );
 }

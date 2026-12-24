@@ -30,7 +30,7 @@
 
 - The list or chart doesn't load: a message with a "Try again" button
 - Nothing matches a search: a message with a button to clear it, or to search all stocks when the match isn't in the watchlist
-- The watchlist is empty: a small drawing of a starred stock and a button to browse all stocks
+- The watchlist is empty: a small drawing of what to press and a button to browse all stocks
 - A period has no prices: a message in place of the chart
 - A link to a stock we don't have: "Stock not found", with a link home
 - A logo doesn't load: the first letter of the symbol
