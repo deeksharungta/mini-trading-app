@@ -36,11 +36,12 @@ test("takes the previous close from yesterday, even before today's first trade",
   const latestTrade = { p: 232 };
   const AAPL = { latestTrade, dailyBar: bar(TODAY, 231), prevDailyBar: bar(YESTERDAY, 230) };
   const MSFT = { latestTrade, dailyBar: bar(YESTERDAY, 230), prevDailyBar: bar(YESTERDAY, 220) };
-  alpacaAnswers(Response.json({ AAPL, MSFT }));
+  const fakeFetch = alpacaAnswers(Response.json({ AAPL, MSFT }));
   expect(await alpaca.getQuotes(['AAPL', 'MSFT'])).toEqual([
     { symbol: 'AAPL', price: 232, previousClose: 230, high: 236, low: 226 },
     { symbol: 'MSFT', price: 232, previousClose: 230, high: 232, low: 232 },
   ]);
+  expect(fakeFetch.mock.calls[0]![0]).toContain('feed=iex');
 });
 
 test('joins every page of history', async () => {
@@ -58,7 +59,14 @@ test('joins every page of history', async () => {
     ],
     MSFT: [{ time: Date.parse(TODAY), price: 440 }],
   });
-  expect(fakeFetch.mock.calls[1]![0]).toContain('page_token=page-2');
+  const [firstUrl, secondUrl] = fakeFetch.mock.calls.map(([url]) => url);
+  expect(Object.fromEntries(new URL(firstUrl!).searchParams)).toMatchObject({
+    feed: 'iex',
+    timeframe: '1Day',
+    start: '2025-12-23T15:00:00.000Z',
+    adjustment: 'split',
+  });
+  expect(secondUrl).toContain('page_token=page-2');
 });
 
 test('fails on an error, a missing stock or a broken price', async () => {
