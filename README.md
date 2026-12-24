@@ -29,7 +29,9 @@ Open http://localhost:3000. This starts the price server on port 4000 and the we
 npm run dev:mobile
 ```
 
-Scan the code with [Expo Go](https://expo.dev/go). The phone and the computer must be on the same Wi-Fi. For an Android emulator, press `a` instead, or `i` for an iPhone simulator. A real iPhone also needs the same Expo account in Expo Go and on the computer (`npx expo login`).
+Press `a` for an Android emulator or `i` for an iPhone simulator.
+
+For a real phone, install [Expo Go](https://expo.dev/go) and use the same Wi-Fi as the computer. Scan the code with Expo Go on Android, or with the Camera app on an iPhone. An iPhone also needs the same Expo account in Expo Go and on the computer (`npx expo login`).
 
 ### Real prices (optional)
 
