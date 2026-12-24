@@ -14,12 +14,14 @@ import { StyleSheet } from 'react-native';
 import { LiveChart } from 'react-native-livechart';
 import { useDerivedValue, useReducedMotion, withTiming } from 'react-native-reanimated';
 import { useZoom } from '@/hooks/use-zoom';
-import { FONT_SIZES } from '@/theme';
+import { FONT_SIZES, space } from '@/theme';
 import { ChartBubble } from './chart-bubble';
 
 const FONT = { typeface: Figtree_500Medium, fontSize: FONT_SIZES.tab };
 const INSETS = { left: 0 };
 const BADGE = { background: COLORS.brand, borderColor: COLORS.brand, textColor: COLORS.card };
+// Less space around the live price leaves more width for the line.
+const METRICS = { badge: { padX: space(1), dotGap: space(1) } };
 const PALETTE = { timeLabel: COLORS.muted, gridLabel: COLORS.muted };
 const SCRUB = { tooltipPlacement: 'point' } as const;
 // Without this space at the end, the live dot is hidden.
@@ -68,6 +70,7 @@ export function PriceChart({ name, quote, period, line, change }: PriceChartProp
       pulse={!isMotionReduced}
       smoothing={isMotionReduced ? 1 : undefined}
       badge={BADGE}
+      metrics={METRICS}
       yAxis
       formatValue={formatNumber}
       momentum={false}
