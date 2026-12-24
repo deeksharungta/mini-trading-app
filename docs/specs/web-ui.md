@@ -19,7 +19,7 @@
 - **Stock:** live price, change over the chosen period, previous close, high, low, a chart for 1D, 1W, 1M, 1Y and 5Y, and a watchlist button.
 - **Header:** says whether prices are live or simulated.
 
-**Motion:** changing the period zooms the chart in or out. A price that moves flashes green or red, the period highlight slides, and a star pops when it is added. Buttons and rows react while they are pressed. New rows ease into the list, the watchlist and the search results. The stock page appears at once, because people open stocks all the time. Apart from the chart, it is all CSS, so it needs no package.
+**Motion:** changing the period zooms the chart in or out. A price that moves flashes green or red, the period highlight slides, and a star pops when it is added. The stock's logo then flies to the Watchlist tab, when that tab is on the screen. Buttons and rows react while they are pressed. New rows ease into the list, the watchlist and the search results. The stock page appears at once, because people open stocks all the time. Apart from the chart, none of it needs a package.
 
 **How the zoom works:** the chart moves smoothly only if it keeps the same line and changes how much of it is shown. So all the periods are joined into one line, and each period shows a part of it. The line never changes shape when a zoom stops.
 

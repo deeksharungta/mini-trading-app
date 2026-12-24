@@ -8,6 +8,7 @@ export function StockLogo({ symbol, className }: { symbol: string; className: st
   const [hasFailed, setHasFailed] = useState(false);
   return (
     <span
+      data-logo
       className={`relative grid shrink-0 place-items-center overflow-hidden rounded-full bg-tint font-semibold text-brand after:absolute after:inset-0 after:rounded-full after:inset-ring after:inset-ring-brand/12 ${className}`}
     >
       {hasFailed ? (
