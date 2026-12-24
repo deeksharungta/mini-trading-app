@@ -5,6 +5,7 @@ import {
   formatTime,
   PERIOD_INFO,
   priceLabels,
+  priceRange,
   windowSeconds,
   type PriceChartProps,
 } from '@mini-trading/shared/client';
@@ -80,7 +81,7 @@ export function PriceChart({ name, quote, chart, change }: PriceChartProps) {
         style={{ top: PADDING.top, bottom: PADDING.bottom }}
       >
         <PriceLabels
-          labels={priceLabels(line, quote.price, labelPeriod, CUT_OFF)}
+          labels={priceLabels(priceRange(line, quote.price, labelPeriod, CUT_OFF), quote.price)}
           isHidden={isZooming}
         />
       </div>

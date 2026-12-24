@@ -6,6 +6,7 @@ import {
   formatTime,
   PERIOD_INFO,
   priceLabels,
+  priceRange,
   windowSeconds,
   type PriceChartProps,
 } from '@mini-trading/shared/client';
@@ -20,12 +21,16 @@ import { ChartLabels } from './chart-labels';
 
 const FONT = { typeface: Figtree_500Medium, fontSize: FONT_SIZES.tab };
 const INSETS = { left: 0 };
-const BADGE = { background: COLORS.brand, borderColor: COLORS.brand, textColor: COLORS.card };
+const BADGE = {
+  background: COLORS.brand,
+  borderColor: COLORS.brand,
+  textColor: COLORS.card,
+  // Without this, the live price disappears during a zoom.
+  followViewEdge: true,
+};
 // Less space around the live price leaves more width for the line.
 const METRICS = { badge: { padX: space(1), dotGap: space(1) } };
 const PALETTE = { timeLabel: COLORS.muted };
-// The height follows the line closely, so a zoom never looks flat.
-const RANGE = { contractionSmoothing: 0.3 };
 const SCRUB = { tooltipPlacement: 'point' } as const;
 // Without this space at the end, the live dot is hidden.
 const END_SPACE = 0.02;
@@ -33,8 +38,13 @@ const END_SPACE = 0.02;
 export function PriceChart({ name, quote, chart, change }: PriceChartProps) {
   const { period, labelPeriod, isZooming, line } = chart;
   const { axisTime } = PERIOD_INFO[labelPeriod];
-  const labels = priceLabels(line, quote.price, labelPeriod, END_SPACE);
-  const viewport = useZoom(windowSeconds(period, END_SPACE));
+  const labels = priceLabels(priceRange(line, quote.price, labelPeriod, END_SPACE), quote.price);
+  const viewport = useZoom({
+    window: windowSeconds(period, END_SPACE),
+    range: priceRange(line, quote.price, period, END_SPACE),
+    endSpace: END_SPACE,
+    isZooming,
+  });
   const isMotionReduced = useReducedMotion();
   const price = useDerivedValue(() => withTiming(quote.price, { duration: 400 }));
   // The chart counts time in seconds.
@@ -69,7 +79,6 @@ export function PriceChart({ name, quote, chart, change }: PriceChartProps) {
       badge={BADGE}
       metrics={METRICS}
       yAxis={false}
-      rangeAnimation={RANGE}
       formatValue={formatNumber}
       momentum={false}
       formatTime={formatAxisTime}
