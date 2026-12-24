@@ -18,6 +18,7 @@
 - **List:** logo, name, today's small chart (hidden on phones narrower than 375px), live price and change. Search by name or symbol, and a tab for the watchlist.
 - **Stock:** live price, change over the chosen period, previous close, high, low, a chart for 1D, 1W, 1M, 1Y and 5Y, and a watchlist button.
 - **Header:** says whether prices are live or simulated.
+- **Design page:** `/design` shows the final design, the choices behind it, and what else was tried. The app does not link to it.
 
 **Motion:** changing the period zooms the chart in or out. A price that moves flashes green or red, the period highlight slides, and a star pops when it is added. The stock's logo then flies to the Watchlist tab, when that tab is on the screen. Buttons and rows react while they are pressed. New rows ease into the list, the watchlist and the search results. The stock page appears at once, because people open stocks all the time. Apart from the chart, none of it needs a package.
 
