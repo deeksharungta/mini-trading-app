@@ -1,0 +1,30 @@
+/* Animations the app no longer has. */
+.digitUp {
+  animation: digit-up 700ms ease-out;
+}
+
+.digitDown {
+  animation: digit-down 700ms ease-out;
+}
+
+.sharp li {
+  animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.still li {
+  animation: none;
+}
+
+@keyframes digit-up {
+  from {
+    color: var(--gain);
+    transform: translateY(20%);
+  }
+}
+
+@keyframes digit-down {
+  from {
+    color: var(--loss);
+    transform: translateY(-20%);
+  }
+}
