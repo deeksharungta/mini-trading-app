@@ -4,13 +4,13 @@ const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 
-// The time between two points on each chart.
+// The time between two points on each chart, the same as in Alpaca's history.
 export const PERIOD_STEPS: Record<Period, number> = {
   '1D': 5 * MINUTE,
   '1W': HOUR,
-  '1M': 6 * HOUR,
-  '1Y': 3 * DAY,
-  '5Y': 14 * DAY,
+  '1M': 4 * HOUR,
+  '1Y': DAY,
+  '5Y': 7 * DAY,
 };
 
 export const periodStart = (period: Period, now: number) => now - PERIOD_DAYS[period] * DAY;
