@@ -1,4 +1,11 @@
-import { COLORS, formatPrice, formatTime, PERIOD_INFO } from '@mini-trading/shared/client';
+import {
+  COLORS,
+  formatPrice,
+  formatTime,
+  PERIOD_INFO,
+  realTimeAt,
+  type ChartPoint,
+} from '@mini-trading/shared/client';
 import type { Period } from '@mini-trading/shared';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -9,10 +16,11 @@ import { Text } from '@/components/shared/text';
 import { CARD_SHADOW, RADII, space } from '@/theme';
 
 interface ChartBubbleProps extends Pick<TooltipRenderProps, 'time' | 'value'> {
+  line: ChartPoint[];
   period: Period;
 }
 
-export function ChartBubble({ time, value, period }: ChartBubbleProps) {
+export function ChartBubble({ time, value, line, period }: ChartBubbleProps) {
   const [point, setPoint] = useState({ time: 0, price: 0 });
   useAnimatedReaction(
     () => ({ time: time.get(), price: value.get() ?? 0 }),
@@ -23,7 +31,7 @@ export function ChartBubble({ time, value, period }: ChartBubbleProps) {
     <View style={[styles.bubble, { opacity: point.price ? 1 : 0 }]}>
       <Text font="semibold">{formatPrice(point.price)}</Text>
       <Text size="small" color={COLORS.muted}>
-        {formatTime(point.time * 1000, PERIOD_INFO[period].pointTime)}
+        {formatTime(realTimeAt(line, point.time * 1000), PERIOD_INFO[period].pointTime)}
       </Text>
     </View>
   );

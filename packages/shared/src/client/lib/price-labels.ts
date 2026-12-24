@@ -1,5 +1,4 @@
-import type { HistoryPoint, Period } from '../../history';
-import { windowSeconds } from './chart';
+import type { HistoryPoint } from '../../history';
 
 // The mobile chart library leaves this much room above and below the line, and the website copies it.
 const PRICE_EDGE = 0.12;
@@ -18,17 +17,8 @@ export interface PriceLabel {
   position: number;
 }
 
-// The prices a chart covers while it shows this period.
-export function priceRange(
-  line: HistoryPoint[],
-  livePrice: number,
-  period: Period,
-  cutOff: number,
-): PriceRange {
-  return rangeOver(line, livePrice, windowSeconds(period, cutOff) * (1 - cutOff));
-}
-
-export function rangeOver(line: HistoryPoint[], livePrice: number, seconds: number): PriceRange {
+// The prices a chart covers while it shows this much of the line.
+export function priceRange(line: HistoryPoint[], livePrice: number, seconds: number): PriceRange {
   const start = (line.at(-1)?.time ?? 0) - seconds * 1000;
   const prices = line.filter(({ time }) => time >= start).map(({ price }) => price);
   const low = Math.min(...prices, livePrice);

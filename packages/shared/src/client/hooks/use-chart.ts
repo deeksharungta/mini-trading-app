@@ -1,38 +1,40 @@
 'use client';
 
 import { useQueries, useQuery, type UseQueryResult } from '@tanstack/react-query';
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { PERIODS, type HistoryPoint } from '../../history';
 import type { Quote } from '../../stocks';
-import {
-  pairLines,
-  periodChange,
-  periodLines,
-  showPeriod,
-  ZOOM_TIME,
-  type ShownPeriod,
-} from '../lib/chart';
+import { pairLines, periodChange, showPeriod, ZOOM_TIME, type ShownPeriod } from '../lib/chart';
+import { periodLines } from '../lib/chart-time';
 import type { Change } from '../lib/format';
 import { useHistoryQuery } from './use-history';
 import { usePeriod } from './use-period';
+import { usePriceSource } from './use-prices';
 
 // Leaves time to draw the zoom's last frame.
 const SETTLE_TIME = ZOOM_TIME + 50;
 const REFRESH_TIME = 60_000;
 
-const combine = (histories: UseQueryResult<HistoryPoint[]>[]) => ({
-  histories,
-  lines: periodLines(histories.map(({ data }) => data ?? [])),
-});
-
 export function useChart(quote: Quote) {
   const { period } = usePeriod();
   const historyQuery = useHistoryQuery(quote.symbol);
+  // Simulated prices never stop, so only real ones have closed hours to leave out.
+  const isLive = usePriceSource() === 'live';
   const [shown, setShown] = useState<ShownPeriod>({
     period,
     labelPeriod: period,
     isZooming: false,
   });
+  const combine = useCallback(
+    (histories: UseQueryResult<HistoryPoint[]>[]) => ({
+      histories,
+      lines: periodLines(
+        histories.map(({ data }) => data ?? []),
+        isLive,
+      ),
+    }),
+    [isLive],
+  );
   const { histories, lines } = useQueries({ queries: PERIODS.map(historyQuery), combine });
   // On its own, so choosing a period that failed or is out of date loads it again.
   const selected = useQuery({ ...historyQuery(period), refetchInterval: REFRESH_TIME });
@@ -47,8 +49,8 @@ export function useChart(quote: Quote) {
     return () => clearTimeout(timer);
   }, [shown]);
 
-  const line = lines[PERIODS.indexOf(shown.period)]!;
-  const labelLine = lines[PERIODS.indexOf(shown.labelPeriod)]!;
+  const { line, seconds } = lines[PERIODS.indexOf(shown.period)]!;
+  const { line: labelLine, seconds: labelSeconds } = lines[PERIODS.indexOf(shown.labelPeriod)]!;
   // Without this, the line would jump from one level of detail to the other.
   const zoomLine = useMemo(
     () => (shown.isZooming ? pairLines(labelLine, line) : undefined),
@@ -59,7 +61,9 @@ export function useChart(quote: Quote) {
   return {
     ...shown,
     line,
+    seconds,
     labelLine,
+    labelSeconds,
     zoomLine,
     points,
     change: periodChange(shown.period, quote, points),

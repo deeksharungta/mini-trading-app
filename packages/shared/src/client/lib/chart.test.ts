@@ -5,9 +5,7 @@ import {
   pairLines,
   PERIOD_INFO,
   periodChange,
-  periodLines,
   showPeriod,
-  windowSeconds,
 } from './chart';
 
 const quote = { symbol: 'AAPL', price: 110, previousClose: 100, high: 112, low: 99 };
@@ -28,12 +26,6 @@ test('a period without prices has no change', () => {
   expect(periodChange('1Y', quote, [])).toBeUndefined();
 });
 
-test('long periods are widened to show their oldest prices, short ones are not', () => {
-  const day = 86_400;
-  expect(windowSeconds('1W', 0.05)).toBe(7 * day);
-  expect(windowSeconds('1M', 0.05) * 0.95).toBeCloseTo(30 * day);
-});
-
 test('shows the time on short periods and the year on long ones', () => {
   const time = new Date(2026, 11, 23, 14, 5).getTime();
   expect(formatTime(time, PERIOD_INFO['1D'].pointTime)).toBe('14:05');
@@ -45,20 +37,6 @@ test('describes the chart for screen readers', () => {
   expect(chartSummary('Apple', '1D', change, 110)).toBe(
     'Apple chart, today: up 10.00%, now $110.00',
   );
-});
-
-test("each period's line has its own detail, then the older prices of longer ones", () => {
-  const day = [
-    { time: 90, price: 11 },
-    { time: 95, price: 12 },
-    { time: 100, price: 13 },
-  ];
-  const week = [
-    { time: 50, price: 10 },
-    { time: 92, price: 99 },
-    { time: 100, price: 13 },
-  ];
-  expect(periodLines([day, week])).toEqual([[week[0], ...day], week]);
 });
 
 test('pairs a detailed line with a simple one, on the same times', () => {

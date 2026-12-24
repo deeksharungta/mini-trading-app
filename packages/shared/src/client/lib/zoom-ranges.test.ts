@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { rangeOver } from './price-labels';
+import { priceRange } from './price-labels';
 import { mixPrice, rangeAt, secondsAt, zoomRanges } from './zoom-ranges';
 
 const HOUR = 3600;
@@ -34,8 +34,8 @@ test.each([
 test('a zoom starts and ends on exactly the prices each period shows', () => {
   const ranges = zoomRanges(line, LIVE, 500 * HOUR, 10 * HOUR);
   const [first, last] = [
-    rangeOver(lineAt(0), LIVE, 500 * HOUR),
-    rangeOver(lineAt(1), LIVE, 10 * HOUR),
+    priceRange(lineAt(0), LIVE, 500 * HOUR),
+    priceRange(lineAt(1), LIVE, 10 * HOUR),
   ];
   expect(ranges[0]!.min).toBeCloseTo(first.min);
   expect(ranges[0]!.max).toBeCloseTo(first.max);

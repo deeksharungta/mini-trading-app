@@ -24,7 +24,7 @@ export function useZoom({ oldWindow, range: { min, max }, endSpace, isZooming, .
   const end = useSharedValue<number | null>(null);
   const window = useSharedValue<number | null>(seconds);
   const range = useSharedValue<PriceRange | null>(null);
-  // Animating the logarithm keeps the zoom even, because 5Y is 1,825 times longer than 1D.
+  // Animating the logarithm keeps the zoom even, because 5Y is over a thousand times longer than 1D.
   const logarithm = useSharedValue(Math.log(seconds));
   const height = useSharedValue({ min, max });
 

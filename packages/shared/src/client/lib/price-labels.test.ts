@@ -9,16 +9,16 @@ const line = [
 const range = { min: 88, max: 212 };
 
 test('the range leaves the same room around the line as the chart libraries', () => {
-  expect(priceRange(line, 190, '1D', 0.05)).toEqual(range);
+  expect(priceRange(line, 190, DAY / 1000)).toEqual(range);
 });
 
 test('the live price can stretch the range', () => {
-  expect(priceRange(line, 300, '1D', 0.05).max).toBe(324);
+  expect(priceRange(line, 300, DAY / 1000).max).toBe(324);
 });
 
 test('prices from before the period do not count', () => {
   const longer = [{ time: -2 * DAY, price: 900 }, ...line];
-  expect(priceRange(longer, 190, '1D', 0.05)).toEqual(range);
+  expect(priceRange(longer, 190, DAY / 1000)).toEqual(range);
 });
 
 test('labels are round prices, placed where the chart draws them', () => {
@@ -45,5 +45,5 @@ test('cheap and expensive stocks get a similar number of labels', () => {
 });
 
 test('a price that never moved has no labels', () => {
-  expect(priceLabels(priceRange([], 100, '1D', 0.05), 100)).toEqual([]);
+  expect(priceLabels(priceRange([], 100, DAY / 1000), 100)).toEqual([]);
 });
