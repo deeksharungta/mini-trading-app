@@ -6,6 +6,7 @@ import {
   PERIOD_INFO,
   periodChange,
   periodLines,
+  showPeriod,
   windowSeconds,
 } from './chart';
 
@@ -84,4 +85,27 @@ test('a line that starts later or ends earlier keeps its first and last price', 
   ];
   const short = [{ time: 5, price: 7 }];
   expect(pairLines(long, short).map(({ to }) => to)).toEqual([7, 7, 7]);
+});
+
+const settled = { period: '1D', labelPeriod: '1D', isZooming: false } as const;
+
+test('zooms from the old period to the new one', () => {
+  expect(showPeriod(settled, '1W', true)).toEqual({
+    period: '1W',
+    labelPeriod: '1D',
+    isZooming: true,
+  });
+});
+
+test('lets a running zoom finish first', () => {
+  const zooming = { ...settled, isZooming: true };
+  expect(showPeriod(zooming, '1W', true)).toBe(zooming);
+});
+
+test('shows the new period without a zoom when the old one never loaded', () => {
+  expect(showPeriod(settled, '1W', false)).toEqual({
+    period: '1W',
+    labelPeriod: '1W',
+    isZooming: false,
+  });
 });

@@ -52,6 +52,21 @@ export const chartSummary = (name: string, period: Period, change: Change, price
 // How long a zoom takes in both apps, the same as Liveline's own.
 export const ZOOM_TIME = 750;
 
+export interface ShownPeriod {
+  period: Period;
+  // The time labels keep the old period's format until they have faded out.
+  labelPeriod: Period;
+  isZooming: boolean;
+}
+
+// What to show once the chosen period has loaded. Any running zoom finishes first.
+export function showPeriod(shown: ShownPeriod, period: Period, hasOldLine: boolean): ShownPeriod {
+  if (shown.isZooming || shown.period === period) return shown;
+  // With no old line on screen, there is nothing to zoom from.
+  if (!hasOldLine) return { period, labelPeriod: period, isZooming: false };
+  return { ...shown, period, isZooming: true };
+}
+
 // Starts with the shortest period, so recent prices keep the most detail.
 function joinHistories(histories: HistoryPoint[][]) {
   let line: HistoryPoint[] = [];
