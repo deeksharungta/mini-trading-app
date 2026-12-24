@@ -3,7 +3,7 @@ import { AlpacaRequests } from './requests';
 
 const TODAY = '2026-12-23T05:00:00Z';
 const YESTERDAY = '2026-12-22T05:00:00Z';
-const bar = (t: string, c: number) => ({ t, h: c + 5, l: c - 5, c });
+const bar = (t: string, close: number) => ({ t, h: close + 5, l: close - 5, c: close });
 const alpaca = new AlpacaRequests({ id: 'my-id', secret: 'my-secret' });
 
 function alpacaAnswers(...answers: Response[]) {
