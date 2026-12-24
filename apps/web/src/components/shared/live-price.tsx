@@ -1,27 +1,17 @@
 'use client';
 
-import { formatPrice, usePriceDigits } from '@mini-trading/shared/client';
+import { formatPrice, usePriceFlash } from '@mini-trading/shared/client';
 
-const ANIMATIONS = {
-  gain: 'animate-price-up',
-  loss: 'animate-price-down',
-};
+const FLASHES = { gain: 'animate-flash-gain', loss: 'animate-flash-loss' };
 
 export function LivePrice({ price, className }: { price: number; className: string }) {
-  const digits = usePriceDigits(price);
+  const flash = usePriceFlash(price);
+  const text = formatPrice(price);
   return (
     <p className={className}>
-      <span className="sr-only">{formatPrice(price)}</span>
-      <span aria-hidden="true">
-        {digits.map(({ digit, flash }, index) => (
-          // A new key for a new digit restarts the animation.
-          <span
-            key={`${index}${digit}`}
-            className={`inline-block ${flash ? ANIMATIONS[flash] : ''}`}
-          >
-            {digit}
-          </span>
-        ))}
+      {/* A new key for a new price restarts the flash. */}
+      <span key={text} className={flash && FLASHES[flash]}>
+        {text}
       </span>
     </p>
   );
