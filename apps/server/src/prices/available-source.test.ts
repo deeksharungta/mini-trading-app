@@ -20,7 +20,8 @@ async function startPrices({ isOpen = true, error }: { isOpen?: boolean; error?:
   const answer = (value: unknown) => vi.fn(async () => (error ? Promise.reject(error) : value));
   const alpaca = { isMarketOpen: answer(isOpen), getQuotes: answer(quotes) };
   const closeStream = vi.fn();
-  const openStream = vi.mocked(openTradeStream).mockReset().mockReturnValue(closeStream);
+  const openStream = vi.mocked(openTradeStream).mockReset();
+  openStream.mockImplementation(() => () => closeStream());
   const log = vi.fn();
   const feed = new LiveFeed({ id: '', secret: '' }, log, alpaca as unknown as AlpacaRequests);
   const prices = new AvailableSource(feed);
@@ -94,6 +95,28 @@ test('stays simulated when the stream closes before its prices have loaded', asy
   stream().onLost(406);
   await loading;
   expect(source()).toBe('simulated');
+});
+
+test('keeps the new stream when the old one fails late', async () => {
+  const { alpaca, stream, closeStream } = await startPrices();
+  const failLate = () => new Promise((_, reject) => setTimeout(reject, 10_000, new Error('late')));
+  alpaca.getQuotes.mockImplementationOnce(failLate);
+  void stream().onReady();
+  stream().onLost();
+  await vi.advanceTimersByTimeAsync(5_000);
+  await stream().onReady();
+  await vi.advanceTimersByTimeAsync(5_000);
+  expect(closeStream).toHaveBeenCalledOnce();
+});
+
+test('logs every time the connection is lost', async () => {
+  const { stream, log } = await startPrices();
+  for (let times = 1; times <= 2; times++) {
+    await stream().onReady();
+    stream().onLost();
+    await vi.advanceTimersByTimeAsync(5_000);
+    expect(log).toHaveBeenCalledTimes(times);
+  }
 });
 
 test('uses simulated prices when Alpaca refuses the key, and logs it once', async () => {

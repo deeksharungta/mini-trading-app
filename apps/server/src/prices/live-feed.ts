@@ -58,9 +58,11 @@ export class LiveFeed {
         try {
           await this.source.loadQuotes();
           // The stream may have closed while the prices were loading.
-          this.isConnected = this.closeStream === close;
+          if (this.closeStream !== close) return;
+          this.isConnected = true;
+          this.lastProblem = undefined;
         } catch (error) {
-          this.lose((error as Error).message);
+          if (this.closeStream === close) this.lose((error as Error).message);
         }
       },
       onLost: (code) => this.lose(`Lost the connection to Alpaca (${code ?? 'no reason given'})`),
