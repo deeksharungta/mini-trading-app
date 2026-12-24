@@ -49,8 +49,11 @@ export function periodChange(period: Period, quote: Quote, points: HistoryPoint[
 export const chartSummary = (name: string, period: Period, change: Change, price: number) =>
   `${name} chart, ${PERIOD_INFO[period].label}: ${change.direction} ${formatPercent(change.percent)}, now ${formatPrice(price)}`;
 
+// How long a zoom takes in both apps, the same as Liveline's own.
+export const ZOOM_TIME = 750;
+
 // Starts with the shortest period, so recent prices keep the most detail.
-export function joinHistories(histories: HistoryPoint[][]) {
+function joinHistories(histories: HistoryPoint[][]) {
   let line: HistoryPoint[] = [];
   for (const points of histories) {
     const start = line[0]?.time ?? Infinity;
@@ -58,6 +61,10 @@ export function joinHistories(histories: HistoryPoint[][]) {
   }
   return line;
 }
+
+// Each period's line has its own points, then those of the longer periods before it.
+export const periodLines = (histories: HistoryPoint[][]) =>
+  histories.map((_, index) => joinHistories(histories.slice(index)));
 
 export interface ZoomPoint {
   time: number;

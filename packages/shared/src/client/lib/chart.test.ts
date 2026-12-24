@@ -2,10 +2,10 @@ import { expect, test } from 'vitest';
 import {
   chartSummary,
   formatTime,
-  joinHistories,
   pairLines,
   PERIOD_INFO,
   periodChange,
+  periodLines,
   windowSeconds,
 } from './chart';
 
@@ -46,7 +46,7 @@ test('describes the chart for screen readers', () => {
   );
 });
 
-test('joins periods into one line, keeping the detail of the shorter one', () => {
+test("each period's line has its own detail, then the older prices of longer ones", () => {
   const day = [
     { time: 90, price: 11 },
     { time: 95, price: 12 },
@@ -57,7 +57,7 @@ test('joins periods into one line, keeping the detail of the shorter one', () =>
     { time: 92, price: 99 },
     { time: 100, price: 13 },
   ];
-  expect(joinHistories([day, week])).toEqual([week[0], ...day]);
+  expect(periodLines([day, week])).toEqual([[week[0], ...day], week]);
 });
 
 test('pairs a detailed line with a simple one, on the same times', () => {

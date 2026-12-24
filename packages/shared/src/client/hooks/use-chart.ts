@@ -4,20 +4,18 @@ import { useQueries, type UseQueryResult } from '@tanstack/react-query';
 import { useEffect, useMemo, useState } from 'react';
 import { PERIODS, type HistoryPoint } from '../../history';
 import type { Quote } from '../../stocks';
-import { joinHistories, pairLines, periodChange } from '../lib/chart';
+import { pairLines, periodChange, periodLines, ZOOM_TIME } from '../lib/chart';
 import type { Change } from '../lib/format';
 import { useHistoryQuery } from './use-history';
 import { usePeriod } from './use-period';
 
-const ZOOM_TIME = 800;
+// Leaves time to draw the zoom's last frame.
+const SETTLE_TIME = ZOOM_TIME + 50;
 const REFRESH_TIME = 60_000;
 
-// Each period's line has its own points, then those of the longer periods before it.
 const combine = (histories: UseQueryResult<HistoryPoint[]>[]) => ({
   histories,
-  lines: PERIODS.map((_, index) =>
-    joinHistories(histories.slice(index).map(({ data }) => data ?? [])),
-  ),
+  lines: periodLines(histories.map(({ data }) => data ?? [])),
 });
 
 export function useChart(quote: Quote) {
@@ -41,7 +39,7 @@ export function useChart(quote: Quote) {
   useEffect(() => {
     if (!shown.isZooming) return;
     const settled = { ...shown, labelPeriod: shown.period, isZooming: false };
-    const timer = setTimeout(() => setShown(settled), ZOOM_TIME);
+    const timer = setTimeout(() => setShown(settled), SETTLE_TIME);
     return () => clearTimeout(timer);
   }, [shown]);
 
