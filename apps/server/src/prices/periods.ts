@@ -4,11 +4,12 @@ const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 
-// The time between two points on each chart, the same as in Alpaca's history.
+// Simulated prices never stop at night, so 1W and 1M have longer steps than Alpaca's.
+// Otherwise those charts would have twice as many points as the others and look crammed.
 export const PERIOD_STEPS: Record<Period, number> = {
   '1D': 5 * MINUTE,
-  '1W': 15 * MINUTE,
-  '1M': HOUR,
+  '1W': 30 * MINUTE,
+  '1M': 2 * HOUR,
   '1Y': DAY,
   '5Y': 7 * DAY,
 };
