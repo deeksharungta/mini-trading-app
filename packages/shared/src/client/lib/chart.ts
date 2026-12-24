@@ -58,3 +58,34 @@ export function joinHistories(histories: HistoryPoint[][]) {
   }
   return line;
 }
+
+export interface ZoomPoint {
+  time: number;
+  from: number;
+  to: number;
+}
+
+// Puts both lines on the same times, so a zoom can turn one into the other bit by bit.
+export function pairLines(from: HistoryPoint[], to: HistoryPoint[]): ZoomPoint[] {
+  const times = [...new Set([...from, ...to].map(({ time }) => time))].sort((a, b) => a - b);
+  const fromPrices = pricesAt(times, from);
+  const toPrices = pricesAt(times, to);
+  return times.map((time, index) => ({
+    time,
+    from: fromPrices[index]!,
+    to: toPrices[index]!,
+  }));
+}
+
+// Expects both the times and the line from oldest to newest.
+function pricesAt(times: number[], line: HistoryPoint[]) {
+  let next = 0;
+  return times.map((time) => {
+    while (next < line.length - 1 && line[next]!.time < time) next += 1;
+    const after = line[next]!;
+    const before = line[next - 1];
+    if (!before || time >= after.time) return after.price;
+    const share = (time - before.time) / (after.time - before.time);
+    return before.price + (after.price - before.price) * share;
+  });
+}

@@ -3,6 +3,7 @@ import {
   chartSummary,
   formatTime,
   joinHistories,
+  pairLines,
   PERIOD_INFO,
   periodChange,
   windowSeconds,
@@ -57,4 +58,30 @@ test('joins periods into one line, keeping the detail of the shorter one', () =>
     { time: 100, price: 13 },
   ];
   expect(joinHistories([day, week])).toEqual([week[0], ...day]);
+});
+
+test('pairs a detailed line with a simple one, on the same times', () => {
+  const detailed = [
+    { time: 0, price: 10 },
+    { time: 5, price: 30 },
+    { time: 10, price: 20 },
+  ];
+  const simple = [
+    { time: 0, price: 10 },
+    { time: 10, price: 20 },
+  ];
+  expect(pairLines(detailed, simple)).toEqual([
+    { time: 0, from: 10, to: 10 },
+    { time: 5, from: 30, to: 15 },
+    { time: 10, from: 20, to: 20 },
+  ]);
+});
+
+test('a line that starts later or ends earlier keeps its first and last price', () => {
+  const long = [
+    { time: 0, price: 1 },
+    { time: 10, price: 2 },
+  ];
+  const short = [{ time: 5, price: 7 }];
+  expect(pairLines(long, short).map(({ to }) => to)).toEqual([7, 7, 7]);
 });

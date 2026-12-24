@@ -10,7 +10,7 @@ export const PERIOD_STEPS: Record<Period, number> = {
   '1W': 15 * MINUTE,
   '1M': HOUR,
   '1Y': DAY,
-  '5Y': DAY,
+  '5Y': 7 * DAY,
 };
 
 export const periodStart = (period: Period, now: number) => now - PERIOD_DAYS[period] * DAY;

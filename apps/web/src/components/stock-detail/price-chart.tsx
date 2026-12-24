@@ -10,7 +10,8 @@ import {
   type PriceChartProps,
 } from '@mini-trading/shared/client';
 import { Liveline, type HoverPoint } from 'liveline';
-import { useMemo, useRef, useState, type PointerEvent, type TouchEvent } from 'react';
+import { useRef, useState, type PointerEvent, type TouchEvent } from 'react';
+import { useChartData } from '@/hooks/use-chart-data';
 import { ChartBubble } from './chart-bubble';
 import { PriceLabels } from './price-labels';
 
@@ -20,16 +21,12 @@ const PADDING = { top: 24, right: 80, bottom: 28, left: 12 };
 const CUT_OFF = 0.05;
 
 export function PriceChart({ name, quote, chart, change }: PriceChartProps) {
-  const { period, labelPeriod, isZooming, line } = chart;
+  const { period, labelPeriod, isZooming, labelLine } = chart;
   const [hovered, setHovered] = useState<HoverPoint | null>(null);
   const touchStart = useRef({ clientX: 0, clientY: 0 });
   const { axisTime } = PERIOD_INFO[labelPeriod];
   const { pointTime } = PERIOD_INFO[period];
-  // Liveline counts time in seconds.
-  const data = useMemo(
-    () => line.map(({ time, price }) => ({ time: time / 1000, value: price })),
-    [line],
-  );
+  const data = useChartData(chart);
 
   // Liveline doesn't say when the pointer moves from the line to the price labels.
   function hideOverLabels({ clientX, currentTarget }: PointerEvent) {
@@ -81,7 +78,10 @@ export function PriceChart({ name, quote, chart, change }: PriceChartProps) {
         style={{ top: PADDING.top, bottom: PADDING.bottom }}
       >
         <PriceLabels
-          labels={priceLabels(priceRange(line, quote.price, labelPeriod, CUT_OFF), quote.price)}
+          labels={priceLabels(
+            priceRange(labelLine, quote.price, labelPeriod, CUT_OFF),
+            quote.price,
+          )}
           isHidden={isZooming}
         />
       </div>

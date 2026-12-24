@@ -97,7 +97,7 @@ describe('SimulatedSource', () => {
     ['1W', 7, 15 * MINUTE],
     ['1M', 30, HOUR],
     ['1Y', 365, DAY],
-    ['5Y', 1825, DAY],
+    ['5Y', 1825, 7 * DAY],
   ] as const)('covers all of %s, evenly, up to the live price', async (period, days, step) => {
     const source = sourceAt(NOW);
     const [quote] = source.getQuotes(['AAPL']).quotes;

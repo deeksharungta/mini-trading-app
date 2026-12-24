@@ -1,10 +1,10 @@
 'use client';
 
 import { useQueries, type UseQueryResult } from '@tanstack/react-query';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { PERIODS, type HistoryPoint } from '../../history';
 import type { Quote } from '../../stocks';
-import { joinHistories, periodChange } from '../lib/chart';
+import { joinHistories, pairLines, periodChange } from '../lib/chart';
 import type { Change } from '../lib/format';
 import { useHistoryQuery } from './use-history';
 import { usePeriod } from './use-period';
@@ -12,10 +12,12 @@ import { usePeriod } from './use-period';
 const ZOOM_TIME = 800;
 const REFRESH_TIME = 60_000;
 
-// Every period shows a part of the same line, so the line never changes shape when a zoom stops.
+// Each period's line has its own points, then those of the longer periods before it.
 const combine = (histories: UseQueryResult<HistoryPoint[]>[]) => ({
   histories,
-  line: joinHistories(histories.map(({ data }) => data ?? [])),
+  lines: PERIODS.map((_, index) =>
+    joinHistories(histories.slice(index).map(({ data }) => data ?? [])),
+  ),
 });
 
 export function useChart(quote: Quote) {
@@ -23,11 +25,10 @@ export function useChart(quote: Quote) {
   const historyQuery = useHistoryQuery(quote.symbol);
   // The time labels keep the old period's format until they have faded out.
   const [shown, setShown] = useState({ period, labelPeriod: period, isZooming: false });
-  const { histories, line } = useQueries({
+  const { histories, lines } = useQueries({
     queries: PERIODS.map((item) => ({
       ...historyQuery(item),
-      // The newest part of the line comes from 1D, whichever period is chosen.
-      refetchInterval: item === '1D' || item === period ? REFRESH_TIME : false,
+      refetchInterval: item === period ? REFRESH_TIME : false,
     })),
     combine,
   });
@@ -44,10 +45,20 @@ export function useChart(quote: Quote) {
     return () => clearTimeout(timer);
   }, [shown]);
 
+  const line = lines[PERIODS.indexOf(shown.period)]!;
+  const labelLine = lines[PERIODS.indexOf(shown.labelPeriod)]!;
+  // Without this, the line would jump from one level of detail to the other.
+  const zoomLine = useMemo(
+    () => (shown.isZooming ? pairLines(labelLine, line) : undefined),
+    [shown.isZooming, labelLine, line],
+  );
+
   const points = histories[PERIODS.indexOf(shown.period)]!.data;
   return {
     ...shown,
     line,
+    labelLine,
+    zoomLine,
     points,
     change: periodChange(shown.period, quote, points),
     hasFailed: selected.isError && !selected.data,
