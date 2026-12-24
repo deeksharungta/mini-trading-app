@@ -21,7 +21,7 @@
 - **Starring** is on the stock page. The watchlist is saved on the phone.
 - **Home with an empty watchlist:** the "Your watchlist" part is hidden.
 
-**Chart:** `react-native-livechart`, which is made for React Native and follows Liveline's ideas. Changing the period zooms in or out, using the same joined line as the website. Pressing and dragging on the chart shows the time and price at that point.
+**Chart:** `react-native-livechart`, which is made for React Native and follows Liveline's ideas. Changing the period zooms in or out, using the same joined line as the website. The live price sits next to the dot. Pressing and dragging on the chart shows the time and price at that point.
 
 If it doesn't run on this Expo version or doesn't zoom smoothly, the replacement is agreed with a person first.
 
