@@ -22,11 +22,27 @@ export function StockList() {
   const [query, setQuery] = useState('');
   const [tab, setTab] = useState<ListTab>('all');
   const savedScroll = useRef(0);
+  const section = useRef<HTMLElement>(null);
 
   // On small screens a stock covers the list. It opens at its top, and coming back returns to the same place.
   useLayoutEffect(() => {
     if (savedScroll.current) window.scrollTo(0, isHome ? savedScroll.current : 0);
   }, [isHome]);
+
+  // Search and the tabs stay on screen, so they can be used from far down a long list.
+  function scrollToFirstRow() {
+    window.scrollTo(0, Math.min(window.scrollY, section.current?.offsetTop ?? 0));
+  }
+
+  function search(text: string) {
+    setQuery(text);
+    scrollToFirstRow();
+  }
+
+  function selectTab(next: ListTab) {
+    setTab(next);
+    scrollToFirstRow();
+  }
 
   const matches = searchStocks(stocks ?? [], query);
   const found = tab === 'all' ? matches : matches.filter((stock) => watched?.includes(stock));
@@ -50,9 +66,10 @@ export function StockList() {
       );
     }
     return (
-      // The key makes the rows ease in again when the tab changes.
+      // The key replays the row animation. The scroll margin keeps a focused row clear of the search bar.
       <ul
         key={tab}
+        className="**:scroll-mt-48 split:**:scroll-mt-3"
         onKeyDown={moveWithArrowKeys}
         onClick={() => (savedScroll.current = window.scrollY)}
       >
@@ -70,6 +87,7 @@ export function StockList() {
 
   return (
     <section
+      ref={section}
       aria-labelledby="stocks-title"
       className={`${isHome ? 'flex' : 'hidden'} h-full flex-col @container split:flex`}
     >
@@ -77,8 +95,8 @@ export function StockList() {
         Stocks
       </h2>
       <div className="sticky top-0 z-20 border-b border-line bg-card pt-4 lg:pt-5">
-        <SearchBox value={query} onChange={setQuery} />
-        <ListTabs selected={tab} onSelect={setTab} watchlistCount={watched?.length} />
+        <SearchBox value={query} onChange={search} />
+        <ListTabs selected={tab} onSelect={selectTab} watchlistCount={watched?.length} />
       </div>
       <div className="min-h-0 flex-1 split:overflow-y-auto">
         <ListGuard>{renderStocks()}</ListGuard>
