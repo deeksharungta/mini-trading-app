@@ -29,15 +29,6 @@ export function formatAmount(amount: number) {
   return (amount > 0 ? '+' : '−') + price;
 }
 
-export function markChangedDigits(before: number, after: number) {
-  const digitsBefore = formatPrice(before);
-  const flash = after > before ? ('gain' as const) : ('loss' as const);
-  return [...formatPrice(after)].map((digit, index) => ({
-    digit,
-    flash: digit === digitsBefore[index] ? undefined : flash,
-  }));
-}
-
 // A change too small to show doesn't flash.
 export function priceFlash(before: number, after: number) {
   if (formatPrice(before) === formatPrice(after)) return undefined;

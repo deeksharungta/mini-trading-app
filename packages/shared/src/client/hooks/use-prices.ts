@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import type { Quote, Stock } from '../../stocks';
-import { markChangedDigits, priceFlash } from '../lib/format';
+import { priceFlash } from '../lib/format';
 import { priceStatus } from '../lib/price-status';
 import { useAppSelector } from './use-app-selector';
 import { useStocks } from './use-stocks';
@@ -24,12 +24,6 @@ export function usePriceStatus() {
   const { isError } = useStocks();
   const connection = useAppSelector((state) => state.prices.connection);
   return priceStatus(source, connection, isError);
-}
-
-export function usePriceDigits(price: number) {
-  const [change, setChange] = useState({ price, previous: price });
-  if (change.price !== price) setChange({ price, previous: change.price });
-  return markChangedDigits(change.previous, price);
 }
 
 export function usePriceFlash(price: number) {
