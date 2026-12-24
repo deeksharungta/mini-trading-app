@@ -23,6 +23,8 @@ const BADGE = { background: COLORS.brand, borderColor: COLORS.brand, textColor: 
 // Less space around the live price leaves more width for the line.
 const METRICS = { badge: { padX: space(1), dotGap: space(1) } };
 const PALETTE = { timeLabel: COLORS.muted, gridLabel: COLORS.muted };
+const PRICE_LABELS = { minGap: space(16) };
+const NO_GRID_LINES = { opacity: 0 };
 const SCRUB = { tooltipPlacement: 'point' } as const;
 // Without this space at the end, the live dot is hidden.
 const END_SPACE = 0.02;
@@ -71,7 +73,8 @@ export function PriceChart({ name, quote, period, line, change }: PriceChartProp
       smoothing={isMotionReduced ? 1 : undefined}
       badge={BADGE}
       metrics={METRICS}
-      yAxis
+      yAxis={PRICE_LABELS}
+      gridStyle={NO_GRID_LINES}
       formatValue={formatNumber}
       momentum={false}
       formatTime={formatAxisTime}
