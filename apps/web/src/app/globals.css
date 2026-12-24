@@ -38,7 +38,7 @@
 
   --animate-flash-gain: flash-gain 400ms ease-out;
   --animate-flash-loss: flash-loss 400ms ease-out;
-  --animate-enter: enter 300ms var(--ease-out);
+  --animate-enter: enter 300ms ease-out;
   --animate-star-pop: star-pop 500ms ease-out;
   --animate-star-land: star-pop 500ms ease-out 250ms backwards;
   --animate-look: look 1100ms ease-in-out;

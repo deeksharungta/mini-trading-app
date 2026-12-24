@@ -49,12 +49,7 @@ export function StockList() {
       );
     }
     return (
-      // The key makes the rows ease in again when the tab changes.
-      <ul
-        key={tab}
-        onKeyDown={moveWithArrowKeys}
-        onClick={() => (savedScroll.current = window.scrollY)}
-      >
+      <ul onKeyDown={moveWithArrowKeys} onClick={() => (savedScroll.current = window.scrollY)}>
         {found.map((stock) => (
           <StockRow
             key={stock.symbol}
