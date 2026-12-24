@@ -37,8 +37,8 @@
   --grid-template-columns-stock-row-narrow: 40px 1fr auto 44px;
   --inset-shadow-selected: inset 3px 0 0 var(--brand);
 
-  --animate-flash-gain: flash-gain 400ms ease-out;
-  --animate-flash-loss: flash-loss 400ms ease-out;
+  --animate-flash-gain: flash-gain 900ms ease-in-out;
+  --animate-flash-loss: flash-loss 900ms ease-in-out;
   --animate-enter: enter 300ms ease-out;
   --animate-shimmer: shimmer 1.4s linear infinite;
   --animate-shimmer-line: shimmer-line 1.4s linear infinite;
@@ -52,14 +52,12 @@
 }
 
 @keyframes flash-gain {
-  from,
   25% {
     color: var(--gain);
   }
 }
 
 @keyframes flash-loss {
-  from,
   25% {
     color: var(--loss);
   }

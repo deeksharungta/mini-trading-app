@@ -58,7 +58,7 @@ export const ENTER = FadeInDown.duration(300)
   .easing(EASE_OUT)
   .withInitialValues({ opacity: 0, transform: [{ translateY: space(2) }] });
 
-const EASE_IN_OUT = Easing.inOut(Easing.quad);
+export const EASE_IN_OUT = Easing.inOut(Easing.quad);
 const STAR_REST = { transform: [{ scale: 1 }, { rotate: '0deg' }] };
 
 export const starAdd = () =>
