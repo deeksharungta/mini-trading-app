@@ -16,4 +16,14 @@ export const INSPIRATION: Tool[] = [
     url: 'https://github.com/deeksharungta/sol-perp-asset-screen',
     text: 'An earlier project. The flashing price and the fading chart labels started there.',
   },
+  {
+    name: 'Google Design, offline',
+    url: 'https://design.google/library/offline-design',
+    text: 'The crossed-out cloud, with plain words and a button to try again.',
+  },
+  {
+    name: 'Chrome’s dinosaur game',
+    url: 'https://en.wikipedia.org/wiki/Dinosaur_Game',
+    text: 'The dot that jumps over bars while there is no connection.',
+  },
 ];

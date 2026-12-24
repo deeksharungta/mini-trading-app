@@ -6,6 +6,7 @@ import type { Option } from '../picker';
 import { MissingLogo, StarredRow, UnfinishedCard } from './earlier-pictures';
 import { NumberLine, OffTheEdge, Torn } from './missing-pictures';
 import { FlatLine, Signal, Squiggle, Unplugged } from './offline-pictures';
+import { CloudOff, Hop, LastPrice, Trying, WaitingRows } from './researched-pictures';
 import { Eyes, Radar, TurnedCards } from './search-pictures';
 import { Coin, Constellation, Falling, OneByOne, Orbit } from './watchlist-pictures';
 
@@ -79,6 +80,11 @@ export const OFFLINE_SCREEN: EmptyScreen = {
   button: 'Try again',
   options: [
     option('current', 'Text only', 'The words ease in, with no picture.', null),
+    option('last', 'Last price', 'The line stops at the last price it got.', <LastPrice />),
+    option('cloud', 'Cloud off', 'The icon Google uses for this.', <CloudOff />),
+    option('hop', 'Hop', 'The live dot jumps bars, like Chrome’s dinosaur.', <Hop />),
+    option('trying', 'Trying', 'Two dots leave the phone and never arrive.', <Trying />),
+    option('rows', 'Waiting rows', 'The rows that are missing, in grey.', <WaitingRows />),
     option('squiggle', 'Squiggle', 'Matches the chart that failed to load.', <Squiggle />),
     option('plug', 'Unplugged', 'The plug almost reaches the socket.', <Unplugged />),
     option('signal', 'Signal', 'Three bars light up, then get crossed out.', <Signal />),

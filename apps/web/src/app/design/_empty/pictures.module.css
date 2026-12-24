@@ -123,6 +123,36 @@
   animation: draw-part 900ms ease-out;
 }
 
+.approach {
+  animation: approach 2000ms linear;
+}
+
+.hop {
+  animation: hop 2000ms;
+}
+
+@keyframes approach {
+  from {
+    transform: translateX(150px);
+  }
+}
+
+/* The dot is highest when a bar is right under it. */
+@keyframes hop {
+  0%,
+  32%,
+  58%,
+  86% {
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+  47%,
+  74% {
+    transform: translateY(-36px);
+    animation-timing-function: ease-in;
+  }
+}
+
 @keyframes star-land {
   from {
     transform: scale(0.3) rotate(-70deg);
