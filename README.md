@@ -8,7 +8,7 @@ The website runs on Vercel and the price server on Railway.
 
 - **Stock list:** names, logos and prices that update live over a socket. You can search it.
 - **Stock page:** the live price, the day's high and low, and a chart for 1D, 1W, 1M, 1Y and 5Y.
-- **Watchlist:** star a stock anywhere and it shows everywhere. It is saved on the device.
+- **Watchlist:** star a stock and it shows everywhere. It is saved on the device.
 
 With an Alpaca key, prices are real while the US market is open. The rest of the time, or without a key, they are simulated. The app always says which one you are looking at.
 
