@@ -17,7 +17,7 @@ description: Use when planning how to split work into pull requests, opening one
 
 1. Check that there isn't already a pull request for this branch.
 2. Read the whole diff against `main`. Remove anything that doesn't belong.
-3. Make the title say what gets better, not how: "let people scroll past the chart on phones", not "stop touchmove events".
+3. Write the title like a commit message, and say what gets better, not how: "fix(web): let people scroll past the chart on phones", not "stop touchmove events".
 4. Start the description with the problem, then the solution. Don't list files.
 5. Show that each change works: a bug before and after its fix, a test, or a screenshot. Say what wasn't tested, and link the spec.
 6. Check the text and screenshots for secrets and private details.

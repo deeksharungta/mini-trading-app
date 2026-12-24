@@ -50,11 +50,12 @@ export class AlpacaRequests {
     });
     const histories: Histories = {};
     let nextPage: string | null;
+    // Alpaca can split a chart into several pages, even below the limit.
     do {
       const page = barsSchema.parse(await this.get(`${STOCKS_URL}/bars?${query}`));
       for (const [symbol, bars] of Object.entries(page.bars)) {
         const points = bars.map((bar) => ({ time: bar.t.getTime(), price: bar.c }));
-        histories[symbol] = [...(histories[symbol] ?? []), ...points];
+        (histories[symbol] ??= []).push(...points);
       }
       nextPage = page.next_page_token;
       if (nextPage) query.set('page_token', nextPage);

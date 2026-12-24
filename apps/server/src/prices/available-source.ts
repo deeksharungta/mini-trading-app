@@ -7,7 +7,9 @@ import { SimulatedSource } from './simulated-source';
 export class AvailableSource implements PriceSource {
   private simulated?: SimulatedSource;
 
-  constructor(private readonly feed: LiveFeed) {}
+  constructor(private readonly feed: LiveFeed) {
+    feed.onLive = () => (this.simulated = undefined);
+  }
 
   getQuotes(symbols: readonly string[]) {
     return this.current().getQuotes(symbols);
@@ -18,10 +20,7 @@ export class AvailableSource implements PriceSource {
   }
 
   private current(): PriceSource {
-    if (this.feed.isLive) {
-      this.simulated = undefined;
-      return this.feed.source;
-    }
+    if (this.feed.isLive) return this.feed.source;
     this.simulated ??= new SimulatedSource(Date.now, this.feed.source.lastPrices());
     return this.simulated;
   }

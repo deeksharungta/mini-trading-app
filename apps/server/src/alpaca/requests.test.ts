@@ -3,7 +3,7 @@ import { AlpacaRequests } from './requests';
 
 const TODAY = '2026-12-23T05:00:00Z';
 const YESTERDAY = '2026-12-22T05:00:00Z';
-const bar = (t: string, c: number) => ({ t, h: c + 5, l: c - 5, c });
+const bar = (t: string, close: number) => ({ t, h: close + 5, l: close - 5, c: close });
 const alpaca = new AlpacaRequests({ id: 'my-id', secret: 'my-secret' });
 
 function alpacaAnswers(...answers: Response[]) {
@@ -42,6 +42,20 @@ test("takes the previous close from yesterday, even before today's first trade",
     { symbol: 'MSFT', price: 232, previousClose: 230, high: 232, low: 232 },
   ]);
   expect(fakeFetch.mock.calls[0]![0]).toContain('feed=iex');
+});
+
+test("stretches the day's high and low to a newer trade", async () => {
+  const day = { dailyBar: bar(TODAY, 231), prevDailyBar: bar(YESTERDAY, 230) };
+  alpacaAnswers(
+    Response.json({
+      AAPL: { ...day, latestTrade: { p: 240 } },
+      MSFT: { ...day, latestTrade: { p: 220 } },
+    }),
+  );
+  expect(await alpaca.getQuotes(['AAPL', 'MSFT'])).toMatchObject([
+    { high: 240, low: 226 },
+    { high: 236, low: 220 },
+  ]);
 });
 
 test('joins every page of history', async () => {
