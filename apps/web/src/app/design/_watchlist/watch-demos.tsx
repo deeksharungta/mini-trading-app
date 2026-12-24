@@ -14,7 +14,7 @@ const ALL = DEMOS.map(({ move }) => move);
 export function WatchDemos() {
   const [shape, setShape] = useState<ShapeName>('star');
   const [added, setAdded] = useState<Move[]>([]);
-  const [last, setLast] = useState<Move>('pop');
+  const [last, setLast] = useState<Move>('float');
   const isAllAdded = added.length === ALL.length;
 
   function toggle(move: Move) {

@@ -56,9 +56,9 @@ export const ENTER = FadeInDown.duration(300)
   .easing(EASE_OUT)
   .withInitialValues({ opacity: 0, transform: [{ translateY: space(2) }] });
 
-export const starPop = () =>
+export const starGrow = () =>
   new Keyframe({
-    0: { transform: [{ scale: 0.3 }, { rotate: '-70deg' }] },
-    50: { transform: [{ scale: 1.35 }, { rotate: '10deg' }], easing: EASE_OUT },
-    100: { transform: [{ scale: 1 }, { rotate: '0deg' }], easing: EASE_OUT },
-  }).duration(500);
+    0: { transform: [{ scale: 1 }] },
+    50: { transform: [{ scale: 1.25 }], easing: EASE_OUT },
+    100: { transform: [{ scale: 1 }], easing: EASE_OUT },
+  }).duration(350);

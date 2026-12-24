@@ -8,6 +8,15 @@ export interface Demo {
 }
 
 export const DEMOS: Demo[] = [
+  {
+    move: 'float',
+    name: 'Float',
+    about: 'Small copies float up out of the icon.',
+    source: {
+      app: 'ASOS',
+      url: 'https://medium.com/the-vue-storefront-journal/creating-an-animated-wishlist-component-for-vue-storefront-9de8d0ada2ea',
+    },
+  },
   { move: 'pop', name: 'Pop', about: 'Spins and pops with six sparks. Removing is instant.' },
   { move: 'flip', name: 'Flip', about: 'Turns over like a coin, then turns back.' },
   { move: 'fill', name: 'Fill up', about: 'Gold rises from the bottom, then drains out.' },
@@ -58,15 +67,6 @@ export const DEMOS: Demo[] = [
     name: 'Replace',
     about: 'The old icon leaves at the top, and the new one comes up from below.',
     source: { app: 'Apple', url: 'https://developer.apple.com/videos/play/wwdc2025/337/' },
-  },
-  {
-    move: 'float',
-    name: 'Float',
-    about: 'Small copies float up out of the icon.',
-    source: {
-      app: 'ASOS',
-      url: 'https://medium.com/the-vue-storefront-journal/creating-an-animated-wishlist-component-for-vue-storefront-9de8d0ada2ea',
-    },
   },
   {
     move: 'party',

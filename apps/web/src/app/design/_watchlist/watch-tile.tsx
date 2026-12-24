@@ -26,7 +26,7 @@ export function WatchTile({ demo, shape, isOn, onToggle }: WatchTileProps) {
       </button>
       <h3 className="flex flex-wrap items-center gap-2 pt-3 font-semibold">
         {name}
-        {move === 'pop' && <InTheApp />}
+        {move === 'float' && <InTheApp />}
       </h3>
       <p className="grow text-sm text-muted">{about}</p>
       {source && (
