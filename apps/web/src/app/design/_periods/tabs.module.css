@@ -1,0 +1,217 @@
+.tabs {
+  --tab: calc((100% - 8px) / 5);
+  --time: 200ms;
+  --curve: cubic-bezier(0.23, 1, 0.32, 1);
+  position: relative;
+  display: flex;
+  width: 100%;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--tint);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.quick {
+  --time: 120ms;
+}
+
+.smooth {
+  --time: 350ms;
+}
+
+/* The same time and curve as the chart's zoom, so the two move together. */
+.chart {
+  --time: 750ms;
+  --curve: cubic-bezier(0.37, 0, 0.63, 1);
+}
+
+.bouncy {
+  --time: 450ms;
+  --curve: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.mark {
+  position: absolute;
+  inset-block: 4px;
+  left: 4px;
+  width: var(--tab);
+  border-radius: 8px;
+  background: var(--brand);
+  transform: translateX(calc(var(--index) * 100%));
+  transition: transform var(--time) var(--curve);
+}
+
+.tab {
+  position: relative;
+  isolation: isolate;
+  flex: 1;
+  height: 36px;
+  border-radius: 8px;
+  color: var(--muted);
+  transition:
+    color var(--time) var(--curve),
+    transform var(--time) var(--curve);
+}
+
+.tab:hover {
+  color: var(--brand);
+}
+
+.tab[aria-pressed='true'] {
+  color: var(--card);
+}
+
+.pass .mark {
+  display: none;
+}
+
+.pass .tab[aria-pressed='true'] {
+  color: var(--muted);
+}
+
+.cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  background: var(--brand);
+  color: var(--card);
+  text-align: center;
+  pointer-events: none;
+  clip-path: inset(
+    4px calc(4px + var(--tab) * (4 - var(--index))) 4px calc(4px + var(--tab) * var(--index)) round
+      8px
+  );
+  transition: clip-path var(--time) var(--curve);
+}
+
+.cover span {
+  flex: 1;
+}
+
+/* The mark is as wide as a tab. These looks draw something smaller in its middle. */
+:is(.line, .wash, .outline, .quiet) .mark {
+  background: none;
+}
+
+:is(.line, .wash, .outline, .quiet) .mark::before {
+  content: '';
+  position: absolute;
+  inset: 2px calc(50% - 24px);
+  border-radius: 8px;
+}
+
+:is(.line, .wash, .outline, .quiet, .text, .name) {
+  background: none;
+}
+
+:is(.line, .wash, .outline, .text) .tab[aria-pressed='true'] {
+  color: var(--trend);
+}
+
+:is(.card, .quiet) .tab[aria-pressed='true'] {
+  color: var(--brand);
+}
+
+.line {
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  letter-spacing: 0.1em;
+}
+
+.line .mark::before {
+  inset: auto calc(50% - 10px) -5px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--trend);
+}
+
+.wash .mark::before {
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--trend) 14%, transparent);
+}
+
+.solid .mark {
+  background: var(--trend);
+}
+
+.solid .tab[aria-pressed='false'] {
+  color: var(--trend);
+}
+
+.outline .mark::before {
+  border: 1px solid color-mix(in srgb, var(--trend) 45%, transparent);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--trend) 10%, transparent);
+}
+
+.quiet .mark::before {
+  background: var(--line);
+}
+
+.card {
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.card .mark {
+  border-radius: 999px;
+  background: var(--card);
+}
+
+:is(.text, .name) .mark {
+  display: none;
+}
+
+/* This look has no shared pill, so each button brings its own. */
+.name .tab::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--brand);
+  transition: opacity var(--time) var(--curve);
+}
+
+.name .tab[aria-pressed='false']::before {
+  opacity: 0;
+}
+
+.name .tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.short,
+.full {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  transition:
+    max-width var(--time) var(--curve),
+    opacity var(--time) var(--curve);
+}
+
+.short {
+  max-width: 3em;
+}
+
+.full {
+  max-width: 5em;
+}
+
+.tab[aria-pressed='true'] .short,
+.tab[aria-pressed='false'] .full {
+  max-width: 0;
+  opacity: 0;
+}
+
+@media (pointer: coarse) {
+  .tab {
+    height: 44px;
+  }
+}

@@ -4,10 +4,10 @@ import Animated, {
   interpolateColor,
   useAnimatedStyle,
   useSharedValue,
-  withDelay,
+  withSequence,
   withTiming,
 } from 'react-native-reanimated';
-import { EASE_OUT } from '@/theme';
+import { EASE_IN_OUT } from '@/theme';
 import { Text, type TextSize } from './text';
 
 const AnimatedText = Animated.createAnimatedComponent(Text);
@@ -21,8 +21,12 @@ export function LivePrice({ price, size = 'row' }: { price: number; size?: TextS
     color: interpolateColor(strength.get(), [0, 1], [COLORS.ink, flashColor]),
   }));
   useEffect(() => {
-    strength.set(1);
-    strength.set(withDelay(100, withTiming(0, { duration: 300, easing: EASE_OUT })));
+    strength.set(
+      withSequence(
+        withTiming(1, { duration: 225, easing: EASE_IN_OUT }),
+        withTiming(0, { duration: 675, easing: EASE_IN_OUT }),
+      ),
+    );
   }, [text, strength]);
 
   return (

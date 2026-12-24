@@ -2,9 +2,11 @@ import { expect, test } from 'vitest';
 import {
   chartSummary,
   formatTime,
-  joinHistories,
+  pairLines,
   PERIOD_INFO,
   periodChange,
+  periodLines,
+  showPeriod,
   windowSeconds,
 } from './chart';
 
@@ -45,7 +47,7 @@ test('describes the chart for screen readers', () => {
   );
 });
 
-test('joins periods into one line, keeping the detail of the shorter one', () => {
+test("each period's line has its own detail, then the older prices of longer ones", () => {
   const day = [
     { time: 90, price: 11 },
     { time: 95, price: 12 },
@@ -56,5 +58,54 @@ test('joins periods into one line, keeping the detail of the shorter one', () =>
     { time: 92, price: 99 },
     { time: 100, price: 13 },
   ];
-  expect(joinHistories([day, week])).toEqual([week[0], ...day]);
+  expect(periodLines([day, week])).toEqual([[week[0], ...day], week]);
+});
+
+test('pairs a detailed line with a simple one, on the same times', () => {
+  const detailed = [
+    { time: 0, price: 10 },
+    { time: 5, price: 30 },
+    { time: 10, price: 20 },
+  ];
+  const simple = [
+    { time: 0, price: 10 },
+    { time: 10, price: 20 },
+  ];
+  expect(pairLines(detailed, simple)).toEqual([
+    { time: 0, from: 10, to: 10 },
+    { time: 5, from: 30, to: 15 },
+    { time: 10, from: 20, to: 20 },
+  ]);
+});
+
+test('a line that starts later or ends earlier keeps its first and last price', () => {
+  const long = [
+    { time: 0, price: 1 },
+    { time: 10, price: 2 },
+  ];
+  const short = [{ time: 5, price: 7 }];
+  expect(pairLines(long, short).map(({ to }) => to)).toEqual([7, 7, 7]);
+});
+
+const settled = { period: '1D', labelPeriod: '1D', isZooming: false } as const;
+
+test('zooms from the old period to the new one', () => {
+  expect(showPeriod(settled, '1W', true)).toEqual({
+    period: '1W',
+    labelPeriod: '1D',
+    isZooming: true,
+  });
+});
+
+test('lets a running zoom finish first', () => {
+  const zooming = { ...settled, isZooming: true };
+  expect(showPeriod(zooming, '1W', true)).toBe(zooming);
+});
+
+test('shows the new period without a zoom when the old one never loaded', () => {
+  expect(showPeriod(settled, '1W', false)).toEqual({
+    period: '1W',
+    labelPeriod: '1W',
+    isZooming: false,
+  });
 });

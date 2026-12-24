@@ -12,6 +12,7 @@ import { ListTabs, type ListTab } from './list-tabs';
 import { NoMatches } from './no-matches';
 import { SearchBox } from './search-box';
 import { StockRow } from './stock-row';
+import { WaitingRows } from './waiting-rows';
 
 export function StockList() {
   const symbol = useParams<{ symbol?: string }>().symbol?.toUpperCase();
@@ -33,7 +34,7 @@ export function StockList() {
   function renderStocks() {
     if (!stocks) {
       if (!isError) return <ListSkeleton />;
-      return <LoadError title="Couldn't load stocks" onRetry={refetch} />;
+      return <LoadError title="Couldn't load stocks" picture={<WaitingRows />} onRetry={refetch} />;
     }
     if (tab === 'watchlist' && watched?.length === 0) {
       return <EmptyWatchlist onBrowse={() => setTab('all')} />;
@@ -49,7 +50,12 @@ export function StockList() {
       );
     }
     return (
-      <ul onKeyDown={moveWithArrowKeys} onClick={() => (savedScroll.current = window.scrollY)}>
+      // The key makes the rows ease in again when the tab changes.
+      <ul
+        key={tab}
+        onKeyDown={moveWithArrowKeys}
+        onClick={() => (savedScroll.current = window.scrollY)}
+      >
         {found.map((stock) => (
           <StockRow
             key={stock.symbol}

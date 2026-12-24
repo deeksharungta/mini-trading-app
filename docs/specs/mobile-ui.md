@@ -25,9 +25,9 @@
 
 If it doesn't run on this Expo version or doesn't zoom smoothly, the replacement is agreed with a person first.
 
-**Motion:** the same as the website. The chart zooms, a price that moves flashes green or red, new rows ease in, the period highlight slides, and a star pops when it is added. Rows also dim while pressed. All of it respects the phone's Reduce Motion setting.
+**Motion:** the same as the website. The chart zooms, a price that moves flashes green or red, new rows ease in, the period highlight slides, and the star shrinks and springs up when a stock is added. Rows also dim while pressed. All of it respects the phone's Reduce Motion setting.
 
-**While loading:** grey shapes in the same places as the real content.
+**While loading:** grey shapes in the same places as the real content. The list rolls slowly upwards, and a band of light moves across the chart.
 
 **What can go wrong:**
 
@@ -63,6 +63,6 @@ If it doesn't run on this Expo version or doesn't zoom smoothly, the replacement
 | Chart               | `react-native-livechart`, and what it needs: `@shopify/react-native-skia`, `react-native-reanimated`, `react-native-worklets`, `react-native-gesture-handler` |
 | Small charts, icons | `react-native-svg`                                                                                                                                            |
 | Saved watchlist     | `@react-native-async-storage/async-storage`                                                                                                                   |
-| Fonts               | `expo-font`, `@expo-google-fonts/figtree`, `@expo-google-fonts/dm-serif-display`                                                                              |
+| Fonts               | `expo-font`, `@expo-google-fonts/figtree`, `@expo-google-fonts/newsreader`                                                                                    |
 
 **Pull requests**, each about 400 lines of code at most: setup, stock list, home, search, watchlist, stock page, then the chart. Navigation and chart packages are added in the pull request that first uses them.

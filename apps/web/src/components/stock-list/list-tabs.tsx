@@ -16,6 +16,7 @@ export function ListTabs({ selected, onSelect, watchlistCount }: ListTabsProps) 
       {tabs.map(({ id, label }) => (
         <button
           key={id}
+          data-tab={id}
           onClick={() => onSelect(id)}
           aria-pressed={id === selected}
           className="h-9 rounded-full px-3.5 text-sm font-medium text-muted transition-colors hover:bg-tint aria-pressed:bg-brand aria-pressed:text-card pointer-coarse:h-11"

@@ -1,48 +1,68 @@
 'use client';
 
-import { useQueries } from '@tanstack/react-query';
-import { useEffect, useState } from 'react';
-import { PERIODS } from '../../history';
+import { useQueries, useQuery, type UseQueryResult } from '@tanstack/react-query';
+import { useEffect, useMemo, useState } from 'react';
+import { PERIODS, type HistoryPoint } from '../../history';
 import type { Quote } from '../../stocks';
-import { joinHistories, periodChange } from '../lib/chart';
+import {
+  pairLines,
+  periodChange,
+  periodLines,
+  showPeriod,
+  ZOOM_TIME,
+  type ShownPeriod,
+} from '../lib/chart';
 import type { Change } from '../lib/format';
 import { useHistoryQuery } from './use-history';
 import { usePeriod } from './use-period';
 
-const ZOOM_TIME = 800;
+// Leaves time to draw the zoom's last frame.
+const SETTLE_TIME = ZOOM_TIME + 50;
+const REFRESH_TIME = 60_000;
+
+const combine = (histories: UseQueryResult<HistoryPoint[]>[]) => ({
+  histories,
+  lines: periodLines(histories.map(({ data }) => data ?? [])),
+});
 
 export function useChart(quote: Quote) {
   const { period } = usePeriod();
   const historyQuery = useHistoryQuery(quote.symbol);
-  // The time labels keep the old period's format until they have faded out.
-  const [shown, setShown] = useState({ period, labelPeriod: period, isZooming: false });
-  const histories = useQueries({
-    queries: PERIODS.map((item) => ({
-      ...historyQuery(item),
-      enabled: item === period,
-      refetchInterval: 60_000,
-    })),
+  const [shown, setShown] = useState<ShownPeriod>({
+    period,
+    labelPeriod: period,
+    isZooming: false,
   });
-  const selected = histories[PERIODS.indexOf(period)]!;
-  // The last period stays on screen until the new one has loaded. Then the chart zooms to it.
-  if (selected.data && shown.period !== period) {
-    setShown({ ...shown, period, isZooming: true });
-  }
+  const { histories, lines } = useQueries({ queries: PERIODS.map(historyQuery), combine });
+  // On its own, so choosing a period that failed or is out of date loads it again.
+  const selected = useQuery({ ...historyQuery(period), refetchInterval: REFRESH_TIME });
+  const line = lines[PERIODS.indexOf(shown.period)]!;
+  // The last period stays on screen until the new one has loaded.
+  const next = selected.data ? showPeriod(shown, period, line.length > 0) : shown;
+  if (next !== shown) setShown(next);
 
   useEffect(() => {
     if (!shown.isZooming) return;
     const settled = { ...shown, labelPeriod: shown.period, isZooming: false };
-    const timer = setTimeout(() => setShown(settled), ZOOM_TIME);
+    const timer = setTimeout(() => setShown(settled), SETTLE_TIME);
     return () => clearTimeout(timer);
   }, [shown]);
+
+  const labelLine = lines[PERIODS.indexOf(shown.labelPeriod)]!;
+  // Without this, the line would jump from one level of detail to the other.
+  const zoomLine = useMemo(
+    () => (shown.isZooming ? pairLines(labelLine, line) : undefined),
+    [shown.isZooming, labelLine, line],
+  );
 
   const points = histories[PERIODS.indexOf(shown.period)]!.data;
   return {
     ...shown,
+    line,
+    labelLine,
+    zoomLine,
     points,
     change: periodChange(shown.period, quote, points),
-    // A zoom passes through several periods, so it needs all of them joined together.
-    line: shown.isZooming ? joinHistories(histories.map(({ data }) => data ?? [])) : (points ?? []),
     hasFailed: selected.isError && !selected.data,
     retry: selected.refetch,
   };

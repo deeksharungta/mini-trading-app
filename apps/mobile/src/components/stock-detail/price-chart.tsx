@@ -36,11 +36,15 @@ const SCRUB = { tooltipPlacement: 'point' } as const;
 const END_SPACE = 0.02;
 
 export function PriceChart({ name, quote, chart, change }: PriceChartProps) {
-  const { period, labelPeriod, isZooming, line } = chart;
+  const { period, labelPeriod, isZooming, line, labelLine, zoomLine } = chart;
   const { axisTime } = PERIOD_INFO[labelPeriod];
-  const labels = priceLabels(priceRange(line, quote.price, labelPeriod, END_SPACE), quote.price);
-  const viewport = useZoom({
+  const labels = priceLabels(
+    priceRange(labelLine, quote.price, labelPeriod, END_SPACE),
+    quote.price,
+  );
+  const { viewport, progress } = useZoom({
     window: windowSeconds(period, END_SPACE),
+    oldWindow: windowSeconds(labelPeriod, END_SPACE),
     range: priceRange(line, quote.price, period, END_SPACE),
     endSpace: END_SPACE,
     isZooming,
@@ -49,10 +53,18 @@ export function PriceChart({ name, quote, chart, change }: PriceChartProps) {
   const price = useDerivedValue(() => withTiming(quote.price, { duration: 400 }));
   // The chart counts time in seconds.
   const points = useMemo(
-    () => line.map(({ time, price: value }) => ({ time: time / 1000, value })),
-    [line],
+    () =>
+      zoomLine?.map(({ time, from, to }) => ({ time: time / 1000, from, to })) ??
+      line.map(({ time, price: value }) => ({ time: time / 1000, from: value, to: value })),
+    [line, zoomLine],
   );
-  const data = useDerivedValue(() => [...points, { time: Date.now() / 1000, value: price.get() }]);
+  const drawn = useDerivedValue(() =>
+    points.map(({ time, from, to }) => ({ time, value: from + (to - from) * progress.get() })),
+  );
+  const data = useDerivedValue(() => [
+    ...drawn.get(),
+    { time: Date.now() / 1000, value: price.get() },
+  ]);
   const formatAxisTime = useCallback(
     (seconds: number) => {
       'worklet';

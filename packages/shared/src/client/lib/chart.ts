@@ -49,12 +49,65 @@ export function periodChange(period: Period, quote: Quote, points: HistoryPoint[
 export const chartSummary = (name: string, period: Period, change: Change, price: number) =>
   `${name} chart, ${PERIOD_INFO[period].label}: ${change.direction} ${formatPercent(change.percent)}, now ${formatPrice(price)}`;
 
+// How long a zoom takes in both apps, the same as Liveline's own.
+export const ZOOM_TIME = 750;
+
+export interface ShownPeriod {
+  period: Period;
+  // The time labels keep the old period's format until they have faded out.
+  labelPeriod: Period;
+  isZooming: boolean;
+}
+
+// What to show once the chosen period has loaded. Any running zoom finishes first.
+export function showPeriod(shown: ShownPeriod, period: Period, hasOldLine: boolean): ShownPeriod {
+  if (shown.isZooming || shown.period === period) return shown;
+  // With no old line on screen, there is nothing to zoom from.
+  if (!hasOldLine) return { period, labelPeriod: period, isZooming: false };
+  return { ...shown, period, isZooming: true };
+}
+
 // Starts with the shortest period, so recent prices keep the most detail.
-export function joinHistories(histories: HistoryPoint[][]) {
+function joinHistories(histories: HistoryPoint[][]) {
   let line: HistoryPoint[] = [];
   for (const points of histories) {
     const start = line[0]?.time ?? Infinity;
     line = [...points.filter((point) => point.time < start), ...line];
   }
   return line;
+}
+
+// Each period's line has its own points, then those of the longer periods before it.
+export const periodLines = (histories: HistoryPoint[][]) =>
+  histories.map((_, index) => joinHistories(histories.slice(index)));
+
+export interface ZoomPoint {
+  time: number;
+  from: number;
+  to: number;
+}
+
+// Puts both lines on the same times, so a zoom can turn one into the other bit by bit.
+export function pairLines(from: HistoryPoint[], to: HistoryPoint[]): ZoomPoint[] {
+  const times = [...new Set([...from, ...to].map(({ time }) => time))].sort((a, b) => a - b);
+  const fromPrices = pricesAt(times, from);
+  const toPrices = pricesAt(times, to);
+  return times.map((time, index) => ({
+    time,
+    from: fromPrices[index]!,
+    to: toPrices[index]!,
+  }));
+}
+
+// Expects both the times and the line from oldest to newest.
+function pricesAt(times: number[], line: HistoryPoint[]) {
+  let next = 0;
+  return times.map((time) => {
+    while (next < line.length - 1 && line[next]!.time < time) next += 1;
+    const after = line[next]!;
+    const before = line[next - 1];
+    if (!before || time >= after.time) return after.price;
+    const share = (time - before.time) / (after.time - before.time);
+    return before.price + (after.price - before.price) * share;
+  });
 }

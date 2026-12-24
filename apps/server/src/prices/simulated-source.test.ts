@@ -93,20 +93,21 @@ describe('SimulatedSource', () => {
   });
 
   test.each([
-    ['1D', 1],
-    ['1W', 7],
-    ['1M', 30],
-    ['1Y', 365],
-    ['5Y', 1825],
-  ] as const)('covers all of %s, in time order, up to the live price', async (period, days) => {
+    ['1D', 1, 5 * MINUTE],
+    ['1W', 7, 30 * MINUTE],
+    ['1M', 30, 2 * HOUR],
+    ['1Y', 365, DAY],
+    ['5Y', 1825, 7 * DAY],
+  ] as const)('covers all of %s, evenly, up to the live price', async (period, days, step) => {
     const source = sourceAt(NOW);
     const [quote] = source.getQuotes(['AAPL']).quotes;
     const { points } = await source.getHistory('AAPL', period);
     const times = points.map((point) => point.time);
 
     expect(points.at(-1)).toEqual({ time: NOW, price: quote!.price });
-    expect(times).toEqual([...new Set(times)].sort((a, b) => a - b));
-    expect(points.length).toBeGreaterThan(100);
+    const gaps = times.slice(1, -1).map((time, index) => time - times[index]!);
+    expect(new Set(gaps)).toEqual(new Set([step]));
+    expect(times.at(-1)).toBeGreaterThan(times.at(-2)!);
     expect(Math.round((NOW - times[0]!) / DAY)).toBeGreaterThanOrEqual(days);
     expect(NOW - times[1]!).toBeLessThan(days * DAY);
   });

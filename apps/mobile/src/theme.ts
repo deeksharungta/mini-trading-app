@@ -8,7 +8,7 @@ export const FONTS = {
   regular: 'Figtree_400Regular',
   medium: 'Figtree_500Medium',
   semibold: 'Figtree_600SemiBold',
-  heading: 'DMSerifDisplay_400Regular',
+  heading: 'Newsreader_700Bold',
 } as const;
 
 export const FONT_SIZES = {
@@ -50,15 +50,28 @@ export const DIRECTION_COLORS: Record<Direction, string> = {
   flat: COLORS.muted,
 };
 
+export const SHIMMER_TIME = 1400;
+
 export const EASE_OUT = Easing.out(Easing.quad);
 
 export const ENTER = FadeInDown.duration(300)
   .easing(EASE_OUT)
   .withInitialValues({ opacity: 0, transform: [{ translateY: space(2) }] });
 
-export const starPop = () =>
+export const EASE_IN_OUT = Easing.inOut(Easing.quad);
+const STAR_REST = { transform: [{ scale: 1 }, { rotate: '0deg' }] };
+
+export const starAdd = () =>
   new Keyframe({
-    0: { transform: [{ scale: 0.3 }, { rotate: '-70deg' }] },
-    50: { transform: [{ scale: 1.35 }, { rotate: '10deg' }], easing: EASE_OUT },
-    100: { transform: [{ scale: 1 }, { rotate: '0deg' }], easing: EASE_OUT },
+    0: STAR_REST,
+    25: { transform: [{ scale: 0.6 }, { rotate: '-36deg' }], easing: EASE_IN_OUT },
+    60: { transform: [{ scale: 1.35 }, { rotate: '15deg' }], easing: EASE_IN_OUT },
+    100: { ...STAR_REST, easing: EASE_IN_OUT },
   }).duration(500);
+
+export const starRemove = () =>
+  new Keyframe({
+    0: STAR_REST,
+    40: { transform: [{ scale: 0.75 }, { rotate: '-15deg' }], easing: EASE_IN_OUT },
+    100: { ...STAR_REST, easing: EASE_IN_OUT },
+  }).duration(300);

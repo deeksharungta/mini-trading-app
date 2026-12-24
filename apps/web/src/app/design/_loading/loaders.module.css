@@ -1,0 +1,169 @@
+.block {
+  --delay: calc(var(--row) * 110ms);
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--tint);
+}
+
+[data-loader='pulse'] .block {
+  animation: breathe 2s ease-in-out infinite;
+}
+
+[data-loader='squiggle'] .block {
+  animation: breathe 1.8s ease-in-out var(--delay) infinite;
+}
+
+[data-loader='beat'] .block {
+  animation: beat 1.86s ease-out var(--delay) infinite;
+}
+
+[data-loader='draw'] .block {
+  transform-origin: left;
+  animation: grow 2s ease-in-out var(--delay) infinite backwards;
+}
+
+[data-loader='current'] .block {
+  background: linear-gradient(100deg, var(--tint) 40%, var(--card) 50%, var(--tint) 60%);
+  background-size: 300% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+[data-loader='dots'] .block {
+  animation: bob 1.26s ease-in-out var(--delay) infinite;
+}
+
+[data-loader='bars'] .block {
+  animation: appear 2.2s ease-out var(--delay) infinite backwards;
+}
+
+[data-loader='scan'] .block {
+  animation: light 1.67s ease-out var(--delay) infinite;
+}
+
+[data-loader='tide'] .block::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--gain) 25%, var(--tint));
+  animation: fill 3.5s ease-in-out var(--delay) infinite;
+}
+
+[data-loader='ticker'] .block:not(.logo) {
+  transform-origin: left;
+  animation: resize 1.6s steps(1) var(--delay) infinite;
+}
+
+[data-loader='travel'] .logo {
+  overflow: visible;
+}
+
+[data-loader='travel'] .logo::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border: 2px solid var(--line);
+  border-top-color: var(--gain);
+  border-radius: 50%;
+  animation: spin 1s linear var(--delay) infinite;
+}
+
+@keyframes breathe {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes beat {
+  15% {
+    background: color-mix(in srgb, var(--gain) 30%, var(--tint));
+    transform: scale(1.06);
+  }
+  45% {
+    transform: none;
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+  45%,
+  80% {
+    transform: none;
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes appear {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  20%,
+  80% {
+    transform: none;
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes light {
+  from {
+    background: color-mix(in srgb, var(--gain) 45%, var(--tint));
+  }
+  45% {
+    background: var(--tint);
+  }
+}
+
+@keyframes fill {
+  from,
+  to {
+    transform: translateY(100%);
+  }
+  50% {
+    transform: none;
+  }
+}
+
+@keyframes resize {
+  0% {
+    transform: scaleX(1);
+  }
+  25% {
+    transform: scaleX(0.7);
+  }
+  50% {
+    transform: scaleX(0.9);
+  }
+  75% {
+    transform: scaleX(0.6);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

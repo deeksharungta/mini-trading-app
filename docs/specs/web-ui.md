@@ -18,18 +18,19 @@
 - **List:** logo, name, today's small chart (hidden on phones narrower than 375px), live price and change. Search by name or symbol, and a tab for the watchlist.
 - **Stock:** live price, change over the chosen period, previous close, high, low, a chart for 1D, 1W, 1M, 1Y and 5Y, and a watchlist button.
 - **Header:** says whether prices are live or simulated.
+- **Design page:** `/design` shows the final design, the choices behind it, and what else was tried. The app does not link to it.
 
-**Motion:** changing the period zooms the chart in or out. A price that moves flashes green or red, the period highlight slides, a new stock eases in, and a star pops when it is added. Apart from the chart, it is all CSS, so it needs no package.
+**Motion:** changing the period zooms the chart in or out. A price that moves flashes green or red, the period tabs take the chart's colour and their highlight slides, and the star shrinks and springs up when a stock is added. The stock's logo then flies to the Watchlist tab, when that tab is on the screen. Buttons and rows react while they are pressed. New rows ease into the list, the watchlist and the search results. The stock page appears at once, because people open stocks all the time. Apart from the chart, none of it needs a package.
 
-**How the zoom works:** the chart moves smoothly only if it keeps the same line and changes how much of it is shown. So while it zooms, the loaded periods are joined into one line. When it stops, it shows only the chosen period's own points.
+**How the zoom works:** the chart moves smoothly only if it keeps the same line and changes how much of it is shown. So all the periods are joined into one line. A year drawn with a point for every hour looks thick, so each period has its own level of detail, and the line changes from one to the other bit by bit during the zoom.
 
-**While loading:** grey shapes in the same places as the real content, so nothing jumps when it arrives.
+**While loading:** grey shapes in the same places as the real content, so nothing jumps when it arrives. The list rolls slowly upwards, and a band of light moves across the chart and the rest of the stock page.
 
 **What can go wrong:**
 
-- The list or chart doesn't load: a message with a "Try again" button
+- The list or chart doesn't load: a message with a "Try again" button. The list also shows a small drawing of the missing rows
 - Nothing matches a search: a message with a button to clear it, or to search all stocks when the match isn't in the watchlist
-- The watchlist is empty: a small drawing of a starred stock and a button to browse all stocks
+- The watchlist is empty: a small drawing of what to press and a button to browse all stocks
 - A period has no prices: a message in place of the chart
 - A link to a stock we don't have: "Stock not found", with a link home
 - A logo doesn't load: the first letter of the symbol

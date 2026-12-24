@@ -1,14 +1,23 @@
 import { PERIODS } from '@mini-trading/shared';
-import { COLORS, usePeriod } from '@mini-trading/shared/client';
+import { COLORS, usePeriod, type Direction } from '@mini-trading/shared/client';
 import { Pressable, StyleSheet, View } from 'react-native';
-import Animated, { LinearTransition } from 'react-native-reanimated';
+import Animated, { cubicBezier, Easing, LinearTransition } from 'react-native-reanimated';
 import { Text } from '@/components/shared/text';
-import { EASE_OUT, RADII, space } from '@/theme';
+import { DIRECTION_COLORS, RADII, space } from '@/theme';
 
 const WIDTH = 100 / PERIODS.length;
-const SLIDE = LinearTransition.duration(300).easing(EASE_OUT);
+const TIME = 350;
+// The same curve as the website.
+const CURVE = [0.23, 1, 0.32, 1] as const;
+const SLIDE = LinearTransition.duration(TIME).easing(Easing.bezier(...CURVE));
+const FADE = {
+  transitionDuration: TIME,
+  transitionTimingFunction: cubicBezier(...CURVE),
+};
+const AnimatedText = Animated.createAnimatedComponent(Text);
 
-export function PeriodSwitcher() {
+export function PeriodSwitcher({ direction }: { direction: Direction }) {
+  const color = DIRECTION_COLORS[direction];
   const { period, setPeriod } = usePeriod();
   return (
     <View style={styles.track}>
@@ -16,7 +25,15 @@ export function PeriodSwitcher() {
         <Animated.View
           layout={SLIDE}
           style={[styles.highlight, { left: `${PERIODS.indexOf(period) * WIDTH}%` }]}
-        />
+        >
+          <Animated.View
+            style={[
+              styles.box,
+              FADE,
+              { transitionProperty: 'backgroundColor', backgroundColor: color },
+            ]}
+          />
+        </Animated.View>
         {PERIODS.map((option) => (
           <Pressable
             key={option}
@@ -26,13 +43,16 @@ export function PeriodSwitcher() {
             onPress={() => setPeriod(option)}
             style={styles.period}
           >
-            <Text
+            <AnimatedText
               size="label"
               font="semibold"
-              color={option === period ? COLORS.card : COLORS.muted}
+              style={[
+                FADE,
+                { transitionProperty: 'color', color: option === period ? COLORS.card : color },
+              ]}
             >
               {option}
-            </Text>
+            </AnimatedText>
           </Pressable>
         ))}
       </View>
@@ -44,8 +64,6 @@ const styles = StyleSheet.create({
   track: {
     marginHorizontal: space(3),
     padding: space(1),
-    borderRadius: RADII.card,
-    backgroundColor: COLORS.tint,
   },
   periods: { flexDirection: 'row' },
   highlight: {
@@ -53,8 +71,13 @@ const styles = StyleSheet.create({
     top: 0,
     bottom: 0,
     width: `${WIDTH}%`,
-    borderRadius: RADII.input,
-    backgroundColor: COLORS.brand,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  box: {
+    width: space(13),
+    height: space(9),
+    borderRadius: RADII.button,
   },
   period: {
     flex: 1,

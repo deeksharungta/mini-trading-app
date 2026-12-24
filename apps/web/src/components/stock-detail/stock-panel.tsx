@@ -44,6 +44,7 @@ export function StockPanel({ stock }: { stock: Stock }) {
       }
       stats={<DayStats quote={quote} />}
       chart={renderChart()}
+      direction={change?.direction}
     />
   );
 }

@@ -1,7 +1,7 @@
-import { DMSerifDisplay_400Regular } from '@expo-google-fonts/dm-serif-display/400Regular';
 import { Figtree_400Regular } from '@expo-google-fonts/figtree/400Regular';
 import { Figtree_500Medium } from '@expo-google-fonts/figtree/500Medium';
 import { Figtree_600SemiBold } from '@expo-google-fonts/figtree/600SemiBold';
+import { Newsreader_700Bold } from '@expo-google-fonts/newsreader/700Bold';
 import { AppProvider } from '@mini-trading/shared/client';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFonts } from 'expo-font';
@@ -16,7 +16,7 @@ export default function App() {
     Figtree_400Regular,
     Figtree_500Medium,
     Figtree_600SemiBold,
-    DMSerifDisplay_400Regular,
+    Newsreader_700Bold,
   });
   usePauseInBackground();
 

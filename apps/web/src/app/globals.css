@@ -17,7 +17,8 @@
   --color-star-tint: var(--starTint);
 
   --font-sans: var(--font-figtree);
-  --font-heading: var(--font-dm-serif);
+  --font-heading: var(--font-newsreader);
+  --font-heading--font-variation-settings: 'opsz' 72;
 
   --text-label: 0.8125rem;
   --text-row: 0.9375rem;
@@ -30,33 +31,32 @@
   /* Only text grows with the browser's text size, so there is still room for it on a phone. */
   --spacing: 4px;
   --breakpoint-phone: 23.4375rem;
-  --breakpoint-wide: 90rem;
   --grid-template-columns-page: 408px 1fr;
   --grid-template-columns-stock-row: 40px 1fr 68px 4.75rem 44px;
   --grid-template-columns-stock-row-narrow: 40px 1fr auto 44px;
   --inset-shadow-selected: inset 3px 0 0 var(--brand);
 
-  --animate-flash-gain: flash-gain 400ms ease-out;
-  --animate-flash-loss: flash-loss 400ms ease-out;
+  --animate-flash-gain: flash-gain 900ms ease-in-out;
+  --animate-flash-loss: flash-loss 900ms ease-in-out;
   --animate-enter: enter 300ms ease-out;
-  --animate-star-pop: star-pop 500ms ease-out;
-  --animate-star-land: star-pop 500ms ease-out 250ms backwards;
-  --animate-look: look 1100ms ease-in-out;
-  --animate-spark: spark 500ms ease-out;
-  --animate-draw: draw 900ms ease-out;
+  --animate-shimmer: shimmer 1.4s linear infinite;
+  --animate-shimmer-line: shimmer-line 1.4s linear infinite;
+  --animate-roll: roll 13s linear infinite;
+  --animate-star-add: star-add 500ms ease-in-out;
+  --animate-star-remove: star-remove 300ms ease-in-out;
 
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --default-transition-timing-function: var(--ease-out);
 }
 
 @keyframes flash-gain {
-  from,
   25% {
     color: var(--gain);
   }
 }
 
 @keyframes flash-loss {
-  from,
   25% {
     color: var(--loss);
   }
@@ -69,39 +69,39 @@
   }
 }
 
-@keyframes star-pop {
-  from {
-    transform: scale(0.3) rotate(-70deg);
-  }
-  50% {
-    transform: scale(1.35) rotate(10deg);
+@keyframes shimmer {
+  to {
+    translate: 100%;
   }
 }
 
-@keyframes look {
+@keyframes shimmer-line {
   from {
-    transform: translateX(-102px);
-  }
-  40%,
-  55% {
-    transform: translateX(-54px);
-  }
-}
-
-@keyframes spark {
-  from {
-    transform: rotate(var(--angle)) translateY(-8px);
-    opacity: 1;
+    translate: -33%;
   }
   to {
-    transform: rotate(var(--angle)) translateY(-22px) scale(0.2);
-    opacity: 0;
+    translate: 33%;
   }
 }
 
-@keyframes draw {
-  from {
-    stroke-dasharray: 0 1;
+@keyframes roll {
+  to {
+    translate: 0 -100%;
+  }
+}
+
+@keyframes star-add {
+  25% {
+    transform: scale(0.6) rotate(-36deg);
+  }
+  60% {
+    transform: scale(1.35) rotate(15deg);
+  }
+}
+
+@keyframes star-remove {
+  40% {
+    transform: scale(0.75) rotate(-15deg);
   }
 }
 
@@ -120,5 +120,14 @@
 
   button:enabled {
     cursor: pointer;
+  }
+
+  a,
+  button {
+    touch-action: manipulation;
+  }
+
+  button {
+    user-select: none;
   }
 }
