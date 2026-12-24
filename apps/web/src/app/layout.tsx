@@ -26,7 +26,7 @@ export const viewport: Viewport = { themeColor: COLORS.card };
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="en" style={colorVariables} className={`${figtree.variable} ${newsreader.variable}`}>
-      <body className="bg-card font-sans text-ink tabular-nums antialiased wide:bg-page">
+      <body className="bg-card font-sans text-ink tabular-nums antialiased">
         <Providers>{children}</Providers>
       </body>
     </html>

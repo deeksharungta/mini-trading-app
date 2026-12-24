@@ -6,7 +6,7 @@ import { StockList } from '@/components/stock-list/stock-list';
 
 export default function TradeLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="mx-auto flex min-h-dvh max-w-360 flex-col border-line bg-page lg:h-dvh lg:min-h-160 wide:border-x">
+    <div className="flex min-h-dvh flex-col bg-page lg:h-dvh lg:min-h-160">
       <Header />
       <main className="flex min-h-0 flex-1 flex-col lg:grid lg:grid-cols-page">
         <div className="min-h-0 border-line bg-card not-has-[>.hidden]:grow lg:border-r">
