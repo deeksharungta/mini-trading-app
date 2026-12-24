@@ -94,8 +94,8 @@ describe('SimulatedSource', () => {
 
   test.each([
     ['1D', 1, 5 * MINUTE],
-    ['1W', 7, 15 * MINUTE],
-    ['1M', 30, HOUR],
+    ['1W', 7, 30 * MINUTE],
+    ['1M', 30, 2 * HOUR],
     ['1Y', 365, DAY],
     ['5Y', 1825, 7 * DAY],
   ] as const)('covers all of %s, evenly, up to the live price', async (period, days, step) => {
