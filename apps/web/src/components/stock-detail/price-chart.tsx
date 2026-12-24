@@ -11,14 +11,11 @@ import {
 } from '@mini-trading/shared/client';
 import { Liveline, type HoverPoint } from 'liveline';
 import { useRef, useState, type PointerEvent, type TouchEvent } from 'react';
-import { useChartData } from '@/hooks/use-chart-data';
+import { CUT_OFF, useChartData } from '@/hooks/use-chart-data';
 import { ChartBubble } from './chart-bubble';
 import { PriceLabels } from './price-labels';
 
 const PADDING = { top: 24, right: 80, bottom: 28, left: 12 };
-
-// Liveline hides this much of the start.
-const CUT_OFF = 0.05;
 
 export function PriceChart({ name, quote, chart, change }: PriceChartProps) {
   const { period, labelPeriod, isZooming, labelLine } = chart;
@@ -26,7 +23,7 @@ export function PriceChart({ name, quote, chart, change }: PriceChartProps) {
   const touchStart = useRef({ clientX: 0, clientY: 0 });
   const { axisTime } = PERIOD_INFO[labelPeriod];
   const { pointTime } = PERIOD_INFO[period];
-  const data = useChartData(chart);
+  const { data, value } = useChartData(chart, quote.price);
 
   // Liveline doesn't say when the pointer moves from the line to the price labels.
   function hideOverLabels({ clientX, currentTarget }: PointerEvent) {
@@ -59,7 +56,9 @@ export function PriceChart({ name, quote, chart, change }: PriceChartProps) {
     >
       <Liveline
         data={data}
-        value={quote.price}
+        value={value}
+        // At its normal speed, the live dot falls behind the line during a zoom.
+        lerpSpeed={isZooming ? 0.8 : undefined}
         window={windowSeconds(period, CUT_OFF)}
         color={change.direction === 'down' ? COLORS.loss : COLORS.gain}
         theme="light"
@@ -67,7 +66,7 @@ export function PriceChart({ name, quote, chart, change }: PriceChartProps) {
         momentum={false}
         grid={false}
         padding={PADDING}
-        formatValue={formatNumber}
+        formatValue={(price) => formatNumber(isZooming ? quote.price : price)}
         formatTime={(seconds) => formatTime(seconds * 1000, axisTime)}
         onHover={setHovered}
         // Moves Liveline's own tooltip out of view, because ChartBubble replaces it.
@@ -89,7 +88,9 @@ export function PriceChart({ name, quote, chart, change }: PriceChartProps) {
       <div
         className={`pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-card transition-opacity duration-200 ${isZooming ? '' : 'opacity-0'}`}
       />
-      {hovered && <ChartBubble point={hovered} time={formatTime(hovered.time * 1000, pointTime)} />}
+      {hovered && !isZooming && (
+        <ChartBubble point={hovered} time={formatTime(hovered.time * 1000, pointTime)} />
+      )}
     </div>
   );
 }

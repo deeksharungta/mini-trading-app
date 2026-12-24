@@ -26,8 +26,8 @@ export function useChart(quote: Quote) {
   const { histories, lines } = useQueries({ queries: PERIODS.map(historyQuery), combine });
   // On its own, so choosing a period that failed or is out of date loads it again.
   const selected = useQuery({ ...historyQuery(period), refetchInterval: REFRESH_TIME });
-  // The last period stays on screen until the new one has loaded. Then the chart zooms to it.
-  if (selected.data && shown.period !== period) {
+  // The last period stays on screen until the new one has loaded and any zoom has finished.
+  if (selected.data && shown.period !== period && !shown.isZooming) {
     setShown({ ...shown, period, isZooming: true });
   }
 

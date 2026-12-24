@@ -13,6 +13,7 @@ export * from './lib/price-labels';
 export type { PriceStatus } from './lib/price-status';
 export * from './lib/search';
 export * from './lib/sparkline';
+export * from './lib/zoom-ranges';
 export type { DeviceStorage } from './store/saved-watchlist';
 export * from './theme/colors';
 export * from './theme/drawings';

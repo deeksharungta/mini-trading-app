@@ -25,8 +25,11 @@ export function priceRange(
   period: Period,
   cutOff: number,
 ): PriceRange {
-  const shownTime = windowSeconds(period, cutOff) * (1 - cutOff) * 1000;
-  const start = (line.at(-1)?.time ?? 0) - shownTime;
+  return rangeOver(line, livePrice, windowSeconds(period, cutOff) * (1 - cutOff));
+}
+
+export function rangeOver(line: HistoryPoint[], livePrice: number, seconds: number): PriceRange {
+  const start = (line.at(-1)?.time ?? 0) - seconds * 1000;
   const prices = line.filter(({ time }) => time >= start).map(({ price }) => price);
   const low = Math.min(...prices, livePrice);
   const high = Math.max(...prices, livePrice);
