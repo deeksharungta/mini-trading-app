@@ -36,10 +36,8 @@ export function useChart(quote: Quote) {
   const { histories, lines } = useQueries({ queries: PERIODS.map(historyQuery), combine });
   // On its own, so choosing a period that failed or is out of date loads it again.
   const selected = useQuery({ ...historyQuery(period), refetchInterval: REFRESH_TIME });
-  const line = lines[PERIODS.indexOf(shown.period)]!;
-  const points = histories[PERIODS.indexOf(shown.period)]!.data;
-  // The last period stays on screen until the new one has loaded.
-  const next = selected.data ? showPeriod(shown, period, !!points) : shown;
+  const loaded = histories.map(({ data }) => data);
+  const next = showPeriod(shown, period, loaded);
   if (next !== shown) setShown(next);
 
   useEffect(() => {
@@ -49,6 +47,7 @@ export function useChart(quote: Quote) {
     return () => clearTimeout(timer);
   }, [shown]);
 
+  const line = lines[PERIODS.indexOf(shown.period)]!;
   const labelLine = lines[PERIODS.indexOf(shown.labelPeriod)]!;
   // Without this, the line would jump from one level of detail to the other.
   const zoomLine = useMemo(
@@ -56,6 +55,7 @@ export function useChart(quote: Quote) {
     [shown.isZooming, labelLine, line],
   );
 
+  const points = histories[PERIODS.indexOf(shown.period)]!.data;
   return {
     ...shown,
     line,

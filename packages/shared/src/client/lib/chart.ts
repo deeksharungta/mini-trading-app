@@ -1,4 +1,4 @@
-import { PERIOD_DAYS, type HistoryPoint, type Period } from '../../history';
+import { PERIOD_DAYS, PERIODS, type HistoryPoint, type Period } from '../../history';
 import type { Quote } from '../../stocks';
 import { changeBetween, formatPercent, formatPrice, type Change } from './format';
 
@@ -59,11 +59,16 @@ export interface ShownPeriod {
   isZooming: boolean;
 }
 
-// What to show once the chosen period has loaded. Any running zoom finishes first.
-export function showPeriod(shown: ShownPeriod, period: Period, hasLoaded: boolean): ShownPeriod {
-  if (shown.isZooming || shown.period === period) return shown;
+// The last period stays on screen until the new one has loaded and any zoom has finished.
+export function showPeriod(
+  shown: ShownPeriod,
+  period: Period,
+  histories: (HistoryPoint[] | undefined)[],
+): ShownPeriod {
+  const hasLoaded = (option: Period) => !!histories[PERIODS.indexOf(option)];
+  if (shown.isZooming || shown.period === period || !hasLoaded(period)) return shown;
   // If the old period never loaded, there is nothing to zoom from.
-  if (!hasLoaded) return { period, labelPeriod: period, isZooming: false };
+  if (!hasLoaded(shown.period)) return { period, labelPeriod: period, isZooming: false };
   return { ...shown, period, isZooming: true };
 }
 
