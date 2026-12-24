@@ -21,7 +21,7 @@
 
 **Motion:** changing the period zooms the chart in or out. A price that moves flashes green or red, the period highlight slides, and a star pops when it is added. Buttons and rows react while they are pressed. The list and the stock page appear at once, because people search and open stocks all the time. Apart from the chart, it is all CSS, so it needs no package.
 
-**How the zoom works:** the chart moves smoothly only if it keeps the same line and changes how much of it is shown. So while it zooms, the loaded periods are joined into one line. When it stops, it shows only the chosen period's own points.
+**How the zoom works:** the chart moves smoothly only if it keeps the same line and changes how much of it is shown. So all the periods are joined into one line, and each period shows a part of it. The line never changes shape when a zoom stops.
 
 **While loading:** grey shapes in the same places as the real content, so nothing jumps when it arrives.
 

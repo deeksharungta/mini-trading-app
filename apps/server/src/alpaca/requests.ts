@@ -9,10 +9,10 @@ const TIMEOUT_MS = 10_000;
 
 const TIMEFRAMES: Record<Period, string> = {
   '1D': '5Min',
-  '1W': '1Hour',
-  '1M': '4Hour',
+  '1W': '15Min',
+  '1M': '1Hour',
   '1Y': '1Day',
-  '5Y': '1Week',
+  '5Y': '1Day',
 };
 
 export interface AlpacaKeys {
