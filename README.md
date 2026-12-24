@@ -73,13 +73,39 @@ Simulated prices ──────┘         └── socket: live prices ─
 
 ## Decisions
 
-The main ones are here. [docs/decisions.md](docs/decisions.md) has all of them, with what each one costs.
+The main ones are here. [docs/decisions.md](docs/decisions.md) explains the bigger ones, with what each one costs.
+
+### Tools
+
+| For            | Choice                    | Why                                                                                                 |
+| -------------- | ------------------------- | --------------------------------------------------------------------------------------------------- |
+| Website        | Next.js and Tailwind      | Every stock has its own link, and colours, fonts and sizes come from one theme                      |
+| Phone app      | Expo and React Navigation | One codebase for iPhone and Android. With so few screens, listing them in code is simple            |
+| Website chart  | Liveline                  | Made for live prices: the line moves smoothly with each new price and zooms between periods         |
+| Phone chart    | react-native-livechart    | The same kind of chart for phones, because Liveline only runs in a browser                          |
+| Live data      | Redux Toolkit             | Live prices, the watchlist and connection status are in one place, and each row reads only its own  |
+| Requested data | TanStack Query            | Handles loading, errors and caching for the stock list and price history                            |
+| Checking data  | zod                       | TypeScript can't check data that arrives while the app is running                                   |
+| Price server   | Fastify                   | Small, easy to test, and has an official socket plugin                                              |
+| Real prices    | Alpaca                    | One free account gives live trades over a socket and years of history                               |
+| Hosting        | Vercel and Railway        | The website is on Vercel. The server keeps sockets open and prices in memory, so it runs on Railway |
+
+### How it is built
 
 - **Two apps, one shared package.** Next.js for the web and Expo for phones, so each feels right on its platform. Screens are written twice; everything else is shared.
 - **A real server instead of mock data in the app.** Live prices need a connection that stays open, and both apps need the same prices.
+- **Real prices when available, simulated otherwise.** The app works right after cloning and always shows live updates. A label says which prices you are looking at.
 - **Simulated prices behave like real ones.** They come from the server in the same format, change all the time, and every chart ends at the live price.
-- **Redux for live data, TanStack Query for requested data.** Live prices, the watchlist and connection status are in Redux. The stock list and history are in TanStack Query.
 - **No login, database, buying or selling.** The brief asks for a list, a stock page and a watchlist, so the time went there.
+
+### Design
+
+- **It follows Sarwa's branding,** so it feels like part of the same product. The footer says it is a demo.
+- **The chart zooms between periods.** It doesn't draw a new line each time. The loaded periods are joined into one line while it moves.
+- **Prices stay readable while they change.** Only the digits that changed roll, and no digit disappears. A price with a missing digit looks like a different price.
+- **Nothing jumps while loading.** Grey shapes sit where the content will be. Errors have a "Try again" button, and empty screens suggest what to do next.
+- **It uses the space it has.** On a wide screen the list and the stock are side by side. On a small one they are separate pages, and the phone app has tabs for Home, Search and Watchlist.
+- **Colour is never the only sign.** A rise or fall also has an arrow. The website works with a keyboard, and both apps respect the reduced motion setting.
 
 ## How AI was used
 

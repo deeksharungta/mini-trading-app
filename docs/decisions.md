@@ -41,3 +41,7 @@ Liveline only runs in a browser. This library draws the same kind of moving line
 ## 10. Alpaca for real prices
 
 One free account gives live trades over a socket and years of history, for all 20 stocks. **Cost:** the free plan only has trades from one exchange, IEX, so a price can be slightly different from other apps. Each key allows one live connection, so only one server can show real prices at a time.
+
+## 11. Vercel for the website, Railway for the server
+
+Vercel is made for Next.js. The price server has to keep running, with its sockets open and prices in memory, so it is one long-running process on Railway. Both update when `main` changes. **Cost:** two places to deploy, and updating the server closes every socket for a moment. The apps reconnect by themselves.
