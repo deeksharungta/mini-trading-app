@@ -4,7 +4,7 @@ export const CHART_CHANGES: Change[] = [
   {
     before: 'A new line was drawn for every period.',
     now: 'The chart zooms in or out.',
-    why: 'All five periods are joined into one line, and each one shows a part of it. The line keeps its shape, so a month looks like the day seen from further away.',
+    why: 'All five periods are joined into one line, and each one shows a part of it. Longer periods use fewer points, so the line stays thin, and it changes bit by bit during the zoom.',
   },
   {
     before: 'Labels slid and overlapped during a zoom.',
