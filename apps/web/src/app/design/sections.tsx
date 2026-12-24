@@ -9,6 +9,7 @@ import { ChartDemo } from './chart-demo';
 import { ChartErrorDemo } from './chart-error-demo';
 import { CHART_CHANGES } from './history';
 import { ListDemo } from './list-demo';
+import { PeriodDemos } from './_periods/period-demos';
 import { PriceDemo } from './price-demo';
 import { TheApp } from './the-app';
 import { LinkList } from './_tools/link-list';
@@ -55,6 +56,12 @@ const ELEMENTS = [
         <Changes items={CHART_CHANGES} />
       </>
     ),
+  },
+  {
+    id: 'periods',
+    title: 'Period tabs',
+    text: 'Press a period in any of the twelve to try it on the chart, then change how it moves and where it sits.',
+    demo: <PeriodDemos />,
   },
   {
     id: 'list',

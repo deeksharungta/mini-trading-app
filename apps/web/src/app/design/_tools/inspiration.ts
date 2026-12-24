@@ -26,4 +26,9 @@ export const INSPIRATION: Tool[] = [
     url: 'https://en.wikipedia.org/wiki/Dinosaur_Game',
     text: 'The dot that jumps over bars while there is no connection.',
   },
+  {
+    name: 'Emil Kowalski, clip-path',
+    url: 'https://emilkowal.ski/ui/the-magic-of-clip-path',
+    text: 'The period tabs whose letters change colour as the pill passes.',
+  },
 ];

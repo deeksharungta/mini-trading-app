@@ -1,0 +1,217 @@
+.tabs {
+  --tab: calc((100% - 8px) / 5);
+  --time: 200ms;
+  --curve: cubic-bezier(0.23, 1, 0.32, 1);
+  position: relative;
+  display: flex;
+  width: 100%;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--tint);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.quick {
+  --time: 120ms;
+}
+
+.smooth {
+  --time: 350ms;
+}
+
+/* The same time and curve as the chart's zoom, so the two move together. */
+.chart {
+  --time: 750ms;
+  --curve: cubic-bezier(0.37, 0, 0.63, 1);
+}
+
+.bouncy {
+  --time: 450ms;
+  --curve: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.mark {
+  position: absolute;
+  inset-block: 4px;
+  left: 4px;
+  width: var(--tab);
+  border-radius: 8px;
+  background: var(--brand);
+  transform: translateX(calc(var(--index) * 100%));
+  transition: transform var(--time) var(--curve);
+}
+
+.tab {
+  position: relative;
+  isolation: isolate;
+  flex: 1;
+  height: 36px;
+  border-radius: 8px;
+  color: var(--muted);
+  transition:
+    color var(--time) var(--curve),
+    transform var(--time) var(--curve);
+}
+
+.tab:hover {
+  color: var(--brand);
+}
+
+.tab[aria-pressed='true'] {
+  color: var(--card);
+}
+
+/* Each button has its own background here, so there is no shared one to slide. */
+.tab::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--brand);
+  transition:
+    opacity var(--time) var(--curve),
+    transform var(--time) var(--curve);
+}
+
+:is(.fade, .grow, .fill, .name, .tall) .mark {
+  display: none;
+}
+
+:is(.fade, .grow, .fill, .name, .tall) .tab::before {
+  content: '';
+}
+
+:is(.fade, .grow, .name, .tall) .tab[aria-pressed='false']::before {
+  opacity: 0;
+}
+
+.grow .tab[aria-pressed='false']::before {
+  transform: scale(0.4);
+}
+
+.pass .mark {
+  display: none;
+}
+
+.pass .tab[aria-pressed='true'] {
+  color: var(--muted);
+}
+
+.cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  background: var(--brand);
+  color: var(--card);
+  text-align: center;
+  pointer-events: none;
+  clip-path: inset(
+    4px calc(4px + var(--tab) * (4 - var(--index))) 4px calc(4px + var(--tab) * var(--index)) round
+      8px
+  );
+  transition: clip-path var(--time) var(--curve);
+}
+
+.cover span {
+  flex: 1;
+}
+
+.follower {
+  opacity: 0.25;
+  transition-duration: calc(var(--time) * 2);
+}
+
+.card .mark {
+  background: var(--card);
+  box-shadow: 0 1px 4px rgb(from var(--brand) r g b / 0.18);
+}
+
+:is(.card, .ring, .line, .dot) .tab[aria-pressed='true'] {
+  color: var(--brand);
+}
+
+:is(.ring, .line, .dot, .fill, .name) {
+  background: none;
+}
+
+.ring .mark {
+  border: 1.5px solid var(--brand);
+  background: none;
+}
+
+.line {
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+
+.line .mark {
+  inset-block: auto -1px;
+  height: 2px;
+  border-radius: 2px;
+}
+
+.dot .mark {
+  inset-block: auto 2px;
+  height: 5px;
+  background: radial-gradient(circle, var(--brand) 2.5px, transparent 3px);
+}
+
+.fill {
+  gap: 6px;
+}
+
+.fill .tab {
+  overflow: hidden;
+  background: var(--tint);
+}
+
+.fill .tab[aria-pressed='false']::before {
+  transform: translateY(101%);
+}
+
+.name .tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.short,
+.full {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  transition:
+    max-width var(--time) var(--curve),
+    opacity var(--time) var(--curve);
+}
+
+.short {
+  max-width: 3em;
+}
+
+.full {
+  max-width: 5em;
+}
+
+.tab[aria-pressed='true'] .short,
+.tab[aria-pressed='false'] .full {
+  max-width: 0;
+  opacity: 0;
+}
+
+.tall .tab[aria-pressed='true'] {
+  transform: translateY(-6px);
+}
+
+.tall .tab::before {
+  box-shadow: 0 4px 10px rgb(from var(--brand) r g b / 0.25);
+}
+
+@media (pointer: coarse) {
+  .tab {
+    height: 44px;
+  }
+}
