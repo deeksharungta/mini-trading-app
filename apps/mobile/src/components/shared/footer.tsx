@@ -8,10 +8,10 @@ export function Footer() {
     <View style={styles.footer}>
       <Pressable
         accessibilityRole="link"
-        hitSlop={space(3)}
+        hitSlop={space(4)}
         onPress={() => Linking.openURL('https://elbstream.com/logos')}
       >
-        {/* Elbstream asks for a visible link of at least 12 points. */}
+        {/* Elbstream asks for a visible link of at least 12 points, which is size 12 on a phone. */}
         <Text size="label" color={COLORS.muted} style={styles.link}>
           Logos by Elbstream
         </Text>

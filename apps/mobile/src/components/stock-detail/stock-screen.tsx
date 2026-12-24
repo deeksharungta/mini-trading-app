@@ -22,9 +22,7 @@ export function StockScreen({ route }: StaticScreenProps<{ symbol: string }>) {
       <ScrollView contentContainerStyle={[styles.content, { paddingBottom: bottom }]}>
         <StockPanel stock={stock} />
         <DayStats stock={stock} />
-        <View style={styles.footer}>
-          <Footer />
-        </View>
+        <Footer />
       </ScrollView>
     </View>
   );
@@ -33,5 +31,4 @@ export function StockScreen({ route }: StaticScreenProps<{ symbol: string }>) {
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   content: { flexGrow: 1, gap: space(3), paddingHorizontal: SCREEN_MARGIN },
-  footer: { marginTop: 'auto' },
 });
