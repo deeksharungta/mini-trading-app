@@ -146,7 +146,9 @@ All three were fixed. The work had also grown to about 500 lines, so it was spli
 
 On the website, a changed digit fades in. Copied to the phone, that left digits blank for a moment while a tab was opening, so $440.99 read as $440.9. Every check passed. It only showed when the screen was recorded and read frame by frame.
 
-Digits now stay visible while they move, and `AGENTS.md` has a rule for it.
+> When a price changes, flash the whole price green or red and fade it back, instead of animating single digits.
+
+The first fix kept digits visible while they moved, but on a busy phone one could still go missing. Now the whole price changes colour and no digit moves on its own. `AGENTS.md` has a rule for it.
 
 ### A socket Android couldn't close
 

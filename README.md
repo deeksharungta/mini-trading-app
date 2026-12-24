@@ -102,7 +102,7 @@ The main ones are here. [docs/decisions.md](docs/decisions.md) explains the bigg
 
 - **It follows Sarwa's branding,** so it feels like part of the same product. The footer says it is a demo.
 - **The chart zooms between periods.** It doesn't draw a new line each time. The loaded periods are joined into one line while it moves.
-- **Prices stay readable while they change.** Only the digits that changed roll, and no digit disappears. A price with a missing digit looks like a different price.
+- **Prices stay readable while they change.** The whole price flashes green or red and fades back. No digit moves on its own, because a price with a missing digit looks like a different price.
 - **Nothing jumps while loading.** Grey shapes sit where the content will be. Errors have a "Try again" button, and empty screens suggest what to do next.
 - **It uses the space it has.** On a wide screen the list and the stock are side by side. On a small one they are separate pages, and the phone app has tabs for Home, Search and Watchlist.
 - **Colour is never the only sign.** A rise or fall also has an arrow. The website works with a keyboard, and both apps respect the reduced motion setting.

@@ -1,24 +1,33 @@
-import { usePriceDigits } from '@mini-trading/shared/client';
-import { StyleSheet, View } from 'react-native';
-import { ChangedDigit } from './changed-digit';
+import { COLORS, formatPrice, usePriceFlash } from '@mini-trading/shared/client';
+import { useEffect } from 'react';
+import Animated, {
+  interpolateColor,
+  useAnimatedStyle,
+  useSharedValue,
+  withDelay,
+  withTiming,
+} from 'react-native-reanimated';
+import { EASE_OUT } from '@/theme';
 import { Text, type TextSize } from './text';
 
+const AnimatedText = Animated.createAnimatedComponent(Text);
+
 export function LivePrice({ price, size = 'row' }: { price: number; size?: TextSize }) {
-  const digits = usePriceDigits(price);
+  const flash = usePriceFlash(price);
+  const text = formatPrice(price);
+  const flashColor = flash ? COLORS[flash] : COLORS.ink;
+  const strength = useSharedValue(0);
+  const style = useAnimatedStyle(() => ({
+    color: interpolateColor(strength.get(), [0, 1], [COLORS.ink, flashColor]),
+  }));
+  useEffect(() => {
+    strength.set(1);
+    strength.set(withDelay(200, withTiming(0, { duration: 500, easing: EASE_OUT })));
+  }, [text, strength]);
+
   return (
-    <View style={styles.price}>
-      {digits.map(({ digit, flash }, index) =>
-        flash ? (
-          // A new key for a new digit restarts the animation.
-          <ChangedDigit key={`${index}${digit}`} digit={digit} flash={flash} size={size} />
-        ) : (
-          <Text key={index} size={size} font="semibold">
-            {digit}
-          </Text>
-        ),
-      )}
-    </View>
+    <AnimatedText size={size} font="semibold" style={style}>
+      {text}
+    </AnimatedText>
   );
 }
-
-const styles = StyleSheet.create({ price: { flexDirection: 'row' } });
