@@ -8,6 +8,7 @@ import {
 } from '@mini-trading/shared';
 import type { PriceSource } from '../prices/price-source';
 import { findStock } from '../stocks/catalog';
+import { parseJson } from './parse-json';
 
 const MAX_MESSAGES = 20;
 const MESSAGE_WINDOW_MS = 10_000;
@@ -78,13 +79,5 @@ export class PriceClient {
 
   private send(message: ServerMessage) {
     this.socket.send(JSON.stringify(message));
-  }
-}
-
-function parseJson(text: string): unknown {
-  try {
-    return JSON.parse(text);
-  } catch {
-    return undefined;
   }
 }

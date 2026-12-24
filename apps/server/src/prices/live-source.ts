@@ -1,0 +1,56 @@
+import type { HistoryPoint, Period, Quote } from '@mini-trading/shared';
+import { isToday } from '../alpaca/market-day';
+import type { AlpacaRequests, Histories } from '../alpaca/requests';
+import { CATALOG } from '../stocks/catalog';
+import { periodStart } from './periods';
+import type { History, PriceSource, Quotes } from './price-source';
+
+const HISTORY_MAX_AGE_MS = 60_000;
+export const SYMBOLS = CATALOG.map((stock) => stock.symbol);
+
+export class LiveSource implements PriceSource {
+  private readonly quotes = new Map<string, Quote>();
+  private readonly histories = new Map<
+    Period,
+    { loadedAt: number; bySymbol: Promise<Histories> }
+  >();
+
+  constructor(private readonly alpaca: AlpacaRequests) {}
+
+  async loadQuotes() {
+    for (const quote of await this.alpaca.getQuotes(SYMBOLS)) this.quotes.set(quote.symbol, quote);
+  }
+
+  addTrade(symbol: string, price: number) {
+    const quote = this.quotes.get(symbol);
+    if (!quote) return;
+    const high = Math.max(quote.high, price);
+    const low = Math.min(quote.low, price);
+    this.quotes.set(symbol, { ...quote, price, high, low });
+  }
+
+  getQuotes(symbols: readonly string[]): Quotes {
+    return { source: 'live', quotes: symbols.map((symbol) => this.quotes.get(symbol)!) };
+  }
+
+  async getHistory(symbol: string, period: Period): Promise<History> {
+    const points = (await this.loadHistories(period))[symbol] ?? [];
+    const { price, previousClose } = this.quotes.get(symbol)!;
+    const line: HistoryPoint[] = [...points, { time: Date.now(), price }];
+    // After a weekend the last 24 hours start empty, so 1D starts from the last close.
+    if (period === '1D' && isToday(line[0]!.time)) {
+      line.unshift({ time: periodStart(period, Date.now()), price: previousClose });
+    }
+    return { source: 'live', points: line };
+  }
+
+  // One call loads all 20 stocks, and everyone who opens a chart in the same minute shares it.
+  private loadHistories(period: Period) {
+    const saved = this.histories.get(period);
+    if (saved && Date.now() - saved.loadedAt < HISTORY_MAX_AGE_MS) return saved.bySymbol;
+    const bySymbol = this.alpaca.getHistories(SYMBOLS, period);
+    this.histories.set(period, { loadedAt: Date.now(), bySymbol });
+    bySymbol.catch(() => this.histories.delete(period));
+    return bySymbol;
+  }
+}
