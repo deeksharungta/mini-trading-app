@@ -123,4 +123,13 @@
   button:enabled {
     cursor: pointer;
   }
+
+  a,
+  button {
+    touch-action: manipulation;
+  }
+
+  button {
+    user-select: none;
+  }
 }

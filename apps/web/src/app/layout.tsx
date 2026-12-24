@@ -1,5 +1,5 @@
 import { COLORS } from '@mini-trading/shared/client';
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { DM_Serif_Display, Figtree } from 'next/font/google';
 import { Suspense, type CSSProperties } from 'react';
 import { Footer } from '@/components/layout/footer';
@@ -25,12 +25,14 @@ export const metadata: Metadata = {
   description: 'Live stock prices, charts and a watchlist',
 };
 
+export const viewport: Viewport = { themeColor: COLORS.card };
+
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="en" style={colorVariables} className={`${figtree.variable} ${dmSerif.variable}`}>
-      <body className="bg-page font-sans text-ink tabular-nums antialiased">
+      <body className="bg-card font-sans text-ink tabular-nums antialiased wide:bg-page">
         <Providers>
-          <div className="mx-auto flex min-h-dvh max-w-360 flex-col border-line lg:h-dvh lg:min-h-160 wide:border-x">
+          <div className="mx-auto flex min-h-dvh max-w-360 flex-col border-line bg-page lg:h-dvh lg:min-h-160 wide:border-x">
             <Header />
             <main className="flex min-h-0 flex-1 flex-col lg:grid lg:grid-cols-page">
               <div className="min-h-0 border-line bg-card not-has-[>.hidden]:grow lg:border-r">
