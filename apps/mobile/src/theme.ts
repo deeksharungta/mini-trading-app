@@ -56,9 +56,20 @@ export const ENTER = FadeInDown.duration(300)
   .easing(EASE_OUT)
   .withInitialValues({ opacity: 0, transform: [{ translateY: space(2) }] });
 
-export const starGrow = () =>
+const EASE_IN_OUT = Easing.inOut(Easing.quad);
+const STAR_REST = { transform: [{ scale: 1 }, { rotate: '0deg' }] };
+
+export const starAdd = () =>
   new Keyframe({
-    0: { transform: [{ scale: 1 }] },
-    50: { transform: [{ scale: 1.25 }], easing: EASE_OUT },
-    100: { transform: [{ scale: 1 }], easing: EASE_OUT },
-  }).duration(350);
+    0: STAR_REST,
+    25: { transform: [{ scale: 0.6 }, { rotate: '-36deg' }], easing: EASE_IN_OUT },
+    60: { transform: [{ scale: 1.35 }, { rotate: '15deg' }], easing: EASE_IN_OUT },
+    100: { ...STAR_REST, easing: EASE_IN_OUT },
+  }).duration(500);
+
+export const starRemove = () =>
+  new Keyframe({
+    0: STAR_REST,
+    40: { transform: [{ scale: 0.75 }, { rotate: '-15deg' }], easing: EASE_IN_OUT },
+    100: { ...STAR_REST, easing: EASE_IN_OUT },
+  }).duration(300);

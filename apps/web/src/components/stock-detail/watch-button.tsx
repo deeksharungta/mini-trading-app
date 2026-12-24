@@ -16,7 +16,7 @@ export function WatchButton({ symbol }: { symbol: string }) {
   return (
     <button
       onClick={handleClick}
-      className={`group/star relative flex size-11 shrink-0 items-center justify-center gap-2 rounded-lg border bg-card text-sm font-semibold text-brand transition active:scale-97 sm:w-auto sm:pr-4 sm:pl-3 ${isWatched ? 'border-star hover:border-star-edge' : 'border-line hover:border-brand'}`}
+      className={`relative flex size-11 shrink-0 items-center justify-center gap-2 rounded-lg border bg-card text-sm font-semibold text-brand transition active:scale-97 sm:w-auto sm:pr-4 sm:pl-3 ${isWatched ? 'border-star hover:border-star-edge' : 'border-line hover:border-brand'}`}
     >
       <span className="absolute inset-0 overflow-hidden rounded-lg">
         <span

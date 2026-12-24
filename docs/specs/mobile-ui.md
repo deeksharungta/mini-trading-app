@@ -25,7 +25,7 @@
 
 If it doesn't run on this Expo version or doesn't zoom smoothly, the replacement is agreed with a person first.
 
-**Motion:** the same as the website. The chart zooms, a price that moves flashes green or red, new rows ease in, the period highlight slides, and small stars float up when a stock is added. Rows also dim while pressed. All of it respects the phone's Reduce Motion setting.
+**Motion:** the same as the website. The chart zooms, a price that moves flashes green or red, new rows ease in, the period highlight slides, and the star shrinks and springs up when a stock is added. Rows also dim while pressed. All of it respects the phone's Reduce Motion setting.
 
 **While loading:** grey shapes in the same places as the real content.
 

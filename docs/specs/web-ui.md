@@ -20,7 +20,7 @@
 - **Header:** says whether prices are live or simulated.
 - **Design page:** `/design` shows the final design, the choices behind it, and what else was tried. The app does not link to it.
 
-**Motion:** changing the period zooms the chart in or out. A price that moves flashes green or red, the period highlight slides, and small stars float up when a stock is added. The stock's logo then flies to the Watchlist tab, when that tab is on the screen. Buttons and rows react while they are pressed. New rows ease into the list, the watchlist and the search results. The stock page appears at once, because people open stocks all the time. Apart from the chart, none of it needs a package.
+**Motion:** changing the period zooms the chart in or out. A price that moves flashes green or red, the period highlight slides, and the star shrinks and springs up when a stock is added. The stock's logo then flies to the Watchlist tab, when that tab is on the screen. Buttons and rows react while they are pressed. New rows ease into the list, the watchlist and the search results. The stock page appears at once, because people open stocks all the time. Apart from the chart, none of it needs a package.
 
 **How the zoom works:** the chart moves smoothly only if it keeps the same line and changes how much of it is shown. So all the periods are joined into one line. A year drawn with a point for every hour looks thick, so each period has its own level of detail, and the line changes from one to the other bit by bit during the zoom.
 

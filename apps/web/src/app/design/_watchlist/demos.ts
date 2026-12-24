@@ -9,6 +9,12 @@ export interface Demo {
 
 export const DEMOS: Demo[] = [
   {
+    move: 'spring',
+    name: 'Spring',
+    about: 'Shrinks when pressed, then springs up with a tilt.',
+    source: { app: 'Family', url: 'https://x.com/benjitaylor/status/1709315850636013674' },
+  },
+  {
     move: 'float',
     name: 'Float',
     about: 'Small copies float up out of the icon.',
@@ -23,12 +29,6 @@ export const DEMOS: Demo[] = [
   { move: 'trace', name: 'Trace', about: 'A gold line draws it, then it fills.' },
   { move: 'drop', name: 'Drop', about: 'Lands with a ring, then tips over and falls off.' },
   { move: 'pieces', name: 'Pieces', about: 'Five parts fly in and join, then break apart.' },
-  {
-    move: 'spring',
-    name: 'Spring',
-    about: 'Shrinks when pressed, then springs up with a tilt.',
-    source: { app: 'Family', url: 'https://x.com/benjitaylor/status/1709315850636013674' },
-  },
   {
     move: 'burst',
     name: 'Burst',

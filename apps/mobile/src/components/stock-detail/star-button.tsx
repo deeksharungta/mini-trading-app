@@ -1,20 +1,19 @@
 import { COLORS, useWatched } from '@mini-trading/shared/client';
 import { useState } from 'react';
 import { StyleSheet } from 'react-native';
-import Animated, { useReducedMotion } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 import { Icon } from '@/components/shared/icon';
-import { starGrow } from '@/theme';
-import { FloatingStars } from './floating-stars';
+import { starAdd, starRemove } from '@/theme';
 import { RoundButton } from './round-button';
 
 export function StarButton({ symbol }: { symbol: string }) {
   const { isWatched, toggle } = useWatched(symbol);
-  const [isNew, setIsNew] = useState(false);
-  const hasLessMotion = useReducedMotion();
+  const [isPressed, setIsPressed] = useState(false);
+  const change = isWatched ? starAdd() : starRemove();
 
   function press() {
     toggle();
-    setIsNew(!isWatched);
+    setIsPressed(true);
   }
 
   return (
@@ -24,14 +23,13 @@ export function StarButton({ symbol }: { symbol: string }) {
       style={isWatched && styles.watched}
     >
       {/* A new key restarts the animation. */}
-      <Animated.View key={String(isWatched)} entering={isNew ? starGrow() : undefined}>
+      <Animated.View key={String(isWatched)} entering={isPressed ? change : undefined}>
         <Icon
           name="star"
           color={isWatched ? COLORS.starEdge : COLORS.brand}
           fill={isWatched ? COLORS.star : undefined}
         />
       </Animated.View>
-      {isNew && !hasLessMotion && <FloatingStars />}
     </RoundButton>
   );
 }
