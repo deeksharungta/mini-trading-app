@@ -17,3 +17,4 @@ export type { DeviceStorage } from './store/saved-watchlist';
 export * from './theme/colors';
 export * from './theme/drawings';
 export * from './theme/icons';
+export * from './theme/tab-icons';
