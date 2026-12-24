@@ -9,13 +9,14 @@ export function DayStats({ stock }: { stock: Stock }) {
   const stats = { 'Previous close': previousClose, High: high, Low: low };
   return (
     <View style={styles.stats}>
-      <Text accessibilityRole="header" size="row" font="semibold">
-        Stats
-      </Text>
-      {Object.entries(stats).map(([label, price]) => (
-        <View key={label} accessible style={styles.stat}>
-          <Text color={COLORS.muted}>{label}</Text>
-          <Text font="semibold">{formatPrice(price)}</Text>
+      {Object.entries(stats).map(([label, price], index) => (
+        <View key={label} accessible style={[styles.stat, index > 0 && styles.divider]}>
+          <Text size="label" color={COLORS.muted} style={styles.label}>
+            {label}
+          </Text>
+          <Text size="link" font="semibold" numberOfLines={1} adjustsFontSizeToFit>
+            {formatPrice(price)}
+          </Text>
         </View>
       ))}
     </View>
@@ -23,6 +24,14 @@ export function DayStats({ stock }: { stock: Stock }) {
 }
 
 const styles = StyleSheet.create({
-  stats: { ...CARD, gap: space(3), padding: space(4) },
-  stat: { flexDirection: 'row', justifyContent: 'space-between' },
+  stats: { ...CARD, flexDirection: 'row', paddingVertical: space(4) },
+  stat: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: space(1),
+    paddingHorizontal: space(2),
+  },
+  divider: { borderLeftWidth: 1, borderColor: COLORS.line },
+  label: { textAlign: 'center' },
 });

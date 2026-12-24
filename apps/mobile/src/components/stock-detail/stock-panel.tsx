@@ -30,20 +30,23 @@ export function StockPanel({ stock }: { stock: Stock }) {
   return (
     <View style={styles.panel}>
       <View style={styles.top}>
-        <View accessible accessibilityLabel={label ?? price} style={styles.price}>
-          <LivePrice price={quote.price} size="price" />
-          <View style={styles.change}>
-            {!chart.points && !chart.hasFailed && <Skeleton width={space(36)} height={space(4)} />}
-            {change && (
-              <>
-                <Text font="semibold">{formatAmount(change.amount)}</Text>
-                <PercentChange change={change} size="body" />
-                <Text color={COLORS.muted}>{PERIOD_INFO[period].label}</Text>
-              </>
-            )}
+        <View style={styles.price}>
+          <View accessible accessibilityLabel={label ?? price}>
+            <LivePrice price={quote.price} size="price" />
           </View>
+          <PriceStatus />
         </View>
-        <PriceStatus />
+        {/* Hidden because the price's label already says it. */}
+        <View aria-hidden style={styles.change}>
+          {!chart.points && !chart.hasFailed && <Skeleton width={space(36)} height={space(4)} />}
+          {change && (
+            <>
+              <Text font="semibold">{formatAmount(change.amount)}</Text>
+              <PercentChange change={change} size="body" />
+              <Text color={COLORS.muted}>{PERIOD_INFO[period].label}</Text>
+            </>
+          )}
+        </View>
       </View>
       <View style={styles.chart}>
         <ChartArea name={stock.name} quote={quote} chart={chart} />
@@ -54,9 +57,15 @@ export function StockPanel({ stock }: { stock: Stock }) {
 }
 
 const styles = StyleSheet.create({
-  panel: { ...CARD, gap: space(3), paddingTop: space(4), paddingBottom: space(3) },
+  panel: { ...CARD, flexGrow: 1, gap: space(3), paddingTop: space(4), paddingBottom: space(3) },
   top: { gap: space(1), paddingHorizontal: space(4) },
-  price: { gap: space(1) },
+  price: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    columnGap: space(3),
+  },
   change: {
     minHeight: space(5),
     flexDirection: 'row',
@@ -64,5 +73,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: space(2),
   },
-  chart: { height: CHART_HEIGHT },
+  chart: { flexGrow: 1, minHeight: CHART_HEIGHT },
 });

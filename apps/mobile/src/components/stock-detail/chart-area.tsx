@@ -12,9 +12,9 @@ interface ChartAreaProps {
 }
 
 export function ChartArea({ name, quote, chart }: ChartAreaProps) {
-  const { period, points, line, change, hasFailed, retry } = chart;
+  const { points, change, hasFailed, retry } = chart;
   if (hasFailed) return <LoadError title="Couldn't load the chart" onRetry={retry} />;
   if (!points) return <ChartSkeleton />;
   if (!change) return <Message title="No prices for this period" text="Try another one." />;
-  return <PriceChart name={name} quote={quote} period={period} line={line} change={change} />;
+  return <PriceChart name={name} quote={quote} chart={chart} change={change} />;
 }

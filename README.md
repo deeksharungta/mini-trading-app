@@ -8,7 +8,7 @@ The website runs on Vercel and the price server on Railway.
 
 - **Stock list:** names, logos and prices that update live over a socket. You can search it.
 - **Stock page:** the live price, the day's high and low, and a chart for 1D, 1W, 1M, 1Y and 5Y.
-- **Watchlist:** star a stock anywhere and it shows everywhere. It is saved on the device.
+- **Watchlist:** star a stock and it shows everywhere. It is saved on the device.
 
 With an Alpaca key, prices are real while the US market is open. The rest of the time, or without a key, they are simulated. The app always says which one you are looking at.
 
@@ -29,7 +29,9 @@ Open http://localhost:3000. This starts the price server on port 4000 and the we
 npm run dev:mobile
 ```
 
-Scan the code with [Expo Go](https://expo.dev/go). The phone and the computer must be on the same Wi-Fi. For an Android emulator, press `a` instead.
+Press `a` for an Android emulator or `i` for an iPhone simulator.
+
+For a real phone, install [Expo Go](https://expo.dev/go) and use the same Wi-Fi as the computer. Scan the code with Expo Go on Android, or with the Camera app on an iPhone. An iPhone also needs the same Expo account in Expo Go and on the computer (`npx expo login`).
 
 ### Real prices (optional)
 
@@ -119,13 +121,13 @@ This project was built with Claude Code.
 
 [docs/ai-log.md](docs/ai-log.md) has the prompts, what AI got wrong, and what changed because of it.
 
-**Other tools:** GitHub Actions for checks and reviews, an Android emulator and Expo Go for the phone app.
+**Other tools:** GitHub Actions for checks and reviews, an iPhone simulator, an Android emulator and Expo Go for the phone app.
 
 ## Known limits
 
 - **One server.** Prices are kept in memory. To run many servers, one price service would send prices to all of them through Redis.
 - **One exchange.** Alpaca's free plan only has trades from IEX, so a price can be slightly different from other apps. It also allows one live connection for each key.
-- **iPhone is not tested.** The phone app was checked on an Android emulator only.
+- **No real phone was tested.** The phone app was checked on an iPhone simulator and an Android emulator.
 - **The watchlist stays on one device,** because there are no accounts.
 
 Logos come from [Elbstream](https://elbstream.com).

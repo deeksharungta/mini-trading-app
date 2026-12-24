@@ -10,18 +10,18 @@
 
 **Screens:**
 
-| Screen    | What shows                                                                                                            |
-| --------- | --------------------------------------------------------------------------------------------------------------------- |
-| Home      | Logo and price status. "Your watchlist" cards that scroll sideways, with "See all". Then the list of all stocks.      |
-| Search    | A search box, the number of results, and the matching stocks.                                                         |
-| Watchlist | The starred stocks.                                                                                                   |
-| Stock     | Back arrow, logo, name and star. A card with the price, the change, the chart and the periods. A card with the stats. |
+| Screen    | What shows                                                                                                           |
+| --------- | -------------------------------------------------------------------------------------------------------------------- |
+| Home      | Logo and price status. "Your watchlist" cards that scroll sideways, with "See all". Then the list of all stocks.     |
+| Search    | A search box, the number of results, and the matching stocks.                                                        |
+| Watchlist | The starred stocks.                                                                                                  |
+| Stock     | Back, logo, name and star. A card with the price, change, chart and periods, as tall as fits. A card with the stats. |
 
 - **A stock row:** logo, name, symbol, today's small chart, live price and change. Tapping it opens the stock.
 - **Starring** is on the stock page. The watchlist is saved on the phone.
 - **Home with an empty watchlist:** the "Your watchlist" part is hidden.
 
-**Chart:** `react-native-livechart`, which is made for React Native and follows Liveline's ideas. Changing the period zooms in or out, using the same joined line as the website. Pressing and dragging on the chart shows the time and price at that point.
+**Chart:** `react-native-livechart`, which is made for React Native and follows Liveline's ideas. Changing the period zooms in or out, using the same joined line as the website. The live price sits next to the dot. Pressing and dragging on the chart shows the time and price at that point.
 
 If it doesn't run on this Expo version or doesn't zoom smoothly, the replacement is agreed with a person first.
 
@@ -49,7 +49,7 @@ If it doesn't run on this Expo version or doesn't zoom smoothly, the replacement
 **Done when:**
 
 - [x] It runs on Android
-- [ ] It runs on iOS
+- [x] It runs on iOS
 - [x] Only the row whose price changed re-renders
 - [x] The watchlist is still there after the app is closed and opened again
 - [ ] Every state above has been seen working

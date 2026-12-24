@@ -1,8 +1,21 @@
 import { expect, test } from 'vitest';
-import { changeBetween, formatAmount, formatPercent, formatPrice, priceFlash } from './format';
+import {
+  changeBetween,
+  formatAmount,
+  formatNumber,
+  formatPercent,
+  formatPrice,
+  priceFlash,
+} from './format';
 
 test('prices have a comma for thousands and two decimals', () => {
   expect(formatPrice(1234.5)).toBe('$1,234.50');
+  expect(formatPrice(1234567)).toBe('$1,234,567.00');
+  expect(formatPrice(461.21)).toBe('$461.21');
+});
+
+test('numbers on the chart have no dollar sign', () => {
+  expect(formatNumber(1234.5)).toBe('1,234.50');
 });
 
 test('a rise shows a plus sign', () => {

@@ -4,7 +4,6 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Footer } from '@/components/shared/footer';
 import { SCREEN_MARGIN, space } from '@/theme';
-import { BackButton } from './back-button';
 import { DayStats } from './day-stats';
 import { StockHeader } from './stock-header';
 import { StockPanel } from './stock-panel';
@@ -19,14 +18,11 @@ export function StockScreen({ route }: StaticScreenProps<{ symbol: string }>) {
   return (
     // The key gives each stock a fresh page, so nothing is left over from the last one.
     <View key={stock.symbol} style={[styles.screen, { paddingTop: top }]}>
-      <BackButton />
+      <StockHeader stock={stock} />
       <ScrollView contentContainerStyle={[styles.content, { paddingBottom: bottom }]}>
-        <StockHeader stock={stock} />
         <StockPanel stock={stock} />
         <DayStats stock={stock} />
-        <View style={styles.footer}>
-          <Footer />
-        </View>
+        <Footer />
       </ScrollView>
     </View>
   );
@@ -35,5 +31,4 @@ export function StockScreen({ route }: StaticScreenProps<{ symbol: string }>) {
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   content: { flexGrow: 1, gap: space(3), paddingHorizontal: SCREEN_MARGIN },
-  footer: { marginTop: 'auto' },
 });

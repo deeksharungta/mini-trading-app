@@ -1,22 +1,39 @@
+import type { PriceRange } from '@mini-trading/shared/client';
 import { useEffect } from 'react';
 import { Easing, useAnimatedReaction, useSharedValue, withTiming } from 'react-native-reanimated';
 
-const ZOOM = { duration: 750, easing: Easing.inOut(Easing.cubic) };
+// The same as the website's chart.
+const ZOOM = { duration: 750, easing: Easing.inOut(Easing.sin) };
 
-// Animating the logarithm keeps the zoom even, because 5Y is 1,825 times longer than 1D.
-export function useZoom(seconds: number) {
+interface Zoom {
+  window: number;
+  range: PriceRange;
+  endSpace: number;
+  isZooming: boolean;
+}
+
+// On its own, the chart's height jumps each time a higher or lower price comes into view.
+export function useZoom({ window: seconds, range: { min, max }, endSpace, isZooming }: Zoom) {
   const end = useSharedValue<number | null>(null);
   const window = useSharedValue<number | null>(seconds);
-  const logarithm = useSharedValue(Math.log(seconds));
+  const range = useSharedValue<PriceRange | null>(null);
+  // Animating the logarithm keeps the zoom even, because 5Y is 1,825 times longer than 1D.
+  const view = useSharedValue({ logarithm: Math.log(seconds), min, max });
 
   useEffect(() => {
-    logarithm.set(withTiming(Math.log(seconds), ZOOM));
-  }, [logarithm, seconds]);
+    view.set(withTiming({ logarithm: Math.log(seconds), min, max }, ZOOM));
+  }, [view, seconds, min, max]);
 
   useAnimatedReaction(
-    () => Math.exp(logarithm.get()),
-    (next) => window.set(next),
+    () => view.get(),
+    (next) => {
+      const shown = Math.exp(next.logarithm);
+      window.set(shown);
+      range.set({ min: next.min, max: next.max });
+      // The chart ignores the range unless it also has an end.
+      end.set(isZooming ? Date.now() / 1000 + shown * endSpace : null);
+    },
   );
 
-  return { end, window, windowSmoothing: false };
+  return { end, window, range, windowSmoothing: false };
 }

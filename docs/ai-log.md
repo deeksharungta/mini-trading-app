@@ -177,3 +177,15 @@ Both now work, with tests that fail when the code is broken. `AGENTS.md` has a r
 The change that made both apps handle large text was only tried on Android. On the website, doubling the text size hid company names and split the big price over two lines.
 
 Now only the text grows, and the spacing stays the same. `apps/web/AGENTS.md` has a rule for it.
+
+### The stock page on an iPhone
+
+> Let's try the app on the iPhone simulator. How would you rate the design and what would make it a 10? The top of the stock page can be better so start there.
+
+It had only been seen on Android. On a large iPhone, the back arrow took a whole row and the bottom third of the page was empty. Now back, logo, name and star share one row, and the chart fills the space.
+
+### Labels that jumped during a zoom
+
+> When I change the period, the chart's labels jump around. Fade the old ones out and the new ones in, show fewer of them, and make the zoom smoother.
+
+The chart libraries can't fade their labels, and they left too many after zooming out. Both apps now draw their own. The first try on the phone crashed the app, because it called a normal function from animation code. `apps/mobile/AGENTS.md` has a rule for it.

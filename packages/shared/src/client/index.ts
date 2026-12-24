@@ -1,6 +1,6 @@
 export { focusManager } from '@tanstack/react-query';
 export { AppProvider } from './app-provider';
-export { useChart } from './hooks/use-chart';
+export { useChart, type PriceChartProps } from './hooks/use-chart';
 export { useDayHistory } from './hooks/use-history';
 export { usePeriod } from './hooks/use-period';
 export { usePriceFlash, usePriceStatus, useQuote } from './hooks/use-prices';
@@ -9,6 +9,7 @@ export { useWatched, useWatchedStocks, useWatchlist } from './hooks/use-watchlis
 export * from './lib/chart';
 export * from './lib/format';
 export * from './lib/logo';
+export * from './lib/price-labels';
 export type { PriceStatus } from './lib/price-status';
 export * from './lib/search';
 export * from './lib/sparkline';
