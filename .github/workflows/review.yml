@@ -25,7 +25,7 @@ jobs:
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           prompt: |
-            Review pull request ${{ github.event.pull_request.number }}. Its code is already checked out. Read the change with `gh pr diff ${{ github.event.pull_request.number }}`.
+            Review pull request ${{ github.event.pull_request.number }}. Its code is already checked out. Read the change with `gh pr diff ${{ github.event.pull_request.number }}`, and its comments and commit messages with `gh pr view ${{ github.event.pull_request.number }} --json comments,commits`.
 
             Follow `.claude/agents/reviewer.md`. Return the review in Markdown: first what you checked, then the problems.
 
@@ -35,7 +35,7 @@ jobs:
           claude_args: |
             --model opus
             --permission-mode default
-            --allowedTools "Bash(gh pr diff:*)"
+            --allowedTools "Bash(gh pr diff:*),Bash(gh pr view:*)"
             --disallowedTools "Agent"
             --json-schema '{"type":"object","properties":{"review":{"type":"string"}},"required":["review"]}'
       - name: Post the review, or fail if there is none
