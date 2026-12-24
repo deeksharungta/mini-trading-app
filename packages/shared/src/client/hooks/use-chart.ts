@@ -1,6 +1,6 @@
 'use client';
 
-import { useQueries, type UseQueryResult } from '@tanstack/react-query';
+import { useQueries, useQuery, type UseQueryResult } from '@tanstack/react-query';
 import { useEffect, useMemo, useState } from 'react';
 import { PERIODS, type HistoryPoint } from '../../history';
 import type { Quote } from '../../stocks';
@@ -23,14 +23,9 @@ export function useChart(quote: Quote) {
   const historyQuery = useHistoryQuery(quote.symbol);
   // The time labels keep the old period's format until they have faded out.
   const [shown, setShown] = useState({ period, labelPeriod: period, isZooming: false });
-  const { histories, lines } = useQueries({
-    queries: PERIODS.map((item) => ({
-      ...historyQuery(item),
-      refetchInterval: item === period ? REFRESH_TIME : false,
-    })),
-    combine,
-  });
-  const selected = histories[PERIODS.indexOf(period)]!;
+  const { histories, lines } = useQueries({ queries: PERIODS.map(historyQuery), combine });
+  // On its own, so choosing a period that failed or is out of date loads it again.
+  const selected = useQuery({ ...historyQuery(period), refetchInterval: REFRESH_TIME });
   // The last period stays on screen until the new one has loaded. Then the chart zooms to it.
   if (selected.data && shown.period !== period) {
     setShown({ ...shown, period, isZooming: true });
