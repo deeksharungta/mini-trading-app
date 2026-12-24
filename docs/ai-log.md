@@ -189,3 +189,9 @@ It had only been seen on Android. On a large iPhone, the back arrow took a whole
 > When I change the period, the chart's labels jump around. Fade the old ones out and the new ones in, show fewer of them, and make the zoom smoother.
 
 The chart libraries can't fade their labels, and they left too many after zooming out. Both apps now draw their own. The first try on the phone crashed the app, because it called a normal function from animation code. `apps/mobile/AGENTS.md` has a rule for it.
+
+### Too much animation
+
+> Use these animation skills to improve the website: remove what isn't needed first, then fix what stays.
+
+Every stock row slid in each time, so deleting one letter in the search moved 8 rows. Opening a stock took 0.38 seconds, and 0.3 of that was animation. Both now appear at once. `ui-build` has rules for what to animate and how fast.
