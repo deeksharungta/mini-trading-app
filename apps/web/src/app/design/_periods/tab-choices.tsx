@@ -11,7 +11,7 @@ import { TabPreview } from './tab-preview';
 const TRENDS = { up: 'var(--gain)', down: 'var(--loss)', flat: 'var(--muted)' };
 
 export function TabChoices({ stock }: { stock: Stock }) {
-  const [look, setLook] = useState<Look>('solid');
+  const [look, setLook] = useState<Look>('wash');
   const [speed, setSpeed] = useState<Speed>('smooth');
   const [place, setPlace] = useState<Place>('middle');
   const quote = useQuote(stock);
@@ -53,7 +53,7 @@ export function TabChoices({ stock }: { stock: Stock }) {
               <PeriodTabs look={id} speed={speed} onPress={() => setLook(id)} />
             </div>
             <h3 className="flex items-center gap-2 font-semibold">
-              {name} {id === 'solid' && <InTheApp />}
+              {name} {id === 'wash' && <InTheApp />}
             </h3>
             <p className="grow text-sm text-muted">{about}</p>
             {source && <SourceLink source={source} />}

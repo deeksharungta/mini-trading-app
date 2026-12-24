@@ -18,10 +18,18 @@ const MOBBIN = 'https://mobbin.com/explore/screens/19d59a87-58c4-4c4a-84e9-f6e1c
 
 export const LOOKS: LookInfo[] = [
   {
+    id: 'wash',
+    name: 'Pale pill',
+    about: 'No box. A pale pill and its letters take the chart’s colour.',
+    source: {
+      app: 'Coinbase',
+      url: 'https://cds.coinbase.com/components/charts/PeriodSelector/',
+    },
+  },
+  {
     id: 'solid',
     name: 'All one colour',
-    about:
-      'Every period takes the chart’s colour, and the chosen one is filled. A soft grey bar holds them together.',
+    about: 'Every period takes the chart’s colour, and the chosen one is filled.',
     source: { app: 'Stake', url: MOBBIN },
   },
   { id: 'pill', name: 'Pill', about: 'A dark pill slides to the period you press.' },
@@ -36,15 +44,6 @@ export const LOOKS: LookInfo[] = [
     name: 'Underline',
     about: 'No background. Spaced letters, and a short line in the chart’s colour.',
     source: { app: 'Robinhood', url: 'https://robinhood.com/us/en/stocks/AAPL/' },
-  },
-  {
-    id: 'wash',
-    name: 'Pale pill',
-    about: 'No box. A pale pill and its letters take the chart’s colour.',
-    source: {
-      app: 'Coinbase',
-      url: 'https://cds.coinbase.com/components/charts/PeriodSelector/',
-    },
   },
   {
     id: 'card',
