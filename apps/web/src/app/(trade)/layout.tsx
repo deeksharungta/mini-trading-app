@@ -6,15 +6,17 @@ import { StockList } from '@/components/stock-list/stock-list';
 
 export default function TradeLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-dvh flex-col bg-page lg:h-dvh lg:min-h-160">
+    <div className="flex min-h-dvh flex-col bg-page md:h-dvh md:min-h-160">
       <Header />
-      <main className="flex min-h-0 flex-1 flex-col lg:grid lg:grid-cols-page">
-        <div className="min-h-0 border-line bg-card not-has-[>.hidden]:grow lg:border-r">
+      <main className="flex min-h-0 flex-1 flex-col md:grid md:grid-cols-page">
+        <div className="min-h-0 border-line bg-card not-has-[>.hidden]:grow md:border-r">
           <Suspense fallback={<ListFallback />}>
             <StockList />
           </Suspense>
         </div>
-        <div className="min-w-0 lg:overflow-y-auto">{children}</div>
+        <div className="grid min-w-0 not-has-[>.hidden]:grow md:block md:overflow-y-auto">
+          {children}
+        </div>
       </main>
       <Footer />
     </div>

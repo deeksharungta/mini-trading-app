@@ -30,8 +30,8 @@
 
   /* Only text grows with the browser's text size, so there is still room for it on a phone. */
   --spacing: 4px;
-  --breakpoint-phone: 23.4375rem;
-  --grid-template-columns-page: 408px 1fr;
+  --container-phone: 23.4375rem;
+  --grid-template-columns-page: clamp(320px, 40%, 408px) 1fr;
   --grid-template-columns-stock-row: 40px 1fr 68px 4.75rem 44px;
   --grid-template-columns-stock-row-narrow: 40px 1fr auto 44px;
   --inset-shadow-selected: inset 3px 0 0 var(--brand);

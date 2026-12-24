@@ -22,7 +22,7 @@ function Rows() {
         <span className="block h-3.5 w-24 rounded bg-line" />
         <span className="block h-3 w-12 rounded bg-line" />
       </div>
-      <span className="block h-5 rounded bg-line max-phone:hidden" />
+      <span className="block h-5 rounded bg-line @max-phone:hidden" />
       <div className="space-y-2 justify-self-end">
         <span className="block h-3.5 w-16 rounded bg-line" />
         <span className="ml-auto block h-3 w-12 rounded bg-line" />
