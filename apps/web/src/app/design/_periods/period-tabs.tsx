@@ -21,7 +21,6 @@ export function PeriodTabs({ look, speed, onPress }: PeriodTabsProps) {
       style={position}
       className={`${styles.tabs} ${styles[look]} ${styles[speed]}`}
     >
-      {look === 'trail' && <span className={`${styles.mark} ${styles.follower}`} />}
       <span className={styles.mark} />
       {PERIODS.map((option) => (
         <button

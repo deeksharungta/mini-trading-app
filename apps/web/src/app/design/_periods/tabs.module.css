@@ -62,34 +62,6 @@
   color: var(--card);
 }
 
-/* Each button has its own background here, so there is no shared one to slide. */
-.tab::before {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: var(--brand);
-  transition:
-    opacity var(--time) var(--curve),
-    transform var(--time) var(--curve);
-}
-
-:is(.fade, .grow, .fill, .name, .tall) .mark {
-  display: none;
-}
-
-:is(.fade, .grow, .fill, .name, .tall) .tab::before {
-  content: '';
-}
-
-:is(.fade, .grow, .name, .tall) .tab[aria-pressed='false']::before {
-  opacity: 0;
-}
-
-.grow .tab[aria-pressed='false']::before {
-  transform: scale(0.4);
-}
-
 .pass .mark {
   display: none;
 }
@@ -119,57 +91,93 @@
   flex: 1;
 }
 
-.follower {
-  opacity: 0.25;
-  transition-duration: calc(var(--time) * 2);
+/* The mark is as wide as a tab. These looks draw something smaller in its middle. */
+:is(.line, .wash, .solid, .outline, .quiet) .mark {
+  background: none;
 }
 
-.card .mark {
-  background: var(--card);
-  box-shadow: 0 1px 4px rgb(from var(--brand) r g b / 0.18);
+:is(.line, .wash, .solid, .outline, .quiet) .mark::before {
+  content: '';
+  position: absolute;
+  inset: 2px calc(50% - 24px);
+  border-radius: 8px;
 }
 
-:is(.card, .ring, .line, .dot) .tab[aria-pressed='true'] {
+:is(.line, .wash, .solid, .outline, .quiet, .text, .name) {
+  background: none;
+}
+
+:is(.line, .wash, .outline, .text) .tab[aria-pressed='true'] {
+  color: var(--trend);
+}
+
+:is(.card, .quiet) .tab[aria-pressed='true'] {
   color: var(--brand);
-}
-
-:is(.ring, .line, .dot, .fill, .name) {
-  background: none;
-}
-
-.ring .mark {
-  border: 1.5px solid var(--brand);
-  background: none;
 }
 
 .line {
   border-bottom: 1px solid var(--line);
   border-radius: 0;
+  letter-spacing: 0.1em;
 }
 
-.line .mark {
-  inset-block: auto -1px;
+.line .mark::before {
+  inset: auto calc(50% - 10px) -5px;
   height: 2px;
   border-radius: 2px;
+  background: var(--trend);
 }
 
-.dot .mark {
-  inset-block: auto 2px;
-  height: 5px;
-  background: radial-gradient(circle, var(--brand) 2.5px, transparent 3px);
+.wash .mark::before {
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--trend) 14%, transparent);
 }
 
-.fill {
-  gap: 6px;
+.solid .mark::before {
+  background: var(--trend);
 }
 
-.fill .tab {
-  overflow: hidden;
-  background: var(--tint);
+.solid .tab[aria-pressed='false'] {
+  color: var(--trend);
 }
 
-.fill .tab[aria-pressed='false']::before {
-  transform: translateY(101%);
+.outline .mark::before {
+  border: 1px solid color-mix(in srgb, var(--trend) 45%, transparent);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--trend) 10%, transparent);
+}
+
+.quiet .mark::before {
+  background: var(--line);
+}
+
+.card {
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.card .mark {
+  border-radius: 999px;
+  background: var(--card);
+}
+
+:is(.text, .name) .mark {
+  display: none;
+}
+
+/* This look has no shared pill, so each button brings its own. */
+.name .tab::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--brand);
+  transition: opacity var(--time) var(--curve);
+}
+
+.name .tab[aria-pressed='false']::before {
+  opacity: 0;
 }
 
 .name .tab {
@@ -200,14 +208,6 @@
 .tab[aria-pressed='false'] .full {
   max-width: 0;
   opacity: 0;
-}
-
-.tall .tab[aria-pressed='true'] {
-  transform: translateY(-6px);
-}
-
-.tall .tab::before {
-  box-shadow: 0 4px 10px rgb(from var(--brand) r g b / 0.25);
 }
 
 @media (pointer: coarse) {

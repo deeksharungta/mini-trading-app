@@ -31,4 +31,19 @@ export const INSPIRATION: Tool[] = [
     url: 'https://emilkowal.ski/ui/the-magic-of-clip-path',
     text: 'The period tabs whose letters change colour as the pill passes.',
   },
+  {
+    name: 'Robinhood',
+    url: 'https://robinhood.com/us/en/stocks/AAPL/',
+    text: 'Period tabs with spaced letters, and a short line in the chart’s colour.',
+  },
+  {
+    name: 'Coinbase design system',
+    url: 'https://cds.coinbase.com/components/charts/PeriodSelector/',
+    text: 'Period tabs with no box, where a pale pill follows the price’s colour.',
+  },
+  {
+    name: 'Mobbin',
+    url: 'https://mobbin.com/explore/screens/19d59a87-58c4-4c4a-84e9-f6e1c8552510',
+    text: 'How Stake, TradingView, Finimize, Public and N26 show periods on a stock’s page.',
+  },
 ];

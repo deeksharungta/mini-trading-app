@@ -1,5 +1,5 @@
-import type { Stock } from '@mini-trading/shared';
-import { useChart, useQuote } from '@mini-trading/shared/client';
+import type { Quote, Stock } from '@mini-trading/shared';
+import type { useChart } from '@mini-trading/shared/client';
 import type { ReactNode } from 'react';
 import { LivePrice } from '@/components/shared/live-price';
 import { ChartSkeleton } from '@/components/stock-detail/chart-skeleton';
@@ -8,6 +8,8 @@ import type { Place } from './choices';
 
 interface TabPreviewProps {
   stock: Stock;
+  quote: Quote;
+  chart: ReturnType<typeof useChart>;
   place: Place;
   tabs: ReactNode;
 }
@@ -20,9 +22,7 @@ const WIDTHS: Record<Place, string> = {
   price: 'w-full max-w-80',
 };
 
-export function TabPreview({ stock, place, tabs }: TabPreviewProps) {
-  const quote = useQuote(stock);
-  const chart = useChart(quote);
+export function TabPreview({ stock, quote, chart, place, tabs }: TabPreviewProps) {
   const { change } = chart;
   const placed = <div className={WIDTHS[place]}>{tabs}</div>;
   const isBelow = place !== 'above' && place !== 'price';

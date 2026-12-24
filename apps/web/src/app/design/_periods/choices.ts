@@ -1,31 +1,76 @@
 import type { Period } from '@mini-trading/shared';
+import type { Source } from '../source-link';
 
-export type Look = (typeof LOOKS)[number]['id'];
+export type Look =
+  'pill' | 'pass' | 'card' | 'line' | 'wash' | 'solid' | 'outline' | 'quiet' | 'text' | 'name';
 export type Speed = (typeof SPEEDS)[number]['id'];
 export type Place = (typeof PLACES)[number]['id'];
 
-export const LOOKS = [
+interface LookInfo {
+  id: Look;
+  name: string;
+  about: string;
+  source?: Source;
+}
+
+// Mobbin shows these five apps' stock screens next to each other.
+const MOBBIN = 'https://mobbin.com/explore/screens/19d59a87-58c4-4c4a-84e9-f6e1c8552510';
+
+export const LOOKS: LookInfo[] = [
   { id: 'pill', name: 'Pill', about: 'A dark pill slides to the period you press.' },
-  { id: 'pass', name: 'Colour pass', about: 'Letters turn white exactly where the pill is.' },
-  { id: 'trail', name: 'Trail', about: 'A paler pill follows behind and catches up.' },
+  {
+    id: 'pass',
+    name: 'Colour pass',
+    about: 'The same pill, but letters turn white exactly where it is.',
+    source: { app: 'Emil Kowalski', url: 'https://emilkowal.ski/ui/the-magic-of-clip-path' },
+  },
+  {
+    id: 'line',
+    name: 'Underline',
+    about: 'No background. Spaced letters, and a short line in the chart’s colour.',
+    source: { app: 'Robinhood', url: 'https://robinhood.com/us/en/stocks/AAPL/' },
+  },
+  {
+    id: 'wash',
+    name: 'Pale pill',
+    about: 'No box. A pale pill and its letters take the chart’s colour.',
+    source: {
+      app: 'Coinbase',
+      url: 'https://cds.coinbase.com/components/charts/PeriodSelector/',
+    },
+  },
+  {
+    id: 'solid',
+    name: 'All one colour',
+    about: 'Every period takes the chart’s colour, and the chosen one is filled.',
+    source: { app: 'Stake', url: MOBBIN },
+  },
   {
     id: 'card',
-    name: 'White card',
-    about: 'A raised white card slides, like the tabs on an iPhone.',
+    name: 'White pill',
+    about: 'A white pill inside a rounded grey bar.',
+    source: { app: 'N26', url: MOBBIN },
   },
-  { id: 'line', name: 'Underline', about: 'No background. A line slides under the period.' },
-  { id: 'ring', name: 'Outline', about: 'A thin ring slides, so the text stays dark.' },
-  { id: 'dot', name: 'Dot', about: 'Only text, with a small dot moving below it.' },
-  { id: 'fade', name: 'Fade', about: 'Nothing slides. One pill fades out as the next fades in.' },
-  { id: 'grow', name: 'Grow', about: 'The new pill grows from the middle.' },
   {
-    id: 'fill',
-    name: 'Fill up',
-    about: 'Each period is its own button, and colour rises from below.',
+    id: 'outline',
+    name: 'Tinted box',
+    about: 'A pale box with a thin edge, both in the chart’s colour.',
+    source: { app: 'Public', url: MOBBIN },
+  },
+  {
+    id: 'quiet',
+    name: 'Grey box',
+    about: 'Plain grey, so the chart is the only thing with colour.',
+    source: { app: 'TradingView', url: MOBBIN },
+  },
+  {
+    id: 'text',
+    name: 'Only text',
+    about: 'Nothing slides. The chosen period just changes colour.',
+    source: { app: 'Finimize', url: MOBBIN },
   },
   { id: 'name', name: 'Full name', about: 'The chosen one opens up to say “1 year”.' },
-  { id: 'tall', name: 'Lift', about: 'The chosen one rises a little, and the rest stay down.' },
-] as const;
+];
 
 export const SPEEDS = [
   { id: 'quick', name: 'Quick' },

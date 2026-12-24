@@ -1,10 +1,11 @@
+import type { Source } from '../source-link';
 import type { Move } from './moves';
 
 export interface Demo {
   move: Move;
   name: string;
   about: string;
-  source?: { app: string; url: string };
+  source?: Source;
 }
 
 export const DEMOS: Demo[] = [

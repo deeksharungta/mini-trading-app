@@ -60,7 +60,7 @@ const ELEMENTS = [
   {
     id: 'periods',
     title: 'Period tabs',
-    text: 'Press a period in any of the twelve to try it on the chart, then change how it moves and where it sits.',
+    text: 'Ten looks, most of them from real trading apps. Press a period in any of them to try it on the chart, then change how it moves and where it sits.',
     demo: <PeriodDemos />,
   },
   {

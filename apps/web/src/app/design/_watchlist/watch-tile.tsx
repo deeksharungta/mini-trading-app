@@ -1,4 +1,5 @@
 import { InTheApp } from '../section';
+import { SourceLink } from '../source-link';
 import type { ShapeName } from './art';
 import type { Demo } from './demos';
 import { MovingIcon } from './moving-icon';
@@ -29,16 +30,7 @@ export function WatchTile({ demo, shape, isOn, onToggle }: WatchTileProps) {
         {move === 'spring' && <InTheApp />}
       </h3>
       <p className="grow text-sm text-muted">{about}</p>
-      {source && (
-        <a
-          href={source.url}
-          target="_blank"
-          rel="noreferrer"
-          className="pt-2 text-sm text-brand underline decoration-line underline-offset-4 hover:decoration-brand"
-        >
-          Inspired by {source.app}
-        </a>
-      )}
+      {source && <SourceLink source={source} />}
     </li>
   );
 }
