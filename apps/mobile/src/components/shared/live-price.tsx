@@ -22,7 +22,7 @@ export function LivePrice({ price, size = 'row' }: { price: number; size?: TextS
   }));
   useEffect(() => {
     strength.set(1);
-    strength.set(withDelay(200, withTiming(0, { duration: 500, easing: EASE_OUT })));
+    strength.set(withDelay(100, withTiming(0, { duration: 300, easing: EASE_OUT })));
   }, [text, strength]);
 
   return (
