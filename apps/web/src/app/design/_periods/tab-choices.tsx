@@ -11,8 +11,8 @@ import { TabPreview } from './tab-preview';
 const TRENDS = { up: 'var(--gain)', down: 'var(--loss)', flat: 'var(--muted)' };
 
 export function TabChoices({ stock }: { stock: Stock }) {
-  const [look, setLook] = useState<Look>('pill');
-  const [speed, setSpeed] = useState<Speed>('now');
+  const [look, setLook] = useState<Look>('solid');
+  const [speed, setSpeed] = useState<Speed>('smooth');
   const [place, setPlace] = useState<Place>('middle');
   const quote = useQuote(stock);
   const chart = useChart(quote);
@@ -24,7 +24,7 @@ export function TabChoices({ stock }: { stock: Stock }) {
         <ChoiceRow
           title="Movement"
           choices={SPEEDS}
-          used="now"
+          used="smooth"
           chosen={speed}
           onChoose={setSpeed}
         />
@@ -53,7 +53,7 @@ export function TabChoices({ stock }: { stock: Stock }) {
               <PeriodTabs look={id} speed={speed} onPress={() => setLook(id)} />
             </div>
             <h3 className="flex items-center gap-2 font-semibold">
-              {name} {id === 'pill' && <InTheApp />}
+              {name} {id === 'solid' && <InTheApp />}
             </h3>
             <p className="grow text-sm text-muted">{about}</p>
             {source && <SourceLink source={source} />}

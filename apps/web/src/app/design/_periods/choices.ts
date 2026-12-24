@@ -17,6 +17,12 @@ interface LookInfo {
 const MOBBIN = 'https://mobbin.com/explore/screens/19d59a87-58c4-4c4a-84e9-f6e1c8552510';
 
 export const LOOKS: LookInfo[] = [
+  {
+    id: 'solid',
+    name: 'All one colour',
+    about: 'Every period takes the chart’s colour, and the chosen one is filled.',
+    source: { app: 'Stake', url: MOBBIN },
+  },
   { id: 'pill', name: 'Pill', about: 'A dark pill slides to the period you press.' },
   {
     id: 'pass',
@@ -38,12 +44,6 @@ export const LOOKS: LookInfo[] = [
       app: 'Coinbase',
       url: 'https://cds.coinbase.com/components/charts/PeriodSelector/',
     },
-  },
-  {
-    id: 'solid',
-    name: 'All one colour',
-    about: 'Every period takes the chart’s colour, and the chosen one is filled.',
-    source: { app: 'Stake', url: MOBBIN },
   },
   {
     id: 'card',
@@ -74,7 +74,7 @@ export const LOOKS: LookInfo[] = [
 
 export const SPEEDS = [
   { id: 'quick', name: 'Quick' },
-  { id: 'now', name: 'Normal' },
+  { id: 'normal', name: 'Normal' },
   { id: 'smooth', name: 'Smooth' },
   { id: 'chart', name: 'With the chart' },
   { id: 'bouncy', name: 'Bouncy' },

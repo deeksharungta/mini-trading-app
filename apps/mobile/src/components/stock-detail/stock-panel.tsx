@@ -51,7 +51,7 @@ export function StockPanel({ stock }: { stock: Stock }) {
       <View style={styles.chart}>
         <ChartArea name={stock.name} quote={quote} chart={chart} />
       </View>
-      <PeriodSwitcher />
+      <PeriodSwitcher direction={change?.direction ?? 'flat'} />
     </View>
   );
 }

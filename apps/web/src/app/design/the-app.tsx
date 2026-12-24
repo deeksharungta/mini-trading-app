@@ -13,7 +13,7 @@ const CHOICES = [
   },
   {
     choice: 'Green and red only mean up and down',
-    why: 'Buttons and selected tabs use the brand’s dark green, so they are never mistaken for a gain.',
+    why: 'The price’s change, the chart and its period tabs share the same colour. Buttons use the brand’s dark green, so they are never mistaken for a gain.',
   },
   {
     choice: 'The list stays open on the website',
