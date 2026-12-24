@@ -28,7 +28,7 @@ export function SearchBox({ value, onChange }: SearchBoxProps) {
         <button
           onClick={clear}
           aria-label="Clear search"
-          className="grid size-11 place-items-center text-brand"
+          className="grid size-11 place-items-center text-brand transition-transform active:scale-90"
         >
           <Icon name="close" />
         </button>

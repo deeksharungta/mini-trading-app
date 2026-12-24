@@ -11,7 +11,7 @@ export function StarIcon({ isWatched, className }: { isWatched: boolean; classNa
   return (
     <span
       onAnimationEnd={() => setStar({ isWatched, isNew: false })}
-      className="relative transition-transform duration-300 ease-spring group-active/star:scale-75"
+      className="relative transition-transform duration-300 ease-spring group-active/star:scale-75 group-active/star:duration-100 group-active/star:ease-out"
     >
       <Icon
         name="star"

@@ -14,14 +14,14 @@ export function PeriodSwitcher() {
           width: `calc((100% - var(--spacing) * 2) / ${PERIODS.length})`,
           transform: `translateX(${PERIODS.indexOf(period) * 100}%)`,
         }}
-        className="absolute inset-y-1 left-1 rounded-lg bg-brand transition-transform duration-300 ease-out"
+        className="absolute inset-y-1 left-1 rounded-lg bg-brand transition-transform duration-200"
       />
       {PERIODS.map((option) => (
         <button
           key={option}
           onClick={() => setPeriod(option)}
           aria-pressed={option === period}
-          className="relative h-9 flex-1 rounded-lg text-label font-semibold text-muted transition-colors duration-300 hover:text-brand aria-pressed:text-card pointer-coarse:h-11"
+          className="relative h-9 flex-1 rounded-lg text-label font-semibold text-muted transition-colors duration-200 hover:text-brand aria-pressed:text-card pointer-coarse:h-11"
         >
           {option}
         </button>
