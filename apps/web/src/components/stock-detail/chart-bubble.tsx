@@ -1,22 +1,20 @@
 import type { HoverPoint } from 'liveline';
 import { formatPrice } from '@mini-trading/shared/client';
 
-// Half of the bubble's width (w-32), which keeps it inside the chart.
-const HALF_WIDTH = 64;
+// Half of the widest bubble (w-56), which keeps it inside the chart.
+const HALF_WIDTH = 112;
 
 export function ChartBubble({ point, time }: { point: HoverPoint; time: string }) {
   return (
     <div className="pointer-events-none absolute left-0 w-full" style={{ top: point.y - 14 }}>
-      <span
-        className="absolute top-0 size-2.5 -translate-1/2 rotate-45 rounded-xs bg-brand"
-        style={{ left: point.x }}
-      />
       <p
-        className="absolute bottom-0 w-32 -translate-x-1/2 rounded-lg bg-brand px-3 py-1.5 text-center text-card"
+        className="absolute bottom-0 flex w-56 -translate-x-1/2 justify-center"
         style={{ left: `clamp(${HALF_WIDTH}px, ${point.x}px, calc(100% - ${HALF_WIDTH}px))` }}
       >
-        <span className="block text-xs opacity-80">{time}</span>
-        <span className="text-sm font-semibold">{formatPrice(point.value)}</span>
+        <span className="flex items-baseline gap-2 rounded-full border border-line bg-card px-3 py-1 whitespace-nowrap shadow-lg shadow-brand/10">
+          <span className="text-sm font-semibold text-ink">{formatPrice(point.value)}</span>
+          <span className="text-xs text-muted">{time}</span>
+        </span>
       </p>
     </div>
   );

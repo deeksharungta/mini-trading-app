@@ -6,7 +6,7 @@ import type { TooltipRenderProps } from 'react-native-livechart';
 import { useAnimatedReaction } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 import { Text } from '@/components/shared/text';
-import { RADII, space } from '@/theme';
+import { CARD_SHADOW, RADII, space } from '@/theme';
 
 interface ChartBubbleProps extends Pick<TooltipRenderProps, 'time' | 'value'> {
   period: Period;
@@ -21,11 +21,9 @@ export function ChartBubble({ time, value, period }: ChartBubbleProps) {
   return (
     // It stays invisible until it has a price. It can't be empty, because the chart measures it.
     <View style={[styles.bubble, { opacity: point.price ? 1 : 0 }]}>
-      <Text size="tab" color={COLORS.card} style={styles.time}>
+      <Text font="semibold">{formatPrice(point.price)}</Text>
+      <Text size="small" color={COLORS.muted}>
         {formatTime(point.time * 1000, PERIOD_INFO[period].pointTime)}
-      </Text>
-      <Text font="semibold" color={COLORS.card}>
-        {formatPrice(point.price)}
       </Text>
     </View>
   );
@@ -33,11 +31,16 @@ export function ChartBubble({ time, value, period }: ChartBubbleProps) {
 
 const styles = StyleSheet.create({
   bubble: {
-    width: space(32),
-    alignItems: 'center',
-    paddingVertical: space(1.5),
-    borderRadius: RADII.input,
-    backgroundColor: COLORS.brand,
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    justifyContent: 'center',
+    gap: space(2),
+    width: space(52),
+    paddingVertical: space(1),
+    borderWidth: 1,
+    borderColor: COLORS.line,
+    borderRadius: RADII.round,
+    backgroundColor: COLORS.card,
+    boxShadow: CARD_SHADOW,
   },
-  time: { opacity: 0.8 },
 });
