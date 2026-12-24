@@ -2,8 +2,8 @@ import { COLORS, useWatched } from '@mini-trading/shared/client';
 import { useState } from 'react';
 import Animated, { css, useReducedMotion } from 'react-native-reanimated';
 import { Icon } from '@/components/shared/icon';
-import { PressScale } from '@/components/shared/press-scale';
 import { RADII, space, starPop } from '@/theme';
+import { RoundButton } from './round-button';
 
 const SPARKS = ['0deg', '60deg', '120deg', '180deg', '240deg', '300deg'].map((rotate) => ({
   rotate,
@@ -24,11 +24,10 @@ export function StarButton({ symbol }: { symbol: string }) {
   }
 
   return (
-    <PressScale
+    <RoundButton
       accessibilityLabel={isWatched ? 'Remove from watchlist' : 'Add to watchlist'}
-      scaleTo={0.9}
       onPress={press}
-      style={[styles.button, isWatched && styles.watched]}
+      style={isWatched && styles.watched}
     >
       {/* A new key restarts the animation. */}
       <Animated.View key={String(isWatched)} entering={isNew ? starPop() : undefined}>
@@ -43,21 +42,11 @@ export function StarButton({ symbol }: { symbol: string }) {
         SPARKS.map(({ rotate, fly }) => (
           <Animated.View key={rotate} style={[styles.spark, { animationName: fly }]} />
         ))}
-    </PressScale>
+    </RoundButton>
   );
 }
 
 const styles = css.create({
-  button: {
-    width: space(11),
-    height: space(11),
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: COLORS.line,
-    borderRadius: RADII.round,
-    backgroundColor: COLORS.card,
-  },
   watched: { borderColor: COLORS.star, backgroundColor: COLORS.starTint },
   spark: {
     position: 'absolute',
