@@ -77,14 +77,16 @@ test('switches when the market closes and opens', async () => {
 
 test('keeps the last real prices for 30 seconds while it reconnects', async () => {
   const { stream, openStream, source, price } = await startPrices();
+  expect(source()).toBe('simulated');
   await stream().onReady();
+  stream().onTrade('AAPL', 600);
   stream().onLost();
   await vi.advanceTimersByTimeAsync(5_000);
   expect(openStream).toHaveBeenCalledTimes(2);
   await vi.advanceTimersByTimeAsync(24_999);
-  expect([source(), price()]).toEqual(['live', LAST_PRICE]);
+  expect([source(), price()]).toEqual(['live', 600]);
   await vi.advanceTimersByTimeAsync(1);
-  expect(source()).toBe('simulated');
+  expect([source(), price()]).toEqual(['simulated', 600]);
   await stream().onReady();
   expect(source()).toBe('live');
 });
