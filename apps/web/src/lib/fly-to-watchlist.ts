@@ -8,7 +8,7 @@ export function flyToWatchlist(star: Element) {
   const logo = star.parentElement?.querySelector('[data-logo]');
   const tab = document.querySelector('[data-tab=watchlist]');
   // On a phone, the stock page covers the tab.
-  if (!logo || !tab?.checkVisibility() || isMotionReduced()) return;
+  if (!logo || !tab?.getClientRects().length || isMotionReduced()) return;
 
   const from = logo.getBoundingClientRect();
   const to = tab.getBoundingClientRect();

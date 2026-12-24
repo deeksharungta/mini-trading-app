@@ -1,17 +1,11 @@
-import { useWatched } from '@mini-trading/shared/client';
-import type { MouseEvent } from 'react';
 import { StarIcon } from '@/components/shared/star-icon';
-import { flyToWatchlist } from '@/lib/fly-to-watchlist';
+import { useStarPress } from '@/hooks/use-star-press';
 
 const LABEL = 'col-start-1 row-start-1 transition duration-300';
 
 // Phones show only the star, which leaves room for the stock's name.
 export function WatchButton({ symbol }: { symbol: string }) {
-  const { isWatched, toggle } = useWatched(symbol);
-  function handleClick(event: MouseEvent<HTMLButtonElement>) {
-    if (!isWatched) flyToWatchlist(event.currentTarget);
-    toggle();
-  }
+  const { isWatched, handleClick } = useStarPress(symbol);
 
   return (
     <button
