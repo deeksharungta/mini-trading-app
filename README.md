@@ -33,13 +33,13 @@ Scan the code with [Expo Go](https://expo.dev/go). The phone and the computer mu
 
 ### Real prices (optional)
 
-Without a key the server simulates prices. To see real ones, create a free [Alpaca](https://alpaca.markets) paper account, make an API key, and put it in the server's `.env`:
+Without a key the server simulates prices. To see real ones, create a free [Alpaca](https://alpaca.markets) paper account, make an API key, and copy the example settings file:
 
 ```bash
 cp apps/server/.env.example apps/server/.env
 ```
 
-Restart the server. Real prices show while the US market is open: 9:30 am to 4:00 pm in New York on trading days, and shorter on a few days such as Christmas Eve.
+Put your key and secret in `apps/server/.env`, then restart the server. Real prices show while the US market is open: 9:30 am to 4:00 pm in New York on trading days, and shorter on a few days such as Christmas Eve.
 
 ### Checks
 
