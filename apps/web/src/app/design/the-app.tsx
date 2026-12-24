@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 const SCREENS = [
-  { file: 'web', label: 'Website', width: 1280, height: 848 },
+  { file: 'web', label: 'Website', width: 1920, height: 1272 },
   { file: 'phone', label: 'Phone', width: 1888, height: 1248 },
 ];
 
