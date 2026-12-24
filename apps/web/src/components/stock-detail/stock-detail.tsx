@@ -24,24 +24,22 @@ export function StockDetail({ symbol }: { symbol: string }) {
   }
 
   return (
-    <div className="h-full animate-enter">
-      <StockLayout
-        header={
-          <>
-            <StockLogo symbol={stock.symbol} className="size-12 lg:size-14" />
-            <div className="min-w-0 flex-1">
-              <h1 className="truncate font-heading text-xl leading-tight sm:text-2xl text-brand lg:text-3xl">
-                {stock.name}
-              </h1>
-              <p className="text-sm text-muted">
-                {stock.symbol} · {stock.exchange}
-              </p>
-            </div>
-            <WatchButton symbol={stock.symbol} />
-          </>
-        }
-        panel={<StockPanel stock={stock} />}
-      />
-    </div>
+    <StockLayout
+      header={
+        <>
+          <StockLogo symbol={stock.symbol} className="size-12 lg:size-14" />
+          <div className="min-w-0 flex-1">
+            <h1 className="truncate font-heading text-xl leading-tight sm:text-2xl text-brand lg:text-3xl">
+              {stock.name}
+            </h1>
+            <p className="text-sm text-muted">
+              {stock.symbol} · {stock.exchange}
+            </p>
+          </div>
+          <WatchButton symbol={stock.symbol} />
+        </>
+      }
+      panel={<StockPanel stock={stock} />}
+    />
   );
 }
