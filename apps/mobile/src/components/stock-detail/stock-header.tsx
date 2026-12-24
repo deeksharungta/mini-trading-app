@@ -44,8 +44,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: space(3),
-    paddingTop: space(1),
-    paddingBottom: space(3),
+    paddingVertical: space(3),
     paddingHorizontal: SCREEN_MARGIN,
   },
   stock: {
