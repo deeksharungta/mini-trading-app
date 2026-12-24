@@ -17,7 +17,8 @@
   --color-star-tint: var(--starTint);
 
   --font-sans: var(--font-figtree);
-  --font-heading: var(--font-dm-serif);
+  --font-heading: var(--font-newsreader);
+  --font-heading--font-variation-settings: 'opsz' 72;
 
   --text-label: 0.8125rem;
   --text-row: 0.9375rem;

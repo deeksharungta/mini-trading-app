@@ -1,6 +1,6 @@
 import { COLORS } from '@mini-trading/shared/client';
 import type { Metadata, Viewport } from 'next';
-import { DM_Serif_Display, Figtree } from 'next/font/google';
+import { Figtree, Newsreader } from 'next/font/google';
 import { Suspense, type CSSProperties } from 'react';
 import { Footer } from '@/components/layout/footer';
 import { Header } from '@/components/layout/header';
@@ -10,10 +10,10 @@ import { StockList } from '@/components/stock-list/stock-list';
 import './globals.css';
 
 const figtree = Figtree({ subsets: ['latin'], variable: '--font-figtree' });
-const dmSerif = DM_Serif_Display({
+const newsreader = Newsreader({
   subsets: ['latin'],
-  weight: '400',
-  variable: '--font-dm-serif',
+  axes: ['opsz'],
+  variable: '--font-newsreader',
 });
 
 const colorVariables = Object.fromEntries(
@@ -29,7 +29,7 @@ export const viewport: Viewport = { themeColor: COLORS.card };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="en" style={colorVariables} className={`${figtree.variable} ${dmSerif.variable}`}>
+    <html lang="en" style={colorVariables} className={`${figtree.variable} ${newsreader.variable}`}>
       <body className="bg-card font-sans text-ink tabular-nums antialiased wide:bg-page">
         <Providers>
           <div className="mx-auto flex min-h-dvh max-w-360 flex-col border-line bg-page lg:h-dvh lg:min-h-160 wide:border-x">

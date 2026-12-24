@@ -8,7 +8,7 @@ export const FONTS = {
   regular: 'Figtree_400Regular',
   medium: 'Figtree_500Medium',
   semibold: 'Figtree_600SemiBold',
-  heading: 'DMSerifDisplay_400Regular',
+  heading: 'Newsreader_700Bold',
 } as const;
 
 export const FONT_SIZES = {

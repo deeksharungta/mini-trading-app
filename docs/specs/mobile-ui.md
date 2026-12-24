@@ -63,6 +63,6 @@ If it doesn't run on this Expo version or doesn't zoom smoothly, the replacement
 | Chart               | `react-native-livechart`, and what it needs: `@shopify/react-native-skia`, `react-native-reanimated`, `react-native-worklets`, `react-native-gesture-handler` |
 | Small charts, icons | `react-native-svg`                                                                                                                                            |
 | Saved watchlist     | `@react-native-async-storage/async-storage`                                                                                                                   |
-| Fonts               | `expo-font`, `@expo-google-fonts/figtree`, `@expo-google-fonts/dm-serif-display`                                                                              |
+| Fonts               | `expo-font`, `@expo-google-fonts/figtree`, `@expo-google-fonts/newsreader`                                                                                    |
 
 **Pull requests**, each about 400 lines of code at most: setup, stock list, home, search, watchlist, stock page, then the chart. Navigation and chart packages are added in the pull request that first uses them.

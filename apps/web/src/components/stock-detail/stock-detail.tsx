@@ -29,7 +29,7 @@ export function StockDetail({ symbol }: { symbol: string }) {
         <>
           <StockLogo symbol={stock.symbol} className="size-12 lg:size-14" />
           <div className="min-w-0 flex-1">
-            <h1 className="truncate font-heading text-xl leading-tight sm:text-2xl text-brand lg:text-3xl">
+            <h1 className="truncate font-heading font-bold text-xl leading-tight sm:text-2xl text-brand lg:text-3xl">
               {stock.name}
             </h1>
             <p className="text-sm text-muted">
