@@ -2,10 +2,11 @@ import type { ReactNode } from 'react';
 import { LostDot } from '@/components/shared/not-found';
 import { TapTheStar } from '@/components/stock-list/empty-watchlist';
 import { HeadShake } from '@/components/stock-list/no-matches';
+import { WaitingRows } from '@/components/stock-list/waiting-rows';
 import type { Option } from '../picker';
 import { MissingLogo, StarredRow, UnfinishedCard } from './earlier-pictures';
 import { NumberLine, OffTheEdge, Torn } from './missing-pictures';
-import { LastPrice, Squiggle, Trying, WaitingRows } from './offline-pictures';
+import { LastPrice, Squiggle, Trying } from './offline-pictures';
 import { TurnedCards } from './search-pictures';
 import { Coin, Falling, OneByOne } from './watchlist-pictures';
 
@@ -74,10 +75,10 @@ export const OFFLINE_SCREEN: EmptyScreen = {
   text: 'Check your connection, then try again.',
   button: 'Try again',
   options: [
-    option('current', 'Text only', 'The words ease in, with no picture.', null),
+    option('current', 'Waiting rows', 'The rows that are missing, in grey.', <WaitingRows />),
+    option('text', 'Text only', 'The words ease in, with no picture.', null),
     option('last', 'Last price', 'The line stops at the last price it got.', <LastPrice />),
     option('trying', 'Trying', 'Two dots leave the phone and never arrive.', <Trying />),
-    option('rows', 'Waiting rows', 'The rows that are missing, in grey.', <WaitingRows />),
     option('squiggle', 'Squiggle', 'Matches the chart that failed to load.', <Squiggle />),
   ],
 };

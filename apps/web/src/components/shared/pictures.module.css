@@ -18,6 +18,10 @@
   animation: pointer 1100ms ease-in-out;
 }
 
+.fadeIn {
+  animation: fade-in 300ms ease-out var(--wait) backwards;
+}
+
 .type {
   animation: fade-in 60ms ease-out var(--wait) backwards;
 }

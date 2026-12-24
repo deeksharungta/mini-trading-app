@@ -1,9 +1,16 @@
+import type { ReactNode } from 'react';
 import { Button } from './button';
 import { Message } from './message';
 
-export function LoadError({ title, onRetry }: { title: string; onRetry: () => void }) {
+interface LoadErrorProps {
+  title: string;
+  picture?: ReactNode;
+  onRetry: () => void;
+}
+
+export function LoadError({ title, picture, onRetry }: LoadErrorProps) {
   return (
-    <Message title={title}>
+    <Message title={title} picture={picture}>
       <p>Check your connection, then try again.</p>
       <Button onClick={onRetry}>Try again</Button>
     </Message>

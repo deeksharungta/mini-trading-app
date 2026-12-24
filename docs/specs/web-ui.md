@@ -28,7 +28,7 @@
 
 **What can go wrong:**
 
-- The list or chart doesn't load: a message with a "Try again" button
+- The list or chart doesn't load: a message with a "Try again" button. The list also shows a small drawing of the missing rows
 - Nothing matches a search: a message with a button to clear it, or to search all stocks when the match isn't in the watchlist
 - The watchlist is empty: a small drawing of what to press and a button to browse all stocks
 - A period has no prices: a message in place of the chart
