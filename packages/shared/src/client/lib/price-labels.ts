@@ -2,7 +2,7 @@ import type { HistoryPoint, Period } from '../../history';
 import { windowSeconds } from './chart';
 
 // Both chart libraries leave this much room above and below the line.
-const EDGE = 0.12;
+export const PRICE_EDGE = 0.12;
 const MOST_STEPS = 7;
 // A label this close to the live price would sit under it.
 const CLOSE = 0.08;
@@ -33,7 +33,7 @@ export function rangeOver(line: HistoryPoint[], livePrice: number, seconds: numb
   const prices = line.filter(({ time }) => time >= start).map(({ price }) => price);
   const low = Math.min(...prices, livePrice);
   const high = Math.max(...prices, livePrice);
-  const edge = (high - low) * EDGE;
+  const edge = (high - low) * PRICE_EDGE;
   return { min: low - edge, max: high + edge };
 }
 
