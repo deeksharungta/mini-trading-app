@@ -20,7 +20,8 @@ export const LOOKS: LookInfo[] = [
   {
     id: 'solid',
     name: 'All one colour',
-    about: 'Every period takes the chart’s colour, and the chosen one is filled.',
+    about:
+      'Every period takes the chart’s colour, and the chosen one is filled. A soft grey bar holds them together.',
     source: { app: 'Stake', url: MOBBIN },
   },
   { id: 'pill', name: 'Pill', about: 'A dark pill slides to the period you press.' },

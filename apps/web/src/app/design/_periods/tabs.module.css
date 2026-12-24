@@ -92,18 +92,18 @@
 }
 
 /* The mark is as wide as a tab. These looks draw something smaller in its middle. */
-:is(.line, .wash, .solid, .outline, .quiet) .mark {
+:is(.line, .wash, .outline, .quiet) .mark {
   background: none;
 }
 
-:is(.line, .wash, .solid, .outline, .quiet) .mark::before {
+:is(.line, .wash, .outline, .quiet) .mark::before {
   content: '';
   position: absolute;
   inset: 2px calc(50% - 24px);
   border-radius: 8px;
 }
 
-:is(.line, .wash, .solid, .outline, .quiet, .text, .name) {
+:is(.line, .wash, .outline, .quiet, .text, .name) {
   background: none;
 }
 
@@ -133,7 +133,7 @@
   background: color-mix(in srgb, var(--trend) 14%, transparent);
 }
 
-.solid .mark::before {
+.solid .mark {
   background: var(--trend);
 }
 

@@ -8,17 +8,15 @@ export function PeriodSwitcher({ direction }: { direction: Direction }) {
     <div
       role="group"
       aria-label="Chart period"
-      className={`relative mx-3 flex p-1 lg:mx-auto lg:w-105 ${DIRECTION_COLORS[direction]}`}
+      className={`relative mx-3 flex rounded-xl bg-tint p-1 lg:mx-auto lg:w-105 ${DIRECTION_COLORS[direction]}`}
     >
       <span
         style={{
           width: `calc((100% - var(--spacing) * 2) / ${PERIODS.length})`,
           transform: `translateX(${PERIODS.indexOf(period) * 100}%)`,
         }}
-        className="absolute inset-y-1 left-1 transition-transform duration-350"
-      >
-        <span className="mx-auto block h-full w-12 rounded-lg bg-current transition-colors duration-350" />
-      </span>
+        className="absolute inset-y-1 left-1 rounded-lg bg-current transition duration-350"
+      />
       {PERIODS.map((option) => (
         <button
           key={option}
