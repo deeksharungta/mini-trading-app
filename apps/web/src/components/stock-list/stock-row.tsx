@@ -25,7 +25,7 @@ export const StockRow = memo(function StockRow({
   const change = changeBetween(quote.previousClose, quote.price);
   return (
     <li
-      className={`group relative animate-enter has-[a:active]:bg-tint ${ROW_LAYOUT} ${isSelected ? 'md:bg-tint md:inset-shadow-selected' : 'hover:bg-page'}`}
+      className={`group relative animate-enter has-[a:active]:bg-tint ${ROW_LAYOUT} ${isSelected ? 'split:bg-tint split:inset-shadow-selected' : 'hover:bg-page'}`}
     >
       <StockLogo symbol={stock.symbol} className="size-10" />
       <div className="min-w-0">

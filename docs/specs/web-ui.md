@@ -10,10 +10,10 @@
 
 **Screens:**
 
-| Width       | What shows                                                                     |
-| ----------- | ------------------------------------------------------------------------------ |
-| 768px or up | The list and the stock side by side. `/` opens Apple.                          |
-| Below 768px | One at a time: `/` is the list, `/stock/AAPL` is the stock, with a back button |
+| Width                                             | What shows                                                                     |
+| ------------------------------------------------- | ------------------------------------------------------------------------------ |
+| 768px or up, and at least 480px tall              | The list and the stock side by side. `/` opens Apple.                          |
+| Anything smaller, including a phone held sideways | One at a time: `/` is the list, `/stock/AAPL` is the stock, with a back button |
 
 - **List:** logo, name, today's small chart (hidden when the list is narrower than 375px), live price and change. Search by name or symbol, and a tab for the watchlist. On a phone, both stay at the top while the list scrolls.
 - **Stock:** live price, change over the chosen period, previous close, high, low, a chart for 1D, 1W, 1M, 1Y and 5Y, and a watchlist button. The chart fills the height that is left.

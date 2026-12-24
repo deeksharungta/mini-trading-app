@@ -71,7 +71,7 @@ export function StockList() {
   return (
     <section
       aria-labelledby="stocks-title"
-      className={`${isHome ? 'flex' : 'hidden'} h-full flex-col @container md:flex`}
+      className={`${isHome ? 'flex' : 'hidden'} h-full flex-col @container split:flex`}
     >
       <h2 id="stocks-title" className="sr-only">
         Stocks
@@ -80,7 +80,7 @@ export function StockList() {
         <SearchBox value={query} onChange={setQuery} />
         <ListTabs selected={tab} onSelect={setTab} watchlistCount={watched?.length} />
       </div>
-      <div className="min-h-0 flex-1 md:overflow-y-auto">
+      <div className="min-h-0 flex-1 split:overflow-y-auto">
         <ListGuard>{renderStocks()}</ListGuard>
       </div>
     </section>

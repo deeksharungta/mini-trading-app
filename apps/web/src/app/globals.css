@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 
+/* A phone held sideways is wide enough for two columns but too short, so height counts too. */
+@custom-variant split (@media (width >= 48rem) and (height >= 480px));
+
 /* The values come from COLORS in packages/shared, set on <html> in layout.tsx. */
 @theme inline {
   --color-*: initial;
