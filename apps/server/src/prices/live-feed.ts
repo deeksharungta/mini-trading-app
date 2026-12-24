@@ -9,6 +9,7 @@ const KEEP_LAST_PRICES_MS = 30_000;
 // Stays connected to Alpaca while the market is open.
 export class LiveFeed {
   readonly source: LiveSource;
+  onLive?: () => void;
   private closeStream?: () => void;
   private isConnected = false;
   private lostAt = -Infinity;
@@ -61,6 +62,7 @@ export class LiveFeed {
           if (this.closeStream !== close) return;
           this.isConnected = true;
           this.lastProblem = undefined;
+          this.onLive?.();
         } catch (error) {
           if (this.closeStream === close) this.lose((error as Error).message);
         }

@@ -75,6 +75,16 @@ test('switches when the market closes and opens', async () => {
   expect(source()).toBe('live');
 });
 
+test('starts simulated prices again from a trading day that nobody watched', async () => {
+  const { alpaca, stream, source, price } = await startPrices();
+  expect(source()).toBe('simulated');
+  await stream().onReady();
+  stream().onTrade('AAPL', 600);
+  alpaca.isMarketOpen.mockResolvedValue(false);
+  await vi.advanceTimersByTimeAsync(60_000);
+  expect([source(), price()]).toEqual(['simulated', 600]);
+});
+
 test('keeps the last real prices for 30 seconds while it reconnects', async () => {
   const { stream, openStream, source, price } = await startPrices();
   expect(source()).toBe('simulated');
