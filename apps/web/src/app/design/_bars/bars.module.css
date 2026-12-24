@@ -1,0 +1,168 @@
+.bar {
+  --tab: calc((100% - 24px) / 3);
+  --on: var(--brand);
+  --dot: var(--gain);
+  --time: 250ms;
+  --curve: cubic-bezier(0.23, 1, 0.32, 1);
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  padding: 8px 12px 20px;
+  background: var(--card);
+  color: var(--muted);
+  font-size: 0.6875rem;
+  font-weight: 500;
+}
+
+.bar:not(.glass, .icons, .dark) {
+  border-top: 1px solid var(--line);
+}
+
+.mark {
+  position: absolute;
+  top: 0;
+  left: 12px;
+  width: var(--tab);
+  transform: translateX(calc(var(--index) * 100%));
+  transition: transform var(--time) var(--curve);
+}
+
+.mark::before {
+  content: '';
+  position: absolute;
+}
+
+.tab {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 48px;
+  transition:
+    color 150ms,
+    transform 150ms var(--curve);
+}
+
+.tab:active {
+  transform: scale(0.95);
+}
+
+.tab[aria-pressed='true'] {
+  color: var(--on);
+  font-weight: 600;
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+}
+
+.tab[aria-pressed='true'] .dot {
+  stroke: var(--dot);
+}
+
+.line .mark::before {
+  inset: -1px calc(50% - 14px) auto;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gain);
+}
+
+.tint .mark::before {
+  inset: 6px calc(50% - 28px) auto;
+  height: 30px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--gain) 13%, transparent);
+}
+
+.pill .tab {
+  flex-direction: row;
+  gap: 0;
+  font-size: 0.75rem;
+}
+
+.pill .tab::before {
+  content: '';
+  position: absolute;
+  inset: 2px 0;
+  z-index: 0;
+  border-radius: 10px;
+  background: var(--tint);
+  opacity: 0;
+  transform: scaleX(0.6);
+  transition:
+    opacity var(--time) var(--curve),
+    transform var(--time) var(--curve);
+}
+
+.pill .tab[aria-pressed='true']::before {
+  opacity: 1;
+  transform: none;
+}
+
+.pill .tab > * {
+  position: relative;
+}
+
+.pill .label {
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    max-width var(--time) var(--curve),
+    padding var(--time) var(--curve),
+    opacity var(--time) var(--curve);
+}
+
+.pill .tab[aria-pressed='true'] .label {
+  max-width: 6em;
+  padding-left: 6px;
+  opacity: 1;
+}
+
+:is(.glass, .icons) {
+  inset: auto 20px 16px;
+  padding: 5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--card) 58%, transparent);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--card) 80%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--brand) 6%, transparent),
+    0 8px 24px color-mix(in srgb, var(--brand) 14%, transparent);
+  backdrop-filter: blur(10px) saturate(1.8);
+}
+
+:is(.glass, .icons) .mark {
+  inset-block: 5px;
+  left: 5px;
+  width: calc((100% - 10px) / 3);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--brand) 9%, transparent);
+}
+
+.glass .tab {
+  gap: 2px;
+}
+
+.icons {
+  inset-inline: 56px;
+}
+
+.icons .tab {
+  min-height: 44px;
+}
+
+.icons .label {
+  position: absolute;
+  opacity: 0;
+}
+
+.dark {
+  --on: var(--card);
+  --dot: #adfb69;
+  background: var(--brand);
+  color: color-mix(in srgb, var(--card) 62%, var(--brand));
+}

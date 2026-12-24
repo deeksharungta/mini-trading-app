@@ -36,4 +36,14 @@ export const INSPIRATION: Tool[] = [
     url: 'https://mobbin.com/explore/screens/19d59a87-58c4-4c4a-84e9-f6e1c8552510',
     text: 'How Stake, TradingView, Finimize, Public and N26 show periods on a stock’s page.',
   },
+  {
+    name: 'Public',
+    url: 'https://apps.apple.com/us/app/public-invest-trade/id1204112719',
+    text: 'The glass bottom bar. Schwab, Freetrade and TradingView have one like it.',
+  },
+  {
+    name: 'Wealthsimple',
+    url: 'https://apps.apple.com/ca/app/wealthsimple/id1403491709',
+    text: 'The glass bottom bar with only icons.',
+  },
 ];

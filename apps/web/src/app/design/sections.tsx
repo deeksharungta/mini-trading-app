@@ -1,3 +1,4 @@
+import { BarDemos } from './_bars/bar-demos';
 import { Colors } from './_brand/colors';
 import { Fonts } from './_brand/fonts';
 import { EmptyDemos, OfflineDemo } from './_empty/empty-demo';
@@ -74,6 +75,12 @@ const ELEMENTS = [
     title: 'Watchlist',
     text: 'Fourteen ways to add a stock and take it off again. Pick an icon, then press any of them.',
     demo: <WatchDemos />,
+  },
+  {
+    id: 'bottom-bar',
+    title: 'Bottom bar',
+    text: 'How people move around the phone app. Press a tab and every bar follows, then try the other icons.',
+    demo: <BarDemos />,
   },
   {
     id: 'loading',

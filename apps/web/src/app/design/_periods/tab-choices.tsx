@@ -3,7 +3,7 @@ import { useChart, useQuote } from '@mini-trading/shared/client';
 import { useState, type CSSProperties } from 'react';
 import { InTheApp } from '../section';
 import { SourceLink } from '../source-link';
-import { ChoiceRow } from './choice-row';
+import { ChoiceRow } from '../choice-row';
 import { LOOKS, PLACES, SPEEDS, type Look, type Place, type Speed } from './choices';
 import { PeriodTabs } from './period-tabs';
 import { TabPreview } from './tab-preview';
