@@ -10,12 +10,12 @@
 
 **Screens:**
 
-| Screen    | What shows                                                                                                       |
-| --------- | ---------------------------------------------------------------------------------------------------------------- |
-| Home      | Logo and price status. "Your watchlist" cards that scroll sideways, with "See all". Then the list of all stocks. |
-| Search    | A search box, the number of results, and the matching stocks.                                                    |
-| Watchlist | The starred stocks.                                                                                              |
-| Stock     | Back, name and star. A card with the price, logo, change, chart and periods. A card with the stats.              |
+| Screen    | What shows                                                                                                           |
+| --------- | -------------------------------------------------------------------------------------------------------------------- |
+| Home      | Logo and price status. "Your watchlist" cards that scroll sideways, with "See all". Then the list of all stocks.     |
+| Search    | A search box, the number of results, and the matching stocks.                                                        |
+| Watchlist | The starred stocks.                                                                                                  |
+| Stock     | Back, name and star. A card with the price, logo, change, chart and periods, as tall as fits. A card with the stats. |
 
 - **A stock row:** logo, name, symbol, today's small chart, live price and change. Tapping it opens the stock.
 - **Starring** is on the stock page. The watchlist is saved on the phone.

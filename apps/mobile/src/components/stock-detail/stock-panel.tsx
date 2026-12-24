@@ -60,7 +60,7 @@ export function StockPanel({ stock }: { stock: Stock }) {
 }
 
 const styles = StyleSheet.create({
-  panel: { ...CARD, gap: space(3), paddingTop: space(4), paddingBottom: space(3) },
+  panel: { ...CARD, flexGrow: 1, gap: space(3), paddingTop: space(4), paddingBottom: space(3) },
   top: { gap: space(1), paddingHorizontal: space(4) },
   row: { flexDirection: 'row', gap: space(3) },
   price: { flex: 1, gap: space(1) },
@@ -71,5 +71,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: space(2),
   },
-  chart: { height: CHART_HEIGHT },
+  chart: { flexGrow: 1, minHeight: CHART_HEIGHT },
 });
