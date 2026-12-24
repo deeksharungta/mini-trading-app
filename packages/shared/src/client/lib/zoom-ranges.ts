@@ -29,13 +29,18 @@ export function zoomRanges(
     const points = line.map((point) => ({ time: point.time, price: mixPrice(point, progress) }));
     return rangeOver(points, livePrice, secondsAt(fromSeconds, toSeconds, progress));
   });
-  const widest = combineNear(ranges, (near) => ({
-    min: Math.min(...near.map(({ min }) => min)),
-    max: Math.max(...near.map(({ max }) => max)),
-  }));
-  return combineNear(widest, (near) => ({
-    min: average(near.map(({ min }) => min)),
-    max: average(near.map(({ max }) => max)),
+  // The live price goes straight from its old place to its new one, and the rest fits around it.
+  const placeIn = ({ min, max }: PriceRange) => (livePrice - min) / (max - min);
+  const from = placeIn(ranges[0]!);
+  const to = placeIn(ranges.at(-1)!);
+  const places = ranges.map((_, step) => from + ((to - from) * step) / STEPS);
+  const sizes = ranges.map(({ min, max }, step) =>
+    Math.max((livePrice - min) / places[step]!, (max - livePrice) / (1 - places[step]!)),
+  );
+  const widest = combineNear(sizes, (near) => Math.max(...near));
+  return combineNear(widest, average).map((size, step) => ({
+    min: livePrice - places[step]! * size,
+    max: livePrice + (1 - places[step]!) * size,
   }));
 }
 
@@ -44,12 +49,12 @@ export function rangeAt(ranges: PriceRange[], progress: number) {
   return mixRanges(ranges[step]!, ranges[step + 1]!, progress * STEPS - step);
 }
 
-function combineNear(ranges: PriceRange[], combine: (near: PriceRange[]) => PriceRange) {
-  return ranges.map((_, step) => {
-    // The first and last ranges stay as they are, so a zoom starts and stops without a jump.
-    const reach = Math.min(REACH, step, ranges.length - 1 - step);
-    return combine(ranges.slice(step - reach, step + reach + 1));
+function combineNear(sizes: number[], combine: (near: number[]) => number) {
+  return sizes.map((_, step) => {
+    // The first and last sizes stay as they are, so a zoom starts and stops without a jump.
+    const reach = Math.min(REACH, step, sizes.length - 1 - step);
+    return combine(sizes.slice(step - reach, step + reach + 1));
   });
 }
 
-const average = (prices: number[]) => prices.reduce((a, b) => a + b, 0) / prices.length;
+const average = (sizes: number[]) => sizes.reduce((a, b) => a + b, 0) / sizes.length;

@@ -1,8 +1,8 @@
 import type { HistoryPoint, Period } from '../../history';
 import { windowSeconds } from './chart';
 
-// Both chart libraries leave this much room above and below the line.
-export const PRICE_EDGE = 0.12;
+// The mobile chart library leaves this much room above and below the line, and the website copies it.
+const PRICE_EDGE = 0.12;
 const MOST_STEPS = 7;
 // A label this close to the live price would sit under it.
 const CLOSE = 0.08;

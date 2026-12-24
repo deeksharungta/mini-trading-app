@@ -33,6 +33,26 @@ test.each([
 
 test('a zoom starts and ends on exactly the prices each period shows', () => {
   const ranges = zoomRanges(line, LIVE, 500 * HOUR, 10 * HOUR);
-  expect(ranges[0]).toEqual(rangeOver(lineAt(0), LIVE, 500 * HOUR));
-  expect(ranges.at(-1)).toEqual(rangeOver(lineAt(1), LIVE, 10 * HOUR));
+  const [first, last] = [
+    rangeOver(lineAt(0), LIVE, 500 * HOUR),
+    rangeOver(lineAt(1), LIVE, 10 * HOUR),
+  ];
+  expect(ranges[0]!.min).toBeCloseTo(first.min);
+  expect(ranges[0]!.max).toBeCloseTo(first.max);
+  expect(ranges.at(-1)!.min).toBeCloseTo(last.min);
+  expect(ranges.at(-1)!.max).toBeCloseTo(last.max);
+});
+
+test('the live price goes straight to its new place, whatever comes into view', () => {
+  // Starts at the top, ends in the middle, and passes a deep dip on the way.
+  const dip = line.map((point, index) => {
+    const hoursAgo = 1999 - index;
+    const price = hoursAgo > 1000 ? 150 : hoursAgo > 100 ? 40 : 100 - hoursAgo / 10;
+    return { ...point, from: price, to: price };
+  });
+  const places = zoomRanges(dip, LIVE, 10 * HOUR, 2000 * HOUR).map(
+    ({ min, max }) => (LIVE - min) / (max - min),
+  );
+  const step = (places.at(-1)! - places[0]!) / (places.length - 1);
+  places.forEach((place, index) => expect(place).toBeCloseTo(places[0]! + step * index));
 });

@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { placeOfPrice, priceAt, timeAt, toFixedPlaces, toPlaces } from './chart-scale';
+import { priceAt, timeAt, toPlaces } from './chart-scale';
 
 const END = 1_800_000_000_000;
 const scale = { now: 1_800_000_100, end: END, seconds: 100, range: { min: 88, max: 212 } };
@@ -10,7 +10,7 @@ const line = [
 ];
 
 test('hovering a point gives back its own time and price', () => {
-  const [, middle] = toPlaces(scale, line);
+  const middle = toPlaces(scale, line).at(-2);
   expect(timeAt(scale, middle!.time)).toBeCloseTo(END - 50_000);
   expect(priceAt(scale, middle!.value)).toBeCloseTo(150);
 });
@@ -19,8 +19,10 @@ test('the line ends at the live price', () => {
   expect(toPlaces(scale, line).at(-1)!.time).toBe(scale.now);
 });
 
-test('during a zoom, the height stays the same whatever the line does', () => {
-  const values = toFixedPlaces(scale, line).map(({ value }) => value);
-  expect(Math.min(...values)).toBeCloseTo(placeOfPrice(scale, 100));
-  expect(Math.max(...values)).toBeCloseTo(placeOfPrice(scale, 200));
+test('the prices fill the same height whatever the line does', () => {
+  const values = toPlaces(scale, line).map(({ value }) => value);
+  const [low, high] = [Math.min(...values), Math.max(...values)];
+  // Liveline adds 1% above and below.
+  expect(low - (high - low) * 0.01).toBeCloseTo(0);
+  expect(high + (high - low) * 0.01).toBeCloseTo(1);
 });

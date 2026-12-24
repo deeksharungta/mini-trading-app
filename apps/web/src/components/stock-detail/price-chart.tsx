@@ -1,7 +1,6 @@
 import {
   chartSummary,
   COLORS,
-  formatNumber,
   priceLabels,
   priceRange,
   timeLabels,
@@ -12,10 +11,11 @@ import { useRef, useState, type PointerEvent, type TouchEvent } from 'react';
 import { useChartData } from '@/hooks/use-chart-data';
 import { CUT_OFF, WINDOW } from '@/lib/chart-scale';
 import { ChartBubble } from './chart-bubble';
+import { LivePriceLabel } from './live-price-label';
 import { PriceLabels } from './price-labels';
 import { TimeLabels } from './time-labels';
 
-const PADDING = { top: 24, right: 80, bottom: 28, left: 12 };
+const PADDING = { top: 24, right: 88, bottom: 28, left: 12 };
 
 export function PriceChart({ name, quote, chart, change }: PriceChartProps) {
   const { period, labelPeriod, isZooming, labelLine } = chart;
@@ -49,8 +49,7 @@ export function PriceChart({ name, quote, chart, change }: PriceChartProps) {
       onPointerMove={hideOverLabels}
       onTouchStart={saveTouchStart}
       onTouchMoveCapture={letPageScroll}
-      // Liveline has no option for the colors of its price label.
-      className="relative h-full [&_path]:fill-brand [&_svg+span]:text-card!"
+      className="relative h-full"
     >
       <Liveline
         data={data}
@@ -60,11 +59,12 @@ export function PriceChart({ name, quote, chart, change }: PriceChartProps) {
         window={WINDOW}
         color={change.direction === 'down' ? COLORS.loss : COLORS.gain}
         theme="light"
-        badgeVariant="minimal"
+        badge={false}
+        // Keeps Liveline's own room above and below small, because the line already has some.
+        exaggerate
         momentum={false}
         grid={false}
         padding={PADDING}
-        formatValue={(place) => formatNumber(isZooming ? quote.price : toPrice(place))}
         // TimeLabels draws these.
         formatTime={() => ''}
         onHover={setHovered}
@@ -82,6 +82,7 @@ export function PriceChart({ name, quote, chart, change }: PriceChartProps) {
           )}
           isHidden={isZooming}
         />
+        <LivePriceLabel price={quote.price} position={1 - value} isZooming={isZooming} />
       </div>
       <TimeLabels
         labels={timeLabels(labelLine.at(-1)!.time, labelPeriod, CUT_OFF)}
