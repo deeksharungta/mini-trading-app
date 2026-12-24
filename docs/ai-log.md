@@ -194,4 +194,4 @@ The chart libraries can't fade their labels, and they left too many after zoomin
 
 > Use these animation skills to improve the website: remove what isn't needed first, then fix what stays.
 
-Every stock row slid in each time, so deleting one letter in the search moved 8 rows. Opening a stock took 0.38 seconds, and 0.3 of that was animation. Both now appear at once.
+Every stock row slid in each time, so deleting one letter in the search moved 8 rows. Opening a stock took 0.38 seconds, and 0.3 of that was animation. Both were changed to appear at once. The list felt flat without it, so its rows ease in again, and only the stock page appears at once.
