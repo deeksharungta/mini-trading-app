@@ -37,7 +37,7 @@ export const OTHER_SKILLS: Tool[] = [
   {
     name: 'Emil Kowalski’s skills',
     url: 'https://github.com/emilkowalski/skills',
-    text: 'Where the animation skills come from. The parts that worked are now in this project’s own UI skill.',
+    text: 'Where the animation skills come from. They helped decide what to animate and what to leave still.',
   },
   {
     name: 'AI for UI',
