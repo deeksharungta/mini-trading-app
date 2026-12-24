@@ -6,7 +6,7 @@
   background: var(--tint);
 }
 
-[data-loader='current'] .block {
+[data-loader='pulse'] .block {
   animation: breathe 2s ease-in-out infinite;
 }
 
@@ -23,7 +23,7 @@
   animation: grow 2s ease-in-out var(--delay) infinite backwards;
 }
 
-[data-loader='shimmer'] .block {
+[data-loader='current'] .block {
   background: linear-gradient(100deg, var(--tint) 40%, var(--card) 50%, var(--tint) 60%);
   background-size: 300% 100%;
   animation: shimmer 1.4s linear infinite;

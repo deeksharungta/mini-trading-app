@@ -24,7 +24,7 @@
 
 **How the zoom works:** the chart moves smoothly only if it keeps the same line and changes how much of it is shown. So all the periods are joined into one line. A year drawn with a point for every hour looks thick, so each period has its own level of detail, and the line changes from one to the other bit by bit during the zoom.
 
-**While loading:** grey shapes in the same places as the real content, so nothing jumps when it arrives.
+**While loading:** grey shapes in the same places as the real content, so nothing jumps when it arrives. The list rolls slowly upwards, and a band of light moves across the chart and the rest of the stock page.
 
 **What can go wrong:**
 

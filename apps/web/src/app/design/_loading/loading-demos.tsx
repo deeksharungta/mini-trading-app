@@ -10,8 +10,8 @@ import { ListScreen, StockScreen } from './loading-screens';
 import { LoadingTile } from './loading-tile';
 
 export function LoadingDemos() {
-  const [chart, setChart] = useState<Loader>('squiggle');
-  const [list, setList] = useState<ListLoader>('wave');
+  const [chart, setChart] = useState<Loader>('current');
+  const [list, setList] = useState<ListLoader>('current');
   const [isLoaded, setIsLoaded] = useState(false);
 
   return (
@@ -22,7 +22,7 @@ export function LoadingDemos() {
         chosen={list}
         onChoose={setList}
         renderPreview={(loader) => (
-          <span className="block h-48 w-sm origin-top-left scale-50">
+          <span className="block h-48 w-2/1 origin-top-left scale-50">
             <ListLoading loader={loader} />
           </span>
         )}

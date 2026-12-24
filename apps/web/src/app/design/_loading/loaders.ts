@@ -1,11 +1,11 @@
 import type { Option } from '../picker';
 
 export type Loader =
-  | 'current'
+  | 'pulse'
   | 'squiggle'
   | 'beat'
   | 'draw'
-  | 'shimmer'
+  | 'current'
   | 'dots'
   | 'bars'
   | 'scan'
@@ -14,7 +14,7 @@ export type Loader =
   | 'travel';
 
 export const LOADERS: Option<Loader>[] = [
-  { id: 'current', name: 'Pulse', about: 'Everything fades in and out together.' },
+  { id: 'pulse', name: 'Pulse', about: 'Everything fades in and out together.' },
   {
     id: 'squiggle',
     name: 'Squiggle',
@@ -31,7 +31,7 @@ export const LOADERS: Option<Loader>[] = [
     name: 'Draw',
     about: 'The chart line draws itself, and each row grows from left to right.',
   },
-  { id: 'shimmer', name: 'Shimmer', about: 'A band of light slides across everything.' },
+  { id: 'current', name: 'Shimmer', about: 'A band of light slides across everything.' },
   {
     id: 'dots',
     name: 'Dots',
@@ -65,7 +65,7 @@ export const LOADERS: Option<Loader>[] = [
 ];
 
 export const LIST_LOADERS = [
-  { id: 'current', name: 'Pulse', about: 'Grey blocks that fade in and out together.' },
+  { id: 'pulse', name: 'Pulse', about: 'Grey blocks that fade in and out together.' },
   { id: 'wave', name: 'Waves', about: 'Little squiggles ripple where the text goes.' },
   { id: 'beat', name: 'Heartbeat', about: 'A green beat runs across each row in turn.' },
   { id: 'outline', name: 'Outlines', about: 'Each row draws its own outline.' },
@@ -74,7 +74,7 @@ export const LIST_LOADERS = [
   { id: 'deal', name: 'Dealt cards', about: 'Rows slide in from the right one by one.' },
   { id: 'scan', name: 'Scan', about: 'A green line moves up and down the list.' },
   { id: 'progress', name: 'Progress bars', about: 'Each row fills from left to right.' },
-  { id: 'roll', name: 'Rolling list', about: 'The list keeps rolling upwards.' },
+  { id: 'current', name: 'Rolling list', about: 'The list keeps rolling upwards.' },
   { id: 'orbit', name: 'Orbit', about: 'Circles go round in the middle, with no rows.' },
 ] as const;
 

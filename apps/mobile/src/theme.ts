@@ -50,6 +50,8 @@ export const DIRECTION_COLORS: Record<Direction, string> = {
   flat: COLORS.muted,
 };
 
+export const SHIMMER_TIME = 1400;
+
 export const EASE_OUT = Easing.out(Easing.quad);
 
 export const ENTER = FadeInDown.duration(300)
