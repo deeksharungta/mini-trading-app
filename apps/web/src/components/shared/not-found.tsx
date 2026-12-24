@@ -16,7 +16,7 @@ export function NotFound({ title, text }: { title: string; text: string }) {
 }
 
 // The logo is missing, and the price line stops partway.
-function UnfinishedCard() {
+export function UnfinishedCard() {
   return (
     <CardStack
       logo={<span className="size-9 rounded-full border-2 border-dashed border-muted/60" />}

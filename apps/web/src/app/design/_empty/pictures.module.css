@@ -1,0 +1,299 @@
+/* Each picture rests in its last frame, so people who turn motion off still see all of it. */
+.pop,
+.fall,
+.ripple,
+.coinBack,
+.coinFront,
+.blink,
+.turnOver,
+.turnAway,
+.tearLeft,
+.tearRight,
+.sweep {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.pop {
+  animation: pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) var(--wait, 0ms) backwards;
+}
+
+.fall {
+  animation: fall 750ms var(--wait) backwards;
+}
+
+.ripple {
+  opacity: 0;
+  animation: ripple 450ms ease-out var(--wait);
+}
+
+.pointer {
+  animation: pointer 1100ms ease-in-out;
+}
+
+.coinBack {
+  transform: scaleX(0);
+  animation: turn-away 260ms ease-in 300ms backwards;
+}
+
+.coinFront {
+  animation: turn-over 420ms cubic-bezier(0.34, 1.56, 0.64, 1) 560ms backwards;
+}
+
+.fadeIn {
+  animation: fade-in 300ms ease-out var(--wait) backwards;
+}
+
+.draw,
+.drawSlow {
+  stroke-dasharray: 1 1;
+  animation: draw 700ms ease-in-out var(--wait, 0ms) backwards;
+}
+
+.drawSlow {
+  animation-duration: 1300ms;
+}
+
+.turn {
+  animation: turn 1400ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
+}
+
+.turnBack {
+  animation: turn-back 1400ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
+}
+
+.look {
+  animation: look 1700ms ease-in-out;
+}
+
+.blink {
+  animation: blink 200ms ease-in-out 1750ms;
+}
+
+.sweep {
+  animation: turn 1500ms linear;
+}
+
+.blip {
+  opacity: 0.2;
+  animation: blip 900ms ease-out var(--wait) backwards;
+}
+
+.turnAway {
+  transform: scaleX(0);
+  animation: turn-away 200ms ease-in calc(var(--wait) + 250ms) backwards;
+}
+
+.turnOver {
+  animation: turn-over 260ms ease-out calc(var(--wait) + 450ms) backwards;
+}
+
+.type {
+  animation: fade-in 60ms ease-out var(--wait) backwards;
+}
+
+.caret {
+  animation: blip 500ms steps(1) 3;
+}
+
+.shake {
+  animation: shake 380ms ease-in-out 850ms;
+}
+
+.tumble {
+  animation: tumble 900ms var(--wait) backwards;
+}
+
+.tearLeft {
+  transform: translate(-6px, 2px) rotate(-5deg);
+  animation: whole 500ms cubic-bezier(0.34, 1.56, 0.64, 1) 350ms backwards;
+}
+
+.tearRight {
+  transform: translate(6px, 4px) rotate(6deg);
+  animation: whole 500ms cubic-bezier(0.34, 1.56, 0.64, 1) 350ms backwards;
+}
+
+.wander {
+  offset-distance: 100%;
+  animation: wander 1800ms ease-in-out;
+}
+
+.pullLeft {
+  animation: push 620ms ease-in-out;
+}
+
+.pullRight {
+  --from: -1;
+  animation: push 620ms ease-in-out;
+}
+
+.flash {
+  opacity: 0;
+  animation: blip 260ms ease-out var(--wait);
+}
+
+.light {
+  opacity: 0;
+  animation: light 900ms ease-out var(--wait);
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0);
+  }
+}
+
+@keyframes fall {
+  from {
+    transform: translateY(-110px) rotate(-120deg);
+    opacity: 0;
+    animation-timing-function: ease-in;
+  }
+  50% {
+    transform: none;
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  70% {
+    transform: translateY(-12px) rotate(8deg);
+    animation-timing-function: ease-in;
+  }
+}
+
+@keyframes ripple {
+  from {
+    transform: scale(0.4);
+    opacity: 1;
+  }
+}
+
+@keyframes pointer {
+  from {
+    transform: translate(34px, 40px);
+    opacity: 0;
+  }
+  45% {
+    transform: translate(6px, 6px);
+    opacity: 1;
+  }
+  58% {
+    transform: scale(1) translate(-2px, -2px);
+  }
+}
+
+@keyframes turn-away {
+  from {
+    transform: none;
+  }
+}
+
+@keyframes turn-over {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes turn {
+  from {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes turn-back {
+  from {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes look {
+  15%,
+  35% {
+    transform: translateX(-12px);
+  }
+  55%,
+  78% {
+    transform: translateX(12px);
+  }
+}
+
+@keyframes blink {
+  50% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes blip {
+  from {
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(-7px);
+  }
+  40%,
+  80% {
+    transform: translateX(7px);
+  }
+}
+
+@keyframes tumble {
+  from {
+    transform: translate(-42px, -64px);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.9, 0.6);
+  }
+  45% {
+    transform: translate(-22px, 0);
+    animation-timing-function: ease-out;
+  }
+  65% {
+    transform: translate(-12px, -20px);
+    animation-timing-function: ease-in;
+  }
+  85% {
+    transform: translate(-4px, 0);
+  }
+}
+
+@keyframes whole {
+  from {
+    transform: none;
+  }
+}
+
+@keyframes wander {
+  from {
+    offset-distance: 0%;
+  }
+}
+
+@keyframes push {
+  60% {
+    transform: translateX(calc(var(--from, 1) * 15px));
+  }
+}
+
+@keyframes light {
+  20%,
+  70% {
+    opacity: 1;
+  }
+}

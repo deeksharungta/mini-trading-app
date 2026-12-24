@@ -28,7 +28,7 @@ export function NoMatches({ query, isInAllStocks, onSearchAll, onClear }: NoMatc
 }
 
 // A row of company logos. The magnifier slides along it and stops at the empty place.
-function MissingLogo() {
+export function MissingLogo() {
   return (
     <svg viewBox="0 0 240 88" fill="none" aria-hidden="true" className="mb-6 h-22 w-60">
       <g className="fill-tint">

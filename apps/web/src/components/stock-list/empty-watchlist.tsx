@@ -13,7 +13,7 @@ export function EmptyWatchlist({ onBrowse }: { onBrowse: () => void }) {
   );
 }
 
-function StarredRow() {
+export function StarredRow() {
   return (
     <CardStack logo={<span className="size-9 rounded-full bg-tint" />}>
       <svg viewBox="0 0 56 24" fill="none" className="ml-auto h-6 w-14 text-gain">
