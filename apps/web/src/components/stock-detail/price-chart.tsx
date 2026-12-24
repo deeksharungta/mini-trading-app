@@ -1,34 +1,29 @@
-import type { HistoryPoint, Period, Quote } from '@mini-trading/shared';
 import {
   chartSummary,
   COLORS,
   formatNumber,
   formatTime,
   PERIOD_INFO,
+  priceLabels,
   windowSeconds,
-  type Change,
+  type PriceChartProps,
 } from '@mini-trading/shared/client';
 import { Liveline, type HoverPoint } from 'liveline';
 import { useMemo, useRef, useState, type PointerEvent, type TouchEvent } from 'react';
 import { ChartBubble } from './chart-bubble';
+import { PriceLabels } from './price-labels';
 
 const PADDING = { top: 24, right: 80, bottom: 28, left: 12 };
 
 // Liveline hides this much of the start.
 const CUT_OFF = 0.05;
 
-interface PriceChartProps {
-  name: string;
-  quote: Quote;
-  period: Period;
-  line: HistoryPoint[];
-  change: Change;
-}
-
-export function PriceChart({ name, quote, period, line, change }: PriceChartProps) {
+export function PriceChart({ name, quote, chart, change }: PriceChartProps) {
+  const { period, labelPeriod, isZooming, line } = chart;
   const [hovered, setHovered] = useState<HoverPoint | null>(null);
   const touchStart = useRef({ clientX: 0, clientY: 0 });
-  const { axisTime, pointTime } = PERIOD_INFO[period];
+  const { axisTime } = PERIOD_INFO[labelPeriod];
+  const { pointTime } = PERIOD_INFO[period];
   // Liveline counts time in seconds.
   const data = useMemo(
     () => line.map(({ time, price }) => ({ time: time / 1000, value: price })),
@@ -72,12 +67,26 @@ export function PriceChart({ name, quote, period, line, change }: PriceChartProp
         theme="light"
         badgeVariant="minimal"
         momentum={false}
+        grid={false}
         padding={PADDING}
         formatValue={formatNumber}
         formatTime={(seconds) => formatTime(seconds * 1000, axisTime)}
         onHover={setHovered}
         // Moves Liveline's own tooltip out of view, because ChartBubble replaces it.
         tooltipY={-80}
+      />
+      <div
+        className="pointer-events-none absolute right-0 w-18"
+        style={{ top: PADDING.top, bottom: PADDING.bottom }}
+      >
+        <PriceLabels
+          labels={priceLabels(line, quote.price, labelPeriod, CUT_OFF)}
+          isHidden={isZooming}
+        />
+      </div>
+      {/* Liveline can't fade its time labels, so this covers them while a zoom moves them. */}
+      <div
+        className={`pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-card transition-opacity duration-200 ${isZooming ? '' : 'opacity-0'}`}
       />
       {hovered && <ChartBubble point={hovered} time={formatTime(hovered.time * 1000, pointTime)} />}
     </div>

@@ -12,15 +12,14 @@ import { PriceChart } from './price-chart';
 
 export function StockPanel({ stock }: { stock: Stock }) {
   const quote = useQuote(stock);
-  const { period, points, line, change, hasFailed, retry } = useChart(quote);
+  const chart = useChart(quote);
+  const { period, points, change, hasFailed, retry } = chart;
 
   function renderChart() {
     if (hasFailed) return <LoadError title="Couldn't load the chart" onRetry={retry} />;
     if (!points) return <ChartSkeleton />;
     if (!change) return <Message title="No prices for this period">Try another one.</Message>;
-    return (
-      <PriceChart name={stock.name} quote={quote} period={period} line={line} change={change} />
-    );
+    return <PriceChart name={stock.name} quote={quote} chart={chart} change={change} />;
   }
 
   return (
