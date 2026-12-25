@@ -1,35 +1,44 @@
-import { COLORS, searchStocks, useStocks } from '@mini-trading/shared/client';
+import { searchStocks, useSaveSearch, useStocks } from '@mini-trading/shared/client';
 import { useState } from 'react';
-import { StyleSheet } from 'react-native';
+import { SectionTitle } from '@/components/shared/section-title';
 import { StockList } from '@/components/shared/stock-list';
-import { Text } from '@/components/shared/text';
-import { space } from '@/theme';
+import { StockRow } from '@/components/shared/stock-row';
+import { useBiggestMoves } from '@/hooks/use-biggest-moves';
 import { NoMatches } from './no-matches';
+import { RecentSearches } from './recent-searches';
 import { SearchBox } from './search-box';
 
 export function SearchScreen() {
   const { stocks } = useStocks();
+  const moves = useBiggestMoves();
+  const saveSearch = useSaveSearch();
   const [query, setQuery] = useState('');
-  const matches = stocks && searchStocks(stocks, query);
-  const count = matches?.length ?? 0;
+  const isSearching = query.trim() !== '';
   return (
     <>
       <SearchBox value={query} onChange={setQuery} />
       <StockList
-        stocks={matches}
-        header={
-          count > 0 ? (
-            <Text size="label" color={COLORS.muted} style={styles.count}>
-              {count} {count === 1 ? 'stock' : 'stocks'}
-            </Text>
-          ) : undefined
-        }
+        name={isSearching ? 'results' : 'moves'}
+        stocks={isSearching ? stocks && searchStocks(stocks, query) : moves}
+        renderRow={(stock) => (
+          <StockRow
+            stock={stock}
+            hasChart={isSearching}
+            onOpen={isSearching ? saveSearch : undefined}
+          />
+        )}
+        header={isSearching ? undefined : <SearchStart />}
         empty={<NoMatches query={query} onClear={() => setQuery('')} />}
       />
     </>
   );
 }
 
-const styles = StyleSheet.create({
-  count: { paddingHorizontal: space(0.5), paddingVertical: space(2.5) },
-});
+function SearchStart() {
+  return (
+    <>
+      <RecentSearches />
+      <SectionTitle title="Biggest moves today" />
+    </>
+  );
+}

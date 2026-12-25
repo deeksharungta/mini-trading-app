@@ -4,6 +4,7 @@ export type BarLook = 'flat' | 'glass' | 'icons' | 'line' | 'tint' | 'pill' | 'd
 export type IconStyle = (typeof ICON_STYLES)[number]['id'];
 
 export const ICON_STYLES = [
+  { id: 'simple', name: 'Simple' },
   { id: 'fill', name: 'Fills in' },
   { id: 'thin', name: 'Thin' },
   { id: 'soft', name: 'Rounded' },
@@ -31,7 +32,7 @@ export const BARS: Bar[] = [
     id: 'glass',
     name: 'Glass',
     about: 'See-through and floating, so the list blurs behind it. Scroll the list to see.',
-    icons: 'fill',
+    icons: 'simple',
     source: {
       app: 'Public',
       url: 'https://apps.apple.com/us/app/public-invest-trade/id1204112719',

@@ -18,17 +18,17 @@ export const FONT_SIZES = {
   body: 14,
   row: 15,
   link: 16,
-  section: 17,
   brand: 19,
-  name: 24,
-  title: 28,
-  price: 36,
+  heading: 18,
+  name: 20,
+  title: 32,
+  price: 54,
 } as const;
 
 // Lets people have larger text, up to the point where a stock row would break.
 export const LARGEST_TEXT = 1.4;
 
-export const RADII = { skeleton: 4, button: 8, input: 10, card: 14, round: 999 } as const;
+export const RADII = { skeleton: 4, button: 8, card: 14, round: 999 } as const;
 
 export const CARD = {
   borderWidth: 1,
@@ -37,12 +37,17 @@ export const CARD = {
   backgroundColor: COLORS.card,
 } as const;
 export const CARD_SHADOW = `0 10px 15px ${COLORS.brand}0d`;
+export const FLOATING_SHADOW = `0 8px 24px ${COLORS.brand}24`;
 
-export const SCREEN_MARGIN = space(3);
-export const CARD_WIDTH = space(34);
+export const SCREEN_MARGIN = space(5);
+export const TAB_BAR_HEIGHT = space(15.5);
 export const ICON_SIZE = space(6);
-export const CHART_HEIGHT = space(50);
-export const SPARKLINE = { width: space(15), height: space(7), lineHeight: space(5.5) } as const;
+export const LOGO_SIZE = space(10.5);
+export const LARGE_LOGO_SIZE = space(12.5);
+export const SPARKLINE = { width: space(15), height: space(7), lineShare: 0.8 } as const;
+export const WIDE_SPARKLINE = { width: space(24), height: space(11) } as const;
+
+export const PILL_COLOR = `${COLORS.gain}24`;
 
 export const DIRECTION_COLORS: Record<Direction, string> = {
   up: COLORS.gain,
@@ -52,6 +57,9 @@ export const DIRECTION_COLORS: Record<Direction, string> = {
 
 export const SHIMMER_TIME = 1400;
 
+// The same curve as the website.
+export const SMOOTH_CURVE = [0.23, 1, 0.32, 1] as const;
+export const SMOOTH = Easing.bezier(...SMOOTH_CURVE);
 export const EASE_OUT = Easing.out(Easing.quad);
 
 export const ENTER = FadeInDown.duration(300)

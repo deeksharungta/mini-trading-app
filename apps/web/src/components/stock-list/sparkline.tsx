@@ -1,4 +1,4 @@
-import { sparklinePath, useDayHistory, type Change } from '@mini-trading/shared/client';
+import { sparklinePath, useHistory, type Change } from '@mini-trading/shared/client';
 import type { Quote } from '@mini-trading/shared';
 import { useId } from 'react';
 import { Skeleton } from '@/components/shared/skeleton';
@@ -10,7 +10,7 @@ const LINE_HEIGHT = 22;
 
 export function Sparkline({ quote, change }: { quote: Quote; change: Change }) {
   const gradientId = useId();
-  const { data: points, isPending } = useDayHistory(quote.symbol);
+  const { data: points, isPending } = useHistory(quote.symbol, '1D');
   if (isPending) return <Skeleton className="h-5 rounded" />;
   if (!points?.length) return <span />;
   const prices = [...points.map((point) => point.price), quote.price];

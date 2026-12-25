@@ -22,6 +22,11 @@ export const DESIGN_PACKAGES: Tool[] = [
     text: 'Every other animation on the phone.',
   },
   {
+    name: 'Expo GlassEffect',
+    url: 'https://docs.expo.dev/versions/v58.0.0/sdk/glass-effect/',
+    text: 'Apple’s glass for the phone’s bottom bar. Phones without it get the same bar in white.',
+  },
+  {
     name: 'Tailwind CSS',
     url: 'https://tailwindcss.com',
     text: 'The website’s styles. Colours and sizes come from one theme.',
