@@ -5,7 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import { ROW_GAP, useRowSpace } from '@/hooks/use-row-space';
 import { LOGO_SIZE, space } from '@/theme';
 import { LivePrice } from './live-price';
-import { OptionalChange } from './optional-change';
+import { OptionalChange } from './percent-change';
 import { StockLink } from './stock-link';
 import { StockLogo } from './stock-logo';
 import { Text } from '@/components/ui/text';

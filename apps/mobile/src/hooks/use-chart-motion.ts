@@ -1,5 +1,6 @@
 import {
   candleRoom,
+  MORPH,
   priceRange,
   rangeAt,
   useZoomRanges,
@@ -76,4 +77,14 @@ export function useZoom(chart: PriceChartProps['chart'], livePrice: number, endS
     viewport: { end, window, range, windowSmoothing: false },
     progress,
   };
+}
+
+// 0 is the line and 1 is candles.
+export function useMorph(isCandles: boolean) {
+  const target = isCandles ? 1 : 0;
+  const morph = useSharedValue(target);
+  useEffect(() => {
+    morph.set(withTiming(target, MORPH));
+  }, [morph, target]);
+  return morph;
 }

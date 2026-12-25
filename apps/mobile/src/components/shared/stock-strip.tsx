@@ -1,8 +1,12 @@
 import type { Stock } from '@mini-trading/shared';
-import type { ReactElement } from 'react';
+import { memo, type ReactElement } from 'react';
 import { FlatList, StyleSheet } from 'react-native';
-import { SCREEN_MARGIN, space } from '@/theme';
-import { StripItem } from './strip-item';
+import { Text } from '@/components/ui/text';
+import { useStockSummary } from '@/hooks/use-stock-summary';
+import { LARGE_LOGO_SIZE, SCREEN_MARGIN, space } from '@/theme';
+import { PercentChange } from './percent-change';
+import { StockLink } from './stock-link';
+import { StockLogo } from './stock-logo';
 
 interface StockStripProps {
   title: string;
@@ -29,6 +33,31 @@ export function StockStrip({ title, stocks, text, empty }: StockStripProps) {
     />
   );
 }
+
+interface StripItemProps {
+  stock: Stock;
+  text: 'name' | 'symbol';
+}
+
+const StripItem = memo(function StripItem({ stock, text }: StripItemProps) {
+  const { change, label } = useStockSummary(stock);
+  return (
+    <StockLink symbol={stock.symbol} label={label} style={[stripStyles.item, stripStyles[text]]}>
+      <StockLogo symbol={stock.symbol} size={LARGE_LOGO_SIZE} />
+      <Text font="semibold" numberOfLines={1} style={stripStyles.text}>
+        {stock[text]}
+      </Text>
+      <PercentChange change={change} />
+    </StockLink>
+  );
+});
+
+export const stripStyles = StyleSheet.create({
+  item: { alignItems: 'center', gap: space(0.5), paddingHorizontal: space(0.5) },
+  name: { width: space(23) },
+  symbol: { width: space(18.5) },
+  text: { marginTop: space(2) },
+});
 
 const styles = StyleSheet.create({
   // The logos scroll to the edges of the screen, past the list's side margins.

@@ -1,6 +1,7 @@
-import { ARROWS, formatPercent, type Change } from '@mini-trading/shared/client';
+import { ARROWS, COLORS, formatPercent, type Change } from '@mini-trading/shared/client';
 import { StyleSheet, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
+import { Skeleton } from '@/components/ui/skeleton';
 import { Text, type TextSize } from '@/components/ui/text';
 import { DIRECTION_COLORS, space } from '@/theme';
 
@@ -31,6 +32,13 @@ export function PercentChange({ change, size = 'label' }: PercentChangeProps) {
       </Text>
     </View>
   );
+}
+
+// The change for a period that may still be loading, or may have failed.
+export function OptionalChange({ change, isLoading }: { change?: Change; isLoading?: boolean }) {
+  if (change) return <PercentChange change={change} />;
+  if (isLoading) return <Skeleton width={space(12)} height={space(4)} />;
+  return <Text color={COLORS.muted}>–</Text>;
 }
 
 const styles = StyleSheet.create({

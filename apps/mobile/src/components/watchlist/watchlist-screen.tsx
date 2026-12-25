@@ -19,7 +19,7 @@ import { Message } from '@/components/ui/message';
 import { TapTheStar } from '@/components/ui/pictures/tap-the-star';
 import { Text } from '@/components/ui/text';
 import { useAppNavigation } from '@/hooks/use-app-navigation';
-import { stockLabel } from '@/lib/stock-label';
+import { stockLabel } from '@/hooks/use-stock-summary';
 import { space, WIDE_SPARKLINE } from '@/theme';
 
 export function WatchlistScreen() {

@@ -7,7 +7,7 @@ import { LivePrice } from '@/components/shared/live-price';
 import { PercentChange } from '@/components/shared/percent-change';
 import { StockLogo } from '@/components/shared/stock-logo';
 import { Icon } from '@/components/ui/icon';
-import { IconButton } from '@/components/ui/icon-button';
+import { IconButton } from '@/components/ui/button';
 import { useAppNavigation } from '@/hooks/use-app-navigation';
 import { tapFirmly } from '@/lib/haptics';
 import { space, starAdd, starRemove } from '@/theme';
