@@ -1,2 +1,4 @@
+export const LOGO_SERVER = 'https://api.elbstream.com';
+
 export const logoUrl = (symbol: string) =>
-  `https://api.elbstream.com/logos/symbol/${symbol}?format=png&size=200`;
+  `${LOGO_SERVER}/logos/symbol/${symbol}?format=png&size=200`;

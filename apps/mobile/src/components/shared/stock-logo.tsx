@@ -14,7 +14,8 @@ export function StockLogo({ symbol, size }: { symbol: string; size: number }) {
         </Text>
       ) : (
         <Image
-          source={{ uri: logoUrl(symbol) }}
+          // Logos rarely change, so the phone keeps the ones it has.
+          source={{ uri: logoUrl(symbol), cache: 'force-cache' }}
           onError={() => setHasFailed(true)}
           style={{ width: size, height: size }}
         />
