@@ -1,0 +1,23 @@
+// Other words people search for: products, nicknames and what a company does. All lowercase.
+export const SEARCH_TAGS: Partial<Record<string, string[]>> = {
+  AAPL: ['iphone', 'ipad', 'mac', 'airpods', 'ios'],
+  MSFT: ['windows', 'xbox', 'azure', 'office', 'linkedin', 'github', 'copilot'],
+  NVDA: ['geforce', 'gpu', 'chips', 'ai chips'],
+  AMZN: ['aws', 'alexa', 'prime', 'kindle', 'twitch', 'shopping'],
+  GOOGL: ['google', 'youtube', 'android', 'gmail', 'chrome', 'gemini', 'waymo'],
+  META: ['facebook', 'fb', 'instagram', 'whatsapp', 'messenger', 'threads'],
+  TSLA: ['electric cars', 'ev', 'cars', 'model 3', 'model y'],
+  NFLX: ['streaming', 'movies', 'shows'],
+  AMD: ['advanced micro devices', 'ryzen', 'radeon', 'gpu', 'chips'],
+  INTC: ['chips', 'processors', 'xeon'],
+  COST: ['wholesale', 'kirkland', 'supermarket', 'shopping'],
+  PEP: ['lays', 'doritos', 'gatorade', 'mountain dew', 'drinks', 'snacks'],
+  JPM: ['jp morgan', 'bank'],
+  V: ['cards', 'credit card', 'payments'],
+  KO: ['coke', 'coca cola', 'sprite', 'fanta', 'drinks'],
+  DIS: ['marvel', 'pixar', 'star wars', 'espn', 'hulu', 'streaming', 'movies'],
+  NKE: ['jordan', 'converse', 'shoes', 'sneakers'],
+  MCD: ['mcdonalds', 'big mac', 'burgers', 'fast food'],
+  BA: ['planes', 'aircraft', '737'],
+  UBER: ['taxi', 'rides', 'food delivery'],
+};

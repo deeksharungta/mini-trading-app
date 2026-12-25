@@ -8,6 +8,9 @@ const stocks: Stock[] = [
   { ...quote, symbol: 'PEP', name: 'PepsiCo' },
   { ...quote, symbol: 'COST', name: 'Costco' },
   { ...quote, symbol: 'KO', name: 'Coca-Cola' },
+  { ...quote, symbol: 'GOOGL', name: 'Alphabet' },
+  { ...quote, symbol: 'AMD', name: 'AMD' },
+  { ...quote, symbol: 'JPM', name: 'JPMorgan Chase' },
 ];
 
 const search = (query: string) => searchStocks(stocks, query).map((stock) => stock.name);
@@ -26,4 +29,14 @@ test('an empty search returns every stock in order', () => {
 
 test('returns nothing when no stock matches', () => {
   expect(search('zzz')).toEqual([]);
+});
+
+test('finds a stock by what people call it', () => {
+  expect(search('Google')).toEqual(['Alphabet']);
+  expect(search('chips')).toEqual(['NVIDIA', 'AMD']);
+});
+
+test('names come before other words, and one letter only searches names', () => {
+  expect(search('ch')).toEqual(['JPMorgan Chase', 'NVIDIA', 'Alphabet', 'AMD']);
+  expect(search('y')).toEqual([]);
 });
