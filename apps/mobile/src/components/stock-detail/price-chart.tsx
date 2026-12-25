@@ -32,7 +32,8 @@ const BADGE = {
 };
 // Less space around the live price leaves more width for the line.
 const METRICS = { badge: { padX: space(1), dotGap: space(1) } };
-const SCRUB = { tooltipPlacement: 'point' } as const;
+// A short hold shows the price, even if the finger doesn't move. A swipe still scrolls the page.
+const SCRUB = { tooltipPlacement: 'point', panGestureDelay: 120 } as const;
 // Without this space at the end, the live dot is hidden.
 const END_SPACE = 0.02;
 

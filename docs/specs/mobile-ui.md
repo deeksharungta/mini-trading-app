@@ -30,13 +30,13 @@
 
 **Bottom bar:** floats over the list, with a pale shape that slides to the chosen tab. The icons are simple shapes with bold lines. The chosen one fills in, or gets thicker lines if it is Search. It is made of Apple's glass on iOS 26 and later. Other phones get the same bar in white.
 
-**Chart:** `react-native-livechart`, which is made for React Native and follows Liveline's ideas. Changing the period zooms in or out, using the same joined line as the website. The live price sits next to the dot, with the other prices down the right side and the times below. Both fade out during a zoom. A label that would touch the live price is hidden. Pressing and dragging on the chart shows the time and price at that point.
+**Chart:** `react-native-livechart`, which is made for React Native and follows Liveline's ideas. Changing the period zooms in or out, using the same joined line as the website. The live price sits next to the dot, with the other prices down the right side and the times below. Both fade out during a zoom. A label that would touch the live price is hidden. Holding a finger on the chart shows the time and price at that point, and dragging moves it.
 
 If it doesn't run on this Expo version or doesn't zoom smoothly, the replacement is agreed with a person first.
 
 **Motion:** the same as the website. The chart's line and labels appear together, straight away, when a stock opens. The chart zooms between periods, a price that moves flashes green or red, new rows ease in, the period highlight slides, pages slide side by side when the tab changes, and the star shrinks and springs up when a stock is added. Rows also dim while pressed. All of it respects the phone's Reduce Motion setting.
 
-**Haptics:** a light tap on everything that can be pressed, and when a finger starts moving along the chart. A firmer tap when a stock is added to the watchlist. They follow the phone's own haptics setting.
+**Haptics:** a light tap on everything that can be pressed, and when holding the chart shows a price. A firmer tap when a stock is added to the watchlist. They follow the phone's own haptics setting.
 
 **While loading:** grey shapes in the same places as the real content. A band of light moves across them.
 
