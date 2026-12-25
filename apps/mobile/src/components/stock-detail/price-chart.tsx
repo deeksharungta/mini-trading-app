@@ -1,8 +1,8 @@
 import { Figtree_500Medium } from '@expo-google-fonts/figtree/500Medium';
 import {
+  chartColor,
   chartPriceLabels,
   chartSummary,
-  CHART_COLORS,
   COLORS,
   foldLine,
   formatNumber,
@@ -69,7 +69,7 @@ export function PriceChart({ name, quote, chart, change }: PriceChartProps) {
     ...drawn.get(),
     { time: Date.now() / 1000, value: price.get() },
   ]);
-  const color = CHART_COLORS[change.direction === 'down' ? 'down' : 'up'];
+  const color = chartColor(change.direction !== 'down');
 
   return (
     <LiveChart

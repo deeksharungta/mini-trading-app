@@ -22,3 +22,5 @@ export const CHART_COLORS: Record<Direction, string> = {
   down: COLORS.chartDown,
   flat: COLORS.muted,
 };
+
+export const chartColor = (isUp: boolean) => (isUp ? COLORS.chartUp : COLORS.chartDown);

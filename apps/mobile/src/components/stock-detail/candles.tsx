@@ -3,6 +3,7 @@ import {
   COLOR_CHANGES,
   COLORS,
   morphFades,
+  positionIn,
   type PriceChartProps,
   zoomShapes,
 } from '@mini-trading/shared/client';
@@ -46,9 +47,8 @@ export function Candles({
   // The library can't fade its line, so a sheet in the page's colour covers it bit by bit.
   const cover = useDerivedValue(() => 1 - morphFades(morph.get()).line);
   const priceLine = useDerivedValue(() => {
-    const { min, max } = scale.get();
     const { x, y, width, height } = plot.get();
-    const place = y + ((max - price.get()) / (max - min)) * height;
+    const place = y + positionIn(scale.get(), price.get()) * height;
     return { start: vec(x, place), end: vec(x + width, place) };
   });
   const lineStart = useDerivedValue(() => priceLine.get().start);

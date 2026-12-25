@@ -1,4 +1,4 @@
-import { COLORS, type ZoomShape } from '@mini-trading/shared/client';
+import { chartColor, type ZoomShape } from '@mini-trading/shared/client';
 import { Path, Skia, type SkHostRect } from '@shopify/react-native-skia';
 import { interpolateColor, useDerivedValue, type SharedValue } from 'react-native-reanimated';
 
@@ -14,8 +14,6 @@ interface CandlePathProps {
   isUp: boolean;
   endsUp: boolean;
 }
-
-const chartColor = (isUp: boolean) => (isUp ? COLORS.chartUp : COLORS.chartDown);
 
 export function CandlePath({
   zoomed,

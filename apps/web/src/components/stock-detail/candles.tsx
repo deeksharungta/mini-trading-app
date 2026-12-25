@@ -1,7 +1,8 @@
 import {
+  chartColor,
   COLOR_CHANGES,
-  COLORS,
   morphFades,
+  positionIn,
   zoomShapes,
   type PriceChartProps,
   type PriceRange,
@@ -27,7 +28,6 @@ const pathOf = (shapes: ZoomShape[]) =>
     })
     .join('');
 
-const chartColor = (isUp: boolean) => (isUp ? COLORS.chartUp : COLORS.chartDown);
 const mixColors = (from: string, to: string, share: number) =>
   `color-mix(in srgb, ${to} ${share * 100}%, ${from})`;
 
@@ -46,7 +46,7 @@ export function Candles({
   const { shapes, joined } = zoomShapes(candleZoom, livePrice, range, progress, morph);
   const focus = hovered === undefined ? undefined : shapes[hovered];
   const half = candles.size / candles.span / 2;
-  const priceY = (range.max - livePrice) / (range.max - range.min);
+  const priceY = positionIn(range, livePrice);
 
   return (
     <div

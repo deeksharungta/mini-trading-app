@@ -1,7 +1,7 @@
 import {
   candleIndexAt,
+  chartColor,
   chartSummary,
-  CHART_COLORS,
   morphFades,
   realTimeAt,
   withLivePrice,
@@ -21,7 +21,7 @@ export function PriceChart({ name, quote, chart, change }: PriceChartProps) {
   const touchStart = useRef({ clientX: 0, clientY: 0 });
   const room = labelRoom(quote.price);
   const { data, value, range, progress, morph, ...places } = useChartData(chart, quote.price);
-  const color = CHART_COLORS[change.direction === 'down' ? 'down' : 'up'];
+  const color = chartColor(change.direction !== 'down');
   const isMoving = isZooming || chart.isMorphing;
   const pointed = isMoving ? null : hovered;
   const candleIndex =

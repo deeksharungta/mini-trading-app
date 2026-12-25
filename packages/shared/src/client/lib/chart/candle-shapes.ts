@@ -1,7 +1,7 @@
 import type { CandleSet } from './candles';
 import type { ZoomPoint } from './chart';
 import { valuesAt, type ChartPoint } from './chart-time';
-import type { PriceRange } from './price-labels';
+import { positionIn, type PriceRange } from './price-labels';
 
 const BODY_SHARE = 0.7;
 
@@ -34,21 +34,17 @@ function middleOf({ candles, size }: CandleSet, { end, span }: TimeWindow, index
 // `morph` goes from 0, where each candle has folded into its last price, to 1 for whole candles.
 export function candleShapes(
   set: CandleSet,
-  { min, max }: PriceRange,
+  range: PriceRange,
   morph = 1,
   window = windowOf(set),
 ): CandleShape[] {
   'worklet';
-  const placeOf = (price: number) => {
-    'worklet';
-    return (max - price) / (max - min);
-  };
   const width = (set.size / window.span) * BODY_SHARE;
   return set.candles.map(({ open, high, low, close }, index) => {
-    const end = placeOf(close);
+    const end = positionIn(range, close);
     const unfold = (price: number) => {
       'worklet';
-      return end + (placeOf(price) - end) * morph;
+      return end + (positionIn(range, price) - end) * morph;
     };
     return {
       x: middleOf(set, window, index),
