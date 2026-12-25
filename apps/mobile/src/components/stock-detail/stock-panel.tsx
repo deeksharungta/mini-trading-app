@@ -8,17 +8,22 @@ import {
   useChart,
   useQuote,
 } from '@mini-trading/shared/client';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { PriceStatus } from '@/components/layout/price-status';
+import { PeriodTabs } from '@/components/shared/period-tabs';
 import { LivePrice } from '@/components/shared/live-price';
 import { PercentChange } from '@/components/shared/percent-change';
 import { Skeleton } from '@/components/shared/skeleton';
 import { Text } from '@/components/shared/text';
-import { CARD, CHART_HEIGHT, space } from '@/theme';
+import { SCREEN_MARGIN, space } from '@/theme';
 import { ChartArea } from './chart-area';
-import { PeriodSwitcher } from './period-switcher';
+import { StockName } from './stock-name';
+
+// How much of the phone's height the chart gets.
+const CHART_SHARE = 0.38;
 
 export function StockPanel({ stock }: { stock: Stock }) {
+  const { height } = useWindowDimensions();
   const quote = useQuote(stock);
   const chart = useChart(quote);
   const { period, change } = chart;
@@ -30,48 +35,47 @@ export function StockPanel({ stock }: { stock: Stock }) {
   return (
     <View style={styles.panel}>
       <View style={styles.top}>
-        <View style={styles.price}>
-          <View accessible accessibilityLabel={label ?? price}>
-            <LivePrice price={quote.price} size="price" />
+        <StockName stock={stock} />
+        <View accessible accessibilityLabel={label ?? price} style={styles.price}>
+          <LivePrice price={quote.price} size="price" />
+        </View>
+        <View style={styles.line}>
+          {/* Hidden because the price's label already says it. */}
+          <View aria-hidden style={styles.change}>
+            {!chart.points && !chart.hasFailed && <Skeleton width={space(36)} height={space(4)} />}
+            {change && (
+              <>
+                <Text font="semibold">{formatAmount(change.amount)}</Text>
+                <PercentChange change={change} size="body" />
+                <Text color={COLORS.muted}>{PERIOD_INFO[period].label}</Text>
+              </>
+            )}
           </View>
           <PriceStatus />
         </View>
-        {/* Hidden because the price's label already says it. */}
-        <View aria-hidden style={styles.change}>
-          {!chart.points && !chart.hasFailed && <Skeleton width={space(36)} height={space(4)} />}
-          {change && (
-            <>
-              <Text font="semibold">{formatAmount(change.amount)}</Text>
-              <PercentChange change={change} size="body" />
-              <Text color={COLORS.muted}>{PERIOD_INFO[period].label}</Text>
-            </>
-          )}
-        </View>
       </View>
-      <View style={styles.chart}>
+      <View style={{ height: height * CHART_SHARE }}>
         <ChartArea name={stock.name} quote={quote} chart={chart} />
       </View>
-      <PeriodSwitcher direction={change?.direction ?? 'flat'} />
+      <View style={styles.periods}>
+        <PeriodTabs />
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  panel: { ...CARD, flexGrow: 1, gap: space(3), paddingTop: space(4), paddingBottom: space(3) },
-  top: { gap: space(1), paddingHorizontal: space(4) },
-  price: {
+  panel: { gap: space(4) },
+  top: { gap: space(1.5), paddingHorizontal: SCREEN_MARGIN },
+  price: { marginTop: space(3) },
+  periods: { paddingHorizontal: SCREEN_MARGIN },
+  line: {
+    minHeight: space(5),
     flexDirection: 'row',
     flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'space-between',
     columnGap: space(3),
   },
-  change: {
-    minHeight: space(5),
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: space(2),
-  },
-  chart: { flexGrow: 1, minHeight: CHART_HEIGHT },
+  change: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space(2) },
 });

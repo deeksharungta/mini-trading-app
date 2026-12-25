@@ -1,60 +1,51 @@
 import type { Stock } from '@mini-trading/shared';
-import { COLORS } from '@mini-trading/shared/client';
+import { changeBetween, COLORS, useQuote } from '@mini-trading/shared/client';
 import { StyleSheet, View } from 'react-native';
+import Animated, { useAnimatedStyle, withTiming, type SharedValue } from 'react-native-reanimated';
 import { Icon } from '@/components/shared/icon';
+import { LivePrice } from '@/components/shared/live-price';
+import { PercentChange } from '@/components/shared/percent-change';
 import { StockLogo } from '@/components/shared/stock-logo';
-import { Text } from '@/components/shared/text';
 import { useAppNavigation } from '@/hooks/use-app-navigation';
-import { SCREEN_MARGIN, space } from '@/theme';
-import { RoundButton } from './round-button';
+import { space } from '@/theme';
+import { IconButton } from './icon-button';
 import { StarButton } from './star-button';
 
-export function StockHeader({ stock }: { stock: Stock }) {
+interface StockHeaderProps {
+  stock: Stock;
+  isPricePassed: SharedValue<boolean>;
+}
+
+export function StockHeader({ stock, isPricePassed }: StockHeaderProps) {
   const navigation = useAppNavigation();
+  const quote = useQuote(stock);
+  const fade = useAnimatedStyle(() => ({
+    opacity: withTiming(isPricePassed.get() ? 1 : 0, { duration: 200 }),
+  }));
   return (
     <View style={styles.header}>
-      <RoundButton accessibilityLabel="Back" onPress={() => navigation.goBack()}>
+      <IconButton accessibilityLabel="Back" onPress={() => navigation.goBack()}>
         <Icon name="back" color={COLORS.brand} />
-      </RoundButton>
-      <View style={styles.stock}>
-        <StockLogo symbol={stock.symbol} size={space(10)} />
-        <View style={styles.name}>
-          <Text
-            accessibilityRole="header"
-            size="name"
-            font="heading"
-            color={COLORS.brand}
-            numberOfLines={1}
-            style={styles.nameText}
-          >
-            {stock.name}
-          </Text>
-          <Text size="label" color={COLORS.muted}>
-            {stock.symbol} · {stock.exchange}
-          </Text>
-        </View>
-      </View>
+      </IconButton>
+      {/* Hidden because the page's own price already says it. */}
+      <Animated.View aria-hidden style={[styles.price, fade]}>
+        <StockLogo symbol={stock.symbol} size={space(6.5)} />
+        <LivePrice price={quote.price} size="link" />
+        <PercentChange change={changeBetween(quote.previousClose, quote.price)} />
+      </Animated.View>
       <StarButton symbol={stock.symbol} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space(3),
-    paddingVertical: space(3),
-    paddingHorizontal: SCREEN_MARGIN,
-  },
-  stock: {
+  // The buttons are wider than their icons, so less space here lines the icons up with the page.
+  header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: space(2.5) },
+  price: {
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: space(2.5),
+    gap: space(2),
   },
-  name: { flexShrink: 1 },
-  // The heading font leaves space above its letters, so the text would sit below the middle.
-  nameText: { lineHeight: space(7) },
 });

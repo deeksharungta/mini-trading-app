@@ -20,9 +20,9 @@ export const FONT_SIZES = {
   link: 16,
   brand: 19,
   heading: 18,
-  name: 24,
+  name: 20,
   title: 32,
-  price: 36,
+  price: 54,
 } as const;
 
 // Lets people have larger text, up to the point where a stock row would break.
@@ -44,7 +44,6 @@ export const TAB_BAR_HEIGHT = space(15.5);
 export const ICON_SIZE = space(6);
 export const LOGO_SIZE = space(10.5);
 export const LARGE_LOGO_SIZE = space(12.5);
-export const CHART_HEIGHT = space(50);
 export const SPARKLINE = { width: space(15), height: space(7), lineShare: 0.8 } as const;
 export const WIDE_SPARKLINE = { width: space(24), height: space(11) } as const;
 
