@@ -12,7 +12,7 @@ The website runs on Vercel and the price server on Railway.
 
 With an Alpaca key, prices are real while the US market is open. The rest of the time, or without a key, they are simulated. The app always says which one you are looking at.
 
-**In this file:** [Run it](#run-it) · [How it works](#how-it-works) · [Everything used](#everything-used) · [Decisions](#decisions) · [How AI was used](#how-ai-was-used) · [Known limits](#known-limits) · [What I'd do next](#what-id-do-next)
+**In this file:** [Run it](#run-it) · [How it works](#how-it-works) · [Everything used](#everything-used) · [Decisions](#decisions) · [How AI was used](#how-ai-was-used) · [What I'd do next](#what-id-do-next)
 
 ## Run it
 
@@ -253,15 +253,6 @@ The website and the phone app were tested with data they would rarely get: a $1,
 | ![Phone list before](apps/web/src/app/design/_difficult/pictures/phone-list-before.webp) | ![Phone list now](apps/web/src/app/design/_difficult/pictures/phone-list-after.webp) |
 
 [docs/break-ui.md](docs/break-ui.md) has everything that broke and how it was fixed. The [design page](https://mini-trading-app.vercel.app/design#difficult-data) shows more of it.
-
-## Known limits
-
-- **One server.** Prices are kept in memory. To run many servers, one price service would send prices to all of them through Redis.
-- **One exchange.** Alpaca's free plan only has trades from IEX, so a price can be slightly different from other apps. It also allows one live connection for each key.
-- **Two real phones.** The phone app was tested on one iPhone and one Samsung phone, and on an iPhone simulator and an Android emulator. Other phones and screen sizes may show something new.
-- **The watchlist stays on one device,** because there are no accounts.
-- **Candles were only checked with simulated prices.** The market was closed when they were finished. The tests cover the format of the real ones.
-- **The green for gains is light.** Its contrast on white is about 3:1, and small text should have 4.5:1. An arrow always shows the direction too.
 
 ## What I'd do next
 
