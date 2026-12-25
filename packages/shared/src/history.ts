@@ -12,7 +12,7 @@ export const PERIOD_DAYS: Record<Period, number> = {
   '5Y': 5 * 365,
 };
 
-export const historyPointSchema = z.object({
+const historyPointSchema = z.object({
   time: z.number().int(),
   price: z.number().positive(),
 });
