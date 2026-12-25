@@ -9,7 +9,8 @@ description: Use whenever writing, editing or reviewing code in this repo. Cover
 
 - Search the repo before creating a component, hook, function, type or constant. Extend what exists if it is close.
 - Extract anything used twice. Two pieces that differ only by a value or label become one with a parameter.
-- Leave code used once where it is.
+- Leave code used once where it is. A small component stays in the file that uses it, and gets its own file when something else needs it or when it makes that file hard to read.
+- Build a feature from the generic pieces in `components/ui`. If a new one is needed, it takes its content through props and knows nothing about stocks.
 
 ## Keep it simple
 
@@ -20,12 +21,13 @@ description: Use whenever writing, editing or reviewing code in this repo. Cover
 
 ## Folders
 
+- `components/ui/`: generic pieces, such as buttons, messages and icons. They know nothing about stocks
+- `components/shared/`: stock pieces used by two or more features, such as a live price or a logo
 - `components/<feature>/`: code used by one feature
-- `components/shared/`: UI used by two or more features
 - `components/layout/`: page shells
 - `packages/shared`: code used by both apps, grouped into `server/`, `store/`, `hooks/`, `lib/` and `theme/`
 
-Features never import from each other, and shared code never imports from a feature.
+Imports go one way: features use `shared/` and `ui/`, `shared/` uses `ui/`, and `ui/` uses neither. Features never import from each other.
 
 Components render. Data fetching and state live in hooks. Calculations are plain functions with tests.
 
