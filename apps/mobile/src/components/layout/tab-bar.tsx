@@ -6,7 +6,7 @@ import Animated, { cubicBezier } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
 import { Tappable } from '@/components/ui/tappable';
 import { Text } from '@/components/ui/text';
-import { useTabBarSpace } from '@/hooks/use-tab-bar-space';
+import { useTabBarSpace } from '@/hooks/use-space';
 import {
   FLOATING_SHADOW,
   ICON_SIZE,

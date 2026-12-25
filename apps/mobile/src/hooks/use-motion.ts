@@ -1,19 +1,21 @@
 import {
-  candleRoom,
   MORPH,
+  ZOOM,
+  candleRoom,
   priceRange,
   rangeAt,
   useZoomRanges,
   withRoom,
-  ZOOM,
   type PriceChartProps,
   type PriceRange,
 } from '@mini-trading/shared/client';
 import { useEffect } from 'react';
 import {
+  Easing,
   useAnimatedReaction,
   useDerivedValue,
   useSharedValue,
+  withRepeat,
   withTiming,
 } from 'react-native-reanimated';
 
@@ -87,4 +89,15 @@ export function useMorph(isCandles: boolean) {
     morph.set(withTiming(target, MORPH));
   }, [morph, target]);
   return morph;
+}
+
+// Goes from 0 to 1 again and again. It stays at 1 when the phone has motion turned off.
+export function useLoop(duration: number) {
+  const progress = useSharedValue(0);
+
+  useEffect(() => {
+    progress.set(withRepeat(withTiming(1, { duration, easing: Easing.linear }), -1));
+  }, [duration, progress]);
+
+  return progress;
 }

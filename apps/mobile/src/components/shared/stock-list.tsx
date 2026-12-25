@@ -6,8 +6,7 @@ import { LayoutAnimationConfig } from 'react-native-reanimated';
 import { Message } from '@/components/ui/message';
 import { WaitingRows } from '@/components/ui/pictures/waiting-rows';
 import { Shimmer } from '@/components/ui/skeleton';
-import { RowSpaceProvider, useListSpace } from '@/hooks/use-row-space';
-import { useTabBarSpace } from '@/hooks/use-tab-bar-space';
+import { RowSpaceProvider, useListSpace, useTabBarSpace } from '@/hooks/use-space';
 import { LOGO_SIZE, RADII, SCREEN_MARGIN, space, SPARKLINE } from '@/theme';
 import { rowStyles } from './row-layout';
 

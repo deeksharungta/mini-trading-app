@@ -1,7 +1,7 @@
 import { COLORS } from '@mini-trading/shared/client';
 import { StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
-import { useLoop } from '@/hooks/use-loop';
+import { useLoop } from '@/hooks/use-motion';
 import { RADII, SHIMMER_TIME } from '@/theme';
 
 interface SkeletonProps {

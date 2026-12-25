@@ -4,7 +4,7 @@ import { View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { FadeFill } from '@/components/ui/fade-fill';
 import { Skeleton } from '@/components/ui/skeleton';
-import { useRowSpace } from '@/hooks/use-row-space';
+import { useRowSpace } from '@/hooks/use-space';
 import { SPARKLINE } from '@/theme';
 
 interface SparklineProps {

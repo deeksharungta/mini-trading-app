@@ -11,7 +11,7 @@ import { OptionalChange } from '@/components/shared/percent-change';
 import { SectionTitle } from '@/components/ui/section-title';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Text } from '@/components/ui/text';
-import { useTextScale } from '@/hooks/use-text-scale';
+import { useTextScale } from '@/hooks/use-space';
 import { DIRECTION_COLORS, RADII, SCREEN_MARGIN, space } from '@/theme';
 import { StockNews } from './stock-news';
 

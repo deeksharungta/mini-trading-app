@@ -2,8 +2,8 @@ import type { Stock } from '@mini-trading/shared';
 import { formatPrice } from '@mini-trading/shared/client';
 import { createContext, use } from 'react';
 import { useWindowDimensions } from 'react-native';
-import { LOGO_SIZE, SCREEN_MARGIN, space } from '@/theme';
-import { useTextScale } from './use-text-scale';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { LARGEST_TEXT, LOGO_SIZE, SCREEN_MARGIN, TAB_BAR_HEIGHT, space } from '@/theme';
 
 const SMALLEST_PRICE = space(19);
 const SMALLEST_NAME = space(20);
@@ -27,3 +27,12 @@ export function useListSpace(stocks: Stock[] = []) {
   const chart = width - 2 * SCREEN_MARGIN - LOGO_SIZE - 3 * ROW_GAP - price - name;
   return { price, chart: chart < SMALLEST_CHART ? 0 : chart };
 }
+
+// The bar floats, so lists need room at their end for the last row to clear it.
+export function useTabBarSpace() {
+  const bottom = Math.max(useSafeAreaInsets().bottom, space(4));
+  return { bottom, listEnd: bottom + TAB_BAR_HEIGHT };
+}
+
+// How much larger than normal the app's text is.
+export const useTextScale = () => Math.min(useWindowDimensions().fontScale, LARGEST_TEXT);

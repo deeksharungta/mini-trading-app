@@ -14,7 +14,7 @@ import { useMemo } from 'react';
 import { StyleSheet } from 'react-native';
 import { LiveChart } from 'react-native-livechart';
 import { useDerivedValue, useReducedMotion, withTiming } from 'react-native-reanimated';
-import { useMorph, useZoom } from '@/hooks/use-chart-motion';
+import { useMorph, useZoom } from '@/hooks/use-motion';
 import { useTouchedCandle } from '@/hooks/use-touched-candle';
 import { tapLightly } from '@/lib/haptics';
 import { FONT_SIZES, space } from '@/theme';

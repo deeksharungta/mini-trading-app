@@ -2,7 +2,7 @@ import type { Stock } from '@mini-trading/shared';
 import { COLORS, type Change } from '@mini-trading/shared/client';
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { ROW_GAP, useRowSpace } from '@/hooks/use-row-space';
+import { ROW_GAP, useRowSpace } from '@/hooks/use-space';
 import { LOGO_SIZE, space } from '@/theme';
 import { LivePrice } from './live-price';
 import { OptionalChange } from './percent-change';

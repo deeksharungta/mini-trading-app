@@ -2,7 +2,7 @@ import { COLORS, DRAWINGS } from '@mini-trading/shared/client';
 import { StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
-import { useLoop } from '@/hooks/use-loop';
+import { useLoop } from '@/hooks/use-motion';
 import { SHIMMER_TIME } from '@/theme';
 
 export function ChartSkeleton() {
