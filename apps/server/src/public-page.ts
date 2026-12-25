@@ -1,5 +1,7 @@
-import { lookup } from 'node:dns/promises';
-import { BlockList, isIPv4 } from 'node:net';
+import { lookup } from 'node:dns';
+import type { IncomingMessage } from 'node:http';
+import { get } from 'node:https';
+import { BlockList, isIP, isIPv4, type LookupFunction } from 'node:net';
 
 const TIMEOUT_MS = 3_000;
 const MAX_LENGTH = 200_000;
@@ -21,36 +23,45 @@ for (const [network, prefix] of PRIVATE_IPV4) PRIVATE.addSubnet(network, prefix)
 const PUBLIC_IPV6 = new BlockList();
 PUBLIC_IPV6.addSubnet('2000::', 3, 'ipv6');
 
-const isPublicAddress = (address: string) =>
+const isPublic = (address: string) =>
   isIPv4(address) ? !PRIVATE.check(address) : PUBLIC_IPV6.check(address, 'ipv6');
 
-// Links come from outside, so they must not lead to a machine next to the server.
-async function isPublic({ protocol, port, hostname }: URL) {
-  if (protocol !== 'https:' || port) return false;
-  const addresses = await lookup(hostname.replace(/^\[|\]$/g, ''), { all: true });
-  return addresses.every(({ address }) => isPublicAddress(address));
-}
-
-async function open(url: URL, signal: AbortSignal, redirects = 0): Promise<Response | undefined> {
-  if (redirects > MAX_REDIRECTS || !(await isPublic(url))) return undefined;
-  const response = await fetch(url, {
-    headers: { Accept: 'text/html', 'User-Agent': 'Mozilla/5.0 (compatible; LinkPreview/1.0)' },
-    // Each new address has to be checked too.
-    redirect: 'manual',
-    signal,
+// The connection uses the addresses checked here, so a name can't change its address in between.
+const publicLookup: LookupFunction = (name, options, callback) =>
+  lookup(name, { ...options, all: true }, (error, addresses) => {
+    const isSafe = !error && addresses.every(({ address }) => isPublic(address));
+    callback(error ?? (isSafe ? null : new Error(`${name} is not public`)), addresses);
   });
-  const next = response.headers.get('location');
-  if (response.status < 300 || response.status > 399 || !next) return response;
-  await response.body?.cancel();
-  return open(new URL(next, url), signal, redirects + 1);
+
+// Node doesn't look up an address that is already a number, so those are refused.
+const isAllowed = ({ protocol, port, hostname }: URL) =>
+  protocol === 'https:' && !port && !isIP(hostname.replace(/^\[|\]$/g, ''));
+
+async function open(url: URL, signal: AbortSignal, redirects = 0): Promise<IncomingMessage> {
+  if (redirects > MAX_REDIRECTS || !isAllowed(url)) throw new Error(`Can't open ${url.host}`);
+  const response = await new Promise<IncomingMessage>((resolve, reject) => {
+    const headers = {
+      Accept: 'text/html',
+      'User-Agent': 'Mozilla/5.0 (compatible; LinkPreview/1.0)',
+    };
+    const options = { headers, signal, lookup: publicLookup, autoSelectFamily: true };
+    get(url, options, resolve).on('error', reject);
+  });
+  const { statusCode = 0, headers } = response;
+  if (statusCode === 200) return response;
+  response.destroy();
+  if (statusCode < 300 || statusCode > 399 || !headers.location) {
+    throw new Error(`${url.host} answered with ${statusCode}`);
+  }
+  return open(new URL(headers.location, url), signal, redirects + 1);
 }
 
 // Reads the start of a page, up to the end of its <head>.
 export async function readPageHead(url: string) {
   const response = await open(new URL(url), AbortSignal.timeout(TIMEOUT_MS));
-  if (!response?.ok || !response.body) return '';
+  response.setEncoding('utf8');
   let page = '';
-  for await (const part of response.body.pipeThrough(new TextDecoderStream())) {
+  for await (const part of response) {
     page += part;
     if (part.includes('</head>') || page.length > MAX_LENGTH) break;
   }

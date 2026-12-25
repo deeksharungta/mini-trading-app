@@ -1,4 +1,6 @@
-import { afterEach, beforeEach, expect, test, vi } from 'vitest';
+import type { RequestOptions } from 'node:https';
+import { PassThrough, Readable } from 'node:stream';
+import { beforeEach, expect, test, vi } from 'vitest';
 import { readPageHead } from './public-page';
 
 const ADDRESSES: Record<string, string> = {
@@ -8,32 +10,44 @@ const ADDRESSES: Record<string, string> = {
   'db6.internal': 'fd12::5',
   'mapped.test': '::ffff:127.0.0.1',
   localhost: '127.0.0.1',
-  '169.254.169.254': '169.254.169.254',
 };
-vi.mock('node:dns/promises', () => ({
-  lookup: async (name: string) => [{ address: ADDRESSES[name] }],
+const { answer } = vi.hoisted(() => ({ answer: vi.fn() }));
+
+vi.mock('node:dns', () => ({
+  lookup: (name: string, _: object, callback: (error: null, addresses: object[]) => void) =>
+    callback(null, [{ address: ADDRESSES[name], family: 4 }]),
+}));
+// Looks up the name before it answers, as a real connection does.
+vi.mock('node:https', () => ({
+  get: (url: URL, { lookup }: RequestOptions, onAnswer: (response: object) => void) => {
+    const request = new PassThrough();
+    setImmediate(() =>
+      lookup!(url.hostname, {}, (error) => {
+        if (error) request.emit('error', error);
+        else onAnswer(answer(url.href));
+      }),
+    );
+    return request;
+  },
 }));
 
-const fakeFetch = vi.fn();
-const redirectTo = (location: string) => new Response(null, { status: 302, headers: { location } });
+const pageOf = (text: string) => Object.assign(Readable.from([text]), { statusCode: 200 });
+const redirectTo = (location: string) =>
+  Object.assign(Readable.from([]), { statusCode: 302, headers: { location } });
 
 beforeEach(() => {
-  vi.stubGlobal('fetch', fakeFetch);
-});
-
-afterEach(() => {
-  fakeFetch.mockReset();
-  vi.unstubAllGlobals();
+  answer.mockReset();
 });
 
 test.each(['https://news.test/1', 'https://news6.test/1'])('reads %s', async (url) => {
-  fakeFetch.mockResolvedValue(new Response('<head></head>'));
+  answer.mockReturnValue(pageOf('<head></head>'));
   expect(await readPageHead(url)).toBe('<head></head>');
 });
 
 test('follows a redirect to another public page', async () => {
-  fakeFetch.mockResolvedValueOnce(redirectTo('/2')).mockResolvedValueOnce(new Response('two'));
+  answer.mockReturnValueOnce(redirectTo('/2')).mockReturnValueOnce(pageOf('two'));
   expect(await readPageHead('https://news.test/1')).toBe('two');
+  expect(answer).toHaveBeenLastCalledWith('https://news.test/2');
 });
 
 test.each([
@@ -44,17 +58,18 @@ test.each([
   'https://db6.internal/',
   'https://mapped.test/',
   'https://169.254.169.254/',
+  'https://[::1]/',
 ])('never opens %s, not even after a redirect', async (url) => {
-  expect(await readPageHead(url)).toBe('');
-  expect(fakeFetch).not.toHaveBeenCalled();
-  fakeFetch.mockResolvedValueOnce(redirectTo(url));
-  expect(await readPageHead('https://news.test/')).toBe('');
-  expect(fakeFetch).toHaveBeenCalledOnce();
+  await expect(readPageHead(url)).rejects.toThrow();
+  expect(answer).not.toHaveBeenCalled();
+  answer.mockReturnValueOnce(redirectTo(url));
+  await expect(readPageHead('https://news.test/')).rejects.toThrow();
+  expect(answer).toHaveBeenCalledOnce();
 });
 
 test('gives up on endless redirects and endless pages', async () => {
-  fakeFetch.mockImplementation(async () => redirectTo('/again'));
-  expect(await readPageHead('https://news.test/')).toBe('');
-  fakeFetch.mockImplementation(async () => new Response('x'.repeat(900_000)));
+  answer.mockImplementation(() => redirectTo('/again'));
+  await expect(readPageHead('https://news.test/')).rejects.toThrow();
+  answer.mockImplementation(() => pageOf('x'.repeat(900_000)));
   expect(await readPageHead('https://news.test/')).toHaveLength(200_000);
 });
