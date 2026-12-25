@@ -10,5 +10,4 @@ export const COLORS = {
   loss: '#c8372d',
   star: '#ffb932',
   starEdge: '#e5a01f',
-  starTint: '#fff7e6',
 } as const;
