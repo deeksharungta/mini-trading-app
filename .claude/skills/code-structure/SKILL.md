@@ -11,6 +11,7 @@ description: Use whenever writing, editing or reviewing code in this repo. Cover
 - Extract anything used twice. Two pieces that differ only by a value or label become one with a parameter.
 - Leave code used once where it is. A small component stays in the file that uses it, and gets its own file when something else needs it or when it makes that file hard to read.
 - Build a feature from the generic pieces in `components/ui`. If a new one is needed, it takes its content through props and knows nothing about stocks.
+- Show every error and empty state with `Message` from `components/ui`. Pass it the words, the picture and the button, instead of making a component for each one.
 
 ## Keep it simple
 

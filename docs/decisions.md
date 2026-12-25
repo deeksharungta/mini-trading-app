@@ -72,7 +72,7 @@ Charts are thin lines, and the brand's dark green looked nearly black on them. S
 
 ## 18. Generic pieces, stock pieces, features
 
-`components/ui` holds buttons, messages and icons that know nothing about stocks. `components/shared` holds stock pieces that several features use. Each feature is built from those two, in its own folder. A small component used once stays in the file that uses it, because following one screen through ten files is harder than reading one. **Cost:** some files are longer, up to the 150-line limit.
+`components/ui` holds buttons, messages and icons that know nothing about stocks. `components/shared` holds stock pieces that several features use. Each feature is built from those two, in its own folder. For example, one `Message` shows every error and empty state. A small component used once stays in the file that uses it, because following one screen through ten files is harder than reading one. **Cost:** some files are longer, up to the 150-line limit.
 
 ## 19. The first prices come with the page
 

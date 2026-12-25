@@ -9,15 +9,15 @@ import {
 import { useFocusEffect } from '@react-navigation/native';
 import { useCallback, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { NoStocks } from '@/components/shared/no-stocks';
 import { StockList } from '@/components/shared/stock-list';
 import { StockRow } from '@/components/shared/stock-row';
 import { StockStrip } from '@/components/shared/stock-strip';
+import { Message } from '@/components/ui/message';
+import { HeadShake } from '@/components/ui/pictures/head-shake';
 import { SectionTitle } from '@/components/ui/section-title';
 import { Tappable } from '@/components/ui/tappable';
 import { Text } from '@/components/ui/text';
 import { space } from '@/theme';
-import { NoMatches } from './no-matches';
 import { SearchBox } from './search-box';
 
 const RECENT_TITLE = 'Recent searches';
@@ -45,7 +45,12 @@ export function SearchScreen() {
         )}
         header={isSearching || !stocks?.length ? undefined : <SearchStart />}
         empty={
-          stocks?.length ? <NoMatches query={query} onClear={() => setQuery('')} /> : <NoStocks />
+          <Message
+            title={`No match for “${query.trim()}”`}
+            text="Check the spelling, or try a symbol like AAPL."
+            button={{ label: 'Clear search', onPress: () => setQuery('') }}
+            picture={<HeadShake />}
+          />
         }
       />
     </>

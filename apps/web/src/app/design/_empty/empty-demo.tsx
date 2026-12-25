@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { buttonStyle } from '@/components/ui/button';
 import { Message } from '@/components/ui/message';
 import { Picker } from '../picker';
 import { EMPTY_SCREENS, OFFLINE_SCREEN, type EmptyScreen } from './screens';
@@ -45,10 +44,13 @@ function EmptyDemo({ screen }: { screen: EmptyScreen }) {
         className="h-96 overflow-hidden rounded-card border border-line bg-card lg:col-span-2"
       >
         {/* A new key plays the picture again. */}
-        <Message key={chosen.plays} title={title} picture={pictureOf(chosen.id)}>
-          <p>{text}</p>
-          <span className={buttonStyle}>{button}</span>
-        </Message>
+        <Message
+          key={chosen.plays}
+          title={title}
+          text={text}
+          button={{ label: button, href: '/' }}
+          picture={pictureOf(chosen.id)}
+        />
       </div>
     </div>
   );

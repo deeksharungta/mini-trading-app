@@ -3,13 +3,13 @@ import { COLORS, useStocks } from '@mini-trading/shared/client';
 import type { ReactElement } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { LayoutAnimationConfig } from 'react-native-reanimated';
-import { LoadError } from '@/components/ui/load-error';
+import { Message } from '@/components/ui/message';
+import { WaitingRows } from '@/components/ui/pictures/waiting-rows';
 import { Shimmer } from '@/components/ui/skeleton';
 import { RowSpaceProvider, useListSpace } from '@/hooks/use-row-space';
 import { useTabBarSpace } from '@/hooks/use-tab-bar-space';
 import { LOGO_SIZE, RADII, SCREEN_MARGIN, space, SPARKLINE } from '@/theme';
 import { rowStyles } from './row-layout';
-import { WaitingRows } from './waiting-rows';
 
 // Enough rows to fill a tall phone.
 const FIRST_ROWS = 14;
@@ -24,14 +24,11 @@ interface StockListProps {
 }
 
 export function StockList({ name, stocks, header, empty, renderRow }: StockListProps) {
-  const { isError, refetch } = useStocks();
+  const { problem } = useStocks();
   const { listEnd } = useTabBarSpace();
   const rowSpace = useListSpace(stocks);
-  const waiting = isError ? (
-    <LoadError title="Couldn't load stocks" onRetry={refetch} picture={<WaitingRows />} />
-  ) : (
-    <ListSkeleton />
-  );
+
+  const fallback = stocks ? empty : <ListSkeleton />;
   return (
     // Rows that arrive with a page slide in with it. The empty pictures still play.
     <LayoutAnimationConfig skipEntering={Boolean(stocks?.length)}>
@@ -41,7 +38,9 @@ export function StockList({ name, stocks, header, empty, renderRow }: StockListP
           keyExtractor={({ symbol }) => `${name}-${symbol}`}
           renderItem={({ item }) => renderRow(item)}
           ListHeaderComponent={header}
-          ListEmptyComponent={stocks ? empty : waiting}
+          ListEmptyComponent={
+            problem ? <Message {...problem} picture={<WaitingRows />} /> : fallback
+          }
           initialNumToRender={FIRST_ROWS}
           automaticallyAdjustKeyboardInsets
           keyboardDismissMode="on-drag"

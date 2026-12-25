@@ -4,22 +4,19 @@ import { searchStocks, useStocks, useWatchedStocks } from '@mini-trading/shared/
 import { useParams, usePathname } from 'next/navigation';
 import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { CrashGuard } from '@/components/ui/crash-message';
-import { LoadError } from '@/components/ui/load-error';
 import { Message } from '@/components/ui/message';
+import { HeadShake, TapTheStar, WaitingRows } from '@/components/ui/pictures';
 import { DEFAULT_SYMBOL } from '@/lib/routes';
-import { EmptyWatchlist } from './empty-watchlist';
 import { ListSkeleton } from './list-skeleton';
 import { ListTabs, type ListTab } from './list-tabs';
-import { NoMatches } from './no-matches';
 import { LIST_LAYOUT } from './row-layout';
 import { SearchBox } from './search-box';
 import { StockRow } from './stock-row';
-import { WaitingRows } from './waiting-rows';
 
 export function StockList() {
   const symbol = useParams<{ symbol?: string }>().symbol?.toUpperCase();
   const isHome = usePathname() === '/';
-  const { stocks, isError, refetch } = useStocks();
+  const { stocks, problem } = useStocks();
   const watched = useWatchedStocks();
   const [query, setQuery] = useState('');
   const [tab, setTab] = useState<ListTab>('all');
@@ -50,27 +47,34 @@ export function StockList() {
   const found = tab === 'all' ? matches : matches.filter((stock) => watched?.includes(stock));
 
   function renderStocks() {
-    if (!stocks) {
-      if (!isError) return <ListSkeleton />;
-      return <LoadError title="Couldn't load stocks" picture={<WaitingRows />} onRetry={refetch} />;
-    }
-    if (stocks.length === 0) {
+    if (problem) return <Message {...problem} picture={<WaitingRows />} />;
+    if (!stocks) return <ListSkeleton />;
+    if (tab === 'watchlist' && watched?.length === 0) {
       return (
-        <Message title="No stocks to show" picture={<WaitingRows />}>
-          <p>They will appear here when they are available.</p>
-        </Message>
+        <Message
+          title="Your watchlist is empty"
+          text="Star the stocks you follow, and their live prices will show up here."
+          button={{ label: 'Browse all stocks', onPress: () => setTab('all') }}
+          picture={<TapTheStar />}
+        />
       );
     }
-    if (tab === 'watchlist' && watched?.length === 0) {
-      return <EmptyWatchlist onBrowse={() => setTab('all')} />;
-    }
     if (found.length === 0) {
+      const isInAllStocks = matches.length > 0;
       return (
-        <NoMatches
-          query={query}
-          isInAllStocks={matches.length > 0}
-          onSearchAll={() => setTab('all')}
-          onClear={() => setQuery('')}
+        <Message
+          title={`No match for “${query.trim()}”`}
+          text={
+            isInAllStocks
+              ? "It isn't in your watchlist, but we found it in all stocks."
+              : 'Check the spelling, or try a symbol like AAPL.'
+          }
+          button={
+            isInAllStocks
+              ? { label: 'Search all stocks', onPress: () => setTab('all') }
+              : { label: 'Clear search', onPress: () => setQuery('') }
+          }
+          picture={<HeadShake />}
         />
       );
     }

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { NotFound } from '@/components/shared/not-found';
+import { Message } from '@/components/ui/message';
+import { LostDot } from '@/components/ui/pictures';
 import TradeLayout from './(trade)/layout';
 
 export const metadata: Metadata = { title: 'Page not found' };
@@ -8,7 +9,12 @@ export const metadata: Metadata = { title: 'Page not found' };
 export default function NotFoundPage() {
   return (
     <TradeLayout>
-      <NotFound title="Page not found" text="This address doesn't lead anywhere." />
+      <Message
+        title="Page not found"
+        text="This address doesn't lead anywhere."
+        button={{ label: 'See all stocks', href: '/' }}
+        picture={<LostDot />}
+      />
     </TradeLayout>
   );
 }

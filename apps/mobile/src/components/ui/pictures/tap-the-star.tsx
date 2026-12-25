@@ -3,7 +3,6 @@ import { StyleSheet, View } from 'react-native';
 import Animated, { Easing, Keyframe } from 'react-native-reanimated';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { Icon } from '@/components/ui/icon';
-import { Message } from '@/components/ui/message';
 import { CARD, EASE_OUT, ICON_SIZE, RADII, space } from '@/theme';
 
 const PICTURE = { width: space(60), height: space(24), viewBox: '0 0 240 96' };
@@ -30,19 +29,8 @@ const RIPPLE = new Keyframe({
   100: { opacity: 0, transform: [{ scale: 1 }], easing: EASE_OUT },
 }).duration(1100);
 
-export function EmptyWatchlist({ onBrowse }: { onBrowse: () => void }) {
-  return (
-    <Message
-      title="Your watchlist is empty"
-      text="Star the stocks you follow, and their live prices will show up here."
-      button={{ label: 'Browse all stocks', onPress: onBrowse }}
-      picture={<TapTheStar />}
-    />
-  );
-}
-
 // A pointer shows what to press.
-function TapTheStar() {
+export function TapTheStar() {
   return (
     <View style={styles.picture}>
       <View style={styles.card} />

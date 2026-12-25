@@ -15,7 +15,6 @@ import { PercentChange } from '@/components/shared/percent-change';
 import { PeriodTabs } from '@/components/shared/period-tabs';
 import { PriceStatus } from '@/components/shared/price-status';
 import { StockLogo } from '@/components/shared/stock-logo';
-import { LoadError } from '@/components/ui/load-error';
 import { Message } from '@/components/ui/message';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Text } from '@/components/ui/text';
@@ -39,16 +38,15 @@ export function StockPanel({ stock, priceEnd }: StockPanelProps) {
   const { height } = useWindowDimensions();
   const quote = useQuote(stock);
   const chart = useChart(quote, DETAIL);
-  const { period, points, change, hasFailed, retry } = chart;
+  const { period, change, problem } = chart;
   const price = formatPrice(quote.price);
   const label =
     change &&
     `${price}, ${change.direction} ${formatPercent(change.percent)} ${PERIOD_INFO[period].label}`;
 
   function renderChart() {
-    if (hasFailed) return <LoadError title="Couldn't load the chart" onRetry={retry} />;
-    if (!points) return <ChartSkeleton />;
-    if (!change) return <Message title="No prices for this period" text="Try another one." />;
+    if (problem) return <Message {...problem} />;
+    if (!change) return <ChartSkeleton />;
     return <PriceChart name={stock.name} quote={quote} chart={chart} change={change} />;
   }
 
@@ -67,7 +65,7 @@ export function StockPanel({ stock, priceEnd }: StockPanelProps) {
         <View style={styles.line}>
           {/* Hidden because the price's label already says it. */}
           <View aria-hidden style={styles.change}>
-            {!points && !hasFailed && <Skeleton width={space(36)} height={space(4)} />}
+            {!change && !problem && <Skeleton width={space(36)} height={space(4)} />}
             {change && (
               <>
                 <Text font="semibold">{formatAmount(change.amount, quote.price)}</Text>

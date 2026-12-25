@@ -84,6 +84,7 @@ export function useChart(quote: Quote, { mostPoints, mostCandles } = WIDE_CHART)
   }, [candles, shown]);
 
   const points = histories[PERIODS.indexOf(shown.period)]!.data;
+  const change = periodChange(shown.period, quote, points);
   return {
     ...shown,
     line,
@@ -96,11 +97,16 @@ export function useChart(quote: Quote, { mostPoints, mostCandles } = WIDE_CHART)
     candleZoom,
     isCandles,
     isMorphing: settledType !== isCandles,
-    points,
-    change: periodChange(shown.period, quote, points),
-    hasFailed: selected.isError && !selected.data,
-    retry: selected.refetch,
+    change,
+    problem: chartProblem(selected, points && !change),
   };
+}
+
+// The message to show in place of the chart.
+function chartProblem({ isError, data, refetch }: UseQueryResult, isEmpty?: boolean) {
+  if (isError && !data) return { title: "Couldn't load the chart", button: { onPress: refetch } };
+  if (isEmpty) return { title: 'No prices for this period', text: 'Try another one.' };
+  return undefined;
 }
 
 export interface PriceChartProps {

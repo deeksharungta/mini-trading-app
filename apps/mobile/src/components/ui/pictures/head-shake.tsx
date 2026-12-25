@@ -2,7 +2,6 @@ import { COLORS } from '@mini-trading/shared/client';
 import { StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, Keyframe } from 'react-native-reanimated';
 import { Icon } from '@/components/ui/icon';
-import { Message } from '@/components/ui/message';
 import { CARD, RADII, space } from '@/theme';
 
 const LETTERS = [0, 1, 2, 3, 4];
@@ -19,19 +18,8 @@ const SHAKE = new Keyframe({
   100: moved(0),
 }).duration(1230);
 
-export function NoMatches({ query, onClear }: { query: string; onClear: () => void }) {
-  return (
-    <Message
-      title={`No match for “${query.trim()}”`}
-      text="Check the spelling, or try a symbol like AAPL."
-      button={{ label: 'Clear search', onPress: onClear }}
-      picture={<HeadShake />}
-    />
-  );
-}
-
 // A search box that shakes its head.
-function HeadShake() {
+export function HeadShake() {
   return (
     <Animated.View entering={SHAKE} style={styles.box}>
       <Icon name="search" color={COLORS.brand} />

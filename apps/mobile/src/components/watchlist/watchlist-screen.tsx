@@ -15,11 +15,12 @@ import { PeriodTabs } from '@/components/shared/period-tabs';
 import { RowLayout } from '@/components/shared/row-layout';
 import { Sparkline } from '@/components/shared/sparkline';
 import { StockList } from '@/components/shared/stock-list';
+import { Message } from '@/components/ui/message';
+import { TapTheStar } from '@/components/ui/pictures/tap-the-star';
 import { Text } from '@/components/ui/text';
 import { useAppNavigation } from '@/hooks/use-app-navigation';
 import { stockLabel } from '@/lib/stock-label';
 import { space, WIDE_SPARKLINE } from '@/theme';
-import { EmptyWatchlist } from './empty-watchlist';
 
 export function WatchlistScreen() {
   const navigation = useAppNavigation();
@@ -30,7 +31,14 @@ export function WatchlistScreen() {
       stocks={stocks}
       renderRow={(stock) => <WatchlistRow stock={stock} period={period} />}
       header={stocks?.length ? <WatchlistTop stocks={stocks} /> : undefined}
-      empty={<EmptyWatchlist onBrowse={() => navigation.navigate('Home')} />}
+      empty={
+        <Message
+          title="Your watchlist is empty"
+          text="Star the stocks you follow, and their live prices will show up here."
+          button={{ label: 'Browse all stocks', onPress: () => navigation.navigate('Home') }}
+          picture={<TapTheStar />}
+        />
+      }
     />
   );
 }

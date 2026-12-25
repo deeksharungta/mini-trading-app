@@ -7,7 +7,6 @@ import {
 } from '@mini-trading/shared/client';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { NoStocks } from '@/components/shared/no-stocks';
 import { StockList } from '@/components/shared/stock-list';
 import { StockRow } from '@/components/shared/stock-row';
 import { StockStrip } from '@/components/shared/stock-strip';
@@ -48,14 +47,10 @@ export function HomeScreen() {
         </>
       }
       empty={
-        stocks?.length ? (
-          <Message
-            title={`No stocks are ${filter.toLowerCase()} today`}
-            text="This updates as prices move."
-          />
-        ) : (
-          <NoStocks />
-        )
+        <Message
+          title={`No stocks are ${filter.toLowerCase()} today`}
+          text="This updates as prices move."
+        />
       }
     />
   );

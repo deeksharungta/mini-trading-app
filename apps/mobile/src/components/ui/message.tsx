@@ -9,12 +9,18 @@ import { Text } from './text';
 
 interface MessageProps {
   title: string;
-  text: string;
-  button?: { label: string; onPress: () => void };
+  text?: string;
+  button?: { label?: string; onPress: () => void };
   picture?: ReactNode;
 }
 
-export function Message({ title, text, button, picture }: MessageProps) {
+// Every error and empty state. Without its own text, it is a failed request.
+export function Message({
+  title,
+  text = 'Check your connection, then try again.',
+  button,
+  picture,
+}: MessageProps) {
   useAnnounce(title);
   return (
     <Animated.View entering={ENTER} style={styles.message}>
@@ -25,7 +31,7 @@ export function Message({ title, text, button, picture }: MessageProps) {
       <Text color={COLORS.muted} style={styles.text}>
         {text}
       </Text>
-      {button && <Button {...button} />}
+      {button && <Button label="Try again" {...button} />}
     </Animated.View>
   );
 }

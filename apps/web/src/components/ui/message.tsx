@@ -1,12 +1,21 @@
+import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { Button, buttonStyle } from './button';
 
 interface MessageProps {
   title: string;
+  text?: string;
+  button?: { label?: string } & ({ onPress: () => void } | { href: string });
   picture?: ReactNode;
-  children: ReactNode;
 }
 
-export function Message({ title, picture, children }: MessageProps) {
+// Every error and empty state. Without its own text, it is a failed request.
+export function Message({
+  title,
+  text = 'Check your connection, then try again.',
+  button,
+  picture,
+}: MessageProps) {
   return (
     <div
       role="status"
@@ -16,8 +25,18 @@ export function Message({ title, picture, children }: MessageProps) {
       <div className="flex animate-enter flex-col items-center">
         {picture}
         <h2 className="mb-1.5 text-base font-semibold text-ink">{title}</h2>
-        {children}
+        <p>{text}</p>
+        {button && <MessageButton {...button} />}
       </div>
     </div>
+  );
+}
+
+function MessageButton({ label = 'Try again', ...action }: NonNullable<MessageProps['button']>) {
+  if ('onPress' in action) return <Button onClick={action.onPress}>{label}</Button>;
+  return (
+    <Link href={action.href} className={buttonStyle}>
+      {label}
+    </Link>
   );
 }

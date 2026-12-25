@@ -8,7 +8,6 @@ import {
 } from '@mini-trading/shared/client';
 import { LivePrice } from '@/components/shared/live-price';
 import { PercentChange } from '@/components/shared/percent-change';
-import { LoadError } from '@/components/ui/load-error';
 import { Message } from '@/components/ui/message';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ChartSkeleton } from './chart-skeleton';
@@ -18,14 +17,13 @@ import { PriceChart } from './price-chart';
 export function StockPanel({ stock }: { stock: Stock }) {
   const quote = useQuote(stock);
   const chart = useChart(quote);
-  const { period, points, change, hasFailed, retry } = chart;
+  const { period, change, problem } = chart;
 
-  function renderChart() {
-    if (hasFailed) return <LoadError title="Couldn't load the chart" onRetry={retry} />;
-    if (!points) return <ChartSkeleton />;
-    if (!change) return <Message title="No prices for this period">Try another one.</Message>;
-    return <PriceChart name={stock.name} quote={quote} chart={chart} change={change} />;
-  }
+  const drawing = change ? (
+    <PriceChart name={stock.name} quote={quote} chart={chart} change={change} />
+  ) : (
+    <ChartSkeleton />
+  );
 
   return (
     <PanelLayout
@@ -36,7 +34,7 @@ export function StockPanel({ stock }: { stock: Stock }) {
             className="text-price leading-none font-semibold tracking-tight lg:text-price-wide"
           />
           <p className="mt-2 flex min-h-6 flex-wrap items-center gap-x-2 font-semibold">
-            {!points && !hasFailed && <Skeleton className="h-4 w-36 rounded" />}
+            {!change && !problem && <Skeleton className="h-4 w-36 rounded" />}
             {change && (
               <>
                 {formatAmount(change.amount, quote.price)}
@@ -48,7 +46,7 @@ export function StockPanel({ stock }: { stock: Stock }) {
         </>
       }
       stats={<DayStats quote={quote} />}
-      chart={renderChart()}
+      chart={problem ? <Message {...problem} /> : drawing}
       direction={change?.direction}
     />
   );

@@ -15,7 +15,7 @@ export class CrashGuard extends Component<{ children: ReactNode }, { hasCrashed:
       <Message
         title="Something went wrong"
         text="This screen stopped working. Trying again usually helps."
-        button={{ label: 'Try again', onPress: () => this.setState({ hasCrashed: false }) }}
+        button={{ onPress: () => this.setState({ hasCrashed: false }) }}
       />
     );
   }

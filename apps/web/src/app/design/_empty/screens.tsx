@@ -1,8 +1,5 @@
 import type { ReactNode } from 'react';
-import { LostDot } from '@/components/shared/not-found';
-import { TapTheStar } from '@/components/stock-list/empty-watchlist';
-import { HeadShake } from '@/components/stock-list/no-matches';
-import { WaitingRows } from '@/components/stock-list/waiting-rows';
+import { HeadShake, LostDot, TapTheStar, WaitingRows } from '@/components/ui/pictures';
 import type { Option } from '../picker';
 import { MissingLogo, StarredRow, UnfinishedCard } from './earlier-pictures';
 import { NumberLine, OffTheEdge, Torn } from './missing-pictures';

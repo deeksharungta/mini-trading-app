@@ -6,7 +6,7 @@ import { useState, type CSSProperties, type ReactNode } from 'react';
 import { LivePrice } from '@/components/shared/live-price';
 import { ChartSkeleton } from '@/components/stock-detail/chart-skeleton';
 import { PriceChart } from '@/components/stock-detail/price-chart';
-import { LoadError } from '@/components/ui/load-error';
+import { Message } from '@/components/ui/message';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ChoiceRow } from '../choice-row';
 import { InTheApp } from '../section';
@@ -27,7 +27,7 @@ export function PeriodDemos() {
   const { stocks, isError, refetch } = useStocks();
   const stock = stocks?.[0];
   if (stock) return <TabChoices stock={stock} />;
-  if (isError) return <LoadError title="Couldn't load the chart" onRetry={refetch} />;
+  if (isError) return <Message title="Couldn't load the chart" button={{ onPress: refetch }} />;
   return <Skeleton className="h-120 rounded-card" />;
 }
 

@@ -1,10 +1,10 @@
 'use client';
 
 import { useStocks } from '@mini-trading/shared/client';
-import { NotFound } from '@/components/shared/not-found';
 import { StarIcon } from '@/components/shared/star-icon';
 import { StockLogo } from '@/components/shared/stock-logo';
-import { LoadError } from '@/components/ui/load-error';
+import { Message } from '@/components/ui/message';
+import { LostDot } from '@/components/ui/pictures';
 import { useStarPress } from '@/hooks/use-star-press';
 import { DetailSkeleton } from './detail-skeleton';
 import { StockFacts } from './stock-facts';
@@ -17,13 +17,18 @@ export function StockDetail({ symbol }: { symbol: string }) {
   const { stocks, isError, refetch } = useStocks();
   if (!stocks) {
     if (!isError) return <DetailSkeleton />;
-    return <LoadError title="Couldn't load this stock" onRetry={refetch} />;
+    return <Message title="Couldn't load this stock" button={{ onPress: refetch }} />;
   }
 
   const stock = stocks.find((item) => item.symbol === symbol);
   if (!stock) {
     return (
-      <NotFound title="Stock not found" text={`We don't have a stock with the symbol ${symbol}.`} />
+      <Message
+        title="Stock not found"
+        text={`We don't have a stock with the symbol ${symbol}.`}
+        button={{ label: 'See all stocks', href: '/' }}
+        picture={<LostDot />}
+      />
     );
   }
 
