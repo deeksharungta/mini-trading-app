@@ -1,5 +1,5 @@
 import type { Company } from '../../companies';
-import type { Metrics } from '../../details';
+import type { DetailsResponse, Metrics } from '../../details';
 import type { Quote } from '../../stocks';
 import { formatLarge, formatNumber, formatPercent, formatPrice } from './format';
 import type { LowAndHigh } from './performance';
@@ -10,17 +10,13 @@ export interface Fact {
   isWord?: boolean;
 }
 
-interface KeyNumbers {
+interface KeyNumbers extends Partial<DetailsResponse> {
   quote: Quote;
   open?: number;
   pastYear?: LowAndHigh;
-  volume?: number;
-  beta?: number;
-  metrics?: Metrics;
 }
 
-export const keyNumbers = (numbers: KeyNumbers): Fact[] => {
-  const { quote, open, pastYear, volume, beta, metrics } = numbers;
+export function keyNumbers({ quote, open, pastYear, volume, beta, metrics }: KeyNumbers): Fact[] {
   return [
     { label: "Today's high", value: formatPrice(quote.high) },
     { label: 'Year high', value: pastYear && formatPrice(pastYear.high) },
@@ -31,7 +27,7 @@ export const keyNumbers = (numbers: KeyNumbers): Fact[] => {
     ...(metrics ? metricFacts(metrics) : []),
     ...(beta === undefined ? [] : [{ label: 'Beta', value: formatNumber(beta, 2) }]),
   ];
-};
+}
 
 const show = (value: number | undefined, format: (value: number) => string) =>
   value === undefined ? '–' : format(value);

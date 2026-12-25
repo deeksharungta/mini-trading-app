@@ -40,12 +40,10 @@ export function useStockFacts(stock: Stock, firstDetails?: DetailsResponse) {
     description: company?.description,
     companyFacts: company ? companyFacts(company) : [],
     numbers: keyNumbers({
+      ...details,
       quote,
       open: day.data?.[0]?.open,
       pastYear: yearRange(year.data, quote),
-      volume: details?.volume,
-      beta: details?.beta,
-      metrics: details?.metrics,
     }),
     areNumbersLoading: day.isPending || year.isPending,
     bars: performanceBars(changes),

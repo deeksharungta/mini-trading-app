@@ -26,11 +26,6 @@ export function detailsFrom(sources: DetailSources = {}): LoadDetails {
       loadBeta?.(symbol).catch(report),
       loadMetrics?.(symbol).catch(report),
     ]);
-    return {
-      symbol,
-      volume: volume ?? undefined,
-      beta: beta ?? undefined,
-      metrics: metrics ?? undefined,
-    };
+    return { symbol, volume, beta, metrics };
   };
 }
