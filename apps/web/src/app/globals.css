@@ -113,6 +113,13 @@
     scrollbar-color: color-mix(in srgb, var(--muted) 35%, transparent) transparent;
   }
 
+  /* Touch screens can't hover, so they keep theirs. */
+  @media (hover: hover) {
+    :not(:hover) {
+      scrollbar-color: transparent transparent;
+    }
+  }
+
   :focus-visible {
     outline: 2px solid var(--gain);
     outline-offset: 2px;
