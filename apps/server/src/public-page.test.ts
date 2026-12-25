@@ -1,7 +1,7 @@
 import type { RequestOptions } from 'node:https';
 import { PassThrough, Readable } from 'node:stream';
 import { beforeEach, expect, test, vi } from 'vitest';
-import { readPageHead } from './public-page';
+import { isPicture, readPageHead } from './public-page';
 
 const ADDRESSES: Record<string, string> = {
   'news.test': '93.184.216.34',
@@ -31,7 +31,8 @@ vi.mock('node:https', () => ({
   },
 }));
 
-const pageOf = (text: string) => Object.assign(Readable.from([text]), { statusCode: 200 });
+const pageOf = (text: string, type = 'text/html') =>
+  Object.assign(Readable.from([text]), { statusCode: 200, headers: { 'content-type': type } });
 const redirectTo = (location: string) =>
   Object.assign(Readable.from([]), { statusCode: 302, headers: { location } });
 
@@ -72,4 +73,10 @@ test('gives up on endless redirects and endless pages', async () => {
   await expect(readPageHead('https://news.test/')).rejects.toThrow();
   answer.mockImplementation(() => pageOf('x'.repeat(900_000)));
   expect(await readPageHead('https://news.test/')).toHaveLength(200_000);
+});
+
+test('knows a picture from a page', async () => {
+  answer.mockReturnValueOnce(pageOf('', 'image/png')).mockReturnValueOnce(pageOf(''));
+  expect(await isPicture('https://news.test/1.png')).toBe(true);
+  expect(await isPicture('https://news.test/1.png')).toBe(false);
 });

@@ -7,11 +7,13 @@ const PAGES: Record<string, string> = {
   'https://a.test/picture': pictureTag('https://a.test/1.jpg?w=5&amp;h=3'),
   'https://a.test/large': pictureTag('https://mmx.prnewswire.com/1.jpg?id=5&amp;p=facebook'),
   'https://a.test/unsafe': pictureTag('javascript:alert(1)'),
+  'https://a.test/lost': pictureTag('https://a.test/broken.jpg'),
   'https://b.test/1': pictureTag('https://b.test/site.png'),
   'https://b.test/2': pictureTag('https://b.test/site.png'),
   'https://c.test/1': pictureTag('https://c.test/Logo.png'),
 };
 vi.mock('../public-page', () => ({
+  isPicture: async (url: string) => !url.includes('broken'),
   readPageHead: async (url: string) => {
     if (!PAGES[url]) throw new Error('No answer');
     return PAGES[url];
@@ -33,12 +35,13 @@ test('asks PR Newswire for a small picture', async () => {
   expect(item!.image).toBe('https://mmx.prnewswire.com/1.jpg?id=5&w=600');
 });
 
-test("leaves out unsafe pictures and a website's own logo", async () => {
+test("leaves out unsafe and broken pictures, and a website's own logo", async () => {
   const news = newsAt(
     'https://a.test/unsafe',
+    'https://a.test/lost',
     'https://b.test/1',
     'https://b.test/2',
     'https://c.test/1',
   );
-  expect((await addPictures(news)).map(({ image }) => image)).toEqual(Array(4).fill(undefined));
+  expect((await addPictures(news)).map(({ image }) => image)).toEqual(Array(5).fill(undefined));
 });

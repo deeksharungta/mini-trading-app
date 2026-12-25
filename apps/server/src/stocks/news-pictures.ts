@@ -1,5 +1,5 @@
 import { webAddressSchema, type NewsItem } from '@mini-trading/shared';
-import { readPageHead } from '../public-page';
+import { isPicture, readPageHead } from '../public-page';
 import { readable } from '../readable';
 import { remember } from '../remember';
 
@@ -12,9 +12,10 @@ async function findPicture(url: string) {
   // The limits keep a broken page from taking long to search.
   const tags = page.match(/<meta\s[^<>]{1,2000}>/g) ?? [];
   const tag = tags.find((text) => /["']og:image["']/.test(text));
-  const picture = tag?.match(/content=["']([^"']+)/)?.[1];
-  const address = webAddressSchema.safeParse(picture && readable(picture)).data;
-  return address && smaller(address);
+  const written = tag?.match(/content=["']([^"']+)/)?.[1];
+  const address = webAddressSchema.safeParse(written && readable(written)).data;
+  const picture = address && smaller(address);
+  return picture && (await isPicture(picture)) ? picture : undefined;
 }
 
 // PR Newswire sends pictures of up to 6 MB, unless it is asked for a width.
@@ -36,7 +37,7 @@ export async function addPictures(news: NewsItem[]): Promise<NewsItem[]> {
     const image = pictures[index];
     // The same picture on several articles belongs to the website, not to the news.
     const isShared = pictures.filter((picture) => picture === image).length > 1;
-    const isLogo = isShared || /logo|default/i.test(image ?? '');
+    const isLogo = isShared || /logo|default|og-image|fb\.png/i.test(image ?? '');
     return { ...item, image: isLogo ? undefined : image };
   });
   // Each group stays newest first.

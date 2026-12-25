@@ -41,7 +41,7 @@ async function open(url: URL, signal: AbortSignal, redirects = 0): Promise<Incom
   if (redirects > MAX_REDIRECTS || !isAllowed(url)) throw new Error(`Can't open ${url.host}`);
   const response = await new Promise<IncomingMessage>((resolve, reject) => {
     const headers = {
-      Accept: 'text/html',
+      Accept: 'text/html,image/*',
       'User-Agent': 'Mozilla/5.0 (compatible; LinkPreview/1.0)',
     };
     const options = { headers, signal, lookup: publicLookup, autoSelectFamily: true };
@@ -66,4 +66,11 @@ export async function readPageHead(url: string) {
     if (part.includes('</head>') || page.length > MAX_LENGTH) break;
   }
   return page.slice(0, MAX_LENGTH);
+}
+
+// Some websites name a picture that never loads, which would keep the browser waiting.
+export async function isPicture(url: string) {
+  const response = await open(new URL(url), AbortSignal.timeout(TIMEOUT_MS));
+  response.destroy();
+  return response.headers['content-type']?.startsWith('image/') ?? false;
 }
