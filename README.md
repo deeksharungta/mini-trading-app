@@ -252,7 +252,7 @@ The website and the phone app were tested with data they would rarely get: a $1,
 | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
 | ![Phone list before](apps/web/src/app/design/_difficult/pictures/phone-list-before.webp) | ![Phone list now](apps/web/src/app/design/_difficult/pictures/phone-list-after.webp) |
 
-[docs/break-ui.md](docs/break-ui.md) has everything that broke and how it was fixed. The [design page](https://mini-trading-app.vercel.app/design#difficult-data) shows more of it.
+The [design page](https://mini-trading-app.vercel.app/design#difficult-data) shows more of what broke and how it was fixed.
 
 ## What I'd do next
 
