@@ -1,6 +1,5 @@
 import { configureStore } from '@reduxjs/toolkit';
-import { chartTypeReducer } from './chart-type-slice';
-import { periodReducer } from './period-slice';
+import { chartTypeReducer, periodReducer } from './chart-slices';
 import { pricesReducer } from './prices-slice';
 import { recentSearchesReducer } from './recent-searches-slice';
 import { watchlistReducer } from './watchlist-slice';

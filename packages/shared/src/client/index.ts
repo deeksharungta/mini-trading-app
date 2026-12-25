@@ -1,10 +1,9 @@
 export { focusManager } from '@tanstack/react-query';
 export { AppProvider } from './app-provider';
 export { candleRoom, chartPriceLabels, useChart, type PriceChartProps } from './hooks/use-chart';
-export { useChartType } from './hooks/use-chart-type';
+export { useChartType, usePeriod } from './hooks/use-chart-settings';
 export { useHistory } from './hooks/use-history';
 export { useMovingStocks, useRisingSummary, useSortByMove } from './hooks/use-moves';
-export { usePeriod } from './hooks/use-period';
 export { usePriceFlash, usePriceStatus, useQuote } from './hooks/use-prices';
 export { useRecentSearches, useSaveSearch } from './hooks/use-recent-searches';
 export { useStockFacts, type StockFacts } from './hooks/use-stock-facts';

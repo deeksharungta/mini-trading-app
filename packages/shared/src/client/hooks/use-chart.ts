@@ -12,9 +12,8 @@ import { periodLines, thinOut, type ChartPoint } from '../lib/chart-time';
 import type { Change } from '../lib/format';
 import { priceLabels, priceRange, type PriceRange } from '../lib/price-labels';
 import { MORPH, ZOOM } from '../lib/timings';
-import { useChartType } from './use-chart-type';
+import { useChartType, usePeriod } from './use-chart-settings';
 import { useHistoryQueries } from './use-history';
-import { usePeriod } from './use-period';
 import { usePriceSource } from './use-prices';
 
 // Leaves time to draw the zoom's last frame.
