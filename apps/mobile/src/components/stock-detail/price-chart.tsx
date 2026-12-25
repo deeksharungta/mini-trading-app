@@ -17,6 +17,7 @@ import { useZoom } from '@/hooks/use-zoom';
 import { FONT_SIZES, space } from '@/theme';
 import { ChartBubble } from './chart-bubble';
 import { ChartLabels } from './chart-labels';
+import { ChartReveal } from './chart-reveal';
 
 const FONT = { typeface: Figtree_500Medium, fontSize: FONT_SIZES.tab };
 const INSETS = { left: 0, bottom: space(7) };
@@ -77,14 +78,17 @@ export function PriceChart({ name, quote, chart, change }: PriceChartProps) {
       momentum={false}
       scrub={SCRUB}
       renderOverlay={({ scale }) => (
-        <ChartLabels
-          scale={scale}
-          prices={priceLabels(priceRange(labelLine, quote.price, labelSeconds), quote.price)}
-          times={timeLabels({ line: labelLine, seconds: labelSeconds }, labelPeriod)}
-          period={labelPeriod}
-          endSpace={END_SPACE}
-          isZooming={isZooming}
-        />
+        <>
+          <ChartReveal scale={scale} />
+          <ChartLabels
+            scale={scale}
+            prices={priceLabels(priceRange(labelLine, quote.price, labelSeconds), quote.price)}
+            times={timeLabels({ line: labelLine, seconds: labelSeconds }, labelPeriod)}
+            period={labelPeriod}
+            endSpace={END_SPACE}
+            isZooming={isZooming}
+          />
+        </>
       )}
       renderTooltip={({ time, value }) => (
         <ChartBubble time={time} value={value} line={line} period={period} />
