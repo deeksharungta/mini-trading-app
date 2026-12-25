@@ -34,7 +34,7 @@
 
 If it doesn't run on this Expo version or doesn't zoom smoothly, the replacement is agreed with a person first.
 
-**Motion:** the same as the website. The chart's line is drawn from left to right when a stock opens. The chart zooms between periods, a price that moves flashes green or red, new rows ease in, the period highlight slides, pages fade and slide a little when the tab changes, and the star shrinks and springs up when a stock is added. Rows also dim while pressed. All of it respects the phone's Reduce Motion setting.
+**Motion:** the same as the website. The chart's line is drawn from left to right when a stock opens. The chart zooms between periods, a price that moves flashes green or red, new rows ease in, the period highlight slides, pages slide side by side when the tab changes, and the star shrinks and springs up when a stock is added. Rows also dim while pressed. All of it respects the phone's Reduce Motion setting.
 
 **While loading:** grey shapes in the same places as the real content. The list rolls slowly upwards, and a band of light moves across the chart.
 

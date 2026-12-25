@@ -5,7 +5,7 @@ import {
 } from '@react-navigation/bottom-tabs';
 import { createStaticNavigation, DefaultTheme } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { Animated, Easing } from 'react-native';
+import { Animated, Easing, useWindowDimensions } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
 import { HomeScreen } from '@/components/home/home-screen';
 import { CrashGuard } from '@/components/layout/crash-guard';
@@ -16,24 +16,11 @@ import { StockScreen } from '@/components/stock-detail/stock-screen';
 import { WatchlistScreen } from '@/components/watchlist/watchlist-screen';
 import type { TabParams } from '@/hooks/use-app-navigation';
 import { useAnnounce } from '@/hooks/use-announce';
-import { space } from '@/theme';
 
-// The old page is gone halfway, before the new one shows, so their text never overlaps.
-const PAGE_CHANGE: BottomTabNavigationOptions = {
-  transitionSpec: {
-    animation: 'timing',
-    config: { duration: 350, easing: Easing.out(Easing.quad) },
-  },
-  sceneStyleInterpolator: ({ current: { progress } }) => ({
-    sceneStyle: {
-      opacity: progress.interpolate({
-        inputRange: [-0.5, 0, 0.5],
-        outputRange: [0, 1, 0],
-        extrapolate: 'clamp',
-      }),
-      transform: [{ translateX: Animated.multiply(progress, space(10)) }],
-    },
-  }),
+// The curve iPhones use when one page pushes another.
+const PAGE_CHANGE: BottomTabNavigationOptions['transitionSpec'] = {
+  animation: 'timing',
+  config: { duration: 400, easing: Easing.bezier(0.32, 0.72, 0, 1) },
 };
 
 const Tabs = createBottomTabNavigator<TabParams>({
@@ -47,16 +34,27 @@ const Tabs = createBottomTabNavigator<TabParams>({
   screenOptions: {
     headerShown: false,
     freezeOnBlur: true,
-    ...PAGE_CHANGE,
+    transitionSpec: PAGE_CHANGE,
   },
   screens: { Home: HomeScreen, Search: SearchScreen, Watchlist: WatchlistScreen },
 });
 
 const TabsView = Tabs.getComponent();
 
-// The library doesn't check Reduce Motion itself.
+// Pages sit side by side, in the same order as the bar.
 function TabsScreen() {
-  return <TabsView screenOptions={{ animation: useReducedMotion() ? 'none' : 'fade' }} />;
+  const { width } = useWindowDimensions();
+  const isMotionReduced = useReducedMotion();
+  return (
+    <TabsView
+      screenOptions={{
+        animation: isMotionReduced ? 'none' : 'shift',
+        sceneStyleInterpolator: ({ current }) => ({
+          sceneStyle: { transform: [{ translateX: Animated.multiply(current.progress, width) }] },
+        }),
+      }}
+    />
+  );
 }
 
 const Stack = createNativeStackNavigator({

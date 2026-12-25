@@ -2,6 +2,7 @@ import type { Stock } from '@mini-trading/shared';
 import { useStocks } from '@mini-trading/shared/client';
 import type { ReactElement } from 'react';
 import { FlatList, StyleSheet } from 'react-native';
+import { LayoutAnimationConfig } from 'react-native-reanimated';
 import { useTabBarSpace } from '@/hooks/use-tab-bar-space';
 import { SCREEN_MARGIN } from '@/theme';
 import { Footer } from './footer';
@@ -27,20 +28,23 @@ export function StockList({ name, stocks, header, empty, renderRow }: StockListP
     <ListSkeleton />
   );
   return (
-    <FlatList
-      data={stocks}
-      keyExtractor={({ symbol }) => `${name}-${symbol}`}
-      renderItem={({ item }) => renderRow(item)}
-      ListHeaderComponent={header}
-      ListEmptyComponent={stocks ? empty : waiting}
-      ListFooterComponent={Footer}
-      ListFooterComponentStyle={styles.footer}
-      initialNumToRender={FIRST_ROWS}
-      automaticallyAdjustKeyboardInsets
-      keyboardDismissMode="on-drag"
-      keyboardShouldPersistTaps="handled"
-      contentContainerStyle={[styles.list, { paddingBottom: listEnd }]}
-    />
+    // Rows that arrive with a page slide in with it. The empty pictures still play.
+    <LayoutAnimationConfig skipEntering={Boolean(stocks?.length)}>
+      <FlatList
+        data={stocks}
+        keyExtractor={({ symbol }) => `${name}-${symbol}`}
+        renderItem={({ item }) => renderRow(item)}
+        ListHeaderComponent={header}
+        ListEmptyComponent={stocks ? empty : waiting}
+        ListFooterComponent={Footer}
+        ListFooterComponentStyle={styles.footer}
+        initialNumToRender={FIRST_ROWS}
+        automaticallyAdjustKeyboardInsets
+        keyboardDismissMode="on-drag"
+        keyboardShouldPersistTaps="handled"
+        contentContainerStyle={[styles.list, { paddingBottom: listEnd }]}
+      />
+    </LayoutAnimationConfig>
   );
 }
 
