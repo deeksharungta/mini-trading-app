@@ -1,7 +1,8 @@
 import { expect, test, vi } from 'vitest';
 import type { Quote } from '../../stocks';
-import { searchesReplaced, stockSearched, watchToggled } from './list-slices';
 import { pricesReceived } from './prices-slice';
+import { searchesReplaced, stockSearched } from './recent-searches-slice';
+import { watchToggled } from './watchlist-slice';
 import { loadLists, syncLists, type DeviceStorage } from './saved-lists';
 import { createStore } from './store';
 

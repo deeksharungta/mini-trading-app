@@ -1,11 +1,7 @@
 import { z } from 'zod';
-import {
-  searchesLoaded,
-  searchesReplaced,
-  watchlistLoaded,
-  watchlistReplaced,
-} from './list-slices';
+import { searchesLoaded, searchesReplaced } from './recent-searches-slice';
 import type { AppStore } from './store';
+import { watchlistLoaded, watchlistReplaced } from './watchlist-slice';
 
 const savedSchema = z.array(z.string());
 const parseSymbols = (saved: string) => savedSchema.parse(JSON.parse(saved));

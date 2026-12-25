@@ -2,23 +2,9 @@
 
 import { useCallback } from 'react';
 import { useDispatch } from 'react-redux';
-import { searchesReplaced, stockSearched, watchToggled } from '../store/list-slices';
+import { searchesReplaced, stockSearched } from '../store/recent-searches-slice';
 import { useAppSelector } from '../store/store';
 import { useStocks } from './use-stocks';
-
-export const useWatchlist = () => useAppSelector((state) => state.watchlist);
-
-export function useWatchedStocks() {
-  const { stocks } = useStocks();
-  const watchlist = useWatchlist();
-  return stocks?.filter((stock) => watchlist.includes(stock.symbol));
-}
-
-export function useWatched(symbol: string) {
-  const dispatch = useDispatch();
-  const isWatched = useAppSelector((state) => state.watchlist.includes(symbol));
-  return { isWatched, toggle: () => dispatch(watchToggled(symbol)) };
-}
 
 export function useRecentSearches() {
   const dispatch = useDispatch();

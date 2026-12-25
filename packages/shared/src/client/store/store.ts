@@ -1,8 +1,9 @@
 import { configureStore } from '@reduxjs/toolkit';
 import { useSelector } from 'react-redux';
 import { chartTypeReducer, periodReducer } from './chart-slices';
-import { recentSearchesReducer, watchlistReducer } from './list-slices';
 import { pricesReducer } from './prices-slice';
+import { recentSearchesReducer } from './recent-searches-slice';
+import { watchlistReducer } from './watchlist-slice';
 
 export const createStore = () =>
   configureStore({
