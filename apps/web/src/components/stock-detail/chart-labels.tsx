@@ -29,7 +29,7 @@ export function ChartLabels({ chart, price, position, isMoving, room }: ChartLab
         className="pointer-events-none absolute right-0"
         style={{ top: PADDING.top, bottom: PADDING.bottom, width: room - 16 }}
       >
-        <PriceLabels labels={chartPriceLabels(chart, price)} isZooming={isZooming} />
+        <PriceLabels labels={chartPriceLabels(chart.labelCandles, price)} isZooming={isZooming} />
         <LivePriceLabel price={price} position={position} isMoving={isMoving} />
       </div>
       <TimeLabels

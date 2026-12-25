@@ -6,8 +6,7 @@ import type { Period } from '../../history';
 import type { Stock } from '../../stocks';
 import type { Direction } from '../lib/format';
 import { biggestMoves, changeOver, risingSummary } from '../lib/performance';
-import type { AppState } from '../store/store';
-import { useAppSelector } from './use-app-selector';
+import { useAppSelector, type AppState } from '../store/store';
 import { useHistories } from './use-history';
 
 const quoteOf = (stock: Stock, { prices }: AppState) => prices.quotes[stock.symbol] ?? stock;

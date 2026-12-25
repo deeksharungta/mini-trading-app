@@ -1,5 +1,5 @@
 import { afterEach, expect, test, vi } from 'vitest';
-import { fetchDetails, fetchHistories, fetchHistory, fetchStocks } from './requests';
+import { addressOf, fetchDetails, fetchHistories, fetchHistory, fetchStocks } from './requests';
 
 const SERVER = 'http://server.test';
 const apple = {
@@ -29,6 +29,11 @@ function serverAnswers(body: unknown, status = 200) {
 afterEach(() => {
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
+});
+
+test('works with and without a slash at the end of the server address', () => {
+  expect(addressOf('https://server.test', '/stocks')).toBe('https://server.test/stocks');
+  expect(addressOf('https://server.test/', '/stocks')).toBe('https://server.test/stocks');
 });
 
 test('loads the stocks', async () => {

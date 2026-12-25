@@ -1,15 +1,19 @@
 export { focusManager } from '@tanstack/react-query';
 export { AppProvider } from './app-provider';
-export { candleRoom, chartPriceLabels, useChart, type PriceChartProps } from './hooks/use-chart';
+export { useChart, useZoomRanges, type PriceChartProps } from './hooks/use-chart';
 export { useChartType, usePeriod } from './hooks/use-chart-settings';
 export { useListHistory } from './hooks/use-history';
+export {
+  useRecentSearches,
+  useSaveSearch,
+  useWatched,
+  useWatchedStocks,
+  useWatchlist,
+} from './hooks/use-lists';
 export { useMovingStocks, useRisingSummary, useSortByMove } from './hooks/use-moves';
 export { usePriceFlash, usePriceStatus, useQuote } from './hooks/use-prices';
-export { useRecentSearches, useSaveSearch } from './hooks/use-recent-searches';
 export { useStockFacts, type StockFacts } from './hooks/use-stock-facts';
 export { FirstStocks, useStocks } from './hooks/use-stocks';
-export { useWatched, useWatchedStocks, useWatchlist } from './hooks/use-watchlist';
-export { useZoomRanges } from './hooks/use-zoom-ranges';
 export * from './lib/candle-shapes';
 export * from './lib/candle-room';
 export * from './lib/candle-zoom';

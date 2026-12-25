@@ -111,7 +111,7 @@ export function PriceChart({ name, quote, chart, change }: PriceChartProps) {
           />
           <ChartLabels
             scale={scale}
-            prices={chartPriceLabels(chart, quote.price)}
+            prices={chartPriceLabels(chart.labelCandles, quote.price)}
             times={timeLabels({ line: labelLine, seconds: labelSeconds }, labelPeriod)}
             period={labelPeriod}
             endSpace={END_SPACE}

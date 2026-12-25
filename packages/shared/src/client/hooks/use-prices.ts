@@ -4,7 +4,7 @@ import { useState } from 'react';
 import type { Quote, Stock } from '../../stocks';
 import { priceFlash } from '../lib/format';
 import { priceStatus } from '../lib/price-status';
-import { useAppSelector } from './use-app-selector';
+import { useAppSelector } from '../store/store';
 import { useStocks } from './use-stocks';
 
 const keepLast = () => true;

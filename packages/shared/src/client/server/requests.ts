@@ -2,9 +2,11 @@ import type { ZodType } from 'zod';
 import { detailsResponseSchema } from '../../details';
 import { historiesResponseSchema, historyResponseSchema, type Period } from '../../history';
 import { stocksResponseSchema, type PriceSourceName } from '../../stocks';
-import { addressOf } from './address';
 
 const TIMEOUT_MS = 10_000;
+
+// An address copied from a hosting site can end in a slash.
+export const addressOf = (serverUrl: string, path: string) => serverUrl.replace(/\/$/, '') + path;
 
 export const stocksUrl = (serverUrl: string) => addressOf(serverUrl, '/stocks');
 

@@ -1,10 +1,9 @@
 import { expect, test, vi } from 'vitest';
 import type { Quote } from '../../stocks';
+import { searchesReplaced, stockSearched, watchToggled } from './list-slices';
 import { pricesReceived } from './prices-slice';
-import { stockSearched, searchesReplaced } from './recent-searches-slice';
 import { loadLists, syncLists, type DeviceStorage } from './saved-lists';
 import { createStore } from './store';
-import { watchToggled } from './watchlist-slice';
 
 const quote = (symbol: string, price: number): Quote => ({
   symbol,

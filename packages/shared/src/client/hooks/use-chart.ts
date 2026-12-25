@@ -4,14 +4,13 @@ import { useQueries, useQuery, type UseQueryResult } from '@tanstack/react-query
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { PERIODS, type HistoryPoint, type Period } from '../../history';
 import type { Quote } from '../../stocks';
-import { candleRange, periodCandles, withLivePrice, type PeriodCandles } from '../lib/candles';
-import { roomFor } from '../lib/candle-room';
+import { periodCandles } from '../lib/candles';
 import { zoomSteps } from '../lib/candle-zoom';
 import { pairLines, periodChange, showPeriod, type ShownPeriod } from '../lib/chart';
-import { periodLines, thinOut, type ChartPoint } from '../lib/chart-time';
+import { periodLines, thinOut } from '../lib/chart-time';
 import type { Change } from '../lib/format';
-import { priceLabels, priceRange, type PriceRange } from '../lib/price-labels';
 import { MORPH, ZOOM } from '../lib/timings';
+import { zoomRanges } from '../lib/zoom-ranges';
 import { useChartType, usePeriod } from './use-chart-settings';
 import { useHistoryQueries } from './use-history';
 import { usePriceSource } from './use-prices';
@@ -115,17 +114,16 @@ export interface PriceChartProps {
   change: Change;
 }
 
-// The candles are taller than the line, because they also show each high and low.
-const candlePrices = (candles: PeriodCandles, livePrice: number): PriceRange =>
-  candleRange(withLivePrice(candles, livePrice));
-
-// How much more height the candles need than their line.
-export const candleRoom = (
-  candles: PeriodCandles,
-  line: ChartPoint[],
-  seconds: number,
+export function useZoomRanges(
+  { zoomLine, period, seconds, labelSeconds }: PriceChartProps['chart'],
   livePrice: number,
-) => roomFor(priceRange(line, livePrice, seconds), candlePrices(candles, livePrice));
+) {
+  // Set when a period is chosen, so new prices don't restart a zoom.
+  const [start, setStart] = useState({ period, livePrice });
+  if (start.period !== period) setStart({ period, livePrice });
 
-export const chartPriceLabels = ({ labelCandles }: PriceChartProps['chart'], livePrice: number) =>
-  priceLabels(candlePrices(labelCandles, livePrice), livePrice);
+  return useMemo(
+    () => zoomLine && zoomRanges(zoomLine, start.livePrice, labelSeconds, seconds),
+    [zoomLine, start.livePrice, labelSeconds, seconds],
+  );
+}

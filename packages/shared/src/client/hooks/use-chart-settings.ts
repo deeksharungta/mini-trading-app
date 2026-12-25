@@ -3,7 +3,7 @@
 import { useDispatch } from 'react-redux';
 import type { Period } from '../../history';
 import { chartTypeToggled, periodChanged } from '../store/chart-slices';
-import { useAppSelector } from './use-app-selector';
+import { useAppSelector } from '../store/store';
 
 export function usePeriod() {
   const dispatch = useDispatch();

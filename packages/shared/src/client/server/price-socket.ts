@@ -1,5 +1,5 @@
 import { serverMessageSchema, type ClientMessage, type ServerMessage } from '../../messages';
-import { addressOf } from './address';
+import { addressOf } from './requests';
 
 const FIRST_WAIT_MS = 1000;
 const LONGEST_WAIT_MS = 30_000;
