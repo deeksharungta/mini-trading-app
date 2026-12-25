@@ -22,6 +22,8 @@ import { StockName } from './stock-name';
 
 // How much of the phone's height the chart gets.
 const CHART_SHARE = 0.38;
+// The website's chart is twice as wide. With as many points, the line here looks thick and busy.
+const MOST_POINTS = 120;
 
 interface StockPanelProps {
   stock: Stock;
@@ -32,7 +34,7 @@ interface StockPanelProps {
 export function StockPanel({ stock, priceEnd }: StockPanelProps) {
   const { height } = useWindowDimensions();
   const quote = useQuote(stock);
-  const chart = useChart(quote);
+  const chart = useChart(quote, MOST_POINTS);
   const { period, change } = chart;
   const price = formatPrice(quote.price);
   const label =

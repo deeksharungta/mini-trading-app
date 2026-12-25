@@ -56,6 +56,21 @@ export function periodLines(histories: HistoryPoint[][], isLive: boolean): Perio
   });
 }
 
+// Groups points by the clock, so a new price at the end doesn't change which older ones are kept.
+export function thinOut(points: HistoryPoint[], most: number) {
+  if (points.length <= most) return points;
+  const gaps = points.slice(1).map(({ time }, index) => time - points[index]!.time);
+  // The middle one, because the newest price comes sooner and nights last longer.
+  const usualGap = gaps.sort((a, b) => a - b)[Math.floor(gaps.length / 2)]!;
+  const groupTime = usualGap * Math.ceil(points.length / most);
+  const groupOf = ({ time }: HistoryPoint) => Math.floor(time / groupTime);
+  return points.filter((point, index) => {
+    const before = points[index - 1];
+    const isNewest = index === points.length - 1;
+    return !before || isNewest || groupOf(before) !== groupOf(point);
+  });
+}
+
 // The shortest period comes first, so recent prices keep the most detail.
 function joinHistories<Point extends HistoryPoint>(histories: Point[][]) {
   let line: Point[] = [];

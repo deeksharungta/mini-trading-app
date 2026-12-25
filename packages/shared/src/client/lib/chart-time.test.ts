@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { periodLines, realTimeAt, type PeriodLine } from './chart-time';
+import { periodLines, realTimeAt, thinOut, type PeriodLine } from './chart-time';
 
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
@@ -58,4 +58,32 @@ test('a place on the chart gives back the real time of its price', () => {
 
 test('a period that has not loaded has an empty line', () => {
   expect(periodLines([[], []], true)[0]!.line).toEqual([]);
+});
+
+// One price an hour, then the newest one a minute after the last, like the server sends.
+const hours = (from: number, count: number) => {
+  const times = Array.from({ length: count }, (_, index) => MONDAY_OPEN + (from + index) * HOUR);
+  return at(...times, times.at(-1)! + MINUTE);
+};
+
+test('a narrow chart gets fewer points, evenly spread, and always the newest price', () => {
+  const prices = hours(0, 300);
+  const thin = thinOut(prices, 150);
+  expect(thin.length).toBeLessThanOrEqual(150);
+  expect(new Set(gaps(timesOf(thin)).slice(1, -1))).toEqual(new Set([3 * HOUR]));
+  expect(thin.at(-1)).toEqual(prices.at(-1));
+  expect(thinOut(week, 150)).toEqual(week);
+});
+
+test('a chart with fewer points still has a price at each round time, for its time labels', () => {
+  const start = MONDAY_OPEN - 30 * MINUTE;
+  const times = Array.from({ length: 280 }, (_, index) => start + index * 5 * MINUTE);
+  const minutes = thinOut(at(...times), 150).map(({ time }) => new Date(time).getMinutes());
+  expect(new Set(minutes.slice(0, -1))).toEqual(new Set([0, 10, 20, 30, 40, 50]));
+});
+
+test('the older points stay the same when a new price arrives', () => {
+  const before = timesOf(thinOut(hours(0, 280), 150));
+  const after = timesOf(thinOut(hours(1, 280), 150));
+  expect(after).toEqual(expect.arrayContaining(before.slice(1, -1)));
 });
