@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { formatNumber } from './format';
+import { formatNumber } from '../format';
 import { priceLabels, priceRange } from './price-labels';
 
 const DAY = 86_400_000;

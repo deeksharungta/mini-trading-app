@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import type { HistoryPoint } from '../../history';
+import type { HistoryPoint } from '../../../history';
 import { boxSide, candleIndexAt, candleShapes, foldLine } from './candle-shapes';
 import { candleLevel, candleRange, periodCandles, withLivePrice } from './candles';
 

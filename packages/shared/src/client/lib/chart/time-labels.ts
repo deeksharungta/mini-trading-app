@@ -1,4 +1,4 @@
-import type { Period } from '../../history';
+import type { Period } from '../../../history';
 import type { PeriodLine } from './chart-time';
 
 const HOUR = 3_600_000;

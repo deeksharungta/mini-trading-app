@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { PERIODS } from '../../history';
+import { PERIODS } from '../../../history';
 import { periodLines } from './chart-time';
 import { timeLabels } from './time-labels';
 

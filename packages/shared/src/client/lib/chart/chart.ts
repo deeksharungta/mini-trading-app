@@ -1,7 +1,7 @@
-import { PERIODS, type PricePoint, type Period } from '../../history';
-import type { Quote } from '../../stocks';
+import { PERIODS, type PricePoint, type Period } from '../../../history';
+import type { Quote } from '../../../stocks';
 import { valuesAt } from './chart-time';
-import { changeBetween, formatPercent, formatPrice, type Change } from './format';
+import { changeBetween, formatPercent, formatPrice, type Change } from '../format';
 
 type TimeFormat = Intl.DateTimeFormatOptions;
 

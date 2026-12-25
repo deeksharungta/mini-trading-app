@@ -1,6 +1,6 @@
 import type { PricePoint, Period } from '../../history';
 import type { Quote, Stock } from '../../stocks';
-import { PERIOD_INFO, periodChange } from './chart';
+import { PERIOD_INFO, periodChange } from './chart/chart';
 import { changeBetween, formatPercent, type Change } from './format';
 
 export interface LowAndHigh {

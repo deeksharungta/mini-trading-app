@@ -1,4 +1,4 @@
-import type { PricePoint } from '../../history';
+import type { PricePoint } from '../../../history';
 
 // The mobile chart library leaves this much room above and below the line, and the website copies it.
 const PRICE_EDGE = 0.12;

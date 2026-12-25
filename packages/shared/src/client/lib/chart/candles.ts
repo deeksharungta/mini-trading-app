@@ -1,6 +1,6 @@
-import type { HistoryPoint } from '../../history';
+import type { HistoryPoint } from '../../../history';
 import { valuesAt, type PeriodLine } from './chart-time';
-import { formatPrice } from './format';
+import { formatPrice } from '../format';
 import { positionIn, rangeAround, type PriceRange } from './price-labels';
 
 export interface Candle {
