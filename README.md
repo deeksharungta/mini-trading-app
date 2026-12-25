@@ -51,6 +51,17 @@ npm run check
 
 This runs formatting, lint, a search for duplicate code, types and tests. The tests need no internet and no key. The same checks run on every pull request.
 
+```bash
+npx playwright install chromium
+npm run test:browser
+```
+
+This opens the website in a real browser, on a computer-sized and a phone-sized screen. It checks that prices move, a stock's chart changes period, and a star is still there after a refresh. The first command is only needed once.
+
+### Is it running?
+
+`/health` on the server says whether prices are live or simulated, when the last real trade arrived, and how many apps are connected.
+
 ## How it works
 
 ```
@@ -148,5 +159,11 @@ The website and the phone app were tested with data they would rarely get: a $1,
 - **One exchange.** Alpaca's free plan only has trades from IEX, so a price can be slightly different from other apps. It also allows one live connection for each key.
 - **Few real phones were tested.** The phone app ran on one iPhone and one Samsung phone. Most checks were on an iPhone simulator and an Android emulator.
 - **The watchlist stays on one device,** because there are no accounts.
+
+## What I'd do next
+
+- **Error tracking.** The server logs its problems, but a crash in someone's browser or phone is not reported anywhere. I would add Sentry to both apps.
+- **Tests for the phone app.** The logic it shares with the website is tested. Its own screens were only checked by hand.
+- **An alert on `/health`.** If the market is open and the last trade is a few minutes old, someone should be told.
 
 Logos come from [Elbstream](https://elbstream.com).
