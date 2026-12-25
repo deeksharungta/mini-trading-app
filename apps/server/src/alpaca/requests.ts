@@ -1,8 +1,8 @@
 import type { Period, Quote } from '@mini-trading/shared';
 import type { FollowOptions, Histories, MarketData } from '../prices/market-data';
+import { isMarketHours } from '../prices/market-day';
 import { periodStart } from '../prices/periods';
 import { betaFrom } from './beta';
-import { isMarketHours } from './market-day';
 import {
   allTradesSchema,
   barsSchema,

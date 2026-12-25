@@ -1,6 +1,6 @@
 import type { Quote } from '@mini-trading/shared';
 import { z } from 'zod';
-import { isToday } from './market-day';
+import { isToday } from '../prices/market-day';
 
 const price = z.number().positive();
 const barSchema = z.object({ t: z.coerce.date(), h: price, l: price, c: price });
