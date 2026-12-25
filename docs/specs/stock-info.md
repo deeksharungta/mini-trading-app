@@ -26,4 +26,4 @@
 - [x] News and numbers can each fail without hiding the other
 - [x] No test needs the internet or a key
 - [x] The live website shows real news
-- [ ] The live website shows real numbers, once the Finnhub key is set
+- [x] The live website shows real numbers
