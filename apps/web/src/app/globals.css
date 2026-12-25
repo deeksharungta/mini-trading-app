@@ -44,7 +44,6 @@
   --animate-enter: enter 300ms ease-out;
   --animate-shimmer: shimmer 1.4s linear infinite;
   --animate-shimmer-line: shimmer-line 1.4s linear infinite;
-  --animate-roll: roll 13s linear infinite;
   --animate-star-add: star-add 500ms ease-in-out;
   --animate-star-remove: star-remove 300ms ease-in-out;
 
@@ -83,12 +82,6 @@
   }
   to {
     translate: 33%;
-  }
-}
-
-@keyframes roll {
-  to {
-    translate: 0 -100%;
   }
 }
 

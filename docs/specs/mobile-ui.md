@@ -38,7 +38,7 @@ If it doesn't run on this Expo version or doesn't zoom smoothly, the replacement
 
 **Haptics:** a light tap on everything that can be pressed, and when a finger starts moving along the chart. A firmer tap when a stock is added to the watchlist. They follow the phone's own haptics setting.
 
-**While loading:** grey shapes in the same places as the real content. The list rolls slowly upwards, and a band of light moves across the chart.
+**While loading:** grey shapes in the same places as the real content. A band of light moves across them.
 
 **What can go wrong:**
 

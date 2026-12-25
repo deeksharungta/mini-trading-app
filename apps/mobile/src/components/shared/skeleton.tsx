@@ -11,16 +11,20 @@ interface SkeletonProps {
 }
 
 export function Skeleton({ width, height, radius = RADII.skeleton }: SkeletonProps) {
-  const progress = useLoop(SHIMMER_TIME);
-  const moving = useAnimatedStyle(() => ({
-    transform: [{ translateX: (progress.get() * 2 - 1) * width }],
-  }));
-
   return (
     <View style={[styles.block, { width, height, borderRadius: radius }]}>
-      <Animated.View style={[styles.light, moving]} />
+      <Shimmer />
     </View>
   );
+}
+
+// A band of light that crosses the grey shapes it is placed over.
+export function Shimmer() {
+  const progress = useLoop(SHIMMER_TIME);
+  const moving = useAnimatedStyle(() => ({
+    transform: [{ translateX: `${progress.get() * 200 - 100}%` }],
+  }));
+  return <Animated.View style={[styles.light, moving]} />;
 }
 
 const CLEAR = `${COLORS.card}00`;

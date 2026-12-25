@@ -1,29 +1,17 @@
 import { COLORS } from '@mini-trading/shared/client';
 import { StyleSheet, View } from 'react-native';
-import Animated, { useAnimatedStyle } from 'react-native-reanimated';
-import { useLoop } from '@/hooks/use-loop';
 import { LOGO_SIZE, RADII, space, SPARKLINE } from '@/theme';
 import { rowStyles } from './row-layout';
+import { Shimmer } from './skeleton';
 
 // Enough rows to fill a tall phone.
 export const FIRST_ROWS = 14;
-const ROLL_TIME = 15_000;
 
 export function ListSkeleton() {
-  const progress = useLoop(ROLL_TIME);
-  const rolling = useAnimatedStyle(() => ({
-    transform: [{ translateY: `${progress.get() * -100}%` }],
-  }));
-
   return (
     <View accessible accessibilityLabel="Loading stocks" style={styles.list}>
-      <Animated.View style={rolling}>
-        <Rows />
-        {/* A second copy, so there is no gap when the first rolls away. */}
-        <View style={styles.copy}>
-          <Rows />
-        </View>
-      </Animated.View>
+      <Rows />
+      <Shimmer />
     </View>
   );
 }
@@ -47,7 +35,6 @@ function Rows() {
 
 const styles = StyleSheet.create({
   list: { overflow: 'hidden' },
-  copy: { position: 'absolute', top: '100%', left: 0, right: 0 },
   block: { borderRadius: RADII.skeleton, backgroundColor: COLORS.line },
   logo: {
     width: LOGO_SIZE,

@@ -30,7 +30,7 @@ export function ListLoading({ loader }: { loader: ListLoader }) {
   ));
 
   if (loader === 'pulse') return <div className="animate-pulse">{rows}</div>;
-  if (loader === 'shimmer') {
+  if (loader === 'current') {
     return (
       <div className="relative overflow-hidden">
         {rows}
@@ -46,7 +46,7 @@ export function ListLoading({ loader }: { loader: ListLoader }) {
       </div>
     );
   }
-  if (loader === 'current') {
+  if (loader === 'roll') {
     return (
       <div className="h-96 overflow-hidden">
         <div className={styles.roll}>

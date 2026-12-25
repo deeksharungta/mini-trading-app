@@ -1,15 +1,11 @@
+import { Shimmer } from '@/components/shared/skeleton';
 import { ROW_LAYOUT } from './row-layout';
 
 export function ListSkeleton() {
   return (
-    <div role="status" aria-label="Loading stocks" className="overflow-hidden">
-      <div className="relative animate-roll">
-        <Rows />
-        {/* A second copy, so there is no gap when the first rolls away. */}
-        <div className="absolute inset-x-0 top-full">
-          <Rows />
-        </div>
-      </div>
+    <div role="status" aria-label="Loading stocks" className="relative overflow-hidden">
+      <Rows />
+      <Shimmer />
     </div>
   );
 }

@@ -69,12 +69,12 @@ export const LIST_LOADERS = [
   { id: 'wave', name: 'Waves', about: 'Little squiggles ripple where the text goes.' },
   { id: 'beat', name: 'Heartbeat', about: 'A green beat runs across each row in turn.' },
   { id: 'outline', name: 'Outlines', about: 'Each row draws its own outline.' },
-  { id: 'shimmer', name: 'Shimmer', about: 'One band of light crosses the whole list.' },
+  { id: 'current', name: 'Shimmer', about: 'One band of light crosses the whole list.' },
   { id: 'dots', name: 'Typing dots', about: 'Dots bob where the text goes.' },
   { id: 'deal', name: 'Dealt cards', about: 'Rows slide in from the right one by one.' },
   { id: 'scan', name: 'Scan', about: 'A green line moves up and down the list.' },
   { id: 'progress', name: 'Progress bars', about: 'Each row fills from left to right.' },
-  { id: 'current', name: 'Rolling list', about: 'The list keeps rolling upwards.' },
+  { id: 'roll', name: 'Rolling list', about: 'The list keeps rolling upwards.' },
   { id: 'orbit', name: 'Orbit', about: 'Circles go round in the middle, with no rows.' },
 ] as const;
 
