@@ -1,5 +1,5 @@
-import { DESCRIPTIONS, type Stock } from '@mini-trading/shared';
-import { COLORS, usePerformance, useQuote } from '@mini-trading/shared/client';
+import type { Stock } from '@mini-trading/shared';
+import { COLORS, useStockFacts } from '@mini-trading/shared/client';
 import { StyleSheet, View } from 'react-native';
 import { SectionTitle } from '@/components/shared/section-title';
 import { Text } from '@/components/shared/text';
@@ -8,10 +8,7 @@ import { KeyNumbers } from './key-numbers';
 import { Performance } from './performance';
 
 export function StockFacts({ stock }: { stock: Stock }) {
-  const quote = useQuote(stock);
-  const { changes, pastYear } = usePerformance(quote);
-  const isYearLoading = changes.some(({ period, isPending }) => period === '1Y' && isPending);
-  const description = DESCRIPTIONS[stock.symbol];
+  const { description, numbers, isYearLoading, bars } = useStockFacts(stock);
   return (
     <View style={styles.facts}>
       {description && (
@@ -24,16 +21,11 @@ export function StockFacts({ stock }: { stock: Stock }) {
       )}
       <View>
         <SectionTitle title="Key numbers" />
-        <KeyNumbers
-          quote={quote}
-          exchange={stock.exchange}
-          pastYear={pastYear}
-          isYearLoading={isYearLoading}
-        />
+        <KeyNumbers numbers={numbers} isYearLoading={isYearLoading} />
       </View>
       <View>
         <SectionTitle title="Performance" />
-        <Performance changes={changes} />
+        <Performance bars={bars} />
       </View>
     </View>
   );

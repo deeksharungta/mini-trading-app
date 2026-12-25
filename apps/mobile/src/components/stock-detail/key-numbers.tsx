@@ -1,38 +1,22 @@
-import type { Quote } from '@mini-trading/shared';
-import { COLORS, formatPrice, type LowAndHigh } from '@mini-trading/shared/client';
+import { COLORS, type StockFacts } from '@mini-trading/shared/client';
 import { StyleSheet, View } from 'react-native';
 import { Skeleton } from '@/components/shared/skeleton';
 import { Text } from '@/components/shared/text';
 import { space } from '@/theme';
 
-interface KeyNumbersProps {
-  quote: Quote;
-  exchange: string;
-  pastYear?: LowAndHigh;
-  isYearLoading: boolean;
-}
+type KeyNumbersProps = Pick<StockFacts, 'numbers' | 'isYearLoading'>;
 
-// A word looks heavier than digits of the same weight, so this one is thinner.
-const WORD = 'Exchange';
-
-export function KeyNumbers({ quote, exchange, pastYear, isYearLoading }: KeyNumbersProps) {
-  const numbers = {
-    'Previous close': formatPrice(quote.previousClose),
-    [WORD]: exchange,
-    "Today's high": formatPrice(quote.high),
-    'Year high': pastYear && formatPrice(pastYear.high),
-    "Today's low": formatPrice(quote.low),
-    'Year low': pastYear && formatPrice(pastYear.low),
-  };
+export function KeyNumbers({ numbers, isYearLoading }: KeyNumbersProps) {
   return (
     <View style={styles.numbers}>
-      {Object.entries(numbers).map(([label, value]) => (
+      {numbers.map(({ label, value, isWord }) => (
         <View key={label} accessible style={styles.number}>
           <Text color={COLORS.muted}>{label}</Text>
           {!value && isYearLoading ? (
             <Skeleton width={space(20)} height={space(5.5)} />
           ) : (
-            <Text size="heading" font={label === WORD ? 'medium' : 'semibold'} style={styles.value}>
+            // A word looks heavier than digits of the same weight, so it is thinner.
+            <Text size="heading" font={isWord ? 'medium' : 'semibold'} style={styles.value}>
               {value ?? '–'}
             </Text>
           )}
