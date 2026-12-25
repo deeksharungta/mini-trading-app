@@ -1,22 +1,37 @@
+import { FirstStocks, stocksUrl } from '@mini-trading/shared/client';
 import { Suspense, type ReactNode } from 'react';
+import { preload } from 'react-dom';
 import { Header } from '@/components/layout/header';
 import { ListFallback } from '@/components/stock-list/list-skeleton';
 import { StockList } from '@/components/stock-list/stock-list';
+import { getFirstStocks } from '@/lib/first-stocks';
+import { SERVER_URL } from '@/lib/server-url';
 
 export default function TradeLayout({ children }: { children: ReactNode }) {
+  preload(stocksUrl(SERVER_URL), { as: 'fetch', crossOrigin: 'anonymous' });
+  const main = (
+    <main className="flex min-h-0 flex-1 flex-col split:grid split:grid-cols-page split:grid-rows-1">
+      <div className="min-h-0 border-line bg-card not-has-[>.hidden]:grow split:border-r">
+        <Suspense fallback={<ListFallback />}>
+          <StockList />
+        </Suspense>
+      </div>
+      <div className="relative min-w-0 floating-scrollbar not-has-[>*>.hidden]:grow">
+        <div className="split:h-full split:overflow-y-auto">{children}</div>
+      </div>
+    </main>
+  );
   return (
     <div className="flex min-h-dvh flex-col bg-page split:h-dvh split:min-h-160">
       <Header />
-      <main className="flex min-h-0 flex-1 flex-col split:grid split:grid-cols-page split:grid-rows-1">
-        <div className="min-h-0 border-line bg-card not-has-[>.hidden]:grow split:border-r">
-          <Suspense fallback={<ListFallback />}>
-            <StockList />
-          </Suspense>
-        </div>
-        <div className="relative min-w-0 floating-scrollbar not-has-[>*>.hidden]:grow">
-          <div className="split:h-full split:overflow-y-auto">{children}</div>
-        </div>
-      </main>
+      {/* Without any stocks, the same page shows its loading state. */}
+      <Suspense fallback={main}>
+        <WithFirstStocks>{main}</WithFirstStocks>
+      </Suspense>
     </div>
   );
+}
+
+async function WithFirstStocks({ children }: { children: ReactNode }) {
+  return <FirstStocks value={await getFirstStocks()}>{children}</FirstStocks>;
 }

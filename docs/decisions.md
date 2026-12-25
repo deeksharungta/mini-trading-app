@@ -73,3 +73,7 @@ Charts are thin lines, and the brand's dark green looked nearly black on them. S
 ## 18. Generic pieces, stock pieces, features
 
 `components/ui` holds buttons, messages and icons that know nothing about stocks. `components/shared` holds stock pieces that several features use. Each feature is built from those two, in its own folder. A small component used once stays in the file that uses it, because following one screen through ten files is harder than reading one. **Cost:** some files are longer, up to the 150-line limit.
+
+## 19. The first prices come with the page
+
+The website's server asks the price server for the stocks on every visit and sends them inside the page. The browser starts its own requests before its JavaScript has loaded. On a slow phone connection, prices now show after 0.7 seconds instead of 2.9, and search engines can read them. They are never cached, because an old price is worse than a short wait. **Cost:** each visit makes one more request to the price server. After 1.5 seconds the page stops waiting and loads the way it did before.

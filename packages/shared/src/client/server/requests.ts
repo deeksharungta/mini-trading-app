@@ -5,8 +5,13 @@ import { addressOf } from './address';
 
 const TIMEOUT_MS = 10_000;
 
-export const fetchStocks = (serverUrl: string) =>
-  get(addressOf(serverUrl, '/stocks'), stocksResponseSchema);
+export const stocksUrl = (serverUrl: string) => addressOf(serverUrl, '/stocks');
+
+export const historyUrl = (serverUrl: string, symbol: string, period: Period) =>
+  addressOf(serverUrl, `/stocks/${symbol}/history?period=${period}`);
+
+export const fetchStocks = (serverUrl: string, timeoutMs?: number) =>
+  get(stocksUrl(serverUrl), stocksResponseSchema, timeoutMs);
 
 export async function fetchHistory(
   serverUrl: string,
@@ -14,15 +19,15 @@ export async function fetchHistory(
   symbol: string,
   period: Period,
 ): Promise<HistoryResponse> {
-  const url = addressOf(serverUrl, `/stocks/${symbol}/history?period=${period}`);
+  const url = historyUrl(serverUrl, symbol, period);
   const history = await get(url, historyResponseSchema);
   // The server can switch just before the app hears about it.
   if (history.source !== source) throw new Error(`Expected ${source} prices from ${url}`);
   return history;
 }
 
-async function get<T>(url: string, schema: ZodType<T>): Promise<T> {
-  const response = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT_MS) });
+async function get<T>(url: string, schema: ZodType<T>, timeoutMs = TIMEOUT_MS): Promise<T> {
+  const response = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
   if (!response.ok) throw new Error(`${response.status} from ${url}`);
   return schema.parse(await response.json());
 }

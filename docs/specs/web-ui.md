@@ -52,6 +52,7 @@
 - [x] The watchlist is still there after a reload
 - [x] Every state above has been seen working
 - [x] Shared logic has tests
+- [x] Stocks and prices are in the page the server sends
 - [x] A browser test opens a stock, changes the period, switches to candles and stars it
 - [ ] Candles have been seen with real prices
 

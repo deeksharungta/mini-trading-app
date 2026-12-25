@@ -1,10 +1,8 @@
 'use client';
 
-import { DEFAULT_SERVER_PORT } from '@mini-trading/shared';
 import { AppProvider, type DeviceStorage } from '@mini-trading/shared/client';
 import type { ReactNode } from 'react';
-
-const SERVER_URL = process.env.NEXT_PUBLIC_SERVER_URL ?? `http://localhost:${DEFAULT_SERVER_PORT}`;
+import { SERVER_URL } from '@/lib/server-url';
 
 const browserStorage: DeviceStorage = {
   getItem: async (key) => localStorage.getItem(key),
