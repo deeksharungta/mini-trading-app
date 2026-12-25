@@ -30,6 +30,7 @@ export function DetailSkeleton() {
           chart={<ChartSkeleton />}
         />
       }
+      facts={<Skeleton className="h-70 rounded-lg" />}
     />
   );
 }

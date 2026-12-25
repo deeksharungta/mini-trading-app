@@ -5,6 +5,7 @@ import { LoadError } from '@/components/shared/load-error';
 import { NotFound } from '@/components/shared/not-found';
 import { StockLogo } from '@/components/shared/stock-logo';
 import { DetailSkeleton } from './detail-skeleton';
+import { StockFacts } from './stock-facts';
 import { StockLayout } from './stock-layout';
 import { StockPanel } from './stock-panel';
 import { WatchButton } from './watch-button';
@@ -40,6 +41,7 @@ export function StockDetail({ symbol }: { symbol: string }) {
         </>
       }
       panel={<StockPanel stock={stock} />}
+      facts={<StockFacts stock={stock} />}
     />
   );
 }

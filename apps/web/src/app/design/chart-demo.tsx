@@ -10,7 +10,7 @@ export function ChartDemo() {
   const stock = stocks?.[0];
   if (isError && !stock) return <LoadError title="Couldn't load the chart" onRetry={refetch} />;
   return (
-    <div className="flex min-w-0 flex-col lg:h-150">
+    <div className="flex min-w-0 flex-col rounded-card border border-line bg-card lg:h-150">
       {stock ? <StockPanel stock={stock} /> : <Skeleton className="h-120 rounded-card lg:h-full" />}
     </div>
   );

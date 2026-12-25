@@ -11,7 +11,7 @@ interface PanelLayoutProps {
 
 export function PanelLayout({ price, stats, chart, direction = 'flat' }: PanelLayoutProps) {
   return (
-    <div className="-mx-4 flex flex-1 flex-col bg-card split:mx-0 split:min-h-0 split:rounded-card split:border split:border-line md:pt-5 md:pb-4 lg:pt-6 lg:pb-5">
+    <div className="flex flex-1 flex-col split:min-h-0 md:pt-5 md:pb-4 lg:pt-6 lg:pb-5">
       <div className="flex flex-wrap items-start justify-between gap-x-8 gap-y-4 px-4 lg:px-7">
         <div>{price}</div>
         {stats}
