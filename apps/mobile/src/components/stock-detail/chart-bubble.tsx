@@ -41,9 +41,8 @@ const styles = StyleSheet.create({
   bubble: {
     flexDirection: 'row',
     alignItems: 'baseline',
-    justifyContent: 'center',
     gap: space(2),
-    width: space(52),
+    paddingHorizontal: space(3),
     paddingVertical: space(1),
     borderWidth: 1,
     borderColor: COLORS.line,
