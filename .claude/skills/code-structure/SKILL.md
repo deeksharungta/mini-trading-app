@@ -10,6 +10,7 @@ description: Use whenever writing, editing or reviewing code in this repo. Cover
 - Search the repo before creating a component, hook, function, type or constant. Extend what exists if it is close.
 - Extract anything used twice. Two pieces that differ only by a value or label become one with a parameter.
 - Leave code used once where it is. A small component stays in the file that uses it, and gets its own file when something else needs it or when it makes that file hard to read.
+- Put small pieces that do the same job in one file, such as both buttons, or a hook for each chart setting. Don't join files only to have fewer: each one should still have a single clear purpose.
 - Build a feature from the generic pieces in `components/ui`. If a new one is needed, it takes its content through props and knows nothing about stocks.
 - Show every error and empty state with `Message` from `components/ui`. Pass it the words, the picture and the button, instead of making a component for each one.
 
