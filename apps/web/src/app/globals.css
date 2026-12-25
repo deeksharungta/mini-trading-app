@@ -27,16 +27,23 @@
   --text-row: 0.9375rem;
   --text-stat: 1.0625rem;
   --text-brand-size: 1.1875rem;
-  --text-price: min(2.5rem, 15vw);
-  --text-price-wide: 3.375rem;
+  --text-price: min(2.5rem, 13cqw);
+  --text-price-wide: min(3.375rem, 13cqw);
+  /* The chart has a set width for its labels, so their size is set too. */
+  --text-axis: 12px;
   --radius-card: 18px;
 
   /* Only text grows with the browser's text size, so there is still room for it on a phone. */
   --spacing: 4px;
   --container-phone: 23.4375rem;
+  --container-tight: 15rem;
+  --grid-template-columns-performance: 6rem 1fr minmax(4.5rem, max-content);
+  --grid-template-columns-performance-tight: 1fr auto;
   --grid-template-columns-page: clamp(320px, 40%, 408px) 1fr;
-  --grid-template-columns-stock-row: 40px 1fr 68px 4.75rem 44px;
-  --grid-template-columns-stock-row-narrow: 40px 1fr auto 44px;
+  --grid-template-columns-stock-row: auto minmax(4.5rem, 1fr) minmax(0, 68px)
+    minmax(4.75rem, max-content) auto;
+  --grid-template-columns-stock-row-narrow: auto minmax(0, 1fr) auto auto;
+  --grid-template-columns-stock-row-tight: auto minmax(0, 1fr) auto;
   --inset-shadow-selected: inset 3px 0 0 var(--brand);
 
   --animate-flash-gain: flash-gain 900ms ease-in-out;

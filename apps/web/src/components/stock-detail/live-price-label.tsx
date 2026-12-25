@@ -15,7 +15,7 @@ export function LivePriceLabel({ price, position, isZooming }: LivePriceLabelPro
       // Moving it down would push it past the end of the page and add a scrollbar.
       style={{ transform: `translateY(${(position - 1) * 100}%)` }}
     >
-      <span className="absolute top-full -left-2 flex -translate-y-1/2 items-center rounded-full bg-brand px-2.5 py-1 text-xs text-card before:absolute before:-left-0.5 before:size-2.5 before:rotate-45 before:rounded-xs before:bg-brand">
+      <span className="absolute top-full -left-2 flex -translate-y-1/2 items-center rounded-full bg-brand px-2.5 py-1 text-axis text-card before:absolute before:-left-0.5 before:size-2.5 before:rotate-45 before:rounded-xs before:bg-brand">
         <span className="relative">{formatNumber(price)}</span>
       </span>
     </div>

@@ -8,14 +8,14 @@ interface StockLayoutProps {
   facts: ReactNode;
 }
 
-// The two halves of one card. The top half has a set height, so the chart can fill it.
+// The two halves of one card. The top half fills most of the screen, so the chart can be tall.
 const CARD = '-mx-4 bg-card split:mx-0 split:border-x split:border-line';
 
 export function StockLayout({ header, panel, facts }: StockLayoutProps) {
   return (
     <article className="h-full bg-card split:bg-page">
       {/* Leaves the top of the facts in view, so people know to scroll. */}
-      <div className="flex flex-col gap-4 px-4 pt-4 split:h-5/6 lg:gap-5 lg:px-8 lg:pt-6">
+      <div className="flex flex-col gap-4 px-4 pt-4 split:min-h-5/6 lg:gap-5 lg:px-8 lg:pt-6">
         <div className="flex items-center gap-3 lg:gap-4">
           <Link
             href="/"
@@ -27,7 +27,7 @@ export function StockLayout({ header, panel, facts }: StockLayoutProps) {
           </Link>
           {header}
         </div>
-        <div className={`flex min-h-0 flex-1 flex-col split:rounded-t-card split:border-t ${CARD}`}>
+        <div className={`flex flex-1 flex-col split:rounded-t-card split:border-t ${CARD}`}>
           {panel}
         </div>
       </div>

@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { priceAt, timeAt, toPlaces } from './chart-scale';
+import { labelRoom, priceAt, timeAt, toPlaces } from './chart-scale';
 
 const END = 1_800_000_000_000;
 const scale = { now: 1_800_000_100, end: END, seconds: 100, range: { min: 88, max: 212 } };
@@ -25,4 +25,9 @@ test('the prices fill the same height whatever the line does', () => {
   // Liveline adds 1% above and below.
   expect(low - (high - low) * 0.01).toBeCloseTo(0);
   expect(high + (high - low) * 0.01).toBeCloseTo(1);
+});
+
+test('only long prices get more room for their labels', () => {
+  expect(labelRoom(1048.2)).toBe(labelRoom(99_999.99));
+  expect(labelRoom(1_234_567.89)).toBeGreaterThan(labelRoom(99_999.99));
 });

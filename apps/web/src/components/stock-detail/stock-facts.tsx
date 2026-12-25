@@ -29,9 +29,9 @@ interface SectionProps {
   children: ReactNode;
 }
 
-function Section({ title, className, children }: SectionProps) {
+function Section({ title, className = '', children }: SectionProps) {
   return (
-    <section className={className}>
+    <section className={`@container ${className}`}>
       <h2 className="mb-3 text-stat font-semibold">{title}</h2>
       {children}
     </section>

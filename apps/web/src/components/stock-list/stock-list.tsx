@@ -10,6 +10,7 @@ import { ListGuard } from './list-guard';
 import { ListSkeleton } from './list-skeleton';
 import { ListTabs, type ListTab } from './list-tabs';
 import { NoMatches } from './no-matches';
+import { LIST_LAYOUT } from './row-layout';
 import { SearchBox } from './search-box';
 import { StockRow } from './stock-row';
 import { WaitingRows } from './waiting-rows';
@@ -69,7 +70,7 @@ export function StockList() {
       // The key replays the row animation. The scroll margin keeps a focused row clear of the search bar.
       <ul
         key={tab}
-        className="**:scroll-mt-48 split:**:scroll-mt-3"
+        className={`${LIST_LAYOUT} **:scroll-mt-48 split:**:scroll-mt-3`}
         onKeyDown={moveWithArrowKeys}
         onClick={() => (savedScroll.current = window.scrollY)}
       >

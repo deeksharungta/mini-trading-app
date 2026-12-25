@@ -6,14 +6,16 @@ interface TimeLabelsProps {
   labels: TimeLabel[];
   period: Period;
   isHidden: boolean;
+  // Kept free for the price labels.
+  room: number;
 }
 
 // Its background covers the marks that Liveline draws for its own labels.
-export function TimeLabels({ labels, period, isHidden }: TimeLabelsProps) {
+export function TimeLabels({ labels, period, isHidden, room }: TimeLabelsProps) {
   return (
     <div
-      className="pointer-events-none absolute inset-x-0 bottom-0 h-6.75 bg-card text-xs text-ink/40"
-      style={{ paddingLeft: PADDING.left, paddingRight: PADDING.right }}
+      className="pointer-events-none absolute inset-x-0 bottom-0 h-6.75 bg-card text-axis text-ink/40"
+      style={{ paddingLeft: PADDING.left, paddingRight: room }}
     >
       <div
         className={`relative h-full transition-opacity duration-200 ${isHidden ? 'opacity-0' : ''}`}

@@ -1,5 +1,5 @@
 import type { HistoryPoint } from '@mini-trading/shared';
-import type { PriceRange } from '@mini-trading/shared/client';
+import { formatNumber, type PriceRange } from '@mini-trading/shared/client';
 import type { LivelinePoint } from 'liveline';
 
 // Liveline animates its window and height on its own clock, so a zoom could never match it exactly.
@@ -7,6 +7,9 @@ import type { LivelinePoint } from 'liveline';
 
 // The space around the line, in pixels.
 export const PADDING = { top: 24, right: 88, bottom: 28, left: 12 };
+// Room for the price labels, which grows with prices of $100,000 and up.
+export const labelRoom = (price: number) =>
+  PADDING.right + Math.max(0, formatNumber(price).length - 9) * 7;
 // Without its own label, Liveline keeps this much of its window empty after the live price.
 export const CUT_OFF = 0.015;
 // So long that the seconds that pass while the page is open don't move the line.

@@ -10,7 +10,7 @@ import {
 import { Liveline, type HoverPoint } from 'liveline';
 import { useRef, useState, type PointerEvent, type TouchEvent } from 'react';
 import { useChartData } from '@/hooks/use-chart-data';
-import { PADDING, WINDOW } from '@/lib/chart-scale';
+import { labelRoom, PADDING, WINDOW } from '@/lib/chart-scale';
 import { ChartBubble } from './chart-bubble';
 import { LivePriceLabel } from './live-price-label';
 import { PriceLabels } from './price-labels';
@@ -20,11 +20,12 @@ export function PriceChart({ name, quote, chart, change }: PriceChartProps) {
   const { period, labelPeriod, isZooming, line, labelLine, labelSeconds } = chart;
   const [hovered, setHovered] = useState<HoverPoint | null>(null);
   const touchStart = useRef({ clientX: 0, clientY: 0 });
+  const room = labelRoom(quote.price);
   const { data, value, toPrice, toTime } = useChartData(chart, quote.price);
 
   // Liveline doesn't say when the pointer moves from the line to the price labels.
   function hideOverLabels({ clientX, currentTarget }: PointerEvent) {
-    if (clientX > currentTarget.getBoundingClientRect().right - PADDING.right) setHovered(null);
+    if (clientX > currentTarget.getBoundingClientRect().right - room) setHovered(null);
   }
 
   function saveTouchStart({ touches }: TouchEvent) {
@@ -63,7 +64,7 @@ export function PriceChart({ name, quote, chart, change }: PriceChartProps) {
         exaggerate
         momentum={false}
         grid={false}
-        padding={PADDING}
+        padding={{ ...PADDING, right: room }}
         // TimeLabels draws these.
         formatTime={() => ''}
         onHover={setHovered}
@@ -71,8 +72,8 @@ export function PriceChart({ name, quote, chart, change }: PriceChartProps) {
         tooltipY={-80}
       />
       <div
-        className="pointer-events-none absolute right-0 w-18"
-        style={{ top: PADDING.top, bottom: PADDING.bottom }}
+        className="pointer-events-none absolute right-0"
+        style={{ top: PADDING.top, bottom: PADDING.bottom, width: room - 16 }}
       >
         <PriceLabels
           labels={priceLabels(priceRange(labelLine, quote.price, labelSeconds), quote.price)}
@@ -84,6 +85,7 @@ export function PriceChart({ name, quote, chart, change }: PriceChartProps) {
         labels={timeLabels({ line: labelLine, seconds: labelSeconds }, labelPeriod)}
         period={labelPeriod}
         isHidden={isZooming}
+        room={room}
       />
       {hovered && !isZooming && (
         <ChartBubble

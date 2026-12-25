@@ -1,10 +1,12 @@
 import { Shimmer } from '@/components/shared/skeleton';
-import { ROW_LAYOUT } from './row-layout';
+import { LIST_LAYOUT, ROW_LAYOUT } from './row-layout';
 
 export function ListSkeleton() {
   return (
     <div role="status" aria-label="Loading stocks" className="relative overflow-hidden">
-      <Rows />
+      <div className={LIST_LAYOUT}>
+        <Rows />
+      </div>
       <Shimmer />
     </div>
   );
@@ -19,10 +21,11 @@ function Rows() {
         <span className="block h-3 w-12 rounded bg-line" />
       </div>
       <span className="block h-5 rounded bg-line @max-phone:hidden" />
-      <div className="space-y-2 justify-self-end">
+      <div className="space-y-2 justify-self-end @max-tight:col-start-2 @max-tight:justify-self-start">
         <span className="block h-3.5 w-16 rounded bg-line" />
         <span className="ml-auto block h-3 w-12 rounded bg-line" />
       </div>
+      <span className="block size-11 @max-tight:col-start-3 @max-tight:row-start-1" />
     </div>
   ));
 }
