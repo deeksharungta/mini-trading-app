@@ -27,6 +27,11 @@ export const DESIGN_PACKAGES: Tool[] = [
     text: 'Apple’s glass for the phone’s bottom bar. Phones without it get the same bar in white.',
   },
   {
+    name: 'Expo SplashScreen',
+    url: 'https://docs.expo.dev/versions/v58.0.0/sdk/splash-screen/',
+    text: 'Shows the app icon on dark green while the phone app opens.',
+  },
+  {
     name: 'Tailwind CSS',
     url: 'https://tailwindcss.com',
     text: 'The website’s styles. Colours and sizes come from one theme.',
