@@ -10,6 +10,7 @@ import { Performance } from './performance';
 export function StockFacts({ stock }: { stock: Stock }) {
   const quote = useQuote(stock);
   const { changes, pastYear } = usePerformance(quote);
+  const isYearLoading = changes.some(({ period, isPending }) => period === '1Y' && isPending);
   const description = DESCRIPTIONS[stock.symbol];
   return (
     <View style={styles.facts}>
@@ -23,7 +24,12 @@ export function StockFacts({ stock }: { stock: Stock }) {
       )}
       <View>
         <SectionTitle title="Key numbers" />
-        <KeyNumbers quote={quote} exchange={stock.exchange} pastYear={pastYear} />
+        <KeyNumbers
+          quote={quote}
+          exchange={stock.exchange}
+          pastYear={pastYear}
+          isYearLoading={isYearLoading}
+        />
       </View>
       <View>
         <SectionTitle title="Performance" />

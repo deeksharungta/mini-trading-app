@@ -9,16 +9,14 @@ import { StockFacts } from './stock-facts';
 import { StockHeader } from './stock-header';
 import { StockPanel } from './stock-panel';
 
-// Where the page's own price has scrolled away.
-const PRICE_END = space(28);
-
 export function StockScreen({ route }: StaticScreenProps<{ symbol: string }>) {
   const { top, bottom } = useSafeAreaInsets();
   const { stocks } = useStocks();
   useSaveView(route.params.symbol);
+  const priceEnd = useSharedValue(Infinity);
   const isPricePassed = useSharedValue(false);
   const onScroll = useAnimatedScrollHandler(({ contentOffset }) => {
-    isPricePassed.set(contentOffset.y > PRICE_END);
+    isPricePassed.set(contentOffset.y > priceEnd.get());
   });
   const stock = stocks?.find(({ symbol }) => symbol === route.params.symbol);
   // Only a loaded list links here, so there is always a stock.
@@ -32,7 +30,7 @@ export function StockScreen({ route }: StaticScreenProps<{ symbol: string }>) {
         onScroll={onScroll}
         contentContainerStyle={[styles.content, { paddingBottom: bottom }]}
       >
-        <StockPanel stock={stock} />
+        <StockPanel stock={stock} priceEnd={priceEnd} />
         <StockFacts stock={stock} />
         <Footer />
       </Animated.ScrollView>
