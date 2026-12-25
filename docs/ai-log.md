@@ -233,3 +233,7 @@ AI had given almost every small piece its own file, so reading one screen meant 
 > Make both apps load really fast. Use server rendering and preloading on the website, and cover SEO and other good frontend practices.
 
 The website's server sent grey shapes, and the prices came only after the JavaScript. The old and new versions were built side by side and timed on a slow connection, instead of assuming the change helped.
+
+### Numbers saved for the wrong page
+
+The home page logged a React error after someone opened Apple's page. The server had saved Apple's numbers in memory that all visitors share, so it added them to the home page too, and the browser didn't expect them. All the tests had passed. It was found by comparing the old and new versions side by side. Fixed, with a test.
