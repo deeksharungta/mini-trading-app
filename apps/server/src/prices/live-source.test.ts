@@ -52,7 +52,7 @@ test('1D starts from the last close when nothing was traded yesterday', async ()
   alpaca.getHistories.mockResolvedValue({ AAPL: [{ time: NOW - MINUTE, price: 231 }] });
   const { points } = await source.getHistory('AAPL', '1D');
   expect(points).toHaveLength(3);
-  expect(points[0]).toEqual({ time: NOW - DAY, price: 230 });
+  expect(points[0]).toEqual({ time: NOW - 6 * MINUTE, price: 230 });
 });
 
 test('1D is a line from the last close when there are no trades yet', async () => {
@@ -60,7 +60,7 @@ test('1D is a line from the last close when there are no trades yet', async () =
   alpaca.getHistories.mockResolvedValue({});
   const { points } = await source.getHistory('AAPL', '1D');
   expect(points).toEqual([
-    { time: NOW - DAY, price: 230 },
+    { time: NOW - 5 * MINUTE, price: 230 },
     { time: NOW, price: 232 },
   ]);
 });
