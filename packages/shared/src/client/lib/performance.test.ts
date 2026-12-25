@@ -1,0 +1,48 @@
+import { expect, test } from 'vitest';
+import { changeBetween } from './format';
+import { biggestMoves, changeOver, risingSummary, yearRange } from './performance';
+
+const quote = { symbol: 'AAPL', price: 110, previousClose: 100, high: 112, low: 99 };
+
+const to = (price: number) => changeBetween(100, price);
+
+test.each([
+  [[to(110), to(90), to(120)], '1D', '2 of your 3 stocks are up today'],
+  [[to(110), to(90)], '1W', '1 of your 2 stocks is up in the past week'],
+  [[to(110), to(120)], '1Y', 'All of your stocks are up in the past year'],
+  [[to(90), to(100)], '1D', 'None of your stocks are up today'],
+  [[to(110)], '1D', 'Your stock is up today'],
+  [[to(90)], '1D', "Your stock isn't up today"],
+  [[to(110), undefined], '1M', undefined],
+  [[], '1D', undefined],
+] as const)('sums up %j over %s', (changes, period, summary) => {
+  expect(risingSummary([...changes], period)).toBe(summary);
+});
+
+test("today's change needs no history, but a longer one does", () => {
+  expect(changeOver('1D', quote)?.percent).toBe(10);
+  expect(changeOver('1W', quote)).toBeUndefined();
+  expect(changeOver('1W', quote, [{ time: 1, price: 88 }])?.percent).toBe(25);
+});
+
+test('puts the biggest moves first, up or down, using the newest prices', () => {
+  const stock = (symbol: string) => ({ ...quote, symbol, name: symbol, exchange: 'Nasdaq' });
+  const prices: Record<string, number> = { A: 101, B: 90, C: 105 };
+  const moves = biggestMoves([stock('A'), stock('B'), stock('C')], (item) => ({
+    ...item,
+    price: prices[item.symbol]!,
+  }));
+  expect(moves.map(({ symbol }) => symbol)).toEqual(['B', 'C', 'A']);
+});
+
+test("the past year's range includes today", () => {
+  const points = [
+    { time: 1, price: 80 },
+    { time: 2, price: 105 },
+  ];
+  expect(yearRange(points, quote)).toEqual({ low: 80, high: 112 });
+});
+
+test('there is no range without prices', () => {
+  expect(yearRange([], quote)).toBeUndefined();
+});

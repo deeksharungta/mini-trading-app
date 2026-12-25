@@ -5,13 +5,19 @@ const STEPS = 45;
 // How many steps before and after are looked at, so the height glides and makes room for peaks early.
 const REACH = 4;
 
-export const mixPrice = ({ from, to }: ZoomPoint, progress: number) =>
-  from + (to - from) * progress;
+// The mobile chart calls these on the UI thread, which needs the 'worklet' lines.
+export function mixPrice({ from, to }: ZoomPoint, progress: number) {
+  'worklet';
+  return from + (to - from) * progress;
+}
 
-const mixRanges = (from: PriceRange, to: PriceRange, progress: number): PriceRange => ({
-  min: from.min + (to.min - from.min) * progress,
-  max: from.max + (to.max - from.max) * progress,
-});
+function mixRanges(from: PriceRange, to: PriceRange, progress: number): PriceRange {
+  'worklet';
+  return {
+    min: from.min + (to.min - from.min) * progress,
+    max: from.max + (to.max - from.max) * progress,
+  };
+}
 
 // Moves evenly through years, months and days, because 5Y is over a thousand times longer than 1D.
 export const secondsAt = (from: number, to: number, progress: number) =>
@@ -45,6 +51,7 @@ export function zoomRanges(
 }
 
 export function rangeAt(ranges: PriceRange[], progress: number) {
+  'worklet';
   const step = Math.min(Math.floor(progress * STEPS), STEPS - 1);
   return mixRanges(ranges[step]!, ranges[step + 1]!, progress * STEPS - step);
 }

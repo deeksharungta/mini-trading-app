@@ -2,12 +2,12 @@
 
 import { useQueries, useQuery, type UseQueryResult } from '@tanstack/react-query';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { PERIODS, type HistoryPoint } from '../../history';
+import { PERIODS, type HistoryPoint, type Period } from '../../history';
 import type { Quote } from '../../stocks';
 import { pairLines, periodChange, showPeriod, ZOOM_TIME, type ShownPeriod } from '../lib/chart';
 import { periodLines } from '../lib/chart-time';
 import type { Change } from '../lib/format';
-import { useHistoryQuery } from './use-history';
+import { useHistoryQueries } from './use-history';
 import { usePeriod } from './use-period';
 import { usePriceSource } from './use-prices';
 
@@ -17,7 +17,8 @@ const REFRESH_TIME = 60_000;
 
 export function useChart(quote: Quote) {
   const { period } = usePeriod();
-  const historyQuery = useHistoryQuery(quote.symbol);
+  const queriesFor = useHistoryQueries();
+  const historyQuery = (option: Period) => queriesFor(quote.symbol, option);
   // Simulated prices never stop, so only real ones have closed hours to leave out.
   const isLive = usePriceSource() === 'live';
   const [shown, setShown] = useState<ShownPeriod>({

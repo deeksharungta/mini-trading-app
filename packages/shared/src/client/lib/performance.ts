@@ -1,0 +1,38 @@
+import type { HistoryPoint, Period } from '../../history';
+import type { Quote, Stock } from '../../stocks';
+import { PERIOD_INFO, periodChange } from './chart';
+import { changeBetween, type Change } from './format';
+
+export interface LowAndHigh {
+  low: number;
+  high: number;
+}
+
+// Today's change comes with the price, so it doesn't wait for a chart to load.
+export const changeOver = (period: Period, quote: Quote, points?: HistoryPoint[]) =>
+  period === '1D'
+    ? changeBetween(quote.previousClose, quote.price)
+    : periodChange(period, quote, points);
+
+export function biggestMoves(stocks: Stock[], quoteOf: (stock: Stock) => Quote) {
+  const sizeOf = (stock: Stock) => Math.abs(changeOver('1D', quoteOf(stock))!.percent);
+  return [...stocks].sort((a, b) => sizeOf(b) - sizeOf(a));
+}
+
+// Says nothing until every change is known, because a wrong count is worse than none.
+export function risingSummary(changes: (Change | undefined)[], period: Period) {
+  if (!changes.length || changes.includes(undefined)) return undefined;
+  const when = period === '1D' ? 'today' : `in the ${PERIOD_INFO[period].label}`;
+  const rising = changes.filter((change) => change?.direction === 'up').length;
+  if (changes.length === 1) return `Your stock ${rising ? 'is' : "isn't"} up ${when}`;
+  if (rising === changes.length) return `All of your stocks are up ${when}`;
+  if (rising === 0) return `None of your stocks are up ${when}`;
+  return `${rising} of your ${changes.length} stocks ${rising === 1 ? 'is' : 'are'} up ${when}`;
+}
+
+// The year's history can be a day old, so today's low and high count too.
+export function yearRange(points: HistoryPoint[] | undefined, quote: Quote) {
+  if (!points?.length) return undefined;
+  const prices = points.map(({ price }) => price);
+  return { low: Math.min(...prices, quote.low), high: Math.max(...prices, quote.high) };
+}

@@ -6,13 +6,13 @@ import { historyQuery } from '../server/queries';
 import { usePriceSource } from './use-prices';
 import { useServerUrl } from './use-server-url';
 
-export function useHistoryQuery(symbol: string) {
+export function useHistoryQueries() {
   const serverUrl = useServerUrl();
   const source = usePriceSource();
-  return (period: Period) => historyQuery(serverUrl, source, symbol, period);
+  return (symbol: string, period: Period) => historyQuery(serverUrl, source, symbol, period);
 }
 
-export function useDayHistory(symbol: string) {
-  const queryFor = useHistoryQuery(symbol);
-  return useQuery({ ...queryFor('1D'), refetchInterval: 5 * 60_000 });
+export function useHistory(symbol: string, period: Period) {
+  const queriesFor = useHistoryQueries();
+  return useQuery({ ...queriesFor(symbol, period), refetchInterval: 5 * 60_000 });
 }
