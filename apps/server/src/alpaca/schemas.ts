@@ -1,4 +1,6 @@
+import type { Quote } from '@mini-trading/shared';
 import { z } from 'zod';
+import { isToday } from './market-day';
 
 const price = z.number().positive();
 const barSchema = z.object({ t: z.coerce.date(), h: price, l: price, c: price });
@@ -10,8 +12,22 @@ const snapshotSchema = z.object({
   dailyBar: barSchema,
   prevDailyBar: barSchema,
 });
-export type Snapshot = z.infer<typeof snapshotSchema>;
+type Snapshot = z.infer<typeof snapshotSchema>;
 export const snapshotsSchema = z.record(z.string(), snapshotSchema);
+
+export function quoteFrom(
+  symbol: string,
+  { latestTrade, dailyBar, prevDailyBar }: Snapshot,
+): Quote {
+  const price = latestTrade.p;
+  // Until a stock's first trade of the day, its daily bar is still from the last market day.
+  if (!isToday(dailyBar.t)) {
+    return { symbol, price, previousClose: dailyBar.c, high: price, low: price };
+  }
+  const high = Math.max(dailyBar.h, price);
+  const low = Math.min(dailyBar.l, price);
+  return { symbol, price, previousClose: prevDailyBar.c, high, low };
+}
 
 export const barsSchema = z.object({
   bars: z.record(z.string(), z.array(barSchema.extend({ o: price }))),

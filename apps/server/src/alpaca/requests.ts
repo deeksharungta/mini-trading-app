@@ -3,8 +3,7 @@ import { periodStart } from '../prices/periods';
 import { betaFrom } from './beta';
 import { newsFrom, newsSymbols } from './news';
 import { isMarketHours } from './market-day';
-import { quoteFrom } from './quote';
-import { barsSchema, clockSchema, snapshotsSchema, allTradesSchema } from './schemas';
+import { allTradesSchema, barsSchema, clockSchema, quoteFrom, snapshotsSchema } from './schemas';
 
 const STOCKS_URL = 'https://data.alpaca.markets/v2/stocks';
 const CLOCK_URL = 'https://paper-api.alpaca.markets/v2/clock';
