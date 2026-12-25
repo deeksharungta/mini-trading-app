@@ -4,17 +4,17 @@ export const DESIGN_PACKAGES: Tool[] = [
   {
     name: 'Liveline',
     url: 'https://benji.org/liveline',
-    text: 'The website’s chart. It is made for prices that move all the time, and it zooms between periods. It has few options, so the app draws its own labels and hover bubble.',
+    text: 'The website’s chart. It is made for prices that move all the time, and it zooms between periods. It has few options, so the app draws its own candles, labels and hover bubble.',
   },
   {
     name: 'react-native-livechart',
     url: 'https://github.com/brandtnewlabs/react-native-livechart',
-    text: 'The phone’s chart. Liveline only runs in a browser, and this draws the same kind of line. The app draws its own labels here too, so they can fade.',
+    text: 'The phone’s chart. Liveline only runs in a browser, and this draws the same kind of line. The app draws its own candles and labels here too.',
   },
   {
     name: 'React Native Skia',
     url: 'https://shopify.github.io/react-native-skia/',
-    text: 'Draws the phone’s chart, and keeps it smooth while prices arrive.',
+    text: 'Draws the phone’s line and candles, and keeps them smooth while prices arrive.',
   },
   {
     name: 'Reanimated',
@@ -25,6 +25,11 @@ export const DESIGN_PACKAGES: Tool[] = [
     name: 'Expo GlassEffect',
     url: 'https://docs.expo.dev/versions/v58.0.0/sdk/glass-effect/',
     text: 'Apple’s glass for the phone’s bottom bar. Phones without it get the same bar in white.',
+  },
+  {
+    name: 'Expo Haptics',
+    url: 'https://docs.expo.dev/versions/v58.0.0/sdk/haptics/',
+    text: 'A small vibration on every tap, and a firmer one when a stock is starred.',
   },
   {
     name: 'Expo SplashScreen',
@@ -59,7 +64,7 @@ export const APP_PACKAGES: Tool[] = [
   {
     name: 'Redux Toolkit',
     url: 'https://redux-toolkit.js.org',
-    text: 'Live prices, the watchlist and the connection status, in both apps.',
+    text: 'Live prices, the watchlist, the connection status and the chosen chart, in both apps.',
   },
   {
     name: 'TanStack Query',

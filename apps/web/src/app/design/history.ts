@@ -7,6 +7,21 @@ export const CHART_CHANGES: Change[] = [
     why: 'Candles also show the open, high, low and close of each step. The price labels stay where they are, so the two are easy to compare.',
   },
   {
+    before: 'Candles faded or slid in for a new period.',
+    now: 'Small candles stretch and join into the bigger ones.',
+    why: 'Fading flashed, and looked like two charts. This way a day still looks like part of its week.',
+  },
+  {
+    before: 'The chart changed height between line and candles.',
+    now: 'Both have the same height and labels.',
+    why: 'Only the line and the candles change, so it is clear that the prices are the same.',
+  },
+  {
+    before: 'The candle button had a grey background.',
+    now: 'Only the icon, spaced like one more period.',
+    why: 'The background made it look selected. The icon shows the chart you will get.',
+  },
+  {
     before: 'The brand’s dark green, and a dull red.',
     now: 'A brighter green and red.',
     why: 'A chart is mostly thin lines, and dark colours looked nearly black on them. Buttons still use the dark green.',

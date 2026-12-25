@@ -14,7 +14,7 @@ export const INSPIRATION: Tool[] = [
   {
     name: 'Perps screen',
     url: 'https://github.com/deeksharungta/sol-perp-asset-screen',
-    text: 'An earlier project. The flashing price and the fading chart labels started there.',
+    text: 'An earlier project. The flashing price, the fading chart labels, the line that turns into candles, and the chart’s green and red started there.',
   },
   {
     name: 'Emil Kowalski, clip-path',
