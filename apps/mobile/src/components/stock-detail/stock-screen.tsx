@@ -1,4 +1,4 @@
-import { useStocks } from '@mini-trading/shared/client';
+import { useSaveView, useStocks } from '@mini-trading/shared/client';
 import type { StaticScreenProps } from '@react-navigation/native';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -11,6 +11,7 @@ import { StockPanel } from './stock-panel';
 export function StockScreen({ route }: StaticScreenProps<{ symbol: string }>) {
   const { top, bottom } = useSafeAreaInsets();
   const { stocks } = useStocks();
+  useSaveView(route.params.symbol);
   const stock = stocks?.find(({ symbol }) => symbol === route.params.symbol);
   // Only a loaded list links here, so there is always a stock.
   if (!stock) return null;
