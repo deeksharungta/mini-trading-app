@@ -53,6 +53,7 @@
 - [x] Every state above has been seen working
 - [x] Shared logic has tests
 - [x] Stocks and prices are in the page the server sends
+- [x] Each stock has its own title and description, and there is a sitemap
 - [x] A browser test opens a stock, changes the period, switches to candles and stars it
 - [ ] Candles have been seen with real prices
 

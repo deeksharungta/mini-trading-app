@@ -20,6 +20,8 @@ Report each item as pass, fail or not applicable.
 
 - [ ] `/health` responds on the live server
 - [ ] The list loads and prices move
+- [ ] The source of `/stock/AAPL` has the stock's name, price and title in it
+- [ ] `/sitemap.xml` uses the live website's address
 - [ ] A stock page opens from its link, and every chart period works
 - [ ] A starred stock is still starred after a refresh
 - [ ] The app recovers after the network drops

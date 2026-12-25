@@ -54,6 +54,7 @@ test('a starred stock is still in the watchlist after a refresh', async ({ page 
 
 test('the page arrives with its stock and prices already in it', async ({ request }) => {
   const html = await (await request.get('/stock/MSFT')).text();
+  expect(html).toContain('<title>Microsoft (MSFT) price and chart · Sarwa Trade</title>');
   expect(html).toMatch(/<h1[^>]*>Microsoft<\/h1>/);
   expect(html.match(/>\$[\d,]+\.\d\d</g)?.length).toBeGreaterThan(20);
 });

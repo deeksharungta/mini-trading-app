@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from 'next';
 import { Figtree, Newsreader } from 'next/font/google';
 import type { CSSProperties } from 'react';
 import { Providers } from '@/components/layout/providers';
+import { SITE_URL } from '@/lib/routes';
 import './globals.css';
 
 const figtree = Figtree({ subsets: ['latin'], variable: '--font-figtree' });
@@ -17,8 +18,10 @@ const colorVariables = Object.fromEntries(
 ) as CSSProperties;
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: { default: 'Sarwa Trade', template: '%s · Sarwa Trade' },
   description: 'Live stock prices, charts and a watchlist',
+  openGraph: { siteName: 'Sarwa Trade', type: 'website' },
 };
 
 export const viewport: Viewport = { themeColor: COLORS.card };
