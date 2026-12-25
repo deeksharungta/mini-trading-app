@@ -3,7 +3,7 @@ export { AppProvider } from './app-provider';
 export { useChart, useZoomRanges, type PriceChartProps } from './hooks/use-chart';
 export { useChartType, usePeriod } from './hooks/use-chart-settings';
 export { useListHistory } from './hooks/use-history';
-export { useMovingStocks, useRisingSummary, useSortByMove } from './hooks/use-moves';
+export { useFindMoves, useMovingStocks, useRisingSummary } from './hooks/use-moves';
 export { usePriceFlash, usePriceStatus, useQuote } from './hooks/use-prices';
 export { useRecentSearches, useSaveSearch } from './hooks/use-recent-searches';
 export { useStockFacts, type StockFacts } from './hooks/use-stock-facts';

@@ -1,9 +1,9 @@
 import {
   COLORS,
   searchStocks,
+  useFindMoves,
   useRecentSearches,
   useSaveSearch,
-  useSortByMove,
   useStocks,
 } from '@mini-trading/shared/client';
 import { useFocusEffect } from '@react-navigation/native';
@@ -67,12 +67,7 @@ function SearchStart() {
 }
 
 function useBiggestMoves() {
-  const { stocks } = useStocks();
-  const sortByMove = useSortByMove();
-  const findMoves = useCallback(
-    () => stocks && sortByMove(stocks).slice(0, MOVES_SHOWN),
-    [stocks, sortByMove],
-  );
+  const findMoves = useFindMoves(MOVES_SHOWN);
   const [moves, setMoves] = useState(findMoves);
   useFocusEffect(useCallback(() => setMoves(findMoves()), [findMoves]));
   return moves;
