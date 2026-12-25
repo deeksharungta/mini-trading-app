@@ -58,3 +58,15 @@ test('the page arrives with its stock and prices already in it', async ({ reques
   expect(html).toMatch(/<h1[^>]*>Microsoft<\/h1>/);
   expect(html.match(/>\$[\d,]+\.\d\d</g)?.length).toBeGreaterThan(20);
 });
+
+test('a stock on a small screen ends right after its last section', async ({ page }) => {
+  await page.setViewportSize({ width: 412, height: 862 });
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Microsoft' }).click();
+  await expect(page.getByRole('heading', { name: 'Performance' })).toBeVisible();
+
+  await page.mouse.move(200, 500);
+  const emptySpace = () =>
+    page.evaluate(() => document.documentElement.scrollHeight - document.body.offsetHeight);
+  await expect.poll(emptySpace).toBe(0);
+});

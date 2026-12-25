@@ -82,18 +82,21 @@
         scrollbar-width: none;
       }
 
-      &:hover::after {
-        content: '';
-        position: absolute;
-        right: --spacing(0.5);
-        width: --spacing(1.5);
-        height: 40%;
-        border-radius: 9999px;
-        background: color-mix(in srgb, var(--muted) 55%, transparent);
-        pointer-events: none;
-        visibility: hidden;
-        animation: scroll-thumb linear both;
-        animation-timeline: --scroll;
+      /* On small screens the page scrolls instead, and the thumb would make it longer. */
+      @variant split {
+        &:hover::after {
+          content: '';
+          position: absolute;
+          right: --spacing(0.5);
+          width: --spacing(1.5);
+          height: 40%;
+          border-radius: 9999px;
+          background: color-mix(in srgb, var(--muted) 55%, transparent);
+          pointer-events: none;
+          visibility: hidden;
+          animation: scroll-thumb linear both;
+          animation-timeline: --scroll;
+        }
       }
     }
   }
