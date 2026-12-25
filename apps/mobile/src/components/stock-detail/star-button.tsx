@@ -2,6 +2,7 @@ import { COLORS, useWatched } from '@mini-trading/shared/client';
 import { useState } from 'react';
 import Animated from 'react-native-reanimated';
 import { Icon } from '@/components/shared/icon';
+import { tapFirmly, tapLightly } from '@/lib/haptics';
 import { starAdd, starRemove } from '@/theme';
 import { IconButton } from './icon-button';
 
@@ -11,6 +12,8 @@ export function StarButton({ symbol }: { symbol: string }) {
   const change = isWatched ? starAdd() : starRemove();
 
   function press() {
+    if (isWatched) tapLightly();
+    else tapFirmly();
     toggle();
     setIsPressed(true);
   }

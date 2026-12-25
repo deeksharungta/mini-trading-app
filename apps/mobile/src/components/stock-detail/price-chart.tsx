@@ -14,6 +14,7 @@ import { StyleSheet } from 'react-native';
 import { LiveChart } from 'react-native-livechart';
 import { useDerivedValue, useReducedMotion, withTiming } from 'react-native-reanimated';
 import { useZoom } from '@/hooks/use-zoom';
+import { tapLightly } from '@/lib/haptics';
 import { FONT_SIZES, space } from '@/theme';
 import { ChartBubble } from './chart-bubble';
 import { ChartLabels } from './chart-labels';
@@ -79,6 +80,7 @@ export function PriceChart({ name, quote, chart, change }: PriceChartProps) {
       formatValue={formatNumber}
       momentum={false}
       scrub={SCRUB}
+      onGestureStart={tapLightly}
       renderOverlay={({ scale }) => (
         <ChartLabels
           scale={scale}

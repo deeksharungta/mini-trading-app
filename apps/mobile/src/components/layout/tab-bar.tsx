@@ -5,6 +5,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, { LinearTransition } from 'react-native-reanimated';
 import { Text } from '@/components/shared/text';
 import { useTabBarSpace } from '@/hooks/use-tab-bar-space';
+import { tapLightly } from '@/lib/haptics';
 import { FLOATING_SHADOW, RADII, SCREEN_MARGIN, SMOOTH, space, TAB_BAR_HEIGHT } from '@/theme';
 import { TabIcon } from './tab-icon';
 
@@ -16,7 +17,9 @@ export function TabBar({ state, navigation }: BottomTabBarProps) {
   const width = 100 / state.routes.length;
   function open(name: string, key: string, isActive: boolean) {
     const event = navigation.emit({ type: 'tabPress', target: key, canPreventDefault: true });
-    if (!isActive && !event.defaultPrevented) navigation.navigate(name);
+    if (isActive || event.defaultPrevented) return;
+    tapLightly();
+    navigation.navigate(name);
   }
   return (
     <GlassView style={[styles.bar, !HAS_GLASS && styles.white, { bottom }]}>

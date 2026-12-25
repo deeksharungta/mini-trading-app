@@ -1,6 +1,7 @@
 import { COLORS } from '@mini-trading/shared/client';
 import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, { cubicBezier, LinearTransition } from 'react-native-reanimated';
+import { tapLightly } from '@/lib/haptics';
 import { PILL_COLOR, RADII, SMOOTH, SMOOTH_CURVE, space } from '@/theme';
 import { Text } from './text';
 
@@ -30,6 +31,10 @@ export function PillTabs<Option extends string>({
   style,
 }: PillTabsProps<Option>) {
   const width = 100 / options.length;
+  function choose(option: Option) {
+    if (option !== selected) tapLightly();
+    onSelect(option);
+  }
   return (
     <View style={[styles.tabs, style]}>
       <Animated.View
@@ -44,7 +49,7 @@ export function PillTabs<Option extends string>({
           accessibilityRole="button"
           accessibilityLabel={label?.(option)}
           accessibilityState={{ selected: option === selected }}
-          onPress={() => onSelect(option)}
+          onPress={() => choose(option)}
           style={styles.tab}
         >
           <AnimatedText
