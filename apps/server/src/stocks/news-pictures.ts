@@ -4,6 +4,8 @@ import { readable } from '../readable';
 import { remember } from '../remember';
 
 const MAX_ITEMS = 8;
+// Pictures of a website itself. The Manila Times also sends one that says "No image available".
+const NOT_NEWS = /logo|default|\/og-|fb\.png|manilatimes/i;
 const DAY_MS = 24 * 60 * 60_000;
 
 // Websites name a picture for apps to show next to their links.
@@ -37,7 +39,7 @@ export async function addPictures(news: NewsItem[]): Promise<NewsItem[]> {
     const image = pictures[index];
     // The same picture on several articles belongs to the website, not to the news.
     const isShared = pictures.filter((picture) => picture === image).length > 1;
-    const isLogo = isShared || /logo|default|og-image|fb\.png/i.test(image ?? '');
+    const isLogo = isShared || NOT_NEWS.test(image ?? '');
     return { ...item, image: isLogo ? undefined : image };
   });
   // Each group stays newest first.

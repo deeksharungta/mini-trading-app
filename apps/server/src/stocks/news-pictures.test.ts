@@ -11,6 +11,7 @@ const PAGES: Record<string, string> = {
   'https://b.test/1': pictureTag('https://b.test/site.png'),
   'https://b.test/2': pictureTag('https://b.test/site.png'),
   'https://c.test/1': pictureTag('https://c.test/Logo.png'),
+  'https://c.test/2': pictureTag('https://c.test/og-5.png'),
 };
 vi.mock('../public-page', () => ({
   isPicture: async (url: string) => !url.includes('broken'),
@@ -42,6 +43,7 @@ test("leaves out unsafe and broken pictures, and a website's own logo", async ()
     'https://b.test/1',
     'https://b.test/2',
     'https://c.test/1',
+    'https://c.test/2',
   );
-  expect((await addPictures(news)).map(({ image }) => image)).toEqual(Array(5).fill(undefined));
+  expect((await addPictures(news)).map(({ image }) => image)).toEqual(Array(6).fill(undefined));
 });
