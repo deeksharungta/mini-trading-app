@@ -12,10 +12,13 @@ interface KeyNumbersProps {
   isYearLoading: boolean;
 }
 
+// A word looks heavier than digits of the same weight, so this one is thinner.
+const WORD = 'Exchange';
+
 export function KeyNumbers({ quote, exchange, pastYear, isYearLoading }: KeyNumbersProps) {
   const numbers = {
     'Previous close': formatPrice(quote.previousClose),
-    Exchange: exchange,
+    [WORD]: exchange,
     "Today's high": formatPrice(quote.high),
     'Year high': pastYear && formatPrice(pastYear.high),
     "Today's low": formatPrice(quote.low),
@@ -29,7 +32,7 @@ export function KeyNumbers({ quote, exchange, pastYear, isYearLoading }: KeyNumb
           {!value && isYearLoading ? (
             <Skeleton width={space(20)} height={space(5.5)} />
           ) : (
-            <Text size="heading" font="semibold" style={styles.value}>
+            <Text size="heading" font={label === WORD ? 'medium' : 'semibold'} style={styles.value}>
               {value ?? '–'}
             </Text>
           )}
