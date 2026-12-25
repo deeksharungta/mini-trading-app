@@ -52,12 +52,27 @@ A small fake server sent the data. It was only used for this test and isn't in t
 | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
 | ![Before](../apps/web/src/app/design/_difficult/pictures/phone-stock-before.webp) | ![Now](../apps/web/src/app/design/_difficult/pictures/phone-stock-after.webp) |
 
+## The second round, after the candles
+
+The candlestick chart came later, so both apps were tested again. This time the charts were harder too: one huge spike, a price that crashes, only two or five steps, and prices that jump.
+
+| Before                                                                         | Now                                                       | Where   |
+| ------------------------------------------------------------------------------ | --------------------------------------------------------- | ------- |
+| The candle's price box had a fixed width, so million-dollar prices spilled out | It is as wide as its prices, and stays on the screen      | Both    |
+| With a price that barely moves, two labels beside the chart could be the same  | Labels are never closer than the smallest step of a price | Both    |
+| Zero showed as 0.0000 beside the chart                                         | It shows as 0.00                                          | Both    |
+| With text at twice the size, the line chart's price ran off the screen         | It stays inside the chart, on two lines if it has to      | Website |
+| With text at twice the size, "Apple" broke onto two lines                      | The logo gives up its space first                         | Website |
+
+The first fix for the box had its own bug: on the phone, dragging from the left half to the right left the box on top of its candle. Holding one candle at a time looked fine. Only a drag showed it.
+
 ## What we learned
 
 - **One pass wasn't enough.** The first round on the website fixed what was easy to see. Going through every state at every width found more, such as pages that scrolled sideways.
 - **Each app needs its own test.** They share prices and formats, but not layouts. The website was fixed first, and the phone still had its own problems.
+- **Test the movement, not only the result.** Every candle looked right when it was held. The box was only wrong after a drag.
 - **Decide what gives way first.** In a row, the small chart goes first, then the end of the name. Digits are never cut, because a price with a missing digit looks like a different price.
 
 ## Not checked
 
-The website wasn't tested this way in Safari. On Android, only Home and the stock page were.
+The website wasn't tested this way in Safari. The second round used simulators and an emulator, not real phones, and candles haven't been seen with real prices yet, because the market was closed.
