@@ -18,8 +18,8 @@ export const FONT_SIZES = {
   body: 14,
   row: 15,
   link: 16,
-  section: 17,
   brand: 19,
+  heading: 18,
   name: 24,
   title: 32,
   price: 36,
@@ -41,10 +41,13 @@ export const FLOATING_SHADOW = `0 8px 24px ${COLORS.brand}24`;
 
 export const SCREEN_MARGIN = space(5);
 export const TAB_BAR_HEIGHT = space(15.5);
-export const CARD_WIDTH = space(34);
 export const ICON_SIZE = space(6);
+export const LOGO_SIZE = space(10.5);
+export const LARGE_LOGO_SIZE = space(12.5);
 export const CHART_HEIGHT = space(50);
-export const SPARKLINE = { width: space(15), height: space(7), lineHeight: space(5.5) } as const;
+export const SPARKLINE = { width: space(15), height: space(7), lineShare: 0.8 } as const;
+
+export const PILL_COLOR = `${COLORS.gain}24`;
 
 export const DIRECTION_COLORS: Record<Direction, string> = {
   up: COLORS.gain,
@@ -55,7 +58,8 @@ export const DIRECTION_COLORS: Record<Direction, string> = {
 export const SHIMMER_TIME = 1400;
 
 // The same curve as the website.
-export const SMOOTH = Easing.bezier(0.23, 1, 0.32, 1);
+export const SMOOTH_CURVE = [0.23, 1, 0.32, 1] as const;
+export const SMOOTH = Easing.bezier(...SMOOTH_CURVE);
 export const EASE_OUT = Easing.out(Easing.quad);
 
 export const ENTER = FadeInDown.duration(300)
