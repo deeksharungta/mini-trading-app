@@ -4,6 +4,7 @@ import { searchStocks, useStocks, useWatchedStocks } from '@mini-trading/shared/
 import { useParams, usePathname } from 'next/navigation';
 import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { LoadError } from '@/components/shared/load-error';
+import { Message } from '@/components/shared/message';
 import { DEFAULT_SYMBOL } from '@/lib/routes';
 import { EmptyWatchlist } from './empty-watchlist';
 import { ListGuard } from './list-guard';
@@ -52,6 +53,13 @@ export function StockList() {
     if (!stocks) {
       if (!isError) return <ListSkeleton />;
       return <LoadError title="Couldn't load stocks" picture={<WaitingRows />} onRetry={refetch} />;
+    }
+    if (stocks.length === 0) {
+      return (
+        <Message title="No stocks to show" picture={<WaitingRows />}>
+          <p>They will appear here when they are available.</p>
+        </Message>
+      );
     }
     if (tab === 'watchlist' && watched?.length === 0) {
       return <EmptyWatchlist onBrowse={() => setTab('all')} />;

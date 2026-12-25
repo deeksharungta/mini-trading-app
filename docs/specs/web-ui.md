@@ -31,6 +31,7 @@
 - The list or chart doesn't load: a message with a "Try again" button. The list also shows a small drawing of the missing rows
 - Nothing matches a search: a message with a button to clear it, or to search all stocks when the match isn't in the watchlist
 - The watchlist is empty: a small drawing of what to press and a button to browse all stocks
+- The server has no stocks: a message in place of the list
 - A period has no prices: a message in place of the chart
 - A price hasn't moved, or has only one point: a flat line through the middle of the chart
 - A name or price is very long: the list cuts the name short, the stock page gives it two lines, and a price always shows in full
