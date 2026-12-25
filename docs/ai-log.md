@@ -221,3 +221,15 @@ Before the candles were committed, the code was broken on purpose. One test stil
 ### A phone app looking for the wrong server
 
 The Android build finished and installed without an error, but the app said "Not connected". The build had reused code from an earlier test, with the test server's address in it. The code is now bundled again for each release, and `apps/mobile/AGENTS.md` has a rule for it.
+
+### Too many small files
+
+> Refactor the whole repo. Don't split out components that are used only once. Keep generic components separate from the ones built for a feature, so new features can reuse them.
+
+AI had given almost every small piece its own file, so reading one screen meant opening ten. More than 40 files were merged into the ones that use them, and generic pieces moved to `components/ui`. Nothing changed on screen. The `code-structure` skill now says when a component gets its own file.
+
+### Pages that arrived empty
+
+> Make both apps load really fast. Use server rendering and preloading on the website, and cover SEO and other good frontend practices.
+
+The website's server sent grey shapes, and the prices came only after the JavaScript. The old and new versions were built side by side and timed on a slow connection, instead of assuming the change helped.
