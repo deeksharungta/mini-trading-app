@@ -18,14 +18,12 @@ test('turns millions into full numbers, and keeps the key out of the address', a
     metric: {
       marketCapitalization: 5_020_000,
       peTTM: 38.52,
-      epsTTM: 8.9,
       currentDividendYieldTTM: 0.31,
     },
   });
   expect(await getMetrics('AAPL')).toEqual({
     marketCap: 5_020_000_000_000,
     peRatio: 38.52,
-    earningsPerShare: 8.9,
     dividendYield: 0.31,
   });
   const [url, options] = fakeFetch.mock.calls[0]!;
@@ -34,9 +32,9 @@ test('turns millions into full numbers, and keeps the key out of the address', a
 });
 
 test('leaves out a number that does not exist', async () => {
-  finnhubAnswers({ metric: { currentDividendYieldTTM: null, epsTTM: 1.2 } });
-  const { dividendYield, peRatio, earningsPerShare } = await getMetrics('AMZN');
-  expect([dividendYield, peRatio, earningsPerShare]).toEqual([undefined, undefined, 1.2]);
+  finnhubAnswers({ metric: { currentDividendYieldTTM: null, marketCapitalization: 2 } });
+  const { dividendYield, peRatio, marketCap } = await getMetrics('AMZN');
+  expect([dividendYield, peRatio, marketCap]).toEqual([undefined, undefined, 2_000_000]);
 });
 
 test('fails on an error or a broken answer', async () => {

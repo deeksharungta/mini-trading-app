@@ -16,19 +16,15 @@ export type NewsItem = z.infer<typeof newsItemSchema>;
 const metricsSchema = z.object({
   marketCap: z.number().optional(),
   peRatio: z.number().optional(),
-  earningsPerShare: z.number().optional(),
   dividendYield: z.number().optional(),
 });
 export type Metrics = z.infer<typeof metricsSchema>;
-
-const volumeSchema = z.object({ latest: z.number(), average: z.number() });
-export type Volume = z.infer<typeof volumeSchema>;
 
 // The volume, beta and metrics are missing when the server can't get them.
 export const detailsResponseSchema = z.object({
   symbol: z.string(),
   news: z.array(newsItemSchema),
-  volume: volumeSchema.optional(),
+  volume: z.number().optional(),
   beta: z.number().optional(),
   metrics: metricsSchema.optional(),
 });

@@ -1,4 +1,4 @@
-import type { DetailsResponse, Metrics, NewsItem, Volume } from '@mini-trading/shared';
+import type { DetailsResponse, Metrics, NewsItem } from '@mini-trading/shared';
 import { remember } from '../remember';
 
 const NEWS_MAX_AGE_MS = 30 * 60_000;
@@ -7,7 +7,7 @@ const DAY_MS = 24 * 60 * 60_000;
 
 export interface DetailSources {
   getNews?: (symbol: string) => Promise<NewsItem[]>;
-  getVolume?: (symbol: string) => Promise<Volume>;
+  getVolume?: (symbol: string) => Promise<number>;
   getBeta?: (symbol: string) => Promise<number | undefined>;
   getMetrics?: (symbol: string) => Promise<Metrics>;
   log?: (problem: string) => void;

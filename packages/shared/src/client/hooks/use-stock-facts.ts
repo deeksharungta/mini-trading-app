@@ -45,7 +45,6 @@ export function useStockFacts(stock: Stock, firstDetails?: DetailsResponse) {
     news: details?.news ?? [],
     numbers: keyNumbers({
       quote,
-      exchange: stock.exchange,
       open: day.data?.[0]?.open,
       pastYear: yearRange(year.data, quote),
       volume: details?.volume,

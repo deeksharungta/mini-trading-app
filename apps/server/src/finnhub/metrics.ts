@@ -11,7 +11,6 @@ const answerSchema = z.object({
   metric: z.object({
     marketCapitalization: number,
     peTTM: number,
-    epsTTM: number,
     currentDividendYieldTTM: number,
   }),
 });
@@ -30,7 +29,6 @@ export const finnhubMetrics =
     return {
       marketCap: marketCap ? marketCap * MILLION : undefined,
       peRatio: metric.peTTM ?? undefined,
-      earningsPerShare: metric.epsTTM ?? undefined,
       dividendYield: metric.currentDividendYieldTTM ?? undefined,
     };
   };

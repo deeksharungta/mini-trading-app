@@ -3,7 +3,7 @@ import { detailsFrom } from './details';
 
 const MINUTE = 60_000;
 const news = [{ id: 1, headline: 'Hello', source: 'Benzinga', url: 'https://news.test', time: 1 }];
-const volume = { latest: 9, average: 8 };
+const volume = 9;
 const metrics = { marketCap: 5 };
 
 beforeEach(() => {

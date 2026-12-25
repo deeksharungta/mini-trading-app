@@ -1,4 +1,4 @@
-import type { HistoryPoint, Period, Quote, Volume } from '@mini-trading/shared';
+import type { HistoryPoint, Period, Quote } from '@mini-trading/shared';
 import { periodStart } from '../prices/periods';
 import { betaFrom } from './beta';
 import { newsFrom, newsSymbols } from './news';
@@ -10,7 +10,8 @@ const CLOCK_URL = 'https://paper-api.alpaca.markets/v2/clock';
 const NEWS_URL = 'https://data.alpaca.markets/v1beta1/news';
 const DAY_MS = 24 * 60 * 60_000;
 const NEWS_DAYS = 30;
-const VOLUME_DAYS = 30;
+// Long enough to include a market day after any holiday.
+const VOLUME_DAYS = 7;
 const BETA_DAYS = 5 * 365;
 // A fund that follows the 500 largest US companies.
 const MARKET = 'SPY';
@@ -93,14 +94,12 @@ export class AlpacaRequests {
     return newsFrom(symbol, await this.get(`${NEWS_URL}?${query}`, DETAILS_TIMEOUT_MS));
   }
 
-  async getVolume(symbol: string): Promise<Volume> {
-    const { [symbol]: days = [] } = await this.getAllTrades([symbol], '1Day', VOLUME_DAYS);
-    const latest = days.at(-1);
-    if (!latest || days.length === 1) throw new Error(`Alpaca has no volume for ${symbol}`);
-    // The latest day may not be over yet, so it would pull the average down.
-    const fullDays = days.slice(0, -1);
-    const total = fullDays.reduce((sum, { v }) => sum + v, 0);
-    return { latest: latest.v, average: total / fullDays.length };
+  // The shares traded on the latest market day.
+  async getVolume(symbol: string) {
+    const bars = await this.getAllTrades([symbol], '1Day', VOLUME_DAYS);
+    const latest = bars[symbol]?.at(-1);
+    if (!latest) throw new Error(`Alpaca has no volume for ${symbol}`);
+    return latest.v;
   }
 
   async getBeta(symbol: string) {

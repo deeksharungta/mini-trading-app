@@ -24,7 +24,7 @@
 - **Home with an empty watchlist:** the row of logos is hidden.
 - **Recent searches:** the last five stocks opened from the search results, newest first, saved on the phone. Hidden until there is one. "Clear" removes them all.
 - **The chosen period** is shared by the watchlist and the stock pages.
-- **Key numbers:** previous close, exchange, and the high and low of today and of the past year.
+- **Key numbers:** see `stock-info.md`.
 - **Description:** one or two sentences on what the company does, written by us and kept in `packages/shared`. A stock without one doesn't show the section.
 - **Scrolling a stock page:** once the price is off the screen, a small one shows at the top.
 
