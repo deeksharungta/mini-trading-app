@@ -12,6 +12,7 @@ export interface History {
 
 // The source name comes with the data, so a switch can never label simulated prices as live.
 export interface PriceSource {
+  readonly lastTradeAt?: Date;
   getQuotes(symbols: readonly string[]): Quotes;
   getHistory(symbol: string, period: Period): Promise<History>;
 }

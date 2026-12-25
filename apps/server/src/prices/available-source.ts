@@ -11,6 +11,10 @@ export class AvailableSource implements PriceSource {
     feed.onLive = () => (this.simulated = undefined);
   }
 
+  get lastTradeAt() {
+    return this.feed.source.lastTradeAt;
+  }
+
   getQuotes(symbols: readonly string[]) {
     return this.current().getQuotes(symbols);
   }

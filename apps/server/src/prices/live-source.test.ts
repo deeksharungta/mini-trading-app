@@ -28,7 +28,9 @@ afterEach(() => {
 test('every trade moves the price, and the high and low when it passes them', async () => {
   const { source } = await createSource();
   const quote = () => source.getQuotes(['AAPL']).quotes[0];
+  expect(source.lastTradeAt).toBeUndefined();
   source.addTrade('AAPL', 235);
+  expect(source.lastTradeAt).toEqual(new Date(NOW));
   expect(quote()).toEqual({ ...apple, price: 235, high: 235 });
   source.addTrade('AAPL', 228);
   source.addTrade('UNKNOWN', 1);

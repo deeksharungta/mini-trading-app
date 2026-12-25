@@ -8,6 +8,7 @@ import type { History, PriceSource, Quotes } from './price-source';
 const HISTORY_MAX_AGE_MS = 60_000;
 
 export class LiveSource implements PriceSource {
+  lastTradeAt?: Date;
   private readonly quotes = new Map<string, Quote>();
   private readonly histories = new Map<
     Period,
@@ -23,6 +24,7 @@ export class LiveSource implements PriceSource {
   addTrade(symbol: string, price: number) {
     const quote = this.quotes.get(symbol);
     if (!quote) return;
+    this.lastTradeAt = new Date();
     const high = Math.max(quote.high, price);
     const low = Math.min(quote.low, price);
     this.quotes.set(symbol, { ...quote, price, high, low });

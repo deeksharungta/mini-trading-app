@@ -34,7 +34,8 @@ export async function startTestServer() {
     await vi.waitFor(() => expect(client.messages).toHaveLength(1));
     return client;
   };
-  return { market, getQuotes, connect, connectAndSubscribe, close: () => server.close() };
+  const health = async () => (await server.inject('/health')).json();
+  return { market, getQuotes, health, connect, connectAndSubscribe, close: () => server.close() };
 }
 
 async function connectTo(url: string, options?: ClientOptions) {

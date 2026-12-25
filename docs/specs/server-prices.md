@@ -9,11 +9,12 @@
 3. The apps are always told which source is running, and are told again when it changes, so they can update the label and reload the chart.
 4. The simulated market is always open, so "1D" is the last 24 hours. History is generated from a fixed seed per stock and always ends at the live price, so the chart, the list and the day's change agree.
 
-| What                                   | Returns                                                                             |
-| -------------------------------------- | ----------------------------------------------------------------------------------- |
-| `GET /stocks`                          | The price source, and each stock's name, exchange, price, previous close, high, low |
-| `GET /stocks/:symbol/history?period=…` | Time and price points for `1D`, `1W`, `1M`, `1Y` or `5Y`                            |
-| Socket `/prices`                       | Live prices for the stocks the app asks for                                         |
+| What                                   | Returns                                                                                    |
+| -------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `GET /stocks`                          | The price source, and each stock's name, exchange, price, previous close, high, low        |
+| `GET /stocks/:symbol/history?period=…` | Time and price points for `1D`, `1W`, `1M`, `1Y` or `5Y`                                   |
+| `GET /health`                          | Whether prices are live or simulated, the last real trade, and how many apps are connected |
+| Socket `/prices`                       | Live prices for the stocks the app asks for                                                |
 
 On the socket, the app sends the list of symbols it wants and can change it at any time. The server replies with their current prices, then sends one batch every second with only the prices that changed.
 
