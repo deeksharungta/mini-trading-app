@@ -12,7 +12,7 @@ export const quoteSchema = z.object({
 });
 export type Quote = z.infer<typeof quoteSchema>;
 
-export const stockSchema = quoteSchema.extend({
+const stockSchema = quoteSchema.extend({
   name: z.string(),
   exchange: z.string(),
 });

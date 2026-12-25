@@ -6,7 +6,7 @@ import {
 } from '@mini-trading/shared';
 import type { FastifyInstance } from 'fastify';
 import type { PriceSource } from '../prices/price-source';
-import { CATALOG, findStock } from './catalog';
+import { findStock, SYMBOLS } from './catalog';
 
 interface HistoryRoute {
   Params: { symbol: string };
@@ -15,7 +15,7 @@ interface HistoryRoute {
 
 export function registerStockRoutes(server: FastifyInstance, prices: PriceSource) {
   server.get('/stocks', async (): Promise<StocksResponse> => {
-    const { source, quotes } = prices.getQuotes(CATALOG.map((stock) => stock.symbol));
+    const { source, quotes } = prices.getQuotes(SYMBOLS);
     const stocks = quotes.map((quote) => {
       const { name, exchange } = findStock(quote.symbol)!;
       return { ...quote, name, exchange };

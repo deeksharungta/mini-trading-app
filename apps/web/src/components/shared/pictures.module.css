@@ -62,7 +62,7 @@
     opacity: 1;
   }
   58% {
-    transform: scale(1) translate(-2px, -2px);
+    transform: translate(-2px, -2px);
   }
 }
 

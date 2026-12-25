@@ -8,7 +8,7 @@ const REACH = 4;
 export const mixPrice = ({ from, to }: ZoomPoint, progress: number) =>
   from + (to - from) * progress;
 
-export const mixRanges = (from: PriceRange, to: PriceRange, progress: number): PriceRange => ({
+const mixRanges = (from: PriceRange, to: PriceRange, progress: number): PriceRange => ({
   min: from.min + (to.min - from.min) * progress,
   max: from.max + (to.max - from.max) * progress,
 });
