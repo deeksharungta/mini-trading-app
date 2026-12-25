@@ -29,6 +29,4 @@ export * from './lib/timings';
 export * from './lib/zoom-ranges';
 export type { DeviceStorage } from './store/saved-lists';
 export * from './theme/colors';
-export * from './theme/drawings';
 export * from './theme/icons';
-export * from './theme/tab-icons';
