@@ -116,13 +116,31 @@ This project was built with Claude Code.
 1. **Spec.** Each feature starts with a short spec in [docs/specs](docs/specs).
 2. **Build.** Claude follows the rules in [AGENTS.md](AGENTS.md) and the skills in [.claude/skills](.claude/skills).
 3. **Check.** `npm run check` runs before every commit, and new tests are proven by breaking the code once.
-4. **Break it.** The website and the phone app were tested with data they would rarely get: a $1,234,567.89 price, a price under a cent, very long names, a price that never moves, no stocks at all, and very large text. This follows Emil Kowalski's [break-ui](https://www.ui-skills.com/skills/emilkowalski/break-ui) skill. [docs/break-ui.md](docs/break-ui.md) has what broke and how it was fixed.
+4. **Break it.** Both apps are filled with difficult data to see what breaks. See [Breaking it on purpose](#breaking-it-on-purpose).
 5. **Review.** A [reviewer agent](.claude/agents/reviewer.md) reads the change. It also runs on GitHub for every pull request.
 6. **Merge.** A person reads and merges every pull request.
 
 [docs/ai-log.md](docs/ai-log.md) has the prompts, what AI got wrong, and what changed because of it.
 
 **Other tools:** GitHub Actions for checks and reviews, an iPhone simulator, an Android emulator and Expo Go for the phone app.
+
+### Breaking it on purpose
+
+The website and the phone app were tested with data they would rarely get: a $1,234,567.89 price, a price under a cent, very long names, a price that never moves, no stocks at all, and very large text. This follows Emil Kowalski's [break-ui](https://www.ui-skills.com/skills/emilkowalski/break-ui) skill.
+
+**Website:** the longest price ran under the star, and a price of $0.0042 showed as $0.00.
+
+| Before                                                                                   | Now                                                                                  |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| ![Website list before](apps/web/src/app/design/_difficult/pictures/web-list-before.webp) | ![Website list now](apps/web/src/app/design/_difficult/pictures/web-list-after.webp) |
+
+**Phone app, with the largest text:** names were cut to one letter, and symbols broke in two.
+
+| Before                                                                                   | Now                                                                                  |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| ![Phone list before](apps/web/src/app/design/_difficult/pictures/phone-list-before.webp) | ![Phone list now](apps/web/src/app/design/_difficult/pictures/phone-list-after.webp) |
+
+[docs/break-ui.md](docs/break-ui.md) has everything that broke and how it was fixed. The [design page](https://mini-trading-app.vercel.app/design#difficult-data) shows more of it.
 
 ## Known limits
 
