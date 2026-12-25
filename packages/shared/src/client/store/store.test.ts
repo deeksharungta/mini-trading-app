@@ -1,7 +1,7 @@
 import { expect, test, vi } from 'vitest';
 import type { Quote } from '../../stocks';
 import { pricesReceived } from './prices-slice';
-import { stockViewed } from './recently-viewed-slice';
+import { stockViewed, viewsReplaced } from './recently-viewed-slice';
 import { loadLists, syncLists, type DeviceStorage } from './saved-lists';
 import { createStore } from './store';
 import { watchToggled } from './watchlist-slice';
@@ -15,7 +15,8 @@ const quote = (symbol: string, price: number): Quote => ({
 });
 
 function memoryStorage(saved: string | null = null) {
-  const items = new Map(saved === null ? [] : [['watchlist', saved]]);
+  const keys = saved === null ? [] : ['watchlist', 'recentlyViewed'];
+  const items = new Map(keys.map((key) => [key, saved!]));
   return {
     items,
     getItem: async (key) => items.get(key) ?? null,
@@ -68,6 +69,19 @@ test('remembers the last five stocks viewed, newest first', async () => {
   expect(next.getState().recentlyViewed).toEqual(['DIS', 'KO', 'NKE', 'BA', 'V']);
 });
 
+test('cleared recently viewed stocks stay cleared', async () => {
+  const storage = memoryStorage('["AAPL","KO"]');
+  const first = createStore();
+  syncLists(first, storage);
+  await loadLists(first, storage);
+  expect(first.getState().recentlyViewed).toEqual(['AAPL', 'KO']);
+  first.dispatch(viewsReplaced([]));
+
+  const next = createStore();
+  await loadLists(next, storage);
+  expect(next.getState().recentlyViewed).toEqual([]);
+});
+
 test('leaves the saved watchlist alone when it cannot be read', async () => {
   const storage = memoryStorage('["NVDA"]');
   const store = createStore();
@@ -108,11 +122,9 @@ test('keeps a star added before the saved watchlist has loaded', async () => {
   expect(store.getState().watchlist).toEqual(['NVDA', 'KO', 'AAPL']);
 });
 
-test.each(['not json', '{"a":1}', '[1,2]'])(
-  'ignores a broken saved watchlist: %s',
-  async (saved) => {
-    const store = createStore();
-    await loadLists(store, memoryStorage(saved));
-    expect(store.getState().watchlist).toEqual([]);
-  },
-);
+test.each(['not json', '{"a":1}', '[1,2]'])('ignores broken saved lists: %s', async (saved) => {
+  const store = createStore();
+  await loadLists(store, memoryStorage(saved));
+  expect(store.getState().watchlist).toEqual([]);
+  expect(store.getState().recentlyViewed).toEqual([]);
+});
