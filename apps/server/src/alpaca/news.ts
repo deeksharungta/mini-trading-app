@@ -9,7 +9,6 @@ const newsSchema = z.object({
     z.object({
       id: z.number(),
       headline: z.string(),
-      source: z.string(),
       created_at: z.coerce.date(),
       url: z.string().nullish(),
       images: z.array(z.object({ size: z.string(), url: z.string() })),
@@ -31,9 +30,10 @@ export function newsFrom(answer: unknown): NewsItem[] {
   const items = newsSchema.parse(answer).news.flatMap((item) => {
     const url = webAddress(item.url);
     const headline = readable(item.headline).trim();
-    if (!url || !headline) return [];
+    if (!url || !URL.canParse(url) || !headline) return [];
     const image = webAddress(item.images.find(({ size }) => size === 'thumb')?.url);
-    const source = item.source.charAt(0).toUpperCase() + item.source.slice(1);
+    // Alpaca names the feed, but people want to know which website a link opens.
+    const source = new URL(url).hostname.replace(/^www\./, '');
     return [{ id: item.id, headline, source, url, image, time: item.created_at.getTime() }];
   });
   return items.slice(0, MAX_ITEMS);
