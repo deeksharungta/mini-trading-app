@@ -14,20 +14,27 @@ export function changeBetween(from: number, to: number): Change {
   return { amount, percent, direction: percent > 0 ? 'up' : 'down' };
 }
 
-// The mobile chart calls this on the UI thread, which needs 'worklet' and can't share an Intl formatter.
-export function formatNumber(value: number) {
+// With two decimals, a price under a cent would show as $0.00.
+function decimalsFor(price: number) {
   'worklet';
-  return value.toFixed(2).replace(/\B(?=(\d{3})+\.)/g, ',');
+  return price < 1 ? 4 : 2;
+}
+
+// The mobile chart calls this on the UI thread, which needs 'worklet' and can't share an Intl formatter.
+export function formatNumber(value: number, decimals?: number) {
+  'worklet';
+  return value.toFixed(decimals ?? decimalsFor(value)).replace(/\B(?=(\d{3})+\.)/g, ',');
 }
 
 export const formatPrice = (price: number) => `$${formatNumber(price)}`;
 
-export const formatPercent = (percent: number) => `${formatNumber(Math.abs(percent))}%`;
+export const formatPercent = (percent: number) => `${formatNumber(Math.abs(percent), 2)}%`;
 
-export function formatAmount(amount: number) {
-  const price = formatPrice(Math.abs(amount));
-  if (price === '$0.00') return price;
-  return (amount > 0 ? '+' : '−') + price;
+// A change has as many decimals as its price.
+export function formatAmount(amount: number, price: number) {
+  const size = formatNumber(Math.abs(amount), decimalsFor(price));
+  if (Number(size) === 0) return `$${size}`;
+  return `${amount > 0 ? '+' : '−'}$${size}`;
 }
 
 // A change too small to show doesn't flash.

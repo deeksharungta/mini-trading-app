@@ -59,7 +59,7 @@ export function StockPanel({ stock, priceEnd }: StockPanelProps) {
             {!chart.points && !chart.hasFailed && <Skeleton width={space(36)} height={space(4)} />}
             {change && (
               <>
-                <Text font="semibold">{formatAmount(change.amount)}</Text>
+                <Text font="semibold">{formatAmount(change.amount, quote.price)}</Text>
                 <PercentChange change={change} size="body" />
                 <Text color={COLORS.muted}>{PERIOD_INFO[period].label}</Text>
               </>

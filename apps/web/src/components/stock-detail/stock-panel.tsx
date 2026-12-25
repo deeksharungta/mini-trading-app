@@ -34,7 +34,7 @@ export function StockPanel({ stock }: { stock: Stock }) {
             {!points && !hasFailed && <Skeleton className="h-4 w-36 rounded" />}
             {change && (
               <>
-                {formatAmount(change.amount)}
+                {formatAmount(change.amount, quote.price)}
                 <PercentChange change={change} />
                 <span className="font-normal text-muted">{PERIOD_INFO[period].label}</span>
               </>

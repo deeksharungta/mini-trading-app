@@ -14,6 +14,13 @@ test('prices have a comma for thousands and two decimals', () => {
   expect(formatPrice(461.21)).toBe('$461.21');
 });
 
+test('prices under a dollar show four decimals, and so do their changes', () => {
+  expect(formatPrice(0.0042)).toBe('$0.0042');
+  expect(formatPrice(1)).toBe('$1.00');
+  expect(formatAmount(0.0001, 0.0042)).toBe('+$0.0001');
+  expect(formatPercent(0.5)).toBe('0.50%');
+});
+
 test('numbers on the chart have no dollar sign', () => {
   expect(formatNumber(1234.5)).toBe('1,234.50');
 });
@@ -21,14 +28,14 @@ test('numbers on the chart have no dollar sign', () => {
 test('a rise shows a plus sign', () => {
   const change = changeBetween(200, 210);
   expect(change.direction).toBe('up');
-  expect(formatAmount(change.amount)).toBe('+$10.00');
+  expect(formatAmount(change.amount, 200)).toBe('+$10.00');
   expect(formatPercent(change.percent)).toBe('5.00%');
 });
 
 test('a fall shows a minus sign on the amount only', () => {
   const change = changeBetween(200, 190);
   expect(change.direction).toBe('down');
-  expect(formatAmount(change.amount)).toBe('−$10.00');
+  expect(formatAmount(change.amount, 200)).toBe('−$10.00');
   expect(formatPercent(change.percent)).toBe('5.00%');
 });
 
@@ -37,9 +44,9 @@ test('a change that rounds to 0.00% has no direction', () => {
 });
 
 test('a small change keeps its sign, and no change has none', () => {
-  expect(formatAmount(0.04)).toBe('+$0.04');
-  expect(formatAmount(-0.04)).toBe('−$0.04');
-  expect(formatAmount(-0.001)).toBe('$0.00');
+  expect(formatAmount(0.04, 200)).toBe('+$0.04');
+  expect(formatAmount(-0.04, 200)).toBe('−$0.04');
+  expect(formatAmount(-0.001, 200)).toBe('$0.00');
 });
 
 test('a price flashes in the direction it moved, but only when the shown price changes', () => {
