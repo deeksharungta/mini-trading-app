@@ -3,10 +3,12 @@
 import type { NewsItem } from '@mini-trading/shared';
 import { newsAge } from '@mini-trading/shared/client';
 import Image from 'next/image';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { StockLogo } from '@/components/shared/stock-logo';
 import { Icon } from '@/components/ui/icon';
 import { isMotionReduced } from '@/lib/browser';
+
+const LONGEST_PICTURE_WAIT_MS = 8_000;
 
 interface StockNewsProps {
   symbol: string;
@@ -59,7 +61,16 @@ function ScrollButton({ label, icon, onClick }: ScrollButtonProps) {
 }
 
 function NewsCard({ symbol, item }: { symbol: string; item: NewsItem }) {
+  const picture = useRef<HTMLImageElement>(null);
   const [hasFailed, setHasFailed] = useState(false);
+
+  // A website that never answers would keep the browser's loading sign on.
+  useEffect(() => {
+    const giveUp = () => setHasFailed(!picture.current?.complete);
+    const timer = setTimeout(giveUp, LONGEST_PICTURE_WAIT_MS);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <a href={item.url} target="_blank" rel="noopener noreferrer" className="group block rounded-lg">
       <span className="relative grid aspect-video place-items-center overflow-hidden rounded-lg bg-tint">
@@ -67,6 +78,7 @@ function NewsCard({ symbol, item }: { symbol: string; item: NewsItem }) {
         <StockLogo symbol={symbol} className="size-14" />
         {item.image && !hasFailed && (
           <Image
+            ref={picture}
             src={item.image}
             alt=""
             fill
