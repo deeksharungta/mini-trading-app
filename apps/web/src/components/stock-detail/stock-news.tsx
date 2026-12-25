@@ -1,9 +1,9 @@
 'use client';
 
 import type { NewsItem } from '@mini-trading/shared';
-import { newsAge } from '@mini-trading/shared/client';
+import { newsAge, scrollEdges } from '@mini-trading/shared/client';
 import Image from 'next/image';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { StockLogo } from '@/components/shared/stock-logo';
 import { Icon } from '@/components/ui/icon';
 import { isMotionReduced } from '@/lib/browser';
@@ -15,6 +15,18 @@ interface StockNewsProps {
 
 export function StockNews({ symbol, news }: StockNewsProps) {
   const list = useRef<HTMLUListElement>(null);
+  const [edges, setEdges] = useState({ left: false, right: false });
+  const updateEdges = () => {
+    const { scrollLeft, clientWidth, scrollWidth } = list.current!;
+    const { left, right } = scrollEdges(scrollLeft, clientWidth, scrollWidth);
+    setEdges((last) => (last.left === left && last.right === right ? last : { left, right }));
+  };
+  // Also runs once at the start.
+  useEffect(() => {
+    const observer = new ResizeObserver(updateEdges);
+    observer.observe(list.current!);
+    return () => observer.disconnect();
+  }, []);
   const scroll = (direction: 1 | -1) =>
     list.current?.scrollBy({
       left: direction * list.current.clientWidth,
@@ -28,7 +40,9 @@ export function StockNews({ symbol, news }: StockNewsProps) {
       </div>
       <ul
         ref={list}
-        className="flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-1 [scrollbar-width:none]"
+        onScroll={updateEdges}
+        // A card stops clear of the blur, so its text can be read.
+        className="flex snap-x snap-mandatory scroll-pl-10 gap-4 overflow-x-auto overscroll-x-contain pb-1 [scrollbar-width:none]"
       >
         {news.map((item) => (
           <li key={item.id} className="w-64 shrink-0 snap-start">
@@ -36,7 +50,18 @@ export function StockNews({ symbol, news }: StockNewsProps) {
           </li>
         ))}
       </ul>
+      <EdgeBlur isShown={edges.left} className="left-0 bg-linear-to-r mask-r-from-0%" />
+      <EdgeBlur isShown={edges.right} className="right-0 bg-linear-to-l mask-l-from-0%" />
     </div>
+  );
+}
+
+function EdgeBlur({ isShown, className }: { isShown: boolean; className: string }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none absolute inset-y-0 w-10 from-card to-transparent backdrop-blur-sm transition-opacity duration-200 ${isShown ? '' : 'opacity-0'} ${className}`}
+    />
   );
 }
 

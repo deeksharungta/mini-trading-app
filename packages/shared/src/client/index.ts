@@ -23,6 +23,7 @@ export * from './lib/news-age';
 export * from './lib/performance';
 export * from './lib/price-labels';
 export type { PriceStatus } from './lib/price-status';
+export * from './lib/scroll-edges';
 export * from './lib/search';
 export * from './lib/sparkline';
 export * from './lib/time-labels';
