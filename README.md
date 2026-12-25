@@ -116,7 +116,7 @@ This project was built with Claude Code.
 1. **Spec.** Each feature starts with a short spec in [docs/specs](docs/specs).
 2. **Build.** Claude follows the rules in [AGENTS.md](AGENTS.md) and the skills in [.claude/skills](.claude/skills).
 3. **Check.** `npm run check` runs before every commit, and new tests are proven by breaking the code once.
-4. **Break it.** The website was tested with data it would rarely get: a $1,234,567.89 price, a price under a cent, very long names, a price that never moves, no stocks at all, and text at twice the size. This follows Emil Kowalski's [break-ui](https://www.ui-skills.com/skills/emilkowalski/break-ui) skill.
+4. **Break it.** The website and the phone app were tested with data they would rarely get: a $1,234,567.89 price, a price under a cent, very long names, a price that never moves, no stocks at all, and very large text. This follows Emil Kowalski's [break-ui](https://www.ui-skills.com/skills/emilkowalski/break-ui) skill. [docs/break-ui.md](docs/break-ui.md) has what broke and how it was fixed.
 5. **Review.** A [reviewer agent](.claude/agents/reviewer.md) reads the change. It also runs on GitHub for every pull request.
 6. **Merge.** A person reads and merges every pull request.
 
