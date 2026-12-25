@@ -116,15 +116,6 @@ test('leaves out trades before and after market hours', async () => {
   );
 });
 
-test("asks for one stock's news from the last month", async () => {
-  const fakeFetch = alpacaAnswers(Response.json({ news: [] }));
-  expect(await alpaca.getNews('AAPL')).toEqual([]);
-  expect(Object.fromEntries(new URL(fakeFetch.mock.calls[0]![0]).searchParams)).toMatchObject({
-    symbols: 'AAPL',
-    start: '2026-11-23T15:00:00.000Z',
-  });
-});
-
 test("takes the latest day's volume, from every exchange", async () => {
   const days = [100, 300, 50].map((v) => ({ t: TODAY, c: 1, v }));
   const fakeFetch = alpacaAnswers(Response.json({ bars: { AAPL: days } }));

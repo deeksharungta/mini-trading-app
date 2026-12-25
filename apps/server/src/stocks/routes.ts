@@ -9,7 +9,6 @@ import type { FastifyInstance, FastifyReply } from 'fastify';
 import type { PriceSource } from '../prices/price-source';
 import { findStock, SYMBOLS } from './catalog';
 import type { LoadDetails } from './details';
-import { findSavedPicture } from './picture-store';
 
 interface StockRoute {
   Params: { symbol: string };
@@ -65,18 +64,7 @@ export function registerStockRoutes(
   server.get<StockRoute>('/stocks/:symbol/details', async (request, reply) => {
     const { symbol } = request.params;
     if (!findStock(symbol)) return unknownStock(reply, symbol);
-    const details = await loadDetails(symbol);
-    const news = details.news.map((item) => ({
-      ...item,
-      image: item.image && `${request.protocol}://${request.host}${item.image}`,
-    }));
-    return { ...details, news };
-  });
-
-  server.get<{ Params: { id: string } }>('/news-pictures/:id', async (request, reply) => {
-    const picture = findSavedPicture(request.params.id);
-    if (!picture) return reply.code(404).send({ message: 'Unknown picture' });
-    return reply.type('image/webp').header('Cache-Control', 'public, max-age=86400').send(picture);
+    return loadDetails(symbol);
   });
 }
 

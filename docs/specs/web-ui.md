@@ -43,7 +43,7 @@
 
 **Accessibility:** works with a keyboard, arrow keys move through the list and Enter opens a stock, a rise or fall has an arrow as well as a colour, the chart has a text summary, and animations respect the reduced motion setting.
 
-**Not included:** buying, selling, and links to news.
+**Not included:** buying, selling, and news.
 
 **Done when:**
 

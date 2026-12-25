@@ -2,7 +2,6 @@ import type { Period, Quote } from '@mini-trading/shared';
 import type { FollowOptions, Histories, MarketData } from '../prices/market-data';
 import { periodStart } from '../prices/periods';
 import { betaFrom } from './beta';
-import { loadNews, newsSymbols } from './news';
 import { isMarketHours } from './market-day';
 import {
   allTradesSchema,
@@ -16,9 +15,7 @@ import { openTradeStream } from './trade-stream';
 
 const STOCKS_URL = 'https://data.alpaca.markets/v2/stocks';
 const CLOCK_URL = 'https://paper-api.alpaca.markets/v2/clock';
-const NEWS_URL = 'https://data.alpaca.markets/v1beta1/news';
 const DAY_MS = 24 * 60 * 60_000;
-const NEWS_DAYS = 30;
 // Long enough to include a market day after any holiday.
 const VOLUME_DAYS = 7;
 const BETA_DAYS = 5 * 365;
@@ -97,16 +94,6 @@ export class Alpaca implements MarketData {
 
   followTrades(options: FollowOptions) {
     return openTradeStream({ ...options, keys: this.keys });
-  }
-
-  async getNews(symbol: string) {
-    // Without a start, Alpaca only sends today's news.
-    const start = new Date(Date.now() - NEWS_DAYS * DAY_MS).toISOString();
-    const query = new URLSearchParams({ symbols: newsSymbols(symbol), start, limit: '50' });
-    return loadNews(symbol, (token) => {
-      if (token) query.set('page_token', token);
-      return this.get(`${NEWS_URL}?${query}`, DETAILS_TIMEOUT_MS);
-    });
   }
 
   // The shares traded on the latest market day.

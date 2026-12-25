@@ -43,7 +43,7 @@ Without a key the server simulates prices. To see real ones, create a free [Alpa
 cp apps/server/.env.example apps/server/.env
 ```
 
-Put your key and secret in `apps/server/.env`, then restart the server. The same key brings the news on the stock page. For market cap, P/E ratio and other company numbers, add a free [Finnhub](https://finnhub.io) key to the same file. Anything without a key is left out, never made up. Real prices show while the US market is open: 9:30 am to 4:00 pm in New York on trading days, and shorter on a few days such as Christmas Eve.
+Put your key and secret in `apps/server/.env`, then restart the server. The same key brings the volume and beta on the stock page. For market cap, P/E ratio and other company numbers, add a free [Finnhub](https://finnhub.io) key to the same file. Anything without a key is left out, never made up. Real prices show while the US market is open: 9:30 am to 4:00 pm in New York on trading days, and shorter on a few days such as Christmas Eve.
 
 ### Checks
 
@@ -53,7 +53,7 @@ npm run check
 
 This runs formatting, lint, a search for duplicate code, types and tests. The tests need no internet and no key. The same checks run on GitHub for every pull request and every push to `main`.
 
-Vitest tests the server, the shared logic and the website. Jest opens the whole phone app against a small fake server and presses its buttons: prices change, a stock opens, its chart changes period and switches to candles, a failed chart is tried again, a news article opens, and a star is saved.
+Vitest tests the server, the shared logic and the website. Jest opens the whole phone app against a small fake server and presses its buttons: prices change, a stock opens, its chart changes period and switches to candles, a failed chart is tried again, and a star is saved.
 
 ```bash
 npx playwright install chromium
@@ -128,20 +128,19 @@ Simulated prices ──────┘         └── socket: live prices ─
 
 ### Server and hosting
 
-| Tool                                     | What it does here                                                                                      |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| [Fastify](https://fastify.dev)           | The price server. It is small, easy to test, and has an official socket plugin                         |
-| [Alpaca](https://alpaca.markets)         | Real prices and news. One free account gives live trades over a socket, years of history and headlines |
-| [Finnhub](https://finnhub.io)            | Company numbers such as market cap, P/E ratio and dividend yield                                       |
-| [sharp](https://sharp.pixelplumbing.com) | Makes small copies of the news pictures, so they load quickly                                          |
-| Railway                                  | Runs the server, which has to stay on to keep its sockets open and its prices in memory                |
-| Vercel                                   | Runs the website                                                                                       |
+| Tool                             | What it does here                                                                       |
+| -------------------------------- | --------------------------------------------------------------------------------------- |
+| [Fastify](https://fastify.dev)   | The price server. It is small, easy to test, and has an official socket plugin          |
+| [Alpaca](https://alpaca.markets) | Real prices. One free account gives live trades over a socket and years of history      |
+| [Finnhub](https://finnhub.io)    | Company numbers such as market cap, P/E ratio and dividend yield                        |
+| Railway                          | Runs the server, which has to stay on to keep its sockets open and its prices in memory |
+| Vercel                           | Runs the website                                                                        |
 
 ### Tests and checks
 
 | Tool                                  | What it does here                                                        |
 | ------------------------------------- | ------------------------------------------------------------------------ |
-| Vitest                                | 274 tests for the server, the shared logic and the website's chart scale |
+| Vitest                                | 234 tests for the server, the shared logic and the website's chart scale |
 | Jest and React Native Testing Library | 8 tests that open the whole phone app and press its buttons              |
 | Playwright                            | 6 tests in a real browser, each on two screen sizes                      |
 | ESLint, Prettier and jscpd            | Find mistakes, keep one code style, and stop duplicate code              |

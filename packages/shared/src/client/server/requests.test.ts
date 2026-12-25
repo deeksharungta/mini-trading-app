@@ -43,11 +43,10 @@ test("loads a stock's history for one period", async () => {
   expect(fakeFetch.mock.calls[0]![0]).toBe('http://server.test/stocks/AAPL/history?period=1W');
 });
 
-test("loads a stock's news, and refuses a link that isn't a web address", async () => {
-  const item = { id: 1, headline: 'Hello', source: 'Benzinga', url: 'https://news.test', time: 1 };
-  serverAnswers({ symbol: 'AAPL', news: [item] });
-  expect(await fetchDetails(SERVER, 'AAPL')).toEqual({ symbol: 'AAPL', news: [item] });
-  serverAnswers({ symbol: 'AAPL', news: [{ ...item, url: 'javascript:alert(1)' }] });
+test("loads a stock's company numbers, and refuses one that isn't a number", async () => {
+  serverAnswers({ symbol: 'AAPL', beta: 1.2 });
+  expect(await fetchDetails(SERVER, 'AAPL')).toEqual({ symbol: 'AAPL', beta: 1.2 });
+  serverAnswers({ symbol: 'AAPL', beta: 'high' });
   await expect(fetchDetails(SERVER, 'AAPL')).rejects.toThrow();
 });
 

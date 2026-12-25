@@ -28,7 +28,7 @@ export default async function StockPage(props: StockPageProps) {
   if (COMPANIES[symbol]) {
     preload(historyUrl(SERVER_URL, symbol, '1D'), { as: 'fetch', crossOrigin: 'anonymous' });
   }
-  // Not awaited, so the price and chart don't wait for the news.
+  // Not awaited, so the price and chart don't wait for the company numbers.
   const firstDetails = COMPANIES[symbol] ? getFirstDetails(symbol) : undefined;
   return <StockDetail symbol={symbol} firstDetails={firstDetails} />;
 }

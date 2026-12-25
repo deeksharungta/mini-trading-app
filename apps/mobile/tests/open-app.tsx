@@ -17,14 +17,6 @@ const STOCKS = [
   { ...quoteOf('MSFT', 90), name: 'Microsoft', exchange: 'Nasdaq' },
 ];
 
-export const NEWS = {
-  id: 1,
-  headline: 'Apple opens a new store',
-  source: 'Benzinga',
-  url: 'https://news.test/1',
-  time: Date.now(),
-};
-
 class FakeSocket {
   static latest: FakeSocket;
   onopen?: () => void;
@@ -43,7 +35,7 @@ export const server = { isChartBroken: false };
 function answer(address: string) {
   const { pathname, searchParams } = new URL(address);
   if (pathname === '/stocks') return { source: 'simulated', stocks: STOCKS };
-  if (pathname.endsWith('/details')) return { symbol: 'AAPL', news: [NEWS], beta: 1.2 };
+  if (pathname.endsWith('/details')) return { symbol: 'AAPL', beta: 1.2 };
   const period = searchParams.get('period') as Period;
   const start = Date.now() - PERIOD_DAYS[period] * DAY;
   const points = [

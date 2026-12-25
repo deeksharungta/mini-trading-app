@@ -78,9 +78,9 @@ Charts are thin lines, and the brand's dark green looked nearly black on them. S
 
 The website's server asks the price server for the stocks on every visit and sends them inside the page. The browser starts its own requests before its JavaScript has loaded. On a slow phone connection, prices now show after 0.7 seconds instead of 2.9, and search engines can read them. They are never cached, because an old price is worse than a short wait. **Cost:** each visit makes one more request to the price server. After 1.5 seconds the page stops waiting and loads the way it did before.
 
-## 20. News and company numbers are extras
+## 20. Company numbers are extras
 
-They come from one separate request, so a slow or missing service can't hold back the price and the chart. Alpaca has news and volume but no company numbers, so those come from Finnhub. Descriptions are our own words, because the text other services show belongs to them. News pictures come from many websites, some slow and some several megabytes, so the server keeps a small copy of each, made with sharp. A few companies get little daily news with pictures, so real articles from their own websites are saved in `saved-news.ts` to fill the row. **Cost:** a second key to look after, the copies are made again after a restart, the saved articles get older until someone replaces them, and a new stock needs its own description. Finnhub's free plan is for personal use, so a real product would need a paid one.
+They come from one separate request, so a slow or missing service can't hold back the price and the chart. Alpaca has the volume, and the prices to work out beta. The rest, such as market cap, comes from Finnhub. Descriptions are our own words, because the text other services show belongs to them. **Cost:** a second key to look after, and a new stock needs its own description. Finnhub's free plan is for personal use, so a real product would need a paid one.
 
 ## 21. One request for every small chart
 
@@ -88,4 +88,4 @@ Each row used to load its own small chart, which was fine for 20 stocks but mean
 
 ## 22. Providers of real prices share one interface
 
-`MarketData` lists what the server needs from a provider: market hours, prices, history and live trades. Alpaca is one version of it, so another provider would be one new folder and one line in `index.ts`. **Cost:** none yet with one provider, but the interface is a guess until there is a second one. News, volume and beta still come straight from Alpaca, and the "Live from IEX" label has to change with the provider.
+`MarketData` lists what the server needs from a provider: market hours, prices, history and live trades. Alpaca is one version of it, so another provider would be one new folder and one line in `index.ts`. **Cost:** none yet with one provider, but the interface is a guess until there is a second one. Volume and beta still come straight from Alpaca, and the "Live from IEX" label has to change with the provider.

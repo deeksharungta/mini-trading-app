@@ -9,14 +9,13 @@ import { Suspense, use, type ReactNode } from 'react';
 import { PercentChange } from '@/components/shared/price';
 import { Skeleton } from '@/components/ui/skeleton';
 import { DIRECTION_COLORS } from '@/lib/constants';
-import { StockNews } from './stock-news';
 
 interface StockFactsProps {
   stock: Stock;
   firstDetails?: Promise<DetailsResponse | undefined>;
 }
 
-// Until the news and company numbers arrive, everything else is already there.
+// Until the company numbers arrive, everything else is already there.
 export function StockFacts({ stock, firstDetails }: StockFactsProps) {
   if (!firstDetails) return <Facts stock={stock} />;
   return (
@@ -31,7 +30,7 @@ const FactsWithDetails = ({ stock, firstDetails }: Required<StockFactsProps>) =>
 );
 
 function Facts({ stock, details }: { stock: Stock; details?: DetailsResponse }) {
-  const { description, companyFacts, numbers, areNumbersLoading, bars, news } = useStockFacts(
+  const { description, companyFacts, numbers, areNumbersLoading, bars } = useStockFacts(
     stock,
     details,
   );
@@ -51,11 +50,6 @@ function Facts({ stock, details }: { stock: Stock; details?: DetailsResponse }) 
       <Section title="Performance">
         <Performance bars={bars} />
       </Section>
-      {news.length > 0 && (
-        <Section title="News" className="lg:col-span-2">
-          <StockNews symbol={stock.symbol} news={news} />
-        </Section>
-      )}
     </div>
   );
 }

@@ -38,31 +38,9 @@ describe('stock routes', () => {
     expect(histories.AAPL).toHaveLength(one.points.length);
   });
 
-  test('says there is no news and no metrics when there are no keys', async () => {
+  test('leaves out the company numbers when there are no keys', async () => {
     const response = await server.inject('/stocks/AAPL/details');
-    expect(detailsResponseSchema.parse(response.json())).toEqual({ symbol: 'AAPL', news: [] });
-  });
-
-  test("sends a picture's full address, with the one the visitor used", async () => {
-    const item = {
-      id: 1,
-      headline: 'Hello',
-      source: 'news.test',
-      url: 'https://news.test',
-      time: 1,
-    };
-    const news = [{ ...item, image: '/news-pictures/1' }, item];
-    const loadDetails = async (symbol: string) => ({ symbol, news });
-    const headers = { host: 'prices.test', 'x-forwarded-proto': 'https' };
-    const response = await buildServer({ loadDetails }).inject({
-      url: '/stocks/AAPL/details',
-      headers,
-    });
-    const body = detailsResponseSchema.parse(response.json());
-    expect(body.news.map(({ image }) => image)).toEqual([
-      'https://prices.test/news-pictures/1',
-      undefined,
-    ]);
+    expect(detailsResponseSchema.parse(response.json())).toEqual({ symbol: 'AAPL' });
   });
 
   test.each(['history?period=1D', 'details'])(

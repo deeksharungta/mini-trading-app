@@ -42,7 +42,6 @@ export function useStockFacts(stock: Stock, firstDetails?: DetailsResponse) {
   return {
     description: company?.description,
     companyFacts: company ? companyFacts(company) : [],
-    news: details?.news ?? [],
     numbers: keyNumbers({
       quote,
       open: day.data?.[0]?.open,

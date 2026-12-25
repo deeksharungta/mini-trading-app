@@ -13,11 +13,9 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Text } from '@/components/ui/text';
 import { useTextScale } from '@/hooks/use-space';
 import { DIRECTION_COLORS, RADII, SCREEN_MARGIN, space } from '@/theme';
-import { StockNews } from './stock-news';
 
 export function StockFacts({ stock }: { stock: Stock }) {
-  const { description, companyFacts, numbers, areNumbersLoading, bars, news } =
-    useStockFacts(stock);
+  const { description, companyFacts, numbers, areNumbersLoading, bars } = useStockFacts(stock);
   return (
     <View style={styles.facts}>
       {description && (
@@ -39,12 +37,6 @@ export function StockFacts({ stock }: { stock: Stock }) {
         <SectionTitle title="Performance" />
         <Performance bars={bars} />
       </View>
-      {news.length > 0 && (
-        <View>
-          <SectionTitle title="News" />
-          <StockNews symbol={stock.symbol} news={news} />
-        </View>
-      )}
     </View>
   );
 }
