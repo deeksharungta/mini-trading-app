@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import type { AlpacaRequests } from '../alpaca/requests';
 import { openTradeStream } from '../alpaca/trade-stream';
+import { SYMBOLS } from '../stocks/catalog';
 import { AvailableSource } from './available-source';
 import { LiveFeed } from './live-feed';
-import { SYMBOLS } from './live-source';
 
 vi.mock('../alpaca/trade-stream');
 

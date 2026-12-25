@@ -1,8 +1,7 @@
 import { describe, expect, test, vi } from 'vitest';
-import { CATALOG } from '../stocks/catalog';
+import { SYMBOLS } from '../stocks/catalog';
 import { SimulatedSource } from './simulated-source';
 
-const SYMBOLS = CATALOG.map((stock) => stock.symbol);
 const NOW = Date.UTC(2026, 11, 25, 9, 30, 12);
 const MINUTE = 60 * 1000;
 const HOUR = 60 * MINUTE;

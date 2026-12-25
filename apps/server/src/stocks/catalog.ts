@@ -22,4 +22,6 @@ export const CATALOG = [
   { symbol: 'UBER', name: 'Uber', exchange: 'NYSE', startPrice: 60.85 },
 ];
 
+export const SYMBOLS = CATALOG.map((stock) => stock.symbol);
+
 export const findStock = (symbol: string) => CATALOG.find((stock) => stock.symbol === symbol);

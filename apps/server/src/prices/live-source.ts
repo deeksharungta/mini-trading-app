@@ -1,12 +1,11 @@
 import type { HistoryPoint, Period, Quote } from '@mini-trading/shared';
 import { isToday } from '../alpaca/market-day';
 import type { AlpacaRequests, Histories } from '../alpaca/requests';
-import { CATALOG } from '../stocks/catalog';
+import { SYMBOLS } from '../stocks/catalog';
 import { PERIOD_STEPS } from './periods';
 import type { History, PriceSource, Quotes } from './price-source';
 
 const HISTORY_MAX_AGE_MS = 60_000;
-export const SYMBOLS = CATALOG.map((stock) => stock.symbol);
 
 export class LiveSource implements PriceSource {
   private readonly quotes = new Map<string, Quote>();

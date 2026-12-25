@@ -1,6 +1,7 @@
 import { AlpacaRequests, type AlpacaKeys } from '../alpaca/requests';
 import { openTradeStream } from '../alpaca/trade-stream';
-import { LiveSource, SYMBOLS } from './live-source';
+import { SYMBOLS } from '../stocks/catalog';
+import { LiveSource } from './live-source';
 
 const CHECK_MS = 60_000;
 const RETRY_MS = 5_000;
