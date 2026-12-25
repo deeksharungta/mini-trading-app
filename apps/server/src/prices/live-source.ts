@@ -1,6 +1,7 @@
 import type { HistoryPoint, Period, Quote } from '@mini-trading/shared';
 import { isToday } from '../alpaca/market-day';
 import type { AlpacaRequests, Histories } from '../alpaca/requests';
+import { remember } from '../remember';
 import { SYMBOLS } from '../stocks/catalog';
 import { PERIOD_STEPS } from './periods';
 import type { History, PriceSource, Quotes } from './price-source';
@@ -18,12 +19,15 @@ const singlePrice = (time: number, price: number): HistoryPoint => ({
 export class LiveSource implements PriceSource {
   lastTradeAt?: Date;
   private readonly quotes = new Map<string, Quote>();
-  private readonly histories = new Map<
-    Period,
-    { loadedAt: number; bySymbol: Promise<Histories> }
-  >();
+  private readonly loadHistories: (period: Period) => Promise<Histories>;
 
-  constructor(private readonly alpaca: AlpacaRequests) {}
+  constructor(private readonly alpaca: AlpacaRequests) {
+    // One call loads all 20 stocks, and everyone who opens a chart in the same minute shares it.
+    this.loadHistories = remember(
+      (period: Period) => alpaca.getHistories(SYMBOLS, period),
+      HISTORY_MAX_AGE_MS,
+    );
+  }
 
   async loadQuotes() {
     for (const quote of await this.alpaca.getQuotes(SYMBOLS)) this.quotes.set(quote.symbol, quote);
@@ -60,15 +64,5 @@ export class LiveSource implements PriceSource {
       line.unshift(singlePrice(first - PERIOD_STEPS[period], previousClose));
     }
     return { source: 'live', points: line };
-  }
-
-  // One call loads all 20 stocks, and everyone who opens a chart in the same minute shares it.
-  private loadHistories(period: Period) {
-    const saved = this.histories.get(period);
-    if (saved && Date.now() - saved.loadedAt < HISTORY_MAX_AGE_MS) return saved.bySymbol;
-    const bySymbol = this.alpaca.getHistories(SYMBOLS, period);
-    this.histories.set(period, { loadedAt: Date.now(), bySymbol });
-    bySymbol.catch(() => this.histories.delete(period));
-    return bySymbol;
   }
 }

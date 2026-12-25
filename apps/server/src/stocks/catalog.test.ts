@@ -1,7 +1,7 @@
-import { DESCRIPTIONS } from '@mini-trading/shared';
+import { COMPANIES } from '@mini-trading/shared';
 import { expect, test } from 'vitest';
 import { CATALOG } from './catalog';
 
-test('every stock has a description', () => {
-  expect(CATALOG.filter(({ symbol }) => !DESCRIPTIONS[symbol])).toEqual([]);
+test('every stock has company info', () => {
+  expect(CATALOG.filter(({ symbol }) => !COMPANIES[symbol])).toEqual([]);
 });

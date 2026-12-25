@@ -1,4 +1,4 @@
-import { DESCRIPTIONS } from '@mini-trading/shared';
+import { COMPANIES } from '@mini-trading/shared';
 import { historyUrl } from '@mini-trading/shared/client';
 import type { Metadata } from 'next';
 import { preload } from 'react-dom';
@@ -12,7 +12,7 @@ const symbolFrom = async ({ params }: StockPageProps) => (await params).symbol.t
 
 export async function generateMetadata(props: StockPageProps): Promise<Metadata> {
   const symbol = await symbolFrom(props);
-  const description = DESCRIPTIONS[symbol];
+  const description = COMPANIES[symbol]?.description;
   if (!description) return { title: 'Stock not found', robots: { index: false } };
   const stocks = (await getFirstStocks())?.stocks;
   const name = stocks?.find((stock) => stock.symbol === symbol)?.name;
@@ -25,7 +25,7 @@ export async function generateMetadata(props: StockPageProps): Promise<Metadata>
 
 export default async function StockPage(props: StockPageProps) {
   const symbol = await symbolFrom(props);
-  if (DESCRIPTIONS[symbol]) {
+  if (COMPANIES[symbol]) {
     preload(historyUrl(SERVER_URL, symbol, '1D'), { as: 'fetch', crossOrigin: 'anonymous' });
   }
   return <StockDetail symbol={symbol} />;

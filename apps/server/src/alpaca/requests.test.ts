@@ -110,6 +110,15 @@ test('leaves out trades before and after market hours', async () => {
   );
 });
 
+test("asks for one stock's news from the last month", async () => {
+  const fakeFetch = alpacaAnswers(Response.json({ news: [] }));
+  expect(await alpaca.getNews('AAPL')).toEqual([]);
+  expect(Object.fromEntries(new URL(fakeFetch.mock.calls[0]![0]).searchParams)).toMatchObject({
+    symbols: 'AAPL',
+    start: '2026-11-23T15:00:00.000Z',
+  });
+});
+
 test('fails on an error, a missing stock or a broken price', async () => {
   alpacaAnswers(
     new Response('no', { status: 401 }),

@@ -1,7 +1,7 @@
 import type { PricePoint, Period } from '../../history';
 import type { Quote, Stock } from '../../stocks';
 import { PERIOD_INFO, periodChange } from './chart';
-import { changeBetween, formatPercent, formatPrice, type Change } from './format';
+import { changeBetween, formatPercent, type Change } from './format';
 
 export interface LowAndHigh {
   low: number;
@@ -54,15 +54,6 @@ export function performanceBars(changes: PeriodChange[]) {
     };
   });
 }
-
-export const keyNumbers = (quote: Quote, exchange: string, pastYear?: LowAndHigh) => [
-  { label: 'Previous close', value: formatPrice(quote.previousClose) },
-  { label: 'Exchange', value: exchange, isWord: true },
-  { label: "Today's high", value: formatPrice(quote.high) },
-  { label: 'Year high', value: pastYear && formatPrice(pastYear.high) },
-  { label: "Today's low", value: formatPrice(quote.low) },
-  { label: 'Year low', value: pastYear && formatPrice(pastYear.low) },
-];
 
 // The year's history can be a day old, so today's low and high count too.
 export function yearRange(points: PricePoint[] | undefined, quote: Quote) {

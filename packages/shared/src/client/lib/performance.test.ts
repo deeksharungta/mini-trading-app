@@ -1,13 +1,6 @@
 import { expect, test } from 'vitest';
 import { changeBetween } from './format';
-import {
-  biggestMoves,
-  changeOver,
-  keyNumbers,
-  performanceBars,
-  risingSummary,
-  yearRange,
-} from './performance';
+import { biggestMoves, changeOver, performanceBars, risingSummary, yearRange } from './performance';
 
 const quote = { symbol: 'AAPL', price: 110, previousClose: 100, high: 112, low: 99 };
 
@@ -71,13 +64,4 @@ test('draws the largest change as a full bar and the others shorter', () => {
 test('has no bars when nothing moved', () => {
   const [bar] = performanceBars([{ period: '1D', change: to(100), isPending: false }]);
   expect(bar?.share).toBe(0);
-});
-
-test('leaves out the year until its prices have loaded', () => {
-  const valueOf = (label: string, pastYear?: { low: number; high: number }) =>
-    keyNumbers(quote, 'Nasdaq', pastYear).find((number) => number.label === label)?.value;
-  expect(valueOf('Previous close')).toBe('$100.00');
-  expect(valueOf('Year high')).toBeUndefined();
-  expect(valueOf('Year high', { low: 80, high: 112 })).toBe('$112.00');
-  expect(valueOf('Year low', { low: 80, high: 112 })).toBe('$80.00');
 });

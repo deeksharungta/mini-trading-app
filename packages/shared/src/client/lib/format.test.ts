@@ -2,6 +2,7 @@ import { expect, test } from 'vitest';
 import {
   changeBetween,
   formatAmount,
+  formatLarge,
   formatNumber,
   formatPercent,
   formatPrice,
@@ -24,6 +25,11 @@ test('prices under a dollar show four decimals, and so do their changes', () => 
 
 test('numbers on the chart have no dollar sign', () => {
   expect(formatNumber(1234.5)).toBe('1,234.50');
+});
+
+test('large numbers are shortened', () => {
+  const numbers = [5.02e12, 1e9, 999_990_000, 1500, 999];
+  expect(numbers.map(formatLarge)).toEqual(['5.02T', '1.00B', '999.99M', '1.50K', '999']);
 });
 
 test('a rise shows a plus sign', () => {

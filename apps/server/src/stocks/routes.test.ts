@@ -1,4 +1,8 @@
-import { historyResponseSchema, stocksResponseSchema } from '@mini-trading/shared';
+import {
+  detailsResponseSchema,
+  historyResponseSchema,
+  stocksResponseSchema,
+} from '@mini-trading/shared';
 import { afterAll, describe, expect, test } from 'vitest';
 import { buildServer } from '../server';
 
@@ -21,12 +25,20 @@ describe('stock routes', () => {
     expect(body).toMatchObject({ symbol: 'AAPL', period: '1W', source: 'simulated' });
   });
 
-  test('returns 404 for an unknown stock', async () => {
-    const response = await server.inject('/stocks/NOPE/history?period=1D');
-
-    expect(response.statusCode).toBe(404);
-    expect(response.json()).toEqual({ message: 'Unknown stock: NOPE' });
+  test('says there is no news and no metrics when there are no keys', async () => {
+    const response = await server.inject('/stocks/AAPL/details');
+    expect(detailsResponseSchema.parse(response.json())).toEqual({ symbol: 'AAPL', news: [] });
   });
+
+  test.each(['history?period=1D', 'details'])(
+    'returns 404 for an unknown stock: %s',
+    async (path) => {
+      const response = await server.inject(`/stocks/NOPE/${path}`);
+
+      expect(response.statusCode).toBe(404);
+      expect(response.json()).toEqual({ message: 'Unknown stock: NOPE' });
+    },
+  );
 
   test.each(['', '?period=2D', '?period=1D&period=1W'])(
     'returns 400 for a bad period: "%s"',

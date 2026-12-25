@@ -1,4 +1,5 @@
-export * from './descriptions';
+export * from './companies';
+export * from './details';
 export * from './history';
 export * from './messages';
 export * from './stocks';

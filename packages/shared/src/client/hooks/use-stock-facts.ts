@@ -1,18 +1,31 @@
 'use client';
 
-import { useQueries } from '@tanstack/react-query';
-import { DESCRIPTIONS } from '../../descriptions';
+import { useQueries, useQuery } from '@tanstack/react-query';
+import { COMPANIES } from '../../companies';
 import { PERIODS } from '../../history';
 import type { Stock } from '../../stocks';
-import { changeOver, keyNumbers, performanceBars, yearRange } from '../lib/performance';
+import { companyFacts, keyNumbers } from '../lib/key-numbers';
+import { changeOver, performanceBars, yearRange } from '../lib/performance';
+import { fetchDetails } from '../server/requests';
 import { useHistoryQueries } from './use-history';
 import { useQuote } from './use-prices';
+import { useServerUrl } from './use-server-url';
+
+const DETAILS_MAX_AGE_MS = 10 * 60_000;
 
 export type StockFacts = ReturnType<typeof useStockFacts>;
 
 // Shares its requests with the chart, which loads the same periods.
 export function useStockFacts(stock: Stock) {
   const quote = useQuote(stock);
+  const serverUrl = useServerUrl();
+  // The page works without these, so they are left out until they arrive.
+  const { data: details } = useQuery({
+    queryKey: ['details', stock.symbol],
+    queryFn: () => fetchDetails(serverUrl, stock.symbol),
+    staleTime: DETAILS_MAX_AGE_MS,
+  });
+  const company = COMPANIES[stock.symbol];
   const queriesFor = useHistoryQueries();
   const histories = useQueries({
     queries: PERIODS.map((period) => queriesFor(stock.symbol, period)),
@@ -23,8 +36,10 @@ export function useStockFacts(stock: Stock) {
   });
   const year = histories[PERIODS.indexOf('1Y')]!;
   return {
-    description: DESCRIPTIONS[stock.symbol],
-    numbers: keyNumbers(quote, stock.exchange, yearRange(year.data, quote)),
+    description: company?.description,
+    companyFacts: company ? companyFacts(company) : [],
+    news: details?.news ?? [],
+    numbers: keyNumbers(quote, stock.exchange, yearRange(year.data, quote), details?.metrics),
     isYearLoading: year.isPending,
     bars: performanceBars(changes),
   };

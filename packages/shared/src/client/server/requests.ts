@@ -1,4 +1,5 @@
 import type { ZodType } from 'zod';
+import { detailsResponseSchema } from '../../details';
 import { historyResponseSchema, type HistoryResponse, type Period } from '../../history';
 import { stocksResponseSchema, type PriceSourceName } from '../../stocks';
 import { addressOf } from './address';
@@ -25,6 +26,9 @@ export async function fetchHistory(
   if (history.source !== source) throw new Error(`Expected ${source} prices from ${url}`);
   return history;
 }
+
+export const fetchDetails = (serverUrl: string, symbol: string) =>
+  get(addressOf(serverUrl, `/stocks/${symbol}/details`), detailsResponseSchema);
 
 async function get<T>(url: string, schema: ZodType<T>, timeoutMs = TIMEOUT_MS): Promise<T> {
   const response = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
