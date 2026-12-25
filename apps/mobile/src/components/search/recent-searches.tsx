@@ -1,21 +1,21 @@
-import { COLORS, useRecentlyViewed } from '@mini-trading/shared/client';
+import { COLORS, useRecentSearches } from '@mini-trading/shared/client';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { SectionTitle } from '@/components/shared/section-title';
 import { StockStrip } from '@/components/shared/stock-strip';
 import { Text } from '@/components/shared/text';
 import { space } from '@/theme';
 
-const TITLE = 'Recently viewed';
+const TITLE = 'Recent searches';
 
-export function RecentlyViewed() {
-  const { stocks, clear } = useRecentlyViewed();
+export function RecentSearches() {
+  const { stocks, clear } = useRecentSearches();
   if (!stocks.length) return null;
   return (
     <View style={styles.recent}>
       <SectionTitle title={TITLE}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Clear recently viewed"
+          accessibilityLabel="Clear recent searches"
           onPress={clear}
           style={styles.clear}
         >

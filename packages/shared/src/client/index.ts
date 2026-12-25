@@ -6,7 +6,7 @@ export { useMovingStocks, useRisingSummary, useSortByMove } from './hooks/use-mo
 export { usePeriod } from './hooks/use-period';
 export { usePerformance } from './hooks/use-performance';
 export { usePriceFlash, usePriceStatus, useQuote } from './hooks/use-prices';
-export { useRecentlyViewed, useSaveView } from './hooks/use-recently-viewed';
+export { useRecentSearches, useSaveSearch } from './hooks/use-recent-searches';
 export { useStocks } from './hooks/use-stocks';
 export { useWatched, useWatchedStocks, useWatchlist } from './hooks/use-watchlist';
 export { useZoomRanges } from './hooks/use-zoom-ranges';

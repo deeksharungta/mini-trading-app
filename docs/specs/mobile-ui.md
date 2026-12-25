@@ -15,14 +15,14 @@
 | Screen    | What shows                                                                                                                                      |
 | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | Home      | Logo and price status. The watchlist as a row of logos that scrolls sideways. Then all the stocks, with All, Rising and Falling to filter them. |
-| Search    | A search box. Before typing: recently viewed stocks as a row of logos, and today's five biggest moves. While typing: the matching stocks.       |
+| Search    | A search box. Before typing: recent searches as a row of logos, and today's five biggest moves. While typing: the matching stocks.              |
 | Watchlist | How many of the starred stocks are up in the chosen period, the periods, then the starred stocks with a wider chart.                            |
 | Stock     | Back and star. Logo, name, price, change, chart and periods. Then a description, the key numbers, and a bar for the change in each period.      |
 
 - **A stock row:** logo, name, symbol, small chart, live price and change. Tapping it opens the stock. The biggest moves have no chart.
 - **Starring** is on the stock page. The watchlist is saved on the phone.
 - **Home with an empty watchlist:** the row of logos is hidden.
-- **Recently viewed:** the last five stocks opened, newest first, saved on the phone. "Clear" removes them all.
+- **Recent searches:** the last five stocks opened from the search results, newest first, saved on the phone. Hidden until there is one. "Clear" removes them all.
 - **The chosen period** is shared by the watchlist and the stock pages.
 - **Key numbers:** previous close, exchange, and the high and low of today and of the past year.
 - **Description:** one or two sentences on what the company does, written by us and kept in `packages/shared`. A stock without one doesn't show the section.
@@ -47,7 +47,7 @@ If it doesn't run on this Expo version or doesn't zoom smoothly, the replacement
 - The watchlist is empty: the same picture, animation and words as the website, with a button to all stocks
 - A period has no prices: a message in place of the chart
 - A logo doesn't load: the first letter of the symbol
-- The saved watchlist or recently viewed list is broken: start with an empty one
+- The saved watchlist or recent searches are broken: start with an empty one
 - Large text is turned on: text grows up to a limit, and rows don't break
 - A notch or home bar: content stays inside the safe area
 
