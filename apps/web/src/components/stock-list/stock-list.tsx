@@ -2,13 +2,13 @@
 
 import { searchStocks, useStocks, useWatchedStocks } from '@mini-trading/shared/client';
 import { useParams, usePathname } from 'next/navigation';
-import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { CrashGuard, Message } from '@/components/ui/message';
 import { HeadShake, TapTheStar, WaitingRows } from '@/components/ui/pictures';
+import { moveWithArrowKeys } from '@/lib/browser';
 import { DEFAULT_SYMBOL } from '@/lib/constants';
 import { ListSkeleton } from './list-skeleton';
 import { ListTabs, type ListTab } from './list-tabs';
-import { LIST_LAYOUT } from './row-layout';
 import { SearchBox } from './search-box';
 import { StockRow } from './stock-row';
 
@@ -81,7 +81,7 @@ export function StockList() {
       // The key replays the row animation. The scroll margin keeps a focused row clear of the search bar.
       <ul
         key={tab}
-        className={`${LIST_LAYOUT} **:scroll-mt-48 split:**:scroll-mt-3`}
+        className="stock-list **:scroll-mt-48 split:**:scroll-mt-3"
         onKeyDown={moveWithArrowKeys}
         onClick={() => (savedScroll.current = window.scrollY)}
       >
@@ -117,13 +117,4 @@ export function StockList() {
       </div>
     </section>
   );
-}
-
-function moveWithArrowKeys(event: KeyboardEvent<HTMLUListElement>) {
-  const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
-  const links = [...event.currentTarget.querySelectorAll('a')];
-  const current = links.findIndex((link) => link === document.activeElement);
-  if (!step || current === -1) return;
-  event.preventDefault();
-  links[current + step]?.focus();
 }

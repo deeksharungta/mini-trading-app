@@ -1,10 +1,9 @@
 import { Shimmer, Skeleton } from '@/components/ui/skeleton';
-import { LIST_LAYOUT, ROW_LAYOUT } from './row-layout';
 
 export function ListSkeleton() {
   return (
     <div role="status" aria-label="Loading stocks" className="relative overflow-hidden">
-      <div className={LIST_LAYOUT}>
+      <div className="stock-list">
         <Rows />
       </div>
       <Shimmer />
@@ -14,7 +13,7 @@ export function ListSkeleton() {
 
 function Rows() {
   return Array.from({ length: 12 }, (_, index) => (
-    <div key={index} className={ROW_LAYOUT}>
+    <div key={index} className="stock-row">
       <span className="block size-10 rounded-full bg-line" />
       <div className="flex h-11 flex-col justify-center gap-2">
         <span className="block h-3.5 w-24 rounded bg-line" />
