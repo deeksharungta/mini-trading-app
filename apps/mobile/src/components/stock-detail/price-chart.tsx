@@ -3,6 +3,7 @@ import {
   chartSummary,
   COLORS,
   formatNumber,
+  mixPrice,
   priceLabels,
   priceRange,
   timeLabels,
@@ -16,6 +17,7 @@ import { useZoom } from '@/hooks/use-zoom';
 import { FONT_SIZES, space } from '@/theme';
 import { ChartBubble } from './chart-bubble';
 import { ChartLabels } from './chart-labels';
+import { ChartReveal } from './chart-reveal';
 
 const FONT = { typeface: Figtree_500Medium, fontSize: FONT_SIZES.tab };
 const INSETS = { left: 0, bottom: space(7) };
@@ -33,15 +35,8 @@ const SCRUB = { tooltipPlacement: 'point' } as const;
 const END_SPACE = 0.02;
 
 export function PriceChart({ name, quote, chart, change }: PriceChartProps) {
-  const { period, labelPeriod, isZooming, line, seconds, labelLine, labelSeconds, zoomLine } =
-    chart;
-  const { viewport, progress } = useZoom({
-    window: seconds / (1 - END_SPACE),
-    oldWindow: labelSeconds / (1 - END_SPACE),
-    range: priceRange(line, quote.price, seconds),
-    endSpace: END_SPACE,
-    isZooming,
-  });
+  const { period, labelPeriod, isZooming, line, labelLine, labelSeconds, zoomLine } = chart;
+  const { viewport, snapKey, progress } = useZoom(chart, quote.price, END_SPACE);
   const isMotionReduced = useReducedMotion();
   const price = useDerivedValue(() => withTiming(quote.price, { duration: 400 }));
   // The chart counts time in seconds.
@@ -52,7 +47,7 @@ export function PriceChart({ name, quote, chart, change }: PriceChartProps) {
     [line, zoomLine],
   );
   const drawn = useDerivedValue(() =>
-    points.map(({ time, from, to }) => ({ time, value: from + (to - from) * progress.get() })),
+    points.map((point) => ({ time: point.time, value: mixPrice(point, progress.get()) })),
   );
   const data = useDerivedValue(() => [
     ...drawn.get(),
@@ -65,6 +60,7 @@ export function PriceChart({ name, quote, chart, change }: PriceChartProps) {
       data={data}
       value={price}
       viewport={viewport}
+      snapKey={snapKey}
       theme="light"
       accentColor={change.direction === 'down' ? COLORS.loss : COLORS.gain}
       style={styles.chart}
@@ -82,14 +78,17 @@ export function PriceChart({ name, quote, chart, change }: PriceChartProps) {
       momentum={false}
       scrub={SCRUB}
       renderOverlay={({ scale }) => (
-        <ChartLabels
-          scale={scale}
-          prices={priceLabels(priceRange(labelLine, quote.price, labelSeconds), quote.price)}
-          times={timeLabels({ line: labelLine, seconds: labelSeconds }, labelPeriod)}
-          period={labelPeriod}
-          endSpace={END_SPACE}
-          isZooming={isZooming}
-        />
+        <>
+          <ChartReveal scale={scale} />
+          <ChartLabels
+            scale={scale}
+            prices={priceLabels(priceRange(labelLine, quote.price, labelSeconds), quote.price)}
+            times={timeLabels({ line: labelLine, seconds: labelSeconds }, labelPeriod)}
+            period={labelPeriod}
+            endSpace={END_SPACE}
+            isZooming={isZooming}
+          />
+        </>
       )}
       renderTooltip={({ time, value }) => (
         <ChartBubble time={time} value={value} line={line} period={period} />

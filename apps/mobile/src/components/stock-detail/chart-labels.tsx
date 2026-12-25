@@ -44,6 +44,7 @@ export function ChartLabels({
   });
   return (
     <>
+      <Animated.View style={[styles.edge, pricesPlace]} />
       <Animated.View aria-hidden style={[styles.prices, pricesPlace, fade]}>
         {prices.map(({ price, position }) => (
           // The chart's other text doesn't grow with the phone's text size either.
@@ -72,6 +73,14 @@ export function ChartLabels({
 }
 
 const styles = StyleSheet.create({
+  // The library only fades the colour under the line, so this fades the line too.
+  edge: {
+    position: 'absolute',
+    left: 0,
+    width: space(10),
+    backgroundImage: `linear-gradient(to right, ${COLORS.card}, ${COLORS.card}00)`,
+    pointerEvents: 'none',
+  },
   prices: { position: 'absolute', left: 0, right: space(3.5), pointerEvents: 'none' },
   times: { position: 'absolute', pointerEvents: 'none' },
   price: { right: 0, transform: [{ translateY: '-50%' }] },
@@ -80,6 +89,6 @@ const styles = StyleSheet.create({
     position: 'absolute',
     fontFamily: FONTS.medium,
     fontSize: FONT_SIZES.tab,
-    color: COLORS.muted,
+    color: `${COLORS.ink}66`,
   },
 });

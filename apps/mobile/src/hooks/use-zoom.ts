@@ -1,5 +1,12 @@
-import { ZOOM_TIME, type PriceRange } from '@mini-trading/shared/client';
-import { useEffect } from 'react';
+import {
+  priceRange,
+  rangeAt,
+  useZoomRanges,
+  ZOOM_TIME,
+  type PriceChartProps,
+  type PriceRange,
+} from '@mini-trading/shared/client';
+import { useEffect, useState } from 'react';
 import {
   Easing,
   useAnimatedReaction,
@@ -10,17 +17,19 @@ import {
 
 const ZOOM = { duration: ZOOM_TIME, easing: Easing.inOut(Easing.sin) };
 
-interface Zoom {
-  window: number;
-  oldWindow: number;
-  range: PriceRange;
-  endSpace: number;
-  isZooming: boolean;
-}
+export function useZoom(chart: PriceChartProps['chart'], livePrice: number, endSpace: number) {
+  const { line, isZooming } = chart;
+  const seconds = chart.seconds / (1 - endSpace);
+  const oldSeconds = chart.labelSeconds / (1 - endSpace);
+  const ranges = useZoomRanges(chart, livePrice);
+  const { min, max } = priceRange(line, livePrice, chart.seconds);
+  // The chart's own height starts flat and grows, so it gets the right one until its first frame.
+  const [isOpening, setIsOpening] = useState(true);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setIsOpening(false));
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
-// On its own, the chart's height jumps each time a higher or lower price comes into view.
-export function useZoom({ oldWindow, range: { min, max }, endSpace, isZooming, ...zoom }: Zoom) {
-  const seconds = zoom.window;
   const end = useSharedValue<number | null>(null);
   const window = useSharedValue<number | null>(seconds);
   const range = useSharedValue<PriceRange | null>(null);
@@ -37,22 +46,31 @@ export function useZoom({ oldWindow, range: { min, max }, endSpace, isZooming, .
     height.set(withTiming({ min, max }, ZOOM));
   }, [height, min, max]);
 
+  // From 0 to 1 during a zoom.
+  const progress = useDerivedValue(() => {
+    const from = Math.log(oldSeconds);
+    const distance = Math.log(seconds) - from;
+    if (distance === 0) return 1;
+    return Math.min(Math.max((logarithm.get() - from) / distance, 0), 1);
+  });
+
   useAnimatedReaction(
-    () => ({ ...height.get(), shown: Math.exp(logarithm.get()) }),
-    ({ shown, ...heights }) => {
+    () => ({
+      shown: Math.exp(logarithm.get()),
+      prices: ranges ? rangeAt(ranges, progress.get()) : height.get(),
+    }),
+    ({ shown, prices }) => {
       window.set(shown);
-      range.set(heights);
+      range.set(prices);
       // The chart ignores the range unless it also has an end.
-      end.set(isZooming ? Date.now() / 1000 + shown * endSpace : null);
+      end.set(isOpening || isZooming ? Date.now() / 1000 + shown * endSpace : null);
     },
   );
 
-  // From 0 to 1 during a zoom.
-  const progress = useDerivedValue(() => {
-    const from = Math.log(oldWindow);
-    const distance = Math.log(seconds) - from;
-    return distance === 0 ? 1 : Math.min((logarithm.get() - from) / distance, 1);
-  });
-
-  return { viewport: { end, window, range, windowSmoothing: false }, progress };
+  return {
+    viewport: { end, window, range, windowSmoothing: false },
+    // The chart jumps to its own height, without easing, when this changes.
+    snapKey: isOpening ? 'opening' : 'open',
+    progress,
+  };
 }
