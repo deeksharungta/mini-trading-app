@@ -3,6 +3,7 @@ import {
   chartSummary,
   COLORS,
   formatNumber,
+  mixPrice,
   priceLabels,
   priceRange,
   timeLabels,
@@ -33,15 +34,8 @@ const SCRUB = { tooltipPlacement: 'point' } as const;
 const END_SPACE = 0.02;
 
 export function PriceChart({ name, quote, chart, change }: PriceChartProps) {
-  const { period, labelPeriod, isZooming, line, seconds, labelLine, labelSeconds, zoomLine } =
-    chart;
-  const { viewport, progress } = useZoom({
-    window: seconds / (1 - END_SPACE),
-    oldWindow: labelSeconds / (1 - END_SPACE),
-    range: priceRange(line, quote.price, seconds),
-    endSpace: END_SPACE,
-    isZooming,
-  });
+  const { period, labelPeriod, isZooming, line, labelLine, labelSeconds, zoomLine } = chart;
+  const { viewport, snapKey, progress } = useZoom(chart, quote.price, END_SPACE);
   const isMotionReduced = useReducedMotion();
   const price = useDerivedValue(() => withTiming(quote.price, { duration: 400 }));
   // The chart counts time in seconds.
@@ -52,7 +46,7 @@ export function PriceChart({ name, quote, chart, change }: PriceChartProps) {
     [line, zoomLine],
   );
   const drawn = useDerivedValue(() =>
-    points.map(({ time, from, to }) => ({ time, value: from + (to - from) * progress.get() })),
+    points.map((point) => ({ time: point.time, value: mixPrice(point, progress.get()) })),
   );
   const data = useDerivedValue(() => [
     ...drawn.get(),
@@ -65,6 +59,7 @@ export function PriceChart({ name, quote, chart, change }: PriceChartProps) {
       data={data}
       value={price}
       viewport={viewport}
+      snapKey={snapKey}
       theme="light"
       accentColor={change.direction === 'down' ? COLORS.loss : COLORS.gain}
       style={styles.chart}
