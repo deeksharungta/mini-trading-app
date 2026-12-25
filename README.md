@@ -102,7 +102,7 @@ The main ones are here. [docs/decisions.md](docs/decisions.md) explains the bigg
 
 ### Design
 
-- **It follows Sarwa's branding,** so it feels like part of the same product. The footer says it is a demo.
+- **It follows Sarwa's branding,** so it feels like part of the same product.
 - **The chart zooms between periods.** It doesn't draw a new line each time. All the periods are joined into one line, and each one shows a part of it.
 - **Prices stay readable while they change.** The whole price flashes green or red and fades back. No digit moves on its own, because a price with a missing digit looks like a different price.
 - **Nothing jumps while loading.** Grey shapes sit where the content will be. Errors have a "Try again" button, and empty screens suggest what to do next.
@@ -116,8 +116,9 @@ This project was built with Claude Code.
 1. **Spec.** Each feature starts with a short spec in [docs/specs](docs/specs).
 2. **Build.** Claude follows the rules in [AGENTS.md](AGENTS.md) and the skills in [.claude/skills](.claude/skills).
 3. **Check.** `npm run check` runs before every commit, and new tests are proven by breaking the code once.
-4. **Review.** A [reviewer agent](.claude/agents/reviewer.md) reads the change. It also runs on GitHub for every pull request.
-5. **Merge.** A person reads and merges every pull request.
+4. **Break it.** The website was tested with data it would rarely get: a $1,234,567.89 price, a price under a cent, very long names, a price that never moves, no stocks at all, and text at twice the size. This follows Emil Kowalski's [break-ui](https://www.ui-skills.com/skills/emilkowalski/break-ui) skill.
+5. **Review.** A [reviewer agent](.claude/agents/reviewer.md) reads the change. It also runs on GitHub for every pull request.
+6. **Merge.** A person reads and merges every pull request.
 
 [docs/ai-log.md](docs/ai-log.md) has the prompts, what AI got wrong, and what changed because of it.
 
@@ -127,7 +128,7 @@ This project was built with Claude Code.
 
 - **One server.** Prices are kept in memory. To run many servers, one price service would send prices to all of them through Redis.
 - **One exchange.** Alpaca's free plan only has trades from IEX, so a price can be slightly different from other apps. It also allows one live connection for each key.
-- **No real phone was tested.** The phone app was checked on an iPhone simulator and an Android emulator.
+- **Few real phones were tested.** The phone app ran on one iPhone and one Samsung phone. Most checks were on an iPhone simulator and an Android emulator.
 - **The watchlist stays on one device,** because there are no accounts.
 
 Logos come from [Elbstream](https://elbstream.com).

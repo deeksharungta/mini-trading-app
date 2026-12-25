@@ -35,6 +35,11 @@ export const ANIMATION_SKILLS: Tool[] = [
 
 export const OTHER_SKILLS: Tool[] = [
   {
+    name: 'break-ui',
+    url: 'https://www.ui-skills.com/skills/emilkowalski/break-ui',
+    text: 'Fills the app with difficult data to see what breaks. Long prices and names, prices under a cent, flat charts and very large text now fit.',
+  },
+  {
     name: 'Emil Kowalski’s skills',
     url: 'https://github.com/emilkowalski/skills',
     text: 'Where the animation skills come from. They helped decide what to animate and what to leave still.',
