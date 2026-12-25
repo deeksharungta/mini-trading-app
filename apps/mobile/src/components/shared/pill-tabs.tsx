@@ -17,6 +17,8 @@ interface PillTabsProps<Option extends string> {
   options: readonly Option[];
   selected: Option;
   onSelect: (option: Option) => void;
+  // What a screen reader says, for an option that is only letters and numbers.
+  label?: (option: Option) => string;
   style?: StyleProp<ViewStyle>;
 }
 
@@ -24,6 +26,7 @@ export function PillTabs<Option extends string>({
   options,
   selected,
   onSelect,
+  label,
   style,
 }: PillTabsProps<Option>) {
   const width = 100 / options.length;
@@ -39,6 +42,7 @@ export function PillTabs<Option extends string>({
         <Pressable
           key={option}
           accessibilityRole="button"
+          accessibilityLabel={label?.(option)}
           accessibilityState={{ selected: option === selected }}
           onPress={() => onSelect(option)}
           style={styles.tab}

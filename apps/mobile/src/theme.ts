@@ -28,7 +28,7 @@ export const FONT_SIZES = {
 // Lets people have larger text, up to the point where a stock row would break.
 export const LARGEST_TEXT = 1.4;
 
-export const RADII = { skeleton: 4, button: 8, input: 10, card: 14, round: 999 } as const;
+export const RADII = { skeleton: 4, button: 8, card: 14, round: 999 } as const;
 
 export const CARD = {
   borderWidth: 1,
@@ -46,6 +46,7 @@ export const LOGO_SIZE = space(10.5);
 export const LARGE_LOGO_SIZE = space(12.5);
 export const CHART_HEIGHT = space(50);
 export const SPARKLINE = { width: space(15), height: space(7), lineShare: 0.8 } as const;
+export const WIDE_SPARKLINE = { width: space(24), height: space(11) } as const;
 
 export const PILL_COLOR = `${COLORS.gain}24`;
 
