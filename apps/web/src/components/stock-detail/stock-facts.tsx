@@ -1,25 +1,39 @@
 import type { Stock } from '@mini-trading/shared';
-import { useStockFacts, type Change, type StockFacts as Facts } from '@mini-trading/shared/client';
+import {
+  useStockFacts,
+  type Change,
+  type Fact,
+  type StockFacts as Facts,
+} from '@mini-trading/shared/client';
 import type { ReactNode } from 'react';
 import { PercentChange } from '@/components/shared/percent-change';
 import { Skeleton } from '@/components/ui/skeleton';
 import { DIRECTION_COLORS } from '@/lib/constants';
+import { StockNews } from './stock-news';
 
 export function StockFacts({ stock }: { stock: Stock }) {
-  const { description, numbers, isYearLoading, bars } = useStockFacts(stock);
+  const { description, companyFacts, numbers, isYearLoading, bars, news } = useStockFacts(stock);
   return (
     <div className="grid gap-8 lg:grid-cols-2 lg:gap-x-14">
       {description && (
         <Section title="About" className="lg:col-span-2">
-          <p className="max-w-prose text-muted">{description}</p>
+          <div className="grid gap-5 lg:grid-cols-2 lg:gap-x-14">
+            <p className="max-w-prose text-muted">{description}</p>
+            <FactGrid facts={companyFacts} />
+          </div>
         </Section>
       )}
       <Section title="Key numbers">
-        <KeyNumbers numbers={numbers} isYearLoading={isYearLoading} />
+        <FactGrid facts={numbers} isLoading={isYearLoading} />
       </Section>
       <Section title="Performance">
         <Performance bars={bars} />
       </Section>
+      {news.length > 0 && (
+        <Section title="News" className="lg:col-span-2">
+          <StockNews news={news} />
+        </Section>
+      )}
     </div>
   );
 }
@@ -39,15 +53,15 @@ function Section({ title, className = '', children }: SectionProps) {
   );
 }
 
-function KeyNumbers({ numbers, isYearLoading }: Pick<Facts, 'numbers' | 'isYearLoading'>) {
+function FactGrid({ facts, isLoading }: { facts: Fact[]; isLoading?: boolean }) {
   return (
-    <dl className="grid grid-cols-2 gap-4 @max-tight:grid-cols-1">
-      {numbers.map(({ label, value, isWord }) => (
+    <dl className="grid grid-cols-2 content-start gap-4 @max-tight:grid-cols-1">
+      {facts.map(({ label, value, isWord }) => (
         <div key={label} className="min-w-0">
           <dt className="text-label text-muted">{label}</dt>
           {/* A word looks heavier than digits of the same weight, so it is thinner. */}
           <dd className={`mt-0.5 text-stat ${isWord ? 'truncate font-medium' : 'font-semibold'}`}>
-            {!value && isYearLoading ? <Skeleton className="h-6 w-20 rounded" /> : (value ?? '–')}
+            {!value && isLoading ? <Skeleton className="h-6 w-20 rounded" /> : (value ?? '–')}
           </dd>
         </div>
       ))}
