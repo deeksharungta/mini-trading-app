@@ -2,8 +2,7 @@
 
 import { DRAWINGS } from '@mini-trading/shared/client';
 import { Skeleton } from '@/components/ui/skeleton';
-import { PanelLayout } from './panel-layout';
-import { StockLayout } from './stock-layout';
+import { PanelLayout, StockLayout } from './stock-layout';
 
 export function DetailSkeleton() {
   return (

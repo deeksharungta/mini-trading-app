@@ -6,12 +6,11 @@ import {
   useChart,
   useQuote,
 } from '@mini-trading/shared/client';
-import { LivePrice } from '@/components/shared/live-price';
-import { PercentChange } from '@/components/shared/percent-change';
+import { LivePrice, PercentChange } from '@/components/shared/price';
 import { Message } from '@/components/ui/message';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ChartSkeleton } from './skeletons';
-import { PanelLayout } from './panel-layout';
+import { PanelLayout } from './stock-layout';
 import { PriceChart } from './price-chart';
 
 export function StockPanel({ stock }: { stock: Stock }) {

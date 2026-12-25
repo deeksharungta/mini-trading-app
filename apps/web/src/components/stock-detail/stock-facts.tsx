@@ -6,7 +6,7 @@ import {
   type StockFacts as Facts,
 } from '@mini-trading/shared/client';
 import type { ReactNode } from 'react';
-import { PercentChange } from '@/components/shared/percent-change';
+import { PercentChange } from '@/components/shared/price';
 import { Skeleton } from '@/components/ui/skeleton';
 import { DIRECTION_COLORS } from '@/lib/constants';
 import { StockNews } from './stock-news';

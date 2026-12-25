@@ -2,7 +2,7 @@
 
 import { formatPrice } from '@mini-trading/shared/client';
 import { useState } from 'react';
-import { LivePrice } from '@/components/shared/live-price';
+import { LivePrice } from '@/components/shared/price';
 import { Button } from '@/components/ui/button';
 import styles from './_tried/tried.module.css';
 import { Dropped, InTheApp } from './section';

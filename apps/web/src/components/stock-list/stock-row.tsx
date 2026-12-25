@@ -9,8 +9,7 @@ import {
 } from '@mini-trading/shared/client';
 import Link from 'next/link';
 import { memo } from 'react';
-import { LivePrice } from '@/components/shared/live-price';
-import { PercentChange } from '@/components/shared/percent-change';
+import { LivePrice, PercentChange } from '@/components/shared/price';
 import { StarIcon } from '@/components/shared/star-icon';
 import { StockLogo } from '@/components/shared/stock-logo';
 import { FadeFill } from '@/components/ui/fade-fill';
