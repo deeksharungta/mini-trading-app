@@ -1,6 +1,6 @@
 import { expect, test, vi } from 'vitest';
 import { betaFrom } from './beta';
-import { AlpacaRequests } from './requests';
+import { Alpaca } from './requests';
 
 const MARKET_CHANGES = Array.from({ length: 30 }, (_, month) => (month % 3 ? 0.02 : -0.03));
 
@@ -30,7 +30,7 @@ test('leaves out this month, because it is not over yet', async () => {
     [...market.slice(0, 30), { ...market[30]!, c: lastClose }].map((bar) => ({ ...bar, v: 1 }));
   const bars = { AAPL: barsOf(900), SPY: barsOf(1) };
   const fakeFetch = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ bars }));
-  const alpaca = new AlpacaRequests({ id: 'my-id', secret: 'my-secret' });
+  const alpaca = new Alpaca({ id: 'my-id', secret: 'my-secret' });
   expect(await alpaca.getBeta('AAPL')).toBeCloseTo(1);
   expect(fakeFetch.mock.calls[0]![0]).toContain('symbols=AAPL%2CSPY');
   fakeFetch.mockRestore();

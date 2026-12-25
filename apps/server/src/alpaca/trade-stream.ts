@@ -1,3 +1,4 @@
+import type { FollowOptions } from '../prices/market-data';
 import { parseJson } from '../socket/parse-json';
 import type { AlpacaKeys } from './requests';
 import { streamMessageSchema } from './schemas';
@@ -7,12 +8,8 @@ const LONGEST_SILENCE_MS = 30_000;
 // Alpaca's free plan refuses more, and then no stock has real prices.
 export const MAX_LIVE_STOCKS = 30;
 
-interface TradeStreamOptions {
+interface TradeStreamOptions extends FollowOptions {
   keys: AlpacaKeys;
-  symbols: string[];
-  onReady: () => void;
-  onTrade: (symbol: string, price: number) => void;
-  onLost: (errorCode?: number) => void;
 }
 
 // Returns a function that closes the stream.

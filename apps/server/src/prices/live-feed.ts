@@ -1,13 +1,12 @@
-import { AlpacaRequests, type AlpacaKeys } from '../alpaca/requests';
-import { openTradeStream } from '../alpaca/trade-stream';
 import { SYMBOLS } from '../stocks/catalog';
 import { LiveSource } from './live-source';
+import type { MarketData } from './market-data';
 
 const CHECK_MS = 60_000;
 const RETRY_MS = 5_000;
 const KEEP_LAST_PRICES_MS = 30_000;
 
-// Stays connected to Alpaca while the market is open.
+// Stays connected to the provider while the market is open.
 export class LiveFeed {
   readonly source: LiveSource;
   onLive?: () => void;
@@ -18,11 +17,10 @@ export class LiveFeed {
   private lastProblem?: string;
 
   constructor(
-    private readonly keys: AlpacaKeys,
+    private readonly market: MarketData,
     private readonly log: (problem: string) => void,
-    private readonly alpaca = new AlpacaRequests(keys),
   ) {
-    this.source = new LiveSource(alpaca);
+    this.source = new LiveSource(market);
   }
 
   get isLive() {
@@ -38,7 +36,7 @@ export class LiveFeed {
   private async check() {
     this.checkIn(CHECK_MS);
     try {
-      const isOpen = await this.alpaca.isMarketOpen();
+      const isOpen = await this.market.isMarketOpen();
       if (isOpen && !this.closeStream) this.connect();
       if (!isOpen) this.disconnect();
       // The first trade of the day starts a new high and low, which trades alone can't show.
@@ -50,7 +48,7 @@ export class LiveFeed {
 
   private async loadQuotes() {
     const missing = await this.source.loadQuotes();
-    if (missing.length > 0) this.report(`Alpaca has no price for ${missing.join(', ')}`);
+    if (missing.length > 0) this.report(`No real price for ${missing.join(', ')}`);
   }
 
   private checkIn(ms: number) {
@@ -59,8 +57,7 @@ export class LiveFeed {
   }
 
   private connect() {
-    const close = openTradeStream({
-      keys: this.keys,
+    const close = this.market.followTrades({
       symbols: SYMBOLS,
       onTrade: (symbol, price) => this.source.addTrade(symbol, price),
       onReady: async () => {
@@ -75,7 +72,7 @@ export class LiveFeed {
           if (this.closeStream === close) this.lose((error as Error).message);
         }
       },
-      onLost: (code) => this.lose(`Lost the connection to Alpaca (${code ?? 'no reason given'})`),
+      onLost: (code) => this.lose(`Lost the live prices (${code ?? 'no reason given'})`),
     });
     this.closeStream = close;
   }

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
-import type { AlpacaRequests } from '../alpaca/requests';
 import { LiveSource } from './live-source';
+import type { MarketData } from './market-data';
 
 const MINUTE = 60_000;
 const DAY = 24 * 60 * MINUTE;
@@ -15,13 +15,13 @@ const singlePrice = (time: number, price: number) => ({
 const apple = { symbol: 'AAPL', price: 232, previousClose: 230, high: 233, low: 229 };
 
 async function createSource() {
-  const alpaca = {
+  const market = {
     getQuotes: vi.fn().mockResolvedValue([apple]),
     getHistories: vi.fn().mockResolvedValue({ AAPL: [singlePrice(NOW - DAY, 231)] }),
   };
-  const source = new LiveSource(alpaca as unknown as AlpacaRequests);
+  const source = new LiveSource(market as unknown as MarketData);
   await source.loadQuotes();
-  return { source, alpaca };
+  return { source, market };
 }
 
 beforeEach(() => {
@@ -54,34 +54,34 @@ test('a chart ends at the live price', async () => {
 });
 
 test('1D starts from the last close when nothing was traded yesterday', async () => {
-  const { source, alpaca } = await createSource();
-  alpaca.getHistories.mockResolvedValue({ AAPL: [singlePrice(NOW - MINUTE, 231)] });
+  const { source, market } = await createSource();
+  market.getHistories.mockResolvedValue({ AAPL: [singlePrice(NOW - MINUTE, 231)] });
   const { points } = await source.getHistory('AAPL', '1D');
   expect(points).toHaveLength(3);
   expect(points[0]).toEqual(singlePrice(NOW - 6 * MINUTE, 230));
 });
 
 test('1D is a line from the last close when there are no trades yet', async () => {
-  const { source, alpaca } = await createSource();
-  alpaca.getHistories.mockResolvedValue({});
+  const { source, market } = await createSource();
+  market.getHistories.mockResolvedValue({});
   const { points } = await source.getHistory('AAPL', '1D');
   expect(points).toEqual([singlePrice(NOW - 5 * MINUTE, 230), singlePrice(NOW, 232)]);
 });
 
 test('keeps the last prices when loading them again fails', async () => {
-  const { source, alpaca } = await createSource();
-  alpaca.getQuotes.mockRejectedValueOnce(new Error('Alpaca answered with 500'));
+  const { source, market } = await createSource();
+  market.getQuotes.mockRejectedValueOnce(new Error('Alpaca answered with 500'));
   await expect(source.loadQuotes()).rejects.toThrow();
   expect(source.getQuotes(['AAPL']).quotes).toEqual([apple]);
 });
 
 test('asks for each history once a minute, or again after it fails', async () => {
-  const { source, alpaca } = await createSource();
-  alpaca.getHistories.mockRejectedValueOnce(new Error('Alpaca answered with 500'));
+  const { source, market } = await createSource();
+  market.getHistories.mockRejectedValueOnce(new Error('Alpaca answered with 500'));
   await expect(source.getHistory('AAPL', '1Y')).rejects.toThrow();
   await Promise.all([source.getHistory('AAPL', '1Y'), source.getHistory('AAPL', '1Y')]);
-  expect(alpaca.getHistories).toHaveBeenCalledTimes(2);
+  expect(market.getHistories).toHaveBeenCalledTimes(2);
   vi.advanceTimersByTime(MINUTE);
   await source.getHistory('AAPL', '1Y');
-  expect(alpaca.getHistories).toHaveBeenCalledTimes(3);
+  expect(market.getHistories).toHaveBeenCalledTimes(3);
 });

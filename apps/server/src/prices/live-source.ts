@@ -1,8 +1,8 @@
 import type { HistoryPoint, Period, Quote } from '@mini-trading/shared';
 import { isToday } from '../alpaca/market-day';
-import type { AlpacaRequests, Histories } from '../alpaca/requests';
 import { remember } from '../remember';
 import { SYMBOLS } from '../stocks/catalog';
+import type { Histories, MarketData } from './market-data';
 import { PERIOD_STEPS } from './periods';
 import type { History, PriceSource, Quotes } from './price-source';
 
@@ -21,17 +21,17 @@ export class LiveSource implements PriceSource {
   private readonly quotes = new Map<string, Quote>();
   private readonly loadHistories: (period: Period) => Promise<Histories>;
 
-  constructor(private readonly alpaca: AlpacaRequests) {
+  constructor(private readonly market: MarketData) {
     // One call loads all 20 stocks, and everyone who opens a chart in the same minute shares it.
     this.loadHistories = remember(
-      (period: Period) => alpaca.getHistories(SYMBOLS, period),
+      (period: Period) => market.getHistories(SYMBOLS, period),
       HISTORY_MAX_AGE_MS,
     );
   }
 
-  // Returns the stocks that Alpaca has no price for. They keep their last one, if they had one.
+  // Returns the stocks without a real price right now. They keep their last one, if they had one.
   async loadQuotes() {
-    const quotes = await this.alpaca.getQuotes(SYMBOLS);
+    const quotes = await this.market.getQuotes(SYMBOLS);
     for (const quote of quotes) this.quotes.set(quote.symbol, quote);
     return SYMBOLS.filter((symbol) => !quotes.some((quote) => quote.symbol === symbol));
   }

@@ -1,4 +1,5 @@
-import type { HistoryPoint, Period, Quote } from '@mini-trading/shared';
+import type { Period, Quote } from '@mini-trading/shared';
+import type { FollowOptions, Histories, MarketData } from '../prices/market-data';
 import { periodStart } from '../prices/periods';
 import { betaFrom } from './beta';
 import { newsFrom, newsSymbols } from './news';
@@ -11,6 +12,7 @@ import {
   snapshotSchema,
   snapshotsSchema,
 } from './schemas';
+import { openTradeStream } from './trade-stream';
 
 const STOCKS_URL = 'https://data.alpaca.markets/v2/stocks';
 const CLOCK_URL = 'https://paper-api.alpaca.markets/v2/clock';
@@ -43,16 +45,13 @@ export interface AlpacaKeys {
   secret: string;
 }
 
-export type Histories = Record<string, HistoryPoint[]>;
-
-export class AlpacaRequests {
+export class Alpaca implements MarketData {
   constructor(private readonly keys: AlpacaKeys) {}
 
   async isMarketOpen() {
     return clockSchema.parse(await this.get(CLOCK_URL)).is_open;
   }
 
-  // Leaves out a stock without a usable price.
   async getQuotes(symbols: string[]): Promise<Quote[]> {
     const query = new URLSearchParams({ symbols: symbols.join(), feed: 'iex' });
     const snapshots = snapshotsSchema.parse(await this.get(`${STOCKS_URL}/snapshots?${query}`));
@@ -94,6 +93,10 @@ export class AlpacaRequests {
       if (nextPage) query.set('page_token', nextPage);
     } while (nextPage);
     return histories;
+  }
+
+  followTrades(options: FollowOptions) {
+    return openTradeStream({ ...options, keys: this.keys });
   }
 
   async getNews(symbol: string) {

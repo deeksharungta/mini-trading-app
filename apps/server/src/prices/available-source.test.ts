@@ -1,8 +1,6 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { LAST_PRICE, startPrices } from './start-prices.fixture';
 
-vi.mock('../alpaca/trade-stream');
-
 beforeEach(() => {
   vi.useFakeTimers();
 });
@@ -21,44 +19,44 @@ test('shows real prices once the stream is ready', async () => {
 });
 
 test('starts simulated prices from the last real price while the market is closed', async () => {
-  const { openStream, source, price } = await startPrices({ isOpen: false });
+  const { followTrades, source, price } = await startPrices({ isOpen: false });
   expect(source()).toBe('simulated');
   expect(price()).toBe(LAST_PRICE);
-  expect(openStream).not.toHaveBeenCalled();
+  expect(followTrades).not.toHaveBeenCalled();
 });
 
 test('switches when the market closes and opens', async () => {
-  const { alpaca, stream, closeStream, source } = await startPrices();
+  const { market, stream, closeStream, source } = await startPrices();
   await stream().onReady();
-  alpaca.isMarketOpen.mockResolvedValue(false);
+  market.isMarketOpen.mockResolvedValue(false);
   await vi.advanceTimersByTimeAsync(60_000);
   expect(source()).toBe('simulated');
   expect(closeStream).toHaveBeenCalledOnce();
 
-  alpaca.isMarketOpen.mockResolvedValue(true);
+  market.isMarketOpen.mockResolvedValue(true);
   await vi.advanceTimersByTimeAsync(60_000);
   await stream().onReady();
   expect(source()).toBe('live');
 });
 
 test('starts simulated prices again from a trading day that nobody watched', async () => {
-  const { alpaca, stream, source, price } = await startPrices();
+  const { market, stream, source, price } = await startPrices();
   expect(source()).toBe('simulated');
   await stream().onReady();
   stream().onTrade('AAPL', 600);
-  alpaca.isMarketOpen.mockResolvedValue(false);
+  market.isMarketOpen.mockResolvedValue(false);
   await vi.advanceTimersByTimeAsync(60_000);
   expect([source(), price()]).toEqual(['simulated', 600]);
 });
 
 test('keeps the last real prices for 30 seconds, even when a reconnect fails', async () => {
-  const { stream, openStream, source, price } = await startPrices();
+  const { stream, followTrades, source, price } = await startPrices();
   expect(source()).toBe('simulated');
   await stream().onReady();
   stream().onTrade('AAPL', 600);
   stream().onLost();
   await vi.advanceTimersByTimeAsync(5_000);
-  expect(openStream).toHaveBeenCalledTimes(2);
+  expect(followTrades).toHaveBeenCalledTimes(2);
   stream().onLost(406);
   await vi.advanceTimersByTimeAsync(24_999);
   expect([source(), price()]).toEqual(['live', 600]);
@@ -77,9 +75,9 @@ test('stays simulated when the stream closes before its prices have loaded', asy
 });
 
 test('keeps the new stream when the old one fails late', async () => {
-  const { alpaca, stream, closeStream } = await startPrices();
+  const { market, stream, closeStream } = await startPrices();
   const failLate = () => new Promise((_, reject) => setTimeout(reject, 10_000, new Error('late')));
-  alpaca.getQuotes.mockImplementationOnce(failLate);
+  market.getQuotes.mockImplementationOnce(failLate);
   void stream().onReady();
   stream().onLost();
   await vi.advanceTimersByTimeAsync(5_000);
@@ -99,11 +97,11 @@ test('logs every time the connection is lost', async () => {
 });
 
 test('uses simulated prices when Alpaca refuses the key, and logs it once', async () => {
-  const { alpaca, log, source } = await startPrices({
+  const { market, log, source } = await startPrices({
     error: new Error('Alpaca answered with 401'),
   });
   await vi.advanceTimersByTimeAsync(5 * 60_000);
   expect(source()).toBe('simulated');
-  expect(alpaca.isMarketOpen).toHaveBeenCalledTimes(6);
+  expect(market.isMarketOpen).toHaveBeenCalledTimes(6);
   expect(log.mock.calls).toEqual([['Alpaca answered with 401']]);
 });

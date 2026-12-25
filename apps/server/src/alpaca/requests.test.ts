@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
-import { AlpacaRequests } from './requests';
+import { Alpaca } from './requests';
 
 const TODAY = '2026-12-23T05:00:00Z';
 const YESTERDAY = '2026-12-22T05:00:00Z';
@@ -11,7 +11,7 @@ const bar = (t: string, close: number) => ({
   c: close,
 });
 const day = { dailyBar: bar(TODAY, 231), prevDailyBar: bar(YESTERDAY, 230) };
-const alpaca = new AlpacaRequests({ id: 'my-id', secret: 'my-secret' });
+const alpaca = new Alpaca({ id: 'my-id', secret: 'my-secret' });
 
 function alpacaAnswers(...answers: Response[]) {
   const fakeFetch = vi.fn(async (_url: string, _options: RequestInit) => answers.shift()!);

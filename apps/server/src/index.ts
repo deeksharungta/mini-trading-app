@@ -1,5 +1,5 @@
 import { DEFAULT_SERVER_PORT } from '@mini-trading/shared';
-import { AlpacaRequests } from './alpaca/requests';
+import { Alpaca } from './alpaca/requests';
 import { finnhubMetrics } from './finnhub/metrics';
 import { AvailableSource } from './prices/available-source';
 import { LiveFeed } from './prices/live-feed';
@@ -15,9 +15,9 @@ const port = Number(process.env.PORT ?? DEFAULT_SERVER_PORT);
 const id = process.env.ALPACA_API_KEY;
 const secret = process.env.ALPACA_API_SECRET;
 const keys = id && secret ? { id, secret } : undefined;
-const alpaca = keys && new AlpacaRequests(keys);
+const alpaca = keys && new Alpaca(keys);
 const finnhubKey = process.env.FINNHUB_API_KEY;
-const feed = keys && new LiveFeed(keys, console.warn, alpaca);
+const feed = alpaca && new LiveFeed(alpaca, console.warn);
 await feed?.start();
 const loadDetails = detailsFrom({
   getNews: alpaca && (async (symbol) => addPictures(await alpaca.getNews(symbol))),
