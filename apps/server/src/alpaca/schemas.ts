@@ -7,13 +7,14 @@ const barSchema = z.object({ t: z.coerce.date(), h: price, l: price, c: price })
 
 export const clockSchema = z.object({ is_open: z.boolean() });
 
-const snapshotSchema = z.object({
+export const snapshotSchema = z.object({
   latestTrade: z.object({ p: price }),
   dailyBar: barSchema,
   prevDailyBar: barSchema,
 });
 type Snapshot = z.infer<typeof snapshotSchema>;
-export const snapshotsSchema = z.record(z.string(), snapshotSchema);
+// Each stock is checked on its own, so one bad answer can't hide the others.
+export const snapshotsSchema = z.record(z.string(), z.unknown());
 
 export function quoteFrom(
   symbol: string,

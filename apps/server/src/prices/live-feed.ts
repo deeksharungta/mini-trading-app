@@ -31,7 +31,7 @@ export class LiveFeed {
 
   // Simulated prices need the last real ones to start from, even when the market is closed.
   async start() {
-    await this.source.loadQuotes().catch((error: Error) => this.report(error.message));
+    await this.loadQuotes().catch((error: Error) => this.report(error.message));
     await this.check();
   }
 
@@ -41,9 +41,16 @@ export class LiveFeed {
       const isOpen = await this.alpaca.isMarketOpen();
       if (isOpen && !this.closeStream) this.connect();
       if (!isOpen) this.disconnect();
+      // The first trade of the day starts a new high and low, which trades alone can't show.
+      else if (this.liveUntil === Infinity) await this.loadQuotes();
     } catch (error) {
       this.report((error as Error).message);
     }
+  }
+
+  private async loadQuotes() {
+    const missing = await this.source.loadQuotes();
+    if (missing.length > 0) this.report(`Alpaca has no price for ${missing.join(', ')}`);
   }
 
   private checkIn(ms: number) {
@@ -58,7 +65,7 @@ export class LiveFeed {
       onTrade: (symbol, price) => this.source.addTrade(symbol, price),
       onReady: async () => {
         try {
-          await this.source.loadQuotes();
+          await this.loadQuotes();
           // The stream may have closed while the prices were loading.
           if (this.closeStream !== close) return;
           this.liveUntil = Infinity;

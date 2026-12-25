@@ -9,7 +9,7 @@ const pricesAt = (price: number) => ({ ...prices, quotes: [{ ...prices.quotes[0]
 function start() {
   const store = createStore();
   const queryClient = new QueryClient();
-  const reloadCharts = vi.spyOn(queryClient, 'invalidateQueries');
+  const reload = vi.spyOn(queryClient, 'invalidateQueries');
   const stop = startPriceFeed({
     serverUrl: 'http://server.test',
     symbols: ['AAPL'],
@@ -17,7 +17,7 @@ function start() {
     queryClient,
   });
   onTestFinished(stop);
-  return { reloadCharts, stop, state: () => store.getState().prices };
+  return { reload, stop, queryClient, state: () => store.getState().prices };
 }
 
 beforeEach(() => {
@@ -33,17 +33,17 @@ afterEach(() => {
 });
 
 test('puts live prices in the store', () => {
-  const { state, reloadCharts } = start();
+  const { state, reload } = start();
   FakeSocket.latest.open();
   expect(state().connection).toBe('connecting');
   FakeSocket.latest.receive(pricesAt(101));
   expect(state()).toMatchObject({ connection: 'connected', source: 'simulated' });
   expect(state().quotes.AAPL!.price).toBe(101);
-  expect(reloadCharts).not.toHaveBeenCalled();
+  expect(reload).not.toHaveBeenCalled();
 });
 
 test('keeps the last prices while reconnecting, then reloads the charts once', () => {
-  const { state, reloadCharts } = start();
+  const { state, reload } = start();
   FakeSocket.latest.open();
   FakeSocket.latest.receive(pricesAt(101));
   FakeSocket.latest.drop();
@@ -54,10 +54,7 @@ test('keeps the last prices while reconnecting, then reloads the charts once', (
   FakeSocket.latest.receive(pricesAt(102));
   FakeSocket.latest.receive(pricesAt(103));
   expect(state().connection).toBe('connected');
-  expect(reloadCharts).toHaveBeenCalledExactlyOnceWith(
-    { queryKey: ['history'] },
-    expect.anything(),
-  );
+  expect(reload).toHaveBeenCalledExactlyOnceWith({ queryKey: ['history'] }, expect.anything());
 });
 
 test('disconnects in the background and catches up on return', () => {
@@ -76,12 +73,16 @@ test('disconnects in the background and catches up on return', () => {
   expect(state()).toMatchObject({ connection: 'connected', quotes: { AAPL: { price: 105 } } });
 });
 
-test('hears about a switch between real and simulated prices', () => {
-  const { state } = start();
+test('a switch between real and simulated prices reloads the list once', () => {
+  const { state, queryClient, reload } = start();
+  queryClient.setQueryData(['stocks'], { source: 'simulated', stocks: [] });
   FakeSocket.latest.open();
   FakeSocket.latest.receive(prices);
+  expect(reload).not.toHaveBeenCalled();
+  FakeSocket.latest.receive({ ...prices, source: 'live' });
   FakeSocket.latest.receive({ ...prices, source: 'live' });
   expect(state().source).toBe('live');
+  expect(reload).toHaveBeenCalledExactlyOnceWith({ queryKey: ['stocks'] });
 });
 
 test('stops when the app closes', () => {

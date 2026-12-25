@@ -3,7 +3,14 @@ import { periodStart } from '../prices/periods';
 import { betaFrom } from './beta';
 import { newsFrom, newsSymbols } from './news';
 import { isMarketHours } from './market-day';
-import { allTradesSchema, barsSchema, clockSchema, quoteFrom, snapshotsSchema } from './schemas';
+import {
+  allTradesSchema,
+  barsSchema,
+  clockSchema,
+  quoteFrom,
+  snapshotSchema,
+  snapshotsSchema,
+} from './schemas';
 
 const STOCKS_URL = 'https://data.alpaca.markets/v2/stocks';
 const CLOCK_URL = 'https://paper-api.alpaca.markets/v2/clock';
@@ -45,14 +52,16 @@ export class AlpacaRequests {
     return clockSchema.parse(await this.get(CLOCK_URL)).is_open;
   }
 
+  // Leaves out a stock without a usable price.
   async getQuotes(symbols: string[]): Promise<Quote[]> {
     const query = new URLSearchParams({ symbols: symbols.join(), feed: 'iex' });
     const snapshots = snapshotsSchema.parse(await this.get(`${STOCKS_URL}/snapshots?${query}`));
-    return symbols.map((symbol) => {
-      const snapshot = snapshots[symbol];
-      if (!snapshot) throw new Error(`Alpaca has no price for ${symbol}`);
-      return quoteFrom(symbol, snapshot);
+    const quotes = symbols.flatMap((symbol) => {
+      const snapshot = snapshotSchema.safeParse(snapshots[symbol]);
+      return snapshot.success ? [quoteFrom(symbol, snapshot.data)] : [];
     });
+    if (quotes.length === 0) throw new Error('Alpaca sent no prices');
+    return quotes;
   }
 
   async getHistories(symbols: string[], period: Period): Promise<Histories> {

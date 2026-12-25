@@ -29,8 +29,11 @@ export class LiveSource implements PriceSource {
     );
   }
 
+  // Returns the stocks that Alpaca has no price for. They keep their last one, if they had one.
   async loadQuotes() {
-    for (const quote of await this.alpaca.getQuotes(SYMBOLS)) this.quotes.set(quote.symbol, quote);
+    const quotes = await this.alpaca.getQuotes(SYMBOLS);
+    for (const quote of quotes) this.quotes.set(quote.symbol, quote);
+    return SYMBOLS.filter((symbol) => !quotes.some((quote) => quote.symbol === symbol));
   }
 
   addTrade(symbol: string, price: number) {
@@ -50,12 +53,14 @@ export class LiveSource implements PriceSource {
   }
 
   getQuotes(symbols: readonly string[]): Quotes {
-    return { source: 'live', quotes: symbols.map((symbol) => this.quotes.get(symbol)!) };
+    return { source: 'live', quotes: symbols.flatMap((symbol) => this.quotes.get(symbol) ?? []) };
   }
 
   async getHistory(symbol: string, period: Period): Promise<History> {
     const points = (await this.loadHistories(period))[symbol] ?? [];
-    const { price, previousClose } = this.quotes.get(symbol)!;
+    const quote = this.quotes.get(symbol);
+    if (!quote) throw new Error(`No real price for ${symbol}`);
+    const { price, previousClose } = quote;
     const line: HistoryPoint[] = [...points, singlePrice(Date.now(), price)];
     // After a weekend the last 24 hours start empty, so 1D starts from the last close.
     // One step before the first price, so no time falls on the weekend.

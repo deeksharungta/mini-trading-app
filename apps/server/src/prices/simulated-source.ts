@@ -81,7 +81,8 @@ export class SimulatedSource implements PriceSource {
     const startCurve = this.startCurves.get(symbol) ?? curveAt(seed, this.start.time);
     this.startCurves.set(symbol, startCurve);
     const change = Math.exp(curveAt(seed, time) - startCurve);
-    return Math.round(this.start.prices.get(symbol)! * change * 100) / 100;
+    const startPrice = this.start.prices.get(symbol) ?? CATALOG_START.prices.get(symbol)!;
+    return Math.round(startPrice * change * 100) / 100;
   }
 
   // Worked out once per 1D chart point. Prices in between can only widen it.

@@ -10,6 +10,7 @@ const bar = (t: string, close: number) => ({
   l: close - 5,
   c: close,
 });
+const day = { dailyBar: bar(TODAY, 231), prevDailyBar: bar(YESTERDAY, 230) };
 const alpaca = new AlpacaRequests({ id: 'my-id', secret: 'my-secret' });
 
 function alpacaAnswers(...answers: Response[]) {
@@ -40,7 +41,7 @@ test('says if the market is open, and keeps the key out of the address', async (
 
 test("takes the previous close from yesterday, even before today's first trade", async () => {
   const latestTrade = { p: 232 };
-  const AAPL = { latestTrade, dailyBar: bar(TODAY, 231), prevDailyBar: bar(YESTERDAY, 230) };
+  const AAPL = { ...day, latestTrade };
   const MSFT = { latestTrade, dailyBar: bar(YESTERDAY, 230), prevDailyBar: bar(YESTERDAY, 220) };
   const fakeFetch = alpacaAnswers(Response.json({ AAPL, MSFT }));
   expect(await alpaca.getQuotes(['AAPL', 'MSFT'])).toEqual([
@@ -51,7 +52,6 @@ test("takes the previous close from yesterday, even before today's first trade",
 });
 
 test("stretches the day's high and low to a newer trade", async () => {
-  const day = { dailyBar: bar(TODAY, 231), prevDailyBar: bar(YESTERDAY, 230) };
   alpacaAnswers(
     Response.json({
       AAPL: { ...day, latestTrade: { p: 240 } },
@@ -62,6 +62,12 @@ test("stretches the day's high and low to a newer trade", async () => {
     { high: 240, low: 226 },
     { high: 236, low: 220 },
   ]);
+});
+
+test('leaves out a stock without a usable price', async () => {
+  const AAPL = { ...day, latestTrade: { p: 232 } };
+  alpacaAnswers(Response.json({ AAPL, MSFT: { ...AAPL, prevDailyBar: null } }));
+  expect(await alpaca.getQuotes(['AAPL', 'MSFT', 'NVDA'])).toMatchObject([{ symbol: 'AAPL' }]);
 });
 
 test('joins every page of history', async () => {
@@ -130,13 +136,13 @@ test("takes the latest day's volume, from every exchange", async () => {
   });
 });
 
-test('fails on an error, a missing stock or a broken price', async () => {
+test('fails on an error, no prices at all or a broken chart', async () => {
   alpacaAnswers(
     new Response('no', { status: 401 }),
     Response.json({}),
     Response.json({ bars: { AAPL: [bar(TODAY, 0)] }, next_page_token: null }),
   );
   await expect(alpaca.isMarketOpen()).rejects.toThrow('Alpaca answered with 401');
-  await expect(alpaca.getQuotes(['AAPL'])).rejects.toThrow('Alpaca has no price for AAPL');
+  await expect(alpaca.getQuotes(['AAPL'])).rejects.toThrow('Alpaca sent no prices');
   await expect(alpaca.getHistories(['AAPL'], '1D')).rejects.toThrow();
 });
