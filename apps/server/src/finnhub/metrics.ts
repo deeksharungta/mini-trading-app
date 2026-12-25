@@ -14,7 +14,6 @@ const answerSchema = z.object({
     epsTTM: number,
     currentDividendYieldTTM: number,
     beta: number,
-    '10DayAverageTradingVolume': number,
   }),
 });
 
@@ -28,13 +27,12 @@ export const finnhubMetrics =
     });
     if (!response.ok) throw new Error(`Finnhub answered with ${response.status}`);
     const { metric } = answerSchema.parse(await response.json());
-    const inMillions = (value?: number | null) => (value ? value * MILLION : undefined);
+    const marketCap = metric.marketCapitalization;
     return {
-      marketCap: inMillions(metric.marketCapitalization),
+      marketCap: marketCap ? marketCap * MILLION : undefined,
       peRatio: metric.peTTM ?? undefined,
       earningsPerShare: metric.epsTTM ?? undefined,
       dividendYield: metric.currentDividendYieldTTM ?? undefined,
       beta: metric.beta ?? undefined,
-      averageVolume: inMillions(metric['10DayAverageTradingVolume']),
     };
   };

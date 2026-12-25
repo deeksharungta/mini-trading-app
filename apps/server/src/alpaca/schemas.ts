@@ -18,6 +18,10 @@ export const barsSchema = z.object({
   next_page_token: z.string().nullable(),
 });
 
+export const volumesSchema = z.object({
+  bars: z.record(z.string(), z.array(z.object({ v: z.number() }))),
+});
+
 export const streamMessageSchema = z.discriminatedUnion('T', [
   z.object({ T: z.literal('success'), msg: z.string() }),
   z.object({ T: z.literal('subscription') }),

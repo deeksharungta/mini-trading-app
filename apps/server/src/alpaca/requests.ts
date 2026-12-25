@@ -1,16 +1,20 @@
-import type { HistoryPoint, Period, Quote } from '@mini-trading/shared';
+import type { HistoryPoint, Period, Quote, Volume } from '@mini-trading/shared';
 import { periodStart } from '../prices/periods';
 import { newsFrom } from './news';
 import { isMarketHours, isToday } from './market-day';
-import { barsSchema, clockSchema, snapshotsSchema, type Snapshot } from './schemas';
+import { barsSchema, clockSchema, snapshotsSchema, volumesSchema, type Snapshot } from './schemas';
 
 const STOCKS_URL = 'https://data.alpaca.markets/v2/stocks';
 const CLOCK_URL = 'https://paper-api.alpaca.markets/v2/clock';
 const NEWS_URL = 'https://data.alpaca.markets/v1beta1/news';
+const DAY_MS = 24 * 60 * 60_000;
 const NEWS_DAYS = 30;
+const VOLUME_DAYS = 30;
+// The free plan has trades from every exchange, but only once they are 15 minutes old.
+const ALL_EXCHANGES_DELAY_MS = 16 * 60_000;
 const TIMEOUT_MS = 10_000;
-// Shorter than the apps wait, so slow news can't hold back the rest of the answer.
-const NEWS_TIMEOUT_MS = 5_000;
+// Shorter than the apps wait, so one slow part can't hold back the rest of the answer.
+const DETAILS_TIMEOUT_MS = 5_000;
 
 const TIMEFRAMES: Record<Period, string> = {
   '1D': '5Min',
@@ -80,9 +84,28 @@ export class AlpacaRequests {
 
   async getNews(symbol: string) {
     // Without a start, Alpaca only sends today's news.
-    const start = new Date(Date.now() - NEWS_DAYS * 24 * 60 * 60_000).toISOString();
-    const query = new URLSearchParams({ symbols: symbol, start, limit: '10' });
-    return newsFrom(await this.get(`${NEWS_URL}?${query}`, NEWS_TIMEOUT_MS));
+    const start = new Date(Date.now() - NEWS_DAYS * DAY_MS).toISOString();
+    const query = new URLSearchParams({ symbols: symbol, start, limit: '50' });
+    return newsFrom(await this.get(`${NEWS_URL}?${query}`, DETAILS_TIMEOUT_MS));
+  }
+
+  async getVolume(symbol: string): Promise<Volume> {
+    const query = new URLSearchParams({
+      symbols: symbol,
+      feed: 'sip',
+      timeframe: '1Day',
+      start: new Date(Date.now() - VOLUME_DAYS * DAY_MS).toISOString(),
+      end: new Date(Date.now() - ALL_EXCHANGES_DELAY_MS).toISOString(),
+      adjustment: 'split',
+    });
+    const answer = await this.get(`${STOCKS_URL}/bars?${query}`, DETAILS_TIMEOUT_MS);
+    const days = volumesSchema.parse(answer).bars[symbol] ?? [];
+    const latest = days.at(-1);
+    if (!latest || days.length === 1) throw new Error(`Alpaca has no volume for ${symbol}`);
+    // The latest day may not be over yet, so it would pull the average down.
+    const fullDays = days.slice(0, -1);
+    const total = fullDays.reduce((sum, { v }) => sum + v, 0);
+    return { latest: latest.v, average: total / fullDays.length };
   }
 
   private async get(url: string, timeoutMs = TIMEOUT_MS): Promise<unknown> {

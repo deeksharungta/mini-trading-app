@@ -21,7 +21,6 @@ test('turns millions into full numbers, and keeps the key out of the address', a
       epsTTM: 8.9,
       currentDividendYieldTTM: 0.31,
       beta: 1.1,
-      '10DayAverageTradingVolume': 43.96,
     },
   });
   expect(await getMetrics('AAPL')).toEqual({
@@ -30,7 +29,6 @@ test('turns millions into full numbers, and keeps the key out of the address', a
     earningsPerShare: 8.9,
     dividendYield: 0.31,
     beta: 1.1,
-    averageVolume: 43_960_000,
   });
   const [url, options] = fakeFetch.mock.calls[0]!;
   expect(url).toBe('https://finnhub.io/api/v1/stock/metric?symbol=AAPL&metric=all');

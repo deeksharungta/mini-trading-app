@@ -3,6 +3,7 @@ import { detailsFrom } from './details';
 
 const MINUTE = 60_000;
 const news = [{ id: 1, headline: 'Hello', source: 'Benzinga', url: 'https://news.test', time: 1 }];
+const volume = { latest: 9, average: 8 };
 const metrics = { marketCap: 5 };
 
 beforeEach(() => {
@@ -13,14 +14,19 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-test('one can fail while the other still shows', async () => {
+test('one can fail while the others still show', async () => {
   const log = vi.fn();
   const getNews = vi.fn().mockRejectedValueOnce(new Error('Alpaca answered with 500'));
   getNews.mockResolvedValue(news);
-  const loadDetails = detailsFrom({ getNews, getMetrics: async () => metrics, log });
-  expect(await loadDetails('AAPL')).toEqual({ symbol: 'AAPL', news: [], metrics });
+  const loadDetails = detailsFrom({
+    getNews,
+    getVolume: async () => volume,
+    getMetrics: async () => metrics,
+    log,
+  });
+  expect(await loadDetails('AAPL')).toEqual({ symbol: 'AAPL', news: [], volume, metrics });
   expect(log).toHaveBeenCalledWith('Alpaca answered with 500');
-  expect(await loadDetails('AAPL')).toEqual({ symbol: 'AAPL', news, metrics });
+  expect(await loadDetails('AAPL')).toEqual({ symbol: 'AAPL', news, volume, metrics });
 });
 
 test('asks for news every 10 minutes and for metrics once a day, for each stock', async () => {

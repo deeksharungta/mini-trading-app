@@ -2,7 +2,7 @@ import type { NewsItem } from '@mini-trading/shared';
 import { webAddressSchema } from '@mini-trading/shared';
 import { z } from 'zod';
 
-const MAX_ITEMS = 5;
+const MAX_ITEMS = 8;
 
 const newsSchema = z.object({
   news: z.array(
@@ -31,10 +31,13 @@ export function newsFrom(answer: unknown): NewsItem[] {
     const url = webAddress(item.url);
     const headline = readable(item.headline).trim();
     if (!url || !URL.canParse(url) || !headline) return [];
-    const image = webAddress(item.images.find(({ size }) => size === 'thumb')?.url);
+    const image = webAddress(item.images.find(({ size }) => size === 'small')?.url);
     // Alpaca names the feed, but people want to know which website a link opens.
     const source = new URL(url).hostname.replace(/^www\./, '');
     return [{ id: item.id, headline, source, url, image, time: item.created_at.getTime() }];
   });
-  return items.slice(0, MAX_ITEMS);
+  // Each group stays newest first.
+  const withImage = items.filter(({ image }) => image);
+  const withoutImage = items.filter(({ image }) => !image);
+  return [...withImage, ...withoutImage].slice(0, MAX_ITEMS);
 }

@@ -119,6 +119,17 @@ test("asks for one stock's news from the last month", async () => {
   });
 });
 
+test("adds up every exchange's volume, and leaves the latest day out of the average", async () => {
+  const days = [{ v: 100 }, { v: 300 }, { v: 50 }];
+  const fakeFetch = alpacaAnswers(Response.json({ bars: { AAPL: days } }));
+  expect(await alpaca.getVolume('AAPL')).toEqual({ latest: 50, average: 200 });
+  // The free plan refuses anything newer than 15 minutes from every exchange.
+  expect(Object.fromEntries(new URL(fakeFetch.mock.calls[0]![0]).searchParams)).toMatchObject({
+    feed: 'sip',
+    end: '2026-12-23T14:44:00.000Z',
+  });
+});
+
 test('fails on an error, a missing stock or a broken price', async () => {
   alpacaAnswers(
     new Response('no', { status: 401 }),

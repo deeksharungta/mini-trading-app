@@ -19,6 +19,7 @@ const server = buildServer({
   prices: feed && new AvailableSource(feed),
   loadDetails: detailsFrom({
     getNews: alpaca && ((symbol) => alpaca.getNews(symbol)),
+    getVolume: alpaca && ((symbol) => alpaca.getVolume(symbol)),
     getMetrics: finnhubKey ? finnhubMetrics(finnhubKey) : undefined,
     log: console.warn,
   }),
