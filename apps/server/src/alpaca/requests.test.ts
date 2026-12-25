@@ -120,7 +120,7 @@ test("asks for one stock's news from the last month", async () => {
 });
 
 test("adds up every exchange's volume, and leaves the latest day out of the average", async () => {
-  const days = [{ v: 100 }, { v: 300 }, { v: 50 }];
+  const days = [100, 300, 50].map((v) => ({ t: TODAY, c: 1, v }));
   const fakeFetch = alpacaAnswers(Response.json({ bars: { AAPL: days } }));
   expect(await alpaca.getVolume('AAPL')).toEqual({ latest: 50, average: 200 });
   // The free plan refuses anything newer than 15 minutes from every exchange.

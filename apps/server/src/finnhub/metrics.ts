@@ -13,7 +13,6 @@ const answerSchema = z.object({
     peTTM: number,
     epsTTM: number,
     currentDividendYieldTTM: number,
-    beta: number,
   }),
 });
 
@@ -33,6 +32,5 @@ export const finnhubMetrics =
       peRatio: metric.peTTM ?? undefined,
       earningsPerShare: metric.epsTTM ?? undefined,
       dividendYield: metric.currentDividendYieldTTM ?? undefined,
-      beta: metric.beta ?? undefined,
     };
   };

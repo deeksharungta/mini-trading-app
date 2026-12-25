@@ -21,12 +21,19 @@ test('one can fail while the others still show', async () => {
   const loadDetails = detailsFrom({
     getNews,
     getVolume: async () => volume,
+    getBeta: async () => 1.2,
     getMetrics: async () => metrics,
     log,
   });
-  expect(await loadDetails('AAPL')).toEqual({ symbol: 'AAPL', news: [], volume, metrics });
+  expect(await loadDetails('AAPL')).toEqual({
+    symbol: 'AAPL',
+    news: [],
+    volume,
+    beta: 1.2,
+    metrics,
+  });
   expect(log).toHaveBeenCalledWith('Alpaca answered with 500');
-  expect(await loadDetails('AAPL')).toEqual({ symbol: 'AAPL', news, volume, metrics });
+  expect(await loadDetails('AAPL')).toEqual({ symbol: 'AAPL', news, volume, beta: 1.2, metrics });
 });
 
 test('asks for news every 30 minutes and for metrics once a day, for each stock', async () => {

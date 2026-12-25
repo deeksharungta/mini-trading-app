@@ -17,11 +17,12 @@ interface KeyNumbers {
   open?: number;
   pastYear?: LowAndHigh;
   volume?: Volume;
+  beta?: number;
   metrics?: Metrics;
 }
 
 export const keyNumbers = (numbers: KeyNumbers): Fact[] => {
-  const { quote, exchange, open, pastYear, volume, metrics } = numbers;
+  const { quote, exchange, open, pastYear, volume, beta, metrics } = numbers;
   return [
     { label: 'Previous close', value: formatPrice(quote.previousClose) },
     { label: 'Open', value: open ? formatPrice(open) : undefined },
@@ -31,6 +32,7 @@ export const keyNumbers = (numbers: KeyNumbers): Fact[] => {
     { label: 'Year low', value: pastYear && formatPrice(pastYear.low) },
     ...(volume ? volumeFacts(volume) : []),
     ...(metrics ? metricFacts(metrics) : []),
+    ...(beta === undefined ? [] : [{ label: 'Beta', value: formatNumber(beta, 2) }]),
     { label: 'Exchange', value: exchange, isWord: true },
   ];
 };
@@ -48,7 +50,6 @@ const metricFacts = (metrics: Metrics): Fact[] => [
   { label: 'P/E ratio', value: show(metrics.peRatio, (ratio) => formatNumber(ratio, 2)) },
   { label: 'Earnings per share', value: show(metrics.earningsPerShare, formatEarnings) },
   { label: 'Dividend yield', value: show(metrics.dividendYield, formatPercent) },
-  { label: 'Beta', value: show(metrics.beta, (beta) => formatNumber(beta, 2)) },
 ];
 
 // A company that loses money has negative earnings.

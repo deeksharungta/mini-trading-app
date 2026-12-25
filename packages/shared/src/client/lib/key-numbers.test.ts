@@ -21,12 +21,12 @@ test('shows only the numbers the server has', () => {
   const volume = { latest: 31_250_000, average: 43_960_000 };
   expect(labels({})).toEqual(['Exchange Nasdaq']);
   expect(labels({ volume })).toEqual(['Volume 31.25M', 'Average volume 43.96M', 'Exchange Nasdaq']);
+  expect(labels({ beta: 1.234 })).toEqual(['Beta 1.23', 'Exchange Nasdaq']);
   expect(labels({ metrics: { marketCap: 5.02e12, earningsPerShare: -1.5 } })).toEqual([
     'Market cap $5.02T',
     'P/E ratio –',
     'Earnings per share −$1.50',
     'Dividend yield –',
-    'Beta –',
     'Exchange Nasdaq',
   ]);
 });

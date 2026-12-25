@@ -20,7 +20,6 @@ test('turns millions into full numbers, and keeps the key out of the address', a
       peTTM: 38.52,
       epsTTM: 8.9,
       currentDividendYieldTTM: 0.31,
-      beta: 1.1,
     },
   });
   expect(await getMetrics('AAPL')).toEqual({
@@ -28,7 +27,6 @@ test('turns millions into full numbers, and keeps the key out of the address', a
     peRatio: 38.52,
     earningsPerShare: 8.9,
     dividendYield: 0.31,
-    beta: 1.1,
   });
   const [url, options] = fakeFetch.mock.calls[0]!;
   expect(url).toBe('https://finnhub.io/api/v1/stock/metric?symbol=AAPL&metric=all');
@@ -36,14 +34,14 @@ test('turns millions into full numbers, and keeps the key out of the address', a
 });
 
 test('leaves out a number that does not exist', async () => {
-  finnhubAnswers({ metric: { currentDividendYieldTTM: null, beta: 1.2 } });
-  const { dividendYield, peRatio, beta } = await getMetrics('AMZN');
-  expect([dividendYield, peRatio, beta]).toEqual([undefined, undefined, 1.2]);
+  finnhubAnswers({ metric: { currentDividendYieldTTM: null, epsTTM: 1.2 } });
+  const { dividendYield, peRatio, earningsPerShare } = await getMetrics('AMZN');
+  expect([dividendYield, peRatio, earningsPerShare]).toEqual([undefined, undefined, 1.2]);
 });
 
 test('fails on an error or a broken answer', async () => {
   finnhubAnswers({}, 429);
   await expect(getMetrics('AAPL')).rejects.toThrow('Finnhub answered with 429');
-  finnhubAnswers({ metric: { beta: 'high' } });
+  finnhubAnswers({ metric: { peTTM: 'high' } });
   await expect(getMetrics('AAPL')).rejects.toThrow();
 });

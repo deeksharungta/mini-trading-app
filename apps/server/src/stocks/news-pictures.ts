@@ -13,7 +13,17 @@ async function findPicture(url: string) {
   const tags = page.match(/<meta\s[^<>]{1,2000}>/g) ?? [];
   const tag = tags.find((text) => /["']og:image["']/.test(text));
   const picture = tag?.match(/content=["']([^"']+)/)?.[1];
-  return webAddressSchema.safeParse(picture && readable(picture)).data;
+  const address = webAddressSchema.safeParse(picture && readable(picture)).data;
+  return address && smaller(address);
+}
+
+// PR Newswire sends pictures of up to 6 MB, unless it is asked for a width.
+function smaller(address: string) {
+  if (!address.startsWith('https://mmx.prnewswire.com/')) return address;
+  const picture = new URL(address);
+  picture.searchParams.delete('p');
+  picture.searchParams.set('w', '600');
+  return picture.href;
 }
 
 const rememberedPicture = remember(findPicture, DAY_MS);

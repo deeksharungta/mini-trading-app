@@ -43,8 +43,7 @@ export const server = { isChartBroken: false };
 function answer(address: string) {
   const { pathname, searchParams } = new URL(address);
   if (pathname === '/stocks') return { source: 'simulated', stocks: STOCKS };
-  if (pathname.endsWith('/details'))
-    return { symbol: 'AAPL', news: [NEWS], metrics: { beta: 1.2 } };
+  if (pathname.endsWith('/details')) return { symbol: 'AAPL', news: [NEWS], beta: 1.2 };
   const period = searchParams.get('period') as Period;
   const start = Date.now() - PERIOD_DAYS[period] * DAY;
   return {

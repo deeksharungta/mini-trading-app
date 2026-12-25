@@ -3,6 +3,7 @@
 import { useQueries, useQuery } from '@tanstack/react-query';
 import { COMPANIES } from '../../companies';
 import { PERIODS } from '../../history';
+import type { DetailsResponse } from '../../details';
 import type { Stock } from '../../stocks';
 import { companyFacts, keyNumbers } from '../lib/key-numbers';
 import { changeOver, performanceBars, yearRange } from '../lib/performance';
@@ -16,13 +17,15 @@ const DETAILS_MAX_AGE_MS = 10 * 60_000;
 export type StockFacts = ReturnType<typeof useStockFacts>;
 
 // Shares its requests with the chart, which loads the same periods.
-export function useStockFacts(stock: Stock) {
+// The website's server sends the first details with the page.
+export function useStockFacts(stock: Stock, firstDetails?: DetailsResponse) {
   const quote = useQuote(stock);
   const serverUrl = useServerUrl();
   // The page works without these, so they are left out until they arrive.
   const { data: details } = useQuery({
     queryKey: ['details', stock.symbol],
     queryFn: () => fetchDetails(serverUrl, stock.symbol),
+    initialData: firstDetails,
     staleTime: DETAILS_MAX_AGE_MS,
   });
   const company = COMPANIES[stock.symbol];
@@ -46,6 +49,7 @@ export function useStockFacts(stock: Stock) {
       open: day.data?.[0]?.open,
       pastYear: yearRange(year.data, quote),
       volume: details?.volume,
+      beta: details?.beta,
       metrics: details?.metrics,
     }),
     areNumbersLoading: day.isPending || year.isPending,

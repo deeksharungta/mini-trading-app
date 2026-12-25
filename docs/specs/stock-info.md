@@ -6,8 +6,8 @@
 
 1. A longer description, the industry, headquarters and founding year of each company are kept in the shared package.
 2. A new address on the server, `/stocks/:symbol/details`, sends the news and the company's numbers. The other addresses and the socket messages stay as they are.
-3. News comes from Alpaca, with the key we already use. So does the volume, counted over every US exchange and up to 15 minutes old. Market cap, P/E ratio, earnings per share, dividend yield and beta come from Finnhub, with a second free key.
-4. The server keeps news for 30 minutes, volume for 10 minutes and numbers for a day, so the free plans' limits are never close.
+3. News comes from Alpaca, with the key we already use. So does the volume, counted over every US exchange and up to 15 minutes old. Beta is worked out from five years of monthly prices, compared with a fund that follows the 500 largest US companies. Market cap, P/E ratio, earnings per share and dividend yield come from Finnhub, with a second free key.
+4. The server loads the news before anyone asks and keeps it for 30 minutes. It keeps volume for 10 minutes and the other numbers for a day, so the free plans' limits are never close.
 5. Key numbers stays a two-column grid and gets longer. News is a row of cards that moves sideways, each with the picture its website offers for link previews, headline, website and age. A tap opens the article.
 
 **Not included:** analyst ratings, a page of all news, reading articles inside the app, and names of chief executives or employee counts, which go out of date.
@@ -25,5 +25,5 @@
 - [x] Both apps show the company info without any key
 - [x] News and numbers can each fail without hiding the other
 - [x] No test needs the internet or a key
-- [ ] The live website shows real news
+- [x] The live website shows real news
 - [ ] The live website shows real numbers, once the Finnhub key is set

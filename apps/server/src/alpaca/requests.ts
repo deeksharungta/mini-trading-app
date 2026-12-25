@@ -1,8 +1,10 @@
 import type { HistoryPoint, Period, Quote, Volume } from '@mini-trading/shared';
 import { periodStart } from '../prices/periods';
+import { betaFrom } from './beta';
 import { newsFrom, newsSymbols } from './news';
-import { isMarketHours, isToday } from './market-day';
-import { barsSchema, clockSchema, snapshotsSchema, volumesSchema, type Snapshot } from './schemas';
+import { isMarketHours } from './market-day';
+import { quoteFrom } from './quote';
+import { barsSchema, clockSchema, snapshotsSchema, allTradesSchema } from './schemas';
 
 const STOCKS_URL = 'https://data.alpaca.markets/v2/stocks';
 const CLOCK_URL = 'https://paper-api.alpaca.markets/v2/clock';
@@ -10,6 +12,9 @@ const NEWS_URL = 'https://data.alpaca.markets/v1beta1/news';
 const DAY_MS = 24 * 60 * 60_000;
 const NEWS_DAYS = 30;
 const VOLUME_DAYS = 30;
+const BETA_DAYS = 5 * 365;
+// A fund that follows the 500 largest US companies.
+const MARKET = 'SPY';
 // The free plan has trades from every exchange, but only once they are 15 minutes old.
 const ALL_EXCHANGES_DELAY_MS = 16 * 60_000;
 const TIMEOUT_MS = 10_000;
@@ -90,22 +95,33 @@ export class AlpacaRequests {
   }
 
   async getVolume(symbol: string): Promise<Volume> {
-    const query = new URLSearchParams({
-      symbols: symbol,
-      feed: 'sip',
-      timeframe: '1Day',
-      start: new Date(Date.now() - VOLUME_DAYS * DAY_MS).toISOString(),
-      end: new Date(Date.now() - ALL_EXCHANGES_DELAY_MS).toISOString(),
-      adjustment: 'split',
-    });
-    const answer = await this.get(`${STOCKS_URL}/bars?${query}`, DETAILS_TIMEOUT_MS);
-    const days = volumesSchema.parse(answer).bars[symbol] ?? [];
+    const { [symbol]: days = [] } = await this.getAllTrades([symbol], '1Day', VOLUME_DAYS);
     const latest = days.at(-1);
     if (!latest || days.length === 1) throw new Error(`Alpaca has no volume for ${symbol}`);
     // The latest day may not be over yet, so it would pull the average down.
     const fullDays = days.slice(0, -1);
     const total = fullDays.reduce((sum, { v }) => sum + v, 0);
     return { latest: latest.v, average: total / fullDays.length };
+  }
+
+  async getBeta(symbol: string) {
+    const bars = await this.getAllTrades([symbol, MARKET], '1Month', BETA_DAYS);
+    // This month isn't over yet.
+    const [stock = [], market = []] = [symbol, MARKET].map((name) => bars[name]?.slice(0, -1));
+    return betaFrom(stock, market);
+  }
+
+  private async getAllTrades(symbols: string[], timeframe: string, days: number) {
+    const query = new URLSearchParams({
+      symbols: symbols.join(),
+      feed: 'sip',
+      timeframe,
+      start: new Date(Date.now() - days * DAY_MS).toISOString(),
+      end: new Date(Date.now() - ALL_EXCHANGES_DELAY_MS).toISOString(),
+      adjustment: 'split',
+    });
+    const answer = await this.get(`${STOCKS_URL}/bars?${query}`, DETAILS_TIMEOUT_MS);
+    return allTradesSchema.parse(answer).bars;
   }
 
   private async get(url: string, timeoutMs = TIMEOUT_MS): Promise<unknown> {
@@ -116,15 +132,4 @@ export class AlpacaRequests {
     if (!response.ok) throw new Error(`Alpaca answered with ${response.status}`);
     return response.json();
   }
-}
-
-function quoteFrom(symbol: string, { latestTrade, dailyBar, prevDailyBar }: Snapshot): Quote {
-  const price = latestTrade.p;
-  // Until a stock's first trade of the day, its daily bar is still from the last market day.
-  if (!isToday(dailyBar.t)) {
-    return { symbol, price, previousClose: dailyBar.c, high: price, low: price };
-  }
-  const high = Math.max(dailyBar.h, price);
-  const low = Math.min(dailyBar.l, price);
-  return { symbol, price, previousClose: prevDailyBar.c, high, low };
 }
