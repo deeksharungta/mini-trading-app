@@ -25,7 +25,7 @@ export default function App() {
 
   return (
     <GestureHandlerRootView>
-      <AppProvider serverUrl={SERVER_URL} storage={AsyncStorage}>
+      <AppProvider serverUrl={SERVER_URL} storage={AsyncStorage} waitForLists>
         <AppNavigation />
         <StatusBar style="dark" />
       </AppProvider>

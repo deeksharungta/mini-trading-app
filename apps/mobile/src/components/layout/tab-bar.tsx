@@ -2,14 +2,25 @@ import { COLORS, type TabName } from '@mini-trading/shared/client';
 import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { GlassView, isLiquidGlassAvailable } from 'expo-glass-effect';
 import { StyleSheet, View } from 'react-native';
-import Animated, { LinearTransition } from 'react-native-reanimated';
+import Animated, { cubicBezier } from 'react-native-reanimated';
 import { Tappable } from '@/components/shared/tappable';
 import { Text } from '@/components/shared/text';
 import { useTabBarSpace } from '@/hooks/use-tab-bar-space';
-import { FLOATING_SHADOW, RADII, SCREEN_MARGIN, SMOOTH, space, TAB_BAR_HEIGHT } from '@/theme';
+import {
+  FLOATING_SHADOW,
+  RADII,
+  SCREEN_MARGIN,
+  SMOOTH_CURVE,
+  space,
+  TAB_BAR_HEIGHT,
+} from '@/theme';
 import { TabIcon } from './tab-icon';
 
-const SLIDE = LinearTransition.duration(250).easing(SMOOTH);
+const SLIDE = {
+  transitionProperty: 'transform',
+  transitionDuration: 250,
+  transitionTimingFunction: cubicBezier(...SMOOTH_CURVE),
+} as const;
 const HAS_GLASS = isLiquidGlassAvailable();
 
 export function TabBar({ state, navigation }: BottomTabBarProps) {
@@ -24,8 +35,11 @@ export function TabBar({ state, navigation }: BottomTabBarProps) {
     <GlassView style={[styles.bar, !HAS_GLASS && styles.white, { bottom }]}>
       <View accessibilityRole="tablist" style={styles.tabs}>
         <Animated.View
-          layout={SLIDE}
-          style={[styles.mark, { width: `${width}%`, left: `${state.index * width}%` }]}
+          style={[
+            styles.mark,
+            SLIDE,
+            { width: `${width}%`, transform: [{ translateX: `${state.index * 100}%` }] },
+          ]}
         />
         {state.routes.map(({ key, name }, index) => {
           const isActive = index === state.index;

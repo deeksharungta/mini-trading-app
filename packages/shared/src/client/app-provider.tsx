@@ -1,7 +1,7 @@
 'use client';
 
 import { QueryClientProvider } from '@tanstack/react-query';
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Provider } from 'react-redux';
 import { ServerUrlContext, useServerUrl } from './hooks/use-server-url';
 import { useStocks } from './hooks/use-stocks';
@@ -18,12 +18,21 @@ const queryClient = createQueryClient();
 interface AppProviderProps {
   serverUrl: string;
   storage: DeviceStorage;
+  // Saves the page from moving when the watchlist arrives. A website can't wait, because its server has no lists.
+  waitForLists?: boolean;
   children: ReactNode;
 }
 
-export function AppProvider({ serverUrl, storage, children }: AppProviderProps) {
+export function AppProvider({
+  serverUrl,
+  storage,
+  waitForLists = false,
+  children,
+}: AppProviderProps) {
+  const [areListsLoaded, setAreListsLoaded] = useState(false);
+
   useEffect(() => {
-    loadLists(store, storage);
+    loadLists(store, storage).then(() => setAreListsLoaded(true));
     return syncLists(store, storage);
   }, [storage]);
 
@@ -32,7 +41,7 @@ export function AppProvider({ serverUrl, storage, children }: AppProviderProps) 
       <Provider store={store} serverState={startState}>
         <QueryClientProvider client={queryClient}>
           <PriceFeed />
-          {children}
+          {(areListsLoaded || !waitForLists) && children}
         </QueryClientProvider>
       </Provider>
     </ServerUrlContext>

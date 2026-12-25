@@ -1,17 +1,17 @@
 import { COLORS } from '@mini-trading/shared/client';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
-import Animated, { cubicBezier, LinearTransition } from 'react-native-reanimated';
-import { PILL_COLOR, RADII, SMOOTH, SMOOTH_CURVE, space } from '@/theme';
+import Animated, { cubicBezier } from 'react-native-reanimated';
+import { PILL_COLOR, RADII, SMOOTH_CURVE, space } from '@/theme';
 import { Tappable } from './tappable';
 import { Text } from './text';
 
 const TIME = 350;
-const SLIDE = LinearTransition.duration(TIME).easing(SMOOTH);
-const COLOR_FADE = {
-  transitionProperty: 'color',
+const TIMING = {
   transitionDuration: TIME,
   transitionTimingFunction: cubicBezier(...SMOOTH_CURVE),
 } as const;
+const SLIDE = { transitionProperty: 'transform', ...TIMING } as const;
+const COLOR_FADE = { transitionProperty: 'color', ...TIMING } as const;
 const AnimatedText = Animated.createAnimatedComponent(Text);
 
 interface PillTabsProps<Option extends string> {
@@ -34,8 +34,14 @@ export function PillTabs<Option extends string>({
   return (
     <View style={[styles.tabs, style]}>
       <Animated.View
-        layout={SLIDE}
-        style={[styles.mark, { width: `${width}%`, left: `${options.indexOf(selected) * width}%` }]}
+        style={[
+          styles.mark,
+          SLIDE,
+          {
+            width: `${width}%`,
+            transform: [{ translateX: `${options.indexOf(selected) * 100}%` }],
+          },
+        ]}
       >
         <View style={styles.pill} />
       </Animated.View>
