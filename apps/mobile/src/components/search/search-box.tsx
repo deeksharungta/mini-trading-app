@@ -18,6 +18,9 @@ export function SearchBox({ value, onChange }: SearchBoxProps) {
   }
   return (
     <View style={[styles.box, isFocused && styles.focused]}>
+      <View style={styles.icon}>
+        <Icon name="search" color={COLORS.muted} />
+      </View>
       <TextInput
         ref={input}
         value={value}
@@ -34,7 +37,7 @@ export function SearchBox({ value, onChange }: SearchBoxProps) {
         returnKeyType="search"
         style={styles.input}
       />
-      {value ? (
+      {value !== '' && (
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Clear search"
@@ -43,10 +46,6 @@ export function SearchBox({ value, onChange }: SearchBoxProps) {
         >
           <Icon name="close" color={COLORS.brand} />
         </Pressable>
-      ) : (
-        <View style={styles.icon}>
-          <Icon name="search" color={COLORS.brand} />
-        </View>
       )}
     </View>
   );
@@ -55,15 +54,16 @@ export function SearchBox({ value, onChange }: SearchBoxProps) {
 const styles = StyleSheet.create({
   box: {
     flexDirection: 'row',
-    minHeight: space(12),
+    minHeight: space(13),
+    marginTop: space(1),
+    marginBottom: space(3),
     marginHorizontal: SCREEN_MARGIN,
-    paddingLeft: space(3.5),
     borderWidth: 1,
-    borderColor: COLORS.line,
-    borderRadius: RADII.input,
-    backgroundColor: COLORS.card,
+    borderColor: COLORS.tint,
+    borderRadius: RADII.card,
+    backgroundColor: COLORS.tint,
   },
   focused: { borderColor: COLORS.brand },
-  input: { flex: 1, color: COLORS.ink, fontFamily: FONTS.regular, fontSize: FONT_SIZES.row },
-  icon: { width: space(11), alignItems: 'center', justifyContent: 'center' },
+  input: { flex: 1, color: COLORS.ink, fontFamily: FONTS.regular, fontSize: FONT_SIZES.link },
+  icon: { width: space(12), alignItems: 'center', justifyContent: 'center' },
 });
