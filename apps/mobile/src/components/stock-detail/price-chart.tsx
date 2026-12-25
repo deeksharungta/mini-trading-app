@@ -17,7 +17,6 @@ import { useZoom } from '@/hooks/use-zoom';
 import { FONT_SIZES, space } from '@/theme';
 import { ChartBubble } from './chart-bubble';
 import { ChartLabels } from './chart-labels';
-import { ChartReveal } from './chart-reveal';
 
 // The library's own line is as thick as the website's, which is too heavy on a chart this small.
 const LINE = { width: 1.5 };
@@ -81,17 +80,14 @@ export function PriceChart({ name, quote, chart, change }: PriceChartProps) {
       momentum={false}
       scrub={SCRUB}
       renderOverlay={({ scale }) => (
-        <>
-          <ChartReveal scale={scale} />
-          <ChartLabels
-            scale={scale}
-            prices={priceLabels(priceRange(labelLine, quote.price, labelSeconds), quote.price)}
-            times={timeLabels({ line: labelLine, seconds: labelSeconds }, labelPeriod)}
-            period={labelPeriod}
-            endSpace={END_SPACE}
-            isZooming={isZooming}
-          />
-        </>
+        <ChartLabels
+          scale={scale}
+          prices={priceLabels(priceRange(labelLine, quote.price, labelSeconds), quote.price)}
+          times={timeLabels({ line: labelLine, seconds: labelSeconds }, labelPeriod)}
+          period={labelPeriod}
+          endSpace={END_SPACE}
+          isZooming={isZooming}
+        />
       )}
       renderTooltip={({ time, value }) => (
         <ChartBubble time={time} value={value} line={line} period={period} />
