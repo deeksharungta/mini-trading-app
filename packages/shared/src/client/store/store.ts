@@ -1,7 +1,7 @@
 import { configureStore } from '@reduxjs/toolkit';
 import { periodReducer } from './period-slice';
 import { pricesReducer } from './prices-slice';
-import { recentlyViewedReducer } from './recently-viewed-slice';
+import { recentSearchesReducer } from './recent-searches-slice';
 import { watchlistReducer } from './watchlist-slice';
 
 export const createStore = () =>
@@ -9,7 +9,7 @@ export const createStore = () =>
     reducer: {
       period: periodReducer,
       prices: pricesReducer,
-      recentlyViewed: recentlyViewedReducer,
+      recentSearches: recentSearchesReducer,
       watchlist: watchlistReducer,
     },
   });

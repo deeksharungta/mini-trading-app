@@ -16,11 +16,20 @@ interface RowLayoutProps {
   label: string;
   chart?: ReactNode;
   isLoading?: boolean;
+  onOpen?: (symbol: string) => void;
 }
 
-export function RowLayout({ stock, price, change, label, chart, isLoading }: RowLayoutProps) {
+export function RowLayout({
+  stock,
+  price,
+  change,
+  label,
+  chart,
+  isLoading,
+  onOpen,
+}: RowLayoutProps) {
   return (
-    <StockLink symbol={stock.symbol} label={label} style={rowStyles.row}>
+    <StockLink symbol={stock.symbol} label={label} onOpen={onOpen} style={rowStyles.row}>
       <StockLogo symbol={stock.symbol} size={LOGO_SIZE} />
       <View style={rowStyles.name}>
         <Text size="link" font="semibold" numberOfLines={1}>

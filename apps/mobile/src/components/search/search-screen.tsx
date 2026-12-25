@@ -1,16 +1,17 @@
-import { searchStocks, useStocks } from '@mini-trading/shared/client';
+import { searchStocks, useSaveSearch, useStocks } from '@mini-trading/shared/client';
 import { useState } from 'react';
 import { SectionTitle } from '@/components/shared/section-title';
 import { StockList } from '@/components/shared/stock-list';
 import { StockRow } from '@/components/shared/stock-row';
 import { useBiggestMoves } from '@/hooks/use-biggest-moves';
 import { NoMatches } from './no-matches';
-import { RecentlyViewed } from './recently-viewed';
+import { RecentSearches } from './recent-searches';
 import { SearchBox } from './search-box';
 
 export function SearchScreen() {
   const { stocks } = useStocks();
   const moves = useBiggestMoves();
+  const saveSearch = useSaveSearch();
   const [query, setQuery] = useState('');
   const isSearching = query.trim() !== '';
   return (
@@ -19,7 +20,13 @@ export function SearchScreen() {
       <StockList
         name={isSearching ? 'results' : 'moves'}
         stocks={isSearching ? stocks && searchStocks(stocks, query) : moves}
-        renderRow={(stock) => <StockRow stock={stock} hasChart={isSearching} />}
+        renderRow={(stock) => (
+          <StockRow
+            stock={stock}
+            hasChart={isSearching}
+            onOpen={isSearching ? saveSearch : undefined}
+          />
+        )}
         header={isSearching ? undefined : <SearchStart />}
         empty={<NoMatches query={query} onClear={() => setQuery('')} />}
       />
@@ -30,7 +37,7 @@ export function SearchScreen() {
 function SearchStart() {
   return (
     <>
-      <RecentlyViewed />
+      <RecentSearches />
       <SectionTitle title="Biggest moves today" />
     </>
   );

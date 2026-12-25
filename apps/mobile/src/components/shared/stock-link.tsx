@@ -7,18 +7,23 @@ import { ENTER } from '@/theme';
 interface StockLinkProps {
   symbol: string;
   label: string;
+  onOpen?: (symbol: string) => void;
   style: StyleProp<ViewStyle>;
   children: ReactNode;
 }
 
-export function StockLink({ symbol, label, style, children }: StockLinkProps) {
+export function StockLink({ symbol, label, onOpen, style, children }: StockLinkProps) {
   const navigation = useAppNavigation();
+  function open() {
+    onOpen?.(symbol);
+    navigation.navigate('Stock', { symbol });
+  }
   return (
     <Animated.View entering={ENTER}>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={label}
-        onPress={() => navigation.navigate('Stock', { symbol })}
+        onPress={open}
         style={({ pressed }) => [style, pressed && styles.pressed]}
       >
         {children}

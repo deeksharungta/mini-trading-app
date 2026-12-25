@@ -1,4 +1,4 @@
-import { useSaveView, useStocks } from '@mini-trading/shared/client';
+import { useStocks } from '@mini-trading/shared/client';
 import type { StaticScreenProps } from '@react-navigation/native';
 import { StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated';
@@ -12,7 +12,6 @@ import { StockPanel } from './stock-panel';
 export function StockScreen({ route }: StaticScreenProps<{ symbol: string }>) {
   const { top, bottom } = useSafeAreaInsets();
   const { stocks } = useStocks();
-  useSaveView(route.params.symbol);
   const priceEnd = useSharedValue(Infinity);
   const isPricePassed = useSharedValue(false);
   const onScroll = useAnimatedScrollHandler(({ contentOffset }) => {

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { viewsLoaded, viewsReplaced } from './recently-viewed-slice';
+import { searchesLoaded, searchesReplaced } from './recent-searches-slice';
 import type { AppStore } from './store';
 import { watchlistLoaded, watchlistReplaced } from './watchlist-slice';
 
@@ -8,7 +8,7 @@ const parseSymbols = (saved: string) => savedSchema.parse(JSON.parse(saved));
 
 const LISTS = {
   watchlist: { loaded: watchlistLoaded, replaced: watchlistReplaced },
-  recentlyViewed: { loaded: viewsLoaded, replaced: viewsReplaced },
+  recentSearches: { loaded: searchesLoaded, replaced: searchesReplaced },
 };
 const KEYS = Object.keys(LISTS) as (keyof typeof LISTS)[];
 
