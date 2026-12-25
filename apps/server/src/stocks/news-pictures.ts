@@ -20,7 +20,10 @@ async function findPicture(url: string) {
   const tags = page.match(/<meta\s[^<>]{1,2000}>/g) ?? [];
   const tag = tags.find((text) => /["']og:image["']/.test(text));
   const written = tag?.match(/content=["']([^"']+)/)?.[1];
-  const address = webAddressSchema.safeParse(written && readable(written)).data;
+  if (!written) return undefined;
+  // Some websites leave out their own name, such as "/pictures/1.jpg".
+  const { href } = new URL(readable(written), url);
+  const address = webAddressSchema.safeParse(href).data;
   const picture = address && smaller(address);
   return picture && (await isPicture(picture)) ? picture : undefined;
 }
@@ -36,7 +39,16 @@ function smaller(address: string) {
 
 const rememberedPicture = remember(findPicture, DAY_MS);
 
-export async function addPictures(news: NewsItem[]): Promise<NewsItem[]> {
+// Saved news only fills up a row that would otherwise have too few pictures.
+export async function addPictures(news: NewsItem[], saved: NewsItem[] = []) {
+  const shown = await newsWithPictures(news);
+  if (shown.length < ENOUGH) shown.push(...(await newsWithPictures(saved)));
+  shown.sort((a, b) => b.time - a.time);
+  const others = news.filter(({ id }) => !shown.some((item) => item.id === id));
+  return [...shown, ...others.slice(0, Math.max(0, ENOUGH - shown.length))];
+}
+
+async function newsWithPictures(news: NewsItem[]) {
   const pictures: (string | undefined)[] = [];
   let found: NewsItem[] = [];
   while (found.length < MAX_ITEMS && pictures.length < Math.min(news.length, MAX_PAGES)) {
@@ -46,10 +58,7 @@ export async function addPictures(news: NewsItem[]): Promise<NewsItem[]> {
     found = withPictures(news, pictures);
   }
   const small = await Promise.all(found.slice(0, MAX_ITEMS).map(withSmallPicture));
-  const shown = small.filter(({ image }) => image);
-  const others = news.filter(({ id }) => !shown.some((item) => item.id === id));
-  // Each group stays newest first.
-  return [...shown, ...others.slice(0, Math.max(0, ENOUGH - shown.length))];
+  return small.filter(({ image }) => image);
 }
 
 function withPictures(news: NewsItem[], pictures: (string | undefined)[]) {

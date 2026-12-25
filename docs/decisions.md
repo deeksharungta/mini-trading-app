@@ -80,7 +80,7 @@ The website's server asks the price server for the stocks on every visit and sen
 
 ## 20. News and company numbers are extras
 
-They come from one separate request, so a slow or missing service can't hold back the price and the chart. Alpaca has news and volume but no company numbers, so those come from Finnhub. Descriptions are our own words, because the text other services show belongs to them. News pictures come from many websites, some slow and some several megabytes, so the server keeps a small copy of each, made with sharp. **Cost:** a second key to look after, the copies are made again after a restart, and a new stock needs its own description. Finnhub's free plan is for personal use, so a real product would need a paid one.
+They come from one separate request, so a slow or missing service can't hold back the price and the chart. Alpaca has news and volume but no company numbers, so those come from Finnhub. Descriptions are our own words, because the text other services show belongs to them. News pictures come from many websites, some slow and some several megabytes, so the server keeps a small copy of each, made with sharp. A few companies get little daily news with pictures, so real articles from their own websites are saved in `saved-news.ts` to fill the row. **Cost:** a second key to look after, the copies are made again after a restart, the saved articles get older until someone replaces them, and a new stock needs its own description. Finnhub's free plan is for personal use, so a real product would need a paid one.
 
 ## 21. One request for every small chart
 

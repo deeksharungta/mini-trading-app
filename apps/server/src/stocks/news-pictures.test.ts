@@ -5,6 +5,7 @@ const pictureTag = (url: string) => `<head><meta property="og:image" content="${
 const PAGES: Record<string, string> = {
   'https://a.test/plain': '<head></head>',
   'https://a.test/picture': pictureTag('https://a.test/1.jpg?w=5&amp;h=3'),
+  'https://a.test/short': pictureTag('/short.jpg'),
   'https://a.test/large': pictureTag('https://mmx.prnewswire.com/1.jpg?id=5&amp;p=facebook'),
   'https://a.test/unsafe': pictureTag('javascript:alert(1)'),
   'https://a.test/lost': pictureTag('https://a.test/broken.jpg'),
@@ -67,4 +68,17 @@ test('looks at older news until there are eight pictures', async () => {
   const plain = Array<string>(45).fill('https://a.test/plain');
   const found = await addPictures(newsAt(...plain, ...good));
   expect(found.map(({ url }) => url)).toEqual(good.slice(0, 8));
+});
+
+test('finds a picture whose address leaves out the website', async () => {
+  const [item] = await addPictures(newsAt('https://a.test/short'));
+  expect(item!.image).toBe('/small?of=https://a.test/short.jpg');
+});
+
+test('adds saved news only when there are too few pictures, newest first', async () => {
+  const saved = newsAt(...good.slice(4, 8)).map((item) => ({ ...item, id: -1 - item.id, time: 2 }));
+  const idsFor = async (urls: string[]) =>
+    (await addPictures(newsAt(...urls), saved)).map(({ id }) => id);
+  expect(await idsFor(good.slice(0, 4))).toEqual([0, 1, 2, 3]);
+  expect(await idsFor(['https://a.test/plain', good[0]!])).toEqual([-1, -2, -3, -4, 1]);
 });
