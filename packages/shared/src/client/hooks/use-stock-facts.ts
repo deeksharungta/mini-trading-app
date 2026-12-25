@@ -29,10 +29,7 @@ export function useStockFacts(stock: Stock, firstDetails?: DetailsResponse) {
     staleTime: DETAILS_MAX_AGE_MS,
   });
   const company = COMPANIES[stock.symbol];
-  const queriesFor = useHistoryQueries();
-  const histories = useQueries({
-    queries: PERIODS.map((period) => queriesFor(stock.symbol, period)),
-  });
+  const histories = useQueries({ queries: useHistoryQueries(stock.symbol) });
   const changes = PERIODS.map((period, index) => {
     const { data, isPending } = histories[index]!;
     return { period, isPending, change: changeOver(period, quote, data) };

@@ -1,15 +1,15 @@
 'use client';
 
 import { useQuery } from '@tanstack/react-query';
-import type { Period } from '../../history';
+import { PERIODS, type Period } from '../../history';
 import { historiesQuery, historyQuery } from '../server/queries';
 import { usePriceSource } from './use-prices';
 import { useServerUrl } from './use-server-url';
 
-export function useHistoryQueries() {
+export function useHistoryQueries(symbol: string) {
   const serverUrl = useServerUrl();
   const source = usePriceSource();
-  return (symbol: string, period: Period) => historyQuery(serverUrl, source, symbol, period);
+  return PERIODS.map((period) => historyQuery(serverUrl, source, symbol, period));
 }
 
 export function useHistories(period: Period) {

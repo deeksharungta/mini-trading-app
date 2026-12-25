@@ -2,7 +2,7 @@
 
 import { useQueries, useQuery, type UseQueryResult } from '@tanstack/react-query';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { PERIODS, type HistoryPoint, type Period } from '../../history';
+import { PERIODS, type HistoryPoint } from '../../history';
 import type { Quote } from '../../stocks';
 import { periodCandles } from '../lib/chart/candles';
 import { zoomSteps } from '../lib/chart/candle-zoom';
@@ -24,8 +24,7 @@ const WIDE_CHART = { mostPoints: Infinity, mostCandles: 60 };
 
 export function useChart(quote: Quote, { mostPoints, mostCandles } = WIDE_CHART) {
   const { period } = usePeriod();
-  const queriesFor = useHistoryQueries();
-  const historyQuery = (option: Period) => queriesFor(quote.symbol, option);
+  const queries = useHistoryQueries(quote.symbol);
   // Simulated prices never stop, so only real ones have closed hours to leave out.
   const isLive = usePriceSource() === 'live';
   const [shown, setShown] = useState<ShownPeriod>({
@@ -46,9 +45,12 @@ export function useChart(quote: Quote, { mostPoints, mostCandles } = WIDE_CHART)
     },
     [isLive, mostPoints, mostCandles],
   );
-  const { histories, lines, candles } = useQueries({ queries: PERIODS.map(historyQuery), combine });
+  const { histories, lines, candles } = useQueries({ queries, combine });
   // On its own, so choosing a period that failed or is out of date loads it again.
-  const selected = useQuery({ ...historyQuery(period), refetchInterval: REFRESH_TIME });
+  const selected = useQuery({
+    ...queries[PERIODS.indexOf(period)]!,
+    refetchInterval: REFRESH_TIME,
+  });
   const loaded = histories.map(({ data }) => data);
   const next = showPeriod(shown, period, loaded);
   if (next !== shown) setShown(next);
@@ -67,8 +69,10 @@ export function useChart(quote: Quote, { mostPoints, mostCandles } = WIDE_CHART)
     return () => clearTimeout(timer);
   }, [isCandles]);
 
-  const { line, seconds } = lines[PERIODS.indexOf(shown.period)]!;
-  const { line: labelLine, seconds: labelSeconds } = lines[PERIODS.indexOf(shown.labelPeriod)]!;
+  const shownIndex = PERIODS.indexOf(shown.period);
+  const labelIndex = PERIODS.indexOf(shown.labelPeriod);
+  const { line, seconds } = lines[shownIndex]!;
+  const { line: labelLine, seconds: labelSeconds } = lines[labelIndex]!;
   // Without this, the line would jump from one level of detail to the other.
   const zoomLine = useMemo(
     () => (shown.isZooming ? pairLines(labelLine, line) : undefined),
@@ -76,12 +80,14 @@ export function useChart(quote: Quote, { mostPoints, mostCandles } = WIDE_CHART)
   );
 
   const candleZoom = useMemo(() => {
-    const [from, to] = [PERIODS.indexOf(shown.labelPeriod), PERIODS.indexOf(shown.period)];
-    const passed = candles.slice(Math.min(from, to), Math.max(from, to) + 1);
-    return { steps: zoomSteps(passed), from: candles[from]!, to: candles[to]! };
-  }, [candles, shown]);
+    const passed = candles.slice(
+      Math.min(labelIndex, shownIndex),
+      Math.max(labelIndex, shownIndex) + 1,
+    );
+    return { steps: zoomSteps(passed), from: candles[labelIndex]!, to: candles[shownIndex]! };
+  }, [candles, labelIndex, shownIndex]);
 
-  const points = histories[PERIODS.indexOf(shown.period)]!.data;
+  const points = histories[shownIndex]!.data;
   const change = periodChange(shown.period, quote, points);
   return {
     ...shown,
@@ -90,8 +96,8 @@ export function useChart(quote: Quote, { mostPoints, mostCandles } = WIDE_CHART)
     labelLine,
     labelSeconds,
     zoomLine,
-    candles: candles[PERIODS.indexOf(shown.period)]!,
-    labelCandles: candles[PERIODS.indexOf(shown.labelPeriod)]!,
+    candles: candles[shownIndex]!,
+    labelCandles: candles[labelIndex]!,
     candleZoom,
     isCandles,
     isMorphing: settledType !== isCandles,
