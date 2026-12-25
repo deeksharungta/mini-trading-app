@@ -1,4 +1,4 @@
-import type { HistoryPoint, Period } from '../../history';
+import type { PricePoint, Period } from '../../history';
 import type { Quote, Stock } from '../../stocks';
 import { PERIOD_INFO, periodChange } from './chart';
 import { changeBetween, formatPercent, formatPrice, type Change } from './format';
@@ -9,7 +9,7 @@ export interface LowAndHigh {
 }
 
 // Today's change comes with the price, so it doesn't wait for a chart to load.
-export const changeOver = (period: Period, quote: Quote, points?: HistoryPoint[]) =>
+export const changeOver = (period: Period, quote: Quote, points?: PricePoint[]) =>
   period === '1D'
     ? changeBetween(quote.previousClose, quote.price)
     : periodChange(period, quote, points);
@@ -65,7 +65,7 @@ export const keyNumbers = (quote: Quote, exchange: string, pastYear?: LowAndHigh
 ];
 
 // The year's history can be a day old, so today's low and high count too.
-export function yearRange(points: HistoryPoint[] | undefined, quote: Quote) {
+export function yearRange(points: PricePoint[] | undefined, quote: Quote) {
   if (!points?.length) return undefined;
   const prices = points.map(({ price }) => price);
   return { low: Math.min(...prices, quote.low), high: Math.max(...prices, quote.high) };

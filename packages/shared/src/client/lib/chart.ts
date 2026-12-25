@@ -1,4 +1,4 @@
-import { PERIODS, type HistoryPoint, type Period } from '../../history';
+import { PERIODS, type PricePoint, type Period } from '../../history';
 import type { Quote } from '../../stocks';
 import { valuesAt } from './chart-time';
 import { changeBetween, formatPercent, formatPrice, type Change } from './format';
@@ -35,7 +35,7 @@ export function formatTime(time: number, format: TimeFormat) {
 }
 
 // Today's change is measured from yesterday's close. Longer periods start at their first price.
-export function periodChange(period: Period, quote: Quote, points: HistoryPoint[] = []) {
+export function periodChange(period: Period, quote: Quote, points: PricePoint[] = []) {
   const [first] = points;
   if (!first) return undefined;
   return changeBetween(period === '1D' ? quote.previousClose : first.price, quote.price);
@@ -58,7 +58,7 @@ export interface ShownPeriod {
 export function showPeriod(
   shown: ShownPeriod,
   period: Period,
-  histories: (HistoryPoint[] | undefined)[],
+  histories: (PricePoint[] | undefined)[],
 ): ShownPeriod {
   const hasLoaded = (option: Period) => !!histories[PERIODS.indexOf(option)];
   if (shown.isZooming || shown.period === period || !hasLoaded(period)) return shown;
@@ -74,7 +74,7 @@ export interface ZoomPoint {
 }
 
 // Puts both lines on the same times, so a zoom can turn one into the other bit by bit.
-export function pairLines(from: HistoryPoint[], to: HistoryPoint[]): ZoomPoint[] {
+export function pairLines(from: PricePoint[], to: PricePoint[]): ZoomPoint[] {
   const times = [...new Set([...from, ...to].map(({ time }) => time))].sort((a, b) => a - b);
   const fromPrices = pricesAt(times, from);
   const toPrices = pricesAt(times, to);
@@ -85,7 +85,7 @@ export function pairLines(from: HistoryPoint[], to: HistoryPoint[]): ZoomPoint[]
   }));
 }
 
-const pricesAt = (times: number[], line: HistoryPoint[]) =>
+const pricesAt = (times: number[], line: PricePoint[]) =>
   valuesAt(
     times,
     line.map(({ time }) => time),

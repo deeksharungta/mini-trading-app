@@ -3,7 +3,13 @@ import { AlpacaRequests } from './requests';
 
 const TODAY = '2026-12-23T05:00:00Z';
 const YESTERDAY = '2026-12-22T05:00:00Z';
-const bar = (t: string, close: number) => ({ t, h: close + 5, l: close - 5, c: close });
+const bar = (t: string, close: number) => ({
+  t,
+  o: close - 1,
+  h: close + 5,
+  l: close - 5,
+  c: close,
+});
 const alpaca = new AlpacaRequests({ id: 'my-id', secret: 'my-secret' });
 
 function alpacaAnswers(...answers: Response[]) {
@@ -68,10 +74,10 @@ test('joins every page of history', async () => {
   );
   expect(await alpaca.getHistories(['AAPL', 'MSFT'], '1Y')).toEqual({
     AAPL: [
-      { time: Date.parse(YESTERDAY), price: 230 },
-      { time: Date.parse(TODAY), price: 231 },
+      { time: Date.parse(YESTERDAY), price: 230, open: 229, high: 235, low: 225 },
+      { time: Date.parse(TODAY), price: 231, open: 230, high: 236, low: 226 },
     ],
-    MSFT: [{ time: Date.parse(TODAY), price: 440 }],
+    MSFT: [{ time: Date.parse(TODAY), price: 440, open: 439, high: 445, low: 435 }],
   });
   const [firstUrl, secondUrl] = fakeFetch.mock.calls.map(([url]) => url);
   expect(Object.fromEntries(new URL(firstUrl!).searchParams)).toMatchObject({

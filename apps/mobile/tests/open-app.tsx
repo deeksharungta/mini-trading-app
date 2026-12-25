@@ -42,8 +42,8 @@ function answer(address: string) {
     symbol: pathname.split('/')[2],
     period,
     points: [
-      { time: start, price: 80 },
-      { time: start + DAY / 2, price: 85 },
+      { time: start, price: 80, open: 78, high: 81, low: 77 },
+      { time: start + DAY / 2, price: 85, open: 80, high: 86, low: 79 },
     ],
   };
 }

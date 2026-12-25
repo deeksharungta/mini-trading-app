@@ -14,7 +14,7 @@ export type Snapshot = z.infer<typeof snapshotSchema>;
 export const snapshotsSchema = z.record(z.string(), snapshotSchema);
 
 export const barsSchema = z.object({
-  bars: z.record(z.string(), z.array(barSchema)),
+  bars: z.record(z.string(), z.array(barSchema.extend({ o: price }))),
   next_page_token: z.string().nullable(),
 });
 

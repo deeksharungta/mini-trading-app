@@ -58,7 +58,13 @@ export class AlpacaRequests {
       for (const [symbol, bars] of Object.entries(page.bars)) {
         // Alpaca's high and low leave out trades before and after market hours, so charts do too.
         const shown = isWholeDays(period) ? bars : bars.filter((bar) => isMarketHours(bar.t));
-        const points = shown.map((bar) => ({ time: bar.t.getTime(), price: bar.c }));
+        const points = shown.map((bar) => ({
+          time: bar.t.getTime(),
+          price: bar.c,
+          open: bar.o,
+          high: bar.h,
+          low: bar.l,
+        }));
         (histories[symbol] ??= []).push(...points);
       }
       nextPage = page.next_page_token;

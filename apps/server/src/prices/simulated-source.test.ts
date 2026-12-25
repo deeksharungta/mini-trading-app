@@ -103,12 +103,22 @@ describe('SimulatedSource', () => {
     const { points } = await source.getHistory('AAPL', period);
     const times = points.map((point) => point.time);
 
-    expect(points.at(-1)).toEqual({ time: NOW, price: quote!.price });
+    expect(points.at(-1)).toMatchObject({ time: NOW, price: quote!.price });
     const gaps = times.slice(1, -1).map((time, index) => time - times[index]!);
     expect(new Set(gaps)).toEqual(new Set([step]));
     expect(times.at(-1)).toBeGreaterThan(times.at(-2)!);
     expect(Math.round((NOW - times[0]!) / DAY)).toBeGreaterThanOrEqual(days);
     expect(NOW - times[1]!).toBeLessThan(days * DAY);
+  });
+
+  test('opens each step at the last price, and keeps both between its low and high', async () => {
+    const { points } = await sourceAt(NOW).getHistory('AAPL', '1M');
+    points.slice(1).forEach(({ open, price, high, low }, index) => {
+      expect(open).toBe(points[index]!.price);
+      expect(low).toBeLessThanOrEqual(Math.min(open, price));
+      expect(high).toBeGreaterThanOrEqual(Math.max(open, price));
+    });
+    expect(points.some(({ open, price, high }) => high > Math.max(open, price))).toBe(true);
   });
 
   test('starts the 1D chart at the previous close, a day ago', async () => {

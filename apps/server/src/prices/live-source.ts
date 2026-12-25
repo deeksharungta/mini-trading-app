@@ -7,6 +7,14 @@ import type { History, PriceSource, Quotes } from './price-source';
 
 const HISTORY_MAX_AGE_MS = 60_000;
 
+const singlePrice = (time: number, price: number): HistoryPoint => ({
+  time,
+  price,
+  open: price,
+  high: price,
+  low: price,
+});
+
 export class LiveSource implements PriceSource {
   lastTradeAt?: Date;
   private readonly quotes = new Map<string, Quote>();
@@ -44,12 +52,12 @@ export class LiveSource implements PriceSource {
   async getHistory(symbol: string, period: Period): Promise<History> {
     const points = (await this.loadHistories(period))[symbol] ?? [];
     const { price, previousClose } = this.quotes.get(symbol)!;
-    const line: HistoryPoint[] = [...points, { time: Date.now(), price }];
+    const line: HistoryPoint[] = [...points, singlePrice(Date.now(), price)];
     // After a weekend the last 24 hours start empty, so 1D starts from the last close.
     // One step before the first price, so no time falls on the weekend.
     const first = line[0]!.time;
     if (period === '1D' && isToday(first)) {
-      line.unshift({ time: first - PERIOD_STEPS[period], price: previousClose });
+      line.unshift(singlePrice(first - PERIOD_STEPS[period], previousClose));
     }
     return { source: 'live', points: line };
   }

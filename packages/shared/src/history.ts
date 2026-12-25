@@ -12,11 +12,17 @@ export const PERIOD_DAYS: Record<Period, number> = {
   '5Y': 5 * 365,
 };
 
+const price = z.number().positive();
+// The price is the last one of its step. The other three are for candles.
 const historyPointSchema = z.object({
   time: z.number().int(),
-  price: z.number().positive(),
+  price,
+  open: price,
+  high: price,
+  low: price,
 });
 export type HistoryPoint = z.infer<typeof historyPointSchema>;
+export type PricePoint = Pick<HistoryPoint, 'time' | 'price'>;
 
 export const historyResponseSchema = z.object({
   source: priceSourceNameSchema,

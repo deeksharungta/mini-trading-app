@@ -1,4 +1,4 @@
-import type { HistoryPoint } from '@mini-trading/shared';
+import type { PricePoint } from '@mini-trading/shared';
 import { formatNumber, type PriceRange } from '@mini-trading/shared/client';
 import type { LivelinePoint } from 'liveline';
 
@@ -35,7 +35,7 @@ const placeOfTime = ({ now, end, seconds }: ChartScale, time: number) =>
   now - ((end - time) / 1000 / seconds) * LENGTH;
 
 // Liveline fits its height to the prices it can see. Two hidden ones keep it still.
-export function toPlaces(scale: ChartScale, line: HistoryPoint[]): LivelinePoint[] {
+export function toPlaces(scale: ChartScale, line: PricePoint[]): LivelinePoint[] {
   const time = scale.now - LENGTH * (1 - LEFT_EDGE);
   const shown = line
     .map((point) => ({

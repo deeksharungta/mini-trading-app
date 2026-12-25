@@ -9,6 +9,9 @@ interface Start {
   prices: Map<string, number>;
 }
 
+// How many prices are looked at to find the high and low of each step.
+const LOOKS = 2;
+
 const CATALOG_START: Start = {
   time: Date.UTC(2026, 11, 23),
   prices: new Map(CATALOG.map((stock) => [stock.symbol, stock.startPrice])),
@@ -27,6 +30,7 @@ interface DayRange extends Range {
 }
 
 export class SimulatedSource implements PriceSource {
+  private readonly startCurves = new Map<string, number>();
   private readonly dayRanges = new Map<string, DayRange>();
 
   // Each stock is at its start price at the start time, and moves from there.
@@ -56,12 +60,27 @@ export class SimulatedSource implements PriceSource {
   }
 
   private points(symbol: string, period: Period, now: number) {
-    return periodTimes(period, now).map((time) => ({ time, price: this.priceAt(symbol, time) }));
+    const times = periodTimes(period, now);
+    let open = this.priceAt(symbol, times[0]! - PERIOD_STEPS[period]);
+    return times.map((time, index) => {
+      const step = index ? time - times[index - 1]! : PERIOD_STEPS[period];
+      const prices = Array.from({ length: LOOKS }, (_, look) =>
+        this.priceAt(symbol, time - (step * look) / LOOKS),
+      );
+      const price = prices[0]!;
+      const high = Math.max(open, ...prices);
+      const low = Math.min(open, ...prices);
+      const point = { time, price, open, high, low };
+      open = price;
+      return point;
+    });
   }
 
   private priceAt(symbol: string, time: number) {
     const seed = seedFrom(symbol);
-    const change = Math.exp(curveAt(seed, time) - curveAt(seed, this.start.time));
+    const startCurve = this.startCurves.get(symbol) ?? curveAt(seed, this.start.time);
+    this.startCurves.set(symbol, startCurve);
+    const change = Math.exp(curveAt(seed, time) - startCurve);
     return Math.round(this.start.prices.get(symbol)! * change * 100) / 100;
   }
 
@@ -75,12 +94,11 @@ export class SimulatedSource implements PriceSource {
     const { price } = points.at(-1)!;
     const parts = (cached?.parts ?? []).filter((part) => part.start >= start.time);
     parts.push({ start: now, high: price, low: price });
-    const prices = points.map((point) => point.price);
     const range = {
       chartPoint,
       previousClose: start.price,
-      high: Math.max(...prices, ...parts.map((part) => part.high)),
-      low: Math.min(...prices, ...parts.map((part) => part.low)),
+      high: Math.max(...[...points, ...parts].map((range) => range.high)),
+      low: Math.min(...[...points, ...parts].map((range) => range.low)),
       parts,
     };
     this.dayRanges.set(symbol, range);

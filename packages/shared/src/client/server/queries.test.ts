@@ -42,7 +42,7 @@ test('never shows a saved simulated chart as a live one', () => {
   const queryClient = createQueryClient();
   const keyFor = (source: 'live' | 'simulated') =>
     historyQuery('http://server.test', source, 'AAPL', '1D').queryKey;
-  const points = [{ time: 1, price: 230 }];
+  const points = [{ time: 1, price: 230, open: 229, high: 231, low: 228 }];
   queryClient.setQueryData(keyFor('simulated'), {
     source: 'simulated',
     symbol: 'AAPL',

@@ -5,12 +5,19 @@ import { LiveSource } from './live-source';
 const MINUTE = 60_000;
 const DAY = 24 * 60 * MINUTE;
 const NOW = Date.UTC(2026, 11, 23, 15);
+const singlePrice = (time: number, price: number) => ({
+  time,
+  price,
+  open: price,
+  high: price,
+  low: price,
+});
 const apple = { symbol: 'AAPL', price: 232, previousClose: 230, high: 233, low: 229 };
 
 async function createSource() {
   const alpaca = {
     getQuotes: vi.fn().mockResolvedValue([apple]),
-    getHistories: vi.fn().mockResolvedValue({ AAPL: [{ time: NOW - DAY, price: 231 }] }),
+    getHistories: vi.fn().mockResolvedValue({ AAPL: [singlePrice(NOW - DAY, 231)] }),
   };
   const source = new LiveSource(alpaca as unknown as AlpacaRequests);
   await source.loadQuotes();
@@ -42,29 +49,23 @@ test('a chart ends at the live price', async () => {
   source.addTrade('AAPL', 235);
   expect(await source.getHistory('AAPL', '1D')).toEqual({
     source: 'live',
-    points: [
-      { time: NOW - DAY, price: 231 },
-      { time: NOW, price: 235 },
-    ],
+    points: [singlePrice(NOW - DAY, 231), singlePrice(NOW, 235)],
   });
 });
 
 test('1D starts from the last close when nothing was traded yesterday', async () => {
   const { source, alpaca } = await createSource();
-  alpaca.getHistories.mockResolvedValue({ AAPL: [{ time: NOW - MINUTE, price: 231 }] });
+  alpaca.getHistories.mockResolvedValue({ AAPL: [singlePrice(NOW - MINUTE, 231)] });
   const { points } = await source.getHistory('AAPL', '1D');
   expect(points).toHaveLength(3);
-  expect(points[0]).toEqual({ time: NOW - 6 * MINUTE, price: 230 });
+  expect(points[0]).toEqual(singlePrice(NOW - 6 * MINUTE, 230));
 });
 
 test('1D is a line from the last close when there are no trades yet', async () => {
   const { source, alpaca } = await createSource();
   alpaca.getHistories.mockResolvedValue({});
   const { points } = await source.getHistory('AAPL', '1D');
-  expect(points).toEqual([
-    { time: NOW - 5 * MINUTE, price: 230 },
-    { time: NOW, price: 232 },
-  ]);
+  expect(points).toEqual([singlePrice(NOW - 5 * MINUTE, 230), singlePrice(NOW, 232)]);
 });
 
 test('keeps the last prices when loading them again fails', async () => {

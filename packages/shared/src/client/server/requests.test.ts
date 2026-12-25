@@ -15,7 +15,7 @@ const history = {
   source: 'simulated',
   symbol: 'AAPL',
   period: '1W',
-  points: [{ time: 1, price: 230 }],
+  points: [{ time: 1, price: 230, open: 229, high: 231, low: 228 }],
 };
 
 function serverAnswers(body: unknown, status = 200) {
@@ -56,7 +56,7 @@ test('fails when the server is off', async () => {
 test('fails when a price is missing', async () => {
   serverAnswers({ source: 'simulated', stocks: [{ ...apple, price: undefined }] });
   await expect(fetchStocks(SERVER)).rejects.toThrow();
-  serverAnswers({ ...history, points: [{ time: 1 }] });
+  serverAnswers({ ...history, points: [{ time: 1, price: 230 }] });
   await expect(fetchHistory(SERVER, 'simulated', 'AAPL', '1W')).rejects.toThrow();
 });
 

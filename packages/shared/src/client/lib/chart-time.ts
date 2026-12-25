@@ -1,4 +1,4 @@
-import { PERIODS, type HistoryPoint, type Period } from '../../history';
+import { PERIODS, type PricePoint, type Period } from '../../history';
 
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
@@ -29,7 +29,7 @@ export interface PeriodLine {
 }
 
 // Expects one history for each period, the shortest first.
-export function periodLines(histories: HistoryPoint[][], isLive: boolean): PeriodLine[] {
+export function periodLines(histories: PricePoint[][], isLive: boolean): PeriodLine[] {
   const all = joinHistories(
     histories.map((points, index) =>
       points.map((point) => ({ ...point, room: CLOSED_ROOM[PERIODS[index]!] })),
@@ -57,13 +57,13 @@ export function periodLines(histories: HistoryPoint[][], isLive: boolean): Perio
 }
 
 // Groups points by the clock, so a new price at the end doesn't change which older ones are kept.
-export function thinOut(points: HistoryPoint[], most: number) {
+export function thinOut(points: PricePoint[], most: number) {
   if (points.length <= most) return points;
   const gaps = points.slice(1).map(({ time }, index) => time - points[index]!.time);
   // The middle one, because the newest price comes sooner and nights last longer.
   const usualGap = gaps.sort((a, b) => a - b)[Math.floor(gaps.length / 2)]!;
   const groupTime = usualGap * Math.ceil(points.length / most);
-  const groupOf = ({ time }: HistoryPoint) => Math.floor(time / groupTime);
+  const groupOf = ({ time }: PricePoint) => Math.floor(time / groupTime);
   return points.filter((point, index) => {
     const before = points[index - 1];
     const isNewest = index === points.length - 1;
@@ -72,7 +72,7 @@ export function thinOut(points: HistoryPoint[], most: number) {
 }
 
 // The shortest period comes first, so recent prices keep the most detail.
-function joinHistories<Point extends HistoryPoint>(histories: Point[][]) {
+function joinHistories<Point extends PricePoint>(histories: Point[][]) {
   let line: Point[] = [];
   for (const points of histories) {
     const start = line[0]?.time ?? Infinity;
@@ -82,7 +82,7 @@ function joinHistories<Point extends HistoryPoint>(histories: Point[][]) {
 }
 
 // Works back from the newest price, which stays at its real time.
-function leaveOutClosedHours(line: (HistoryPoint & { room: number })[]) {
+function leaveOutClosedHours(line: (PricePoint & { room: number })[]) {
   const times = line.map(({ time }) => time);
   for (let index = line.length - 2; index >= 0; index -= 1) {
     const { time, room } = line[index]!;

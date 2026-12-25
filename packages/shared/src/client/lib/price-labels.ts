@@ -1,4 +1,4 @@
-import type { HistoryPoint } from '../../history';
+import type { PricePoint } from '../../history';
 
 // The mobile chart library leaves this much room above and below the line, and the website copies it.
 const PRICE_EDGE = 0.12;
@@ -22,7 +22,7 @@ export interface PriceLabel {
 }
 
 // The prices a chart covers while it shows this much of the line.
-export function priceRange(line: HistoryPoint[], livePrice: number, seconds: number): PriceRange {
+export function priceRange(line: PricePoint[], livePrice: number, seconds: number): PriceRange {
   const start = (line.at(-1)?.time ?? 0) - seconds * 1000;
   const prices = line.filter(({ time }) => time >= start).map(({ price }) => price);
   const low = Math.min(...prices, livePrice);
