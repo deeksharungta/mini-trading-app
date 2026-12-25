@@ -42,6 +42,9 @@ export function formatLarge(value: number) {
 
 export const formatPercent = (percent: number) => `${formatNumber(Math.abs(percent), 2)}%`;
 
+export const changeText = ({ direction, percent }: Change) =>
+  `${direction} ${formatPercent(percent)}`;
+
 export function formatAmount(amount: number, price: number) {
   const size = formatNumber(Math.abs(amount), decimalsFor(price));
   if (Number(size) === 0) return `$${size}`;

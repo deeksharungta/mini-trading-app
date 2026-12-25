@@ -1,7 +1,7 @@
 import { PERIODS, type PricePoint, type Period } from '../../../history';
 import type { Quote } from '../../../stocks';
 import { valuesAt } from './chart-time';
-import { changeBetween, formatPercent, formatPrice, type Change } from '../format';
+import { changeBetween, changeText, formatPrice, type Change } from '../format';
 
 type TimeFormat = Intl.DateTimeFormatOptions;
 
@@ -42,7 +42,7 @@ export function periodChange(period: Period, quote: Quote, points: PricePoint[] 
 }
 
 export const chartSummary = (name: string, period: Period, change: Change, price: number) =>
-  `${name} chart, ${PERIOD_INFO[period].label}: ${change.direction} ${formatPercent(change.percent)}, now ${formatPrice(price)}`;
+  `${name} chart, ${PERIOD_INFO[period].label}: ${changeText(change)}, now ${formatPrice(price)}`;
 
 export interface ShownPeriod {
   period: Period;

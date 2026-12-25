@@ -1,7 +1,7 @@
 import type { PricePoint, Period } from '../../history';
 import type { Quote, Stock } from '../../stocks';
 import { PERIOD_INFO, periodChange } from './chart/chart';
-import { changeBetween, formatPercent, type Change } from './format';
+import { changeBetween, changeText, type Change } from './format';
 
 export interface LowAndHigh {
   low: number;
@@ -49,7 +49,7 @@ export function performanceBars(changes: PeriodChange[]) {
       change,
       isPending,
       label: label[0]!.toUpperCase() + label.slice(1),
-      text: change ? `${change.direction} ${formatPercent(change.percent)}` : missing,
+      text: change ? changeText(change) : missing,
       share: sizeOf(change) / largest || 0,
     };
   });

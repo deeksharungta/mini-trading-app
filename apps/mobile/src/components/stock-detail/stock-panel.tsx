@@ -1,8 +1,8 @@
 import type { Stock } from '@mini-trading/shared';
 import {
+  changeText,
   COLORS,
   formatAmount,
-  formatPercent,
   formatPrice,
   PERIOD_INFO,
   useChart,
@@ -38,9 +38,7 @@ export function StockPanel({ stock, priceEnd }: StockPanelProps) {
   const chart = useChart(quote, DETAIL);
   const { period, change, problem } = chart;
   const price = formatPrice(quote.price);
-  const label =
-    change &&
-    `${price}, ${change.direction} ${formatPercent(change.percent)} ${PERIOD_INFO[period].label}`;
+  const label = change && `${price}, ${changeText(change)} ${PERIOD_INFO[period].label}`;
 
   function renderChart() {
     if (problem) return <Message {...problem} />;
