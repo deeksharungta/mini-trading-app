@@ -31,3 +31,10 @@ export const historyResponseSchema = z.object({
   points: z.array(historyPointSchema),
 });
 export type HistoryResponse = z.infer<typeof historyResponseSchema>;
+
+export const historiesResponseSchema = z.object({
+  source: priceSourceNameSchema,
+  period: periodSchema,
+  histories: z.record(z.string(), z.array(historyPointSchema)),
+});
+export type HistoriesResponse = z.infer<typeof historiesResponseSchema>;

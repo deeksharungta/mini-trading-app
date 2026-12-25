@@ -12,6 +12,7 @@
 | What                                   | Returns                                                                                    |
 | -------------------------------------- | ------------------------------------------------------------------------------------------ |
 | `GET /stocks`                          | The price source, and each stock's name, exchange, price, previous close, high, low        |
+| `GET /stocks/history?period=…`         | The points below for every stock at once, for the small charts in the list                 |
 | `GET /stocks/:symbol/history?period=…` | Points for `1D`, `1W`, `1M`, `1Y` or `5Y`: time, price, and the step's open, high and low  |
 | `GET /health`                          | Whether prices are live or simulated, the last real trade, and how many apps are connected |
 | Socket `/prices`                       | Live prices for the stocks the app asks for                                                |

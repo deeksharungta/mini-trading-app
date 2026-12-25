@@ -1,5 +1,6 @@
 import {
   detailsResponseSchema,
+  historiesResponseSchema,
   historyResponseSchema,
   stocksResponseSchema,
 } from '@mini-trading/shared';
@@ -23,6 +24,18 @@ describe('stock routes', () => {
     const body = historyResponseSchema.parse(response.json());
 
     expect(body).toMatchObject({ symbol: 'AAPL', period: '1W', source: 'simulated' });
+  });
+
+  test('returns the history of every stock at once', async () => {
+    const response = await server.inject('/stocks/history?period=1D');
+    const { source, histories } = historiesResponseSchema.parse(response.json());
+    const one = historyResponseSchema.parse(
+      (await server.inject('/stocks/AAPL/history?period=1D')).json(),
+    );
+
+    expect(source).toBe('simulated');
+    expect(Object.keys(histories)).toHaveLength(20);
+    expect(histories.AAPL).toHaveLength(one.points.length);
   });
 
   test('says there is no news and no metrics when there are no keys', async () => {
@@ -65,8 +78,10 @@ describe('stock routes', () => {
   test.each(['', '?period=2D', '?period=1D&period=1W'])(
     'returns 400 for a bad period: "%s"',
     async (query) => {
-      const response = await server.inject(`/stocks/AAPL/history${query}`);
-      expect(response.statusCode).toBe(400);
+      for (const path of ['/stocks/AAPL/history', '/stocks/history']) {
+        const response = await server.inject(`${path}${query}`);
+        expect(response.statusCode).toBe(400);
+      }
     },
   );
 

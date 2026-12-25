@@ -1,6 +1,7 @@
 import {
   PERIODS,
   periodSchema,
+  type HistoriesResponse,
   type HistoryResponse,
   type StocksResponse,
 } from '@mini-trading/shared';
@@ -14,9 +15,11 @@ interface StockRoute {
   Params: { symbol: string };
 }
 
-interface HistoryRoute extends StockRoute {
+interface HistoriesRoute {
   Querystring: { period?: unknown };
 }
+
+type HistoryRoute = StockRoute & HistoriesRoute;
 
 export function registerStockRoutes(
   server: FastifyInstance,
@@ -32,13 +35,29 @@ export function registerStockRoutes(
     return { source, stocks };
   });
 
+  // Every stock in one answer, so a list doesn't need a request for each row.
+  server.get<HistoriesRoute>('/stocks/history', async (request, reply) => {
+    const period = periodSchema.safeParse(request.query.period);
+    if (!period.success) return badPeriod(reply);
+    const { source, quotes } = prices.getQuotes(SYMBOLS);
+    const histories = await Promise.all(
+      quotes.map(async ({ symbol }) => {
+        const { points } = await prices.getHistory(symbol, period.data);
+        return [symbol, points] as const;
+      }),
+    );
+    return {
+      source,
+      period: period.data,
+      histories: Object.fromEntries(histories),
+    } satisfies HistoriesResponse;
+  });
+
   server.get<HistoryRoute>('/stocks/:symbol/history', async (request, reply) => {
     const { symbol } = request.params;
     if (!findStock(symbol)) return unknownStock(reply, symbol);
     const period = periodSchema.safeParse(request.query.period);
-    if (!period.success) {
-      return reply.code(400).send({ message: `Period must be one of ${PERIODS.join(', ')}` });
-    }
+    if (!period.success) return badPeriod(reply);
     const history = await prices.getHistory(symbol, period.data);
     return { ...history, symbol, period: period.data } satisfies HistoryResponse;
   });
@@ -63,3 +82,6 @@ export function registerStockRoutes(
 
 const unknownStock = (reply: FastifyReply, symbol: string) =>
   reply.code(404).send({ message: `Unknown stock: ${symbol}` });
+
+const badPeriod = (reply: FastifyReply) =>
+  reply.code(400).send({ message: `Period must be one of ${PERIODS.join(', ')}` });
