@@ -31,5 +31,7 @@ const shrink = (picture: Buffer) =>
   sharp(picture, { limitInputPixels: MAX_PIXELS })
     .rotate()
     .resize({ ...SIZE, withoutEnlargement: true })
+    // A see-through picture would show the logo behind it.
+    .flatten({ background: 'white' })
     .webp({ quality: 70 })
     .toBuffer();

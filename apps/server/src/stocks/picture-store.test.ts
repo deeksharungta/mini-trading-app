@@ -7,7 +7,7 @@ const { readPicture } = vi.hoisted(() => ({ readPicture: vi.fn() }));
 vi.mock('../public-page', () => ({ readPicture }));
 
 const pictureOf = (width: number, height: number) =>
-  sharp({ create: { width, height, channels: 3, background: 'green' } })
+  sharp({ create: { width, height, channels: 4, background: 'transparent' } })
     .png()
     .toBuffer();
 
@@ -15,7 +15,7 @@ beforeEach(() => {
   readPicture.mockReset();
 });
 
-test('sends a small copy of a large picture, and reads the original once', async () => {
+test('sends a small, solid copy of a large picture, and reads the original once', async () => {
   readPicture.mockResolvedValue(await pictureOf(2000, 1500));
   const path = await savePicture('https://news.test/1.png');
   expect(await savePicture('https://news.test/1.png')).toBe(path);
@@ -24,8 +24,13 @@ test('sends a small copy of a large picture, and reads the original once', async
   const response = await buildServer().inject(path);
   expect(response.headers['content-type']).toBe('image/webp');
   expect(response.headers['cache-control']).toContain('max-age=86400');
-  const { width, height, format } = await sharp(response.rawPayload).metadata();
-  expect({ width, height, format }).toEqual({ width: 640, height: 360, format: 'webp' });
+  const { width, height, format, hasAlpha } = await sharp(response.rawPayload).metadata();
+  expect({ width, height, format, hasAlpha }).toEqual({
+    width: 640,
+    height: 360,
+    format: 'webp',
+    hasAlpha: false,
+  });
 });
 
 test('refuses an SVG and a file that is not a picture', async () => {
