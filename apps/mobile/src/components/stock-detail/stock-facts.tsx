@@ -16,7 +16,8 @@ import { DIRECTION_COLORS, RADII, SCREEN_MARGIN, space } from '@/theme';
 import { StockNews } from './stock-news';
 
 export function StockFacts({ stock }: { stock: Stock }) {
-  const { description, companyFacts, numbers, isYearLoading, bars, news } = useStockFacts(stock);
+  const { description, companyFacts, numbers, areNumbersLoading, bars, news } =
+    useStockFacts(stock);
   return (
     <View style={styles.facts}>
       {description && (
@@ -32,7 +33,7 @@ export function StockFacts({ stock }: { stock: Stock }) {
       )}
       <View>
         <SectionTitle title="Key numbers" />
-        <FactGrid facts={numbers} isLoading={isYearLoading} />
+        <FactGrid facts={numbers} isLoading={areNumbersLoading} />
       </View>
       <View>
         <SectionTitle title="Performance" />
@@ -41,7 +42,7 @@ export function StockFacts({ stock }: { stock: Stock }) {
       {news.length > 0 && (
         <View>
           <SectionTitle title="News" />
-          <StockNews news={news} />
+          <StockNews symbol={stock.symbol} news={news} />
         </View>
       )}
     </View>
