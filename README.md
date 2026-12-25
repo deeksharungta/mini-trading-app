@@ -92,24 +92,24 @@ Simulated prices ──────┘         └── socket: live prices ─
 
 ### Both apps
 
-| Tool                                          | What it does here                                                                                       |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| TypeScript                                    | Every app and the server, in strict mode                                                                |
-| npm workspaces                                | Keeps the apps, the server and the shared code in one repo, with no extra tool                          |
-| [Redux Toolkit](https://redux-toolkit.js.org) | Live prices, the watchlist and the connection status, in one place. Each row reads only its own price   |
-| [TanStack Query](https://tanstack.com/query)  | Loading, errors and caching for the stock list and price history                                        |
-| [zod](https://zod.dev)                        | Checks what the server sends, because TypeScript can't check data that arrives while the app is running |
-| [Heroicons](https://heroicons.com)            | One set of icons, so a star looks the same everywhere                                                   |
-| Figtree and Newsreader                        | Free Google fonts: Figtree for text and prices, Newsreader for headings                                 |
-| [Elbstream](https://elbstream.com)            | Company logos. If one doesn't load, the first letter of the symbol takes its place                      |
+| Tool                                          | What it does here                                                                                         |
+| --------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| TypeScript                                    | Every app and the server, in strict mode                                                                  |
+| npm workspaces                                | Keeps the apps, the server and the shared code in one repo, with no extra tool                            |
+| [Redux Toolkit](https://redux-toolkit.js.org) | Live prices, the watchlist, the connection status and the chosen chart. Each row reads only its own price |
+| [TanStack Query](https://tanstack.com/query)  | Loading, errors and caching for the stock list and price history                                          |
+| [zod](https://zod.dev)                        | Checks what the server sends, because TypeScript can't check data that arrives while the app is running   |
+| [Heroicons](https://heroicons.com)            | One set of icons, so a star looks the same everywhere                                                     |
+| Figtree and Newsreader                        | Free Google fonts: Figtree for text and prices, Newsreader for headings                                   |
+| [Elbstream](https://elbstream.com)            | Company logos. If one doesn't load, the first letter of the symbol takes its place                        |
 
 ### Website
 
-| Tool                                    | What it does here                                                                        |
-| --------------------------------------- | ---------------------------------------------------------------------------------------- |
-| [Next.js](https://nextjs.org)           | Pages. Every stock has its own link                                                      |
-| [Tailwind CSS](https://tailwindcss.com) | Styles. Colours, fonts and sizes come from one theme                                     |
-| [Liveline](https://benji.org/liveline)  | The chart. It is made for live prices: the line moves smoothly and zooms between periods |
+| Tool                                    | What it does here                                                                                                  |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| [Next.js](https://nextjs.org)           | Pages. Every stock has its own link                                                                                |
+| [Tailwind CSS](https://tailwindcss.com) | Styles. Colours, fonts and sizes come from one theme                                                               |
+| [Liveline](https://benji.org/liveline)  | The chart's line. It is made for live prices: it moves smoothly and zooms between periods. The candles are our own |
 
 ### Phone app
 
@@ -118,7 +118,7 @@ Simulated prices ──────┘         └── socket: live prices ─
 | [Expo](https://expo.dev) and React Native                                         | One codebase for iPhone and Android                                            |
 | [React Navigation](https://reactnavigation.org)                                   | The tabs, and swiping back from a stock                                        |
 | [react-native-livechart](https://github.com/brandtnewlabs/react-native-livechart) | The same kind of chart as the website, because Liveline only runs in a browser |
-| React Native Skia                                                                 | Draws that chart                                                               |
+| React Native Skia                                                                 | Draws that chart, and our own candles on top of it                             |
 | Reanimated and Gesture Handler                                                    | Most animations, and touching the chart to see a price                         |
 | React Native SVG                                                                  | The small charts in the list, the icons and the pictures                       |
 | Expo GlassEffect                                                                  | The glass bottom bar on iPhones that support it. Other phones get a white one  |
@@ -167,15 +167,17 @@ Simulated prices ──────┘         └── socket: live prices ─
 - **Two apps, one shared package.** Next.js for the web and Expo for phones, so each feels right on its platform. Screens are written twice; everything else is shared.
 - **A real server instead of mock data in the app.** Live prices need a connection that stays open, and both apps need the same prices.
 - **Real prices when available, simulated otherwise.** The app works right after cloning and always shows live updates. A label says which prices you are looking at.
-- **1D means one trading day,** not the last 24 hours. Charts of real prices leave out the hours when the market is closed.
+- **With real prices, 1D means one trading day,** not the last 24 hours. The charts leave out the hours when the market is closed. Simulated prices never stop, so there 1D is the last 24 hours.
 - **Simulated prices behave like real ones.** They come from the server in the same format, change all the time, and every chart ends at the live price.
+- **One request for both charts.** Each step of the history has its open, high, low and last price, so switching between line and candles loads nothing new.
 - **No login, database, buying or selling.** The brief asks for a list, a stock page and a watchlist, so the time went there.
 
 ### Design
 
-- **It follows Sarwa's branding,** so it feels like part of the same product.
+- **It follows Sarwa's branding,** so it feels like part of the same product. Charts, profit and loss use a brighter green and red, because the brand's dark green looks nearly black on a thin line.
 - **The chart zooms between periods.** It doesn't draw a new line each time. All the periods are joined into one line, and each one shows a part of it.
-- **The line comes first, candles are one tap away.** A line is easier to read. Candles also show where the price opened, and how high and low it went.
+- **The line comes first, candles are one tap away.** A line is easier to read. Candles also show where the price opened, and how high and low it went. Both charts have the same height and labels, so nothing moves when you switch.
+- **Candles zoom too.** Small candles stretch and join into the bigger ones, so a day still looks like part of its week.
 - **Prices stay readable while they change.** The whole price flashes green or red and fades back. No digit moves on its own, because a price with a missing digit looks like a different price.
 - **Nothing jumps while loading.** Grey shapes sit where the content will be. Errors have a "Try again" button, and empty screens suggest what to do next.
 - **The two apps match, but aren't copies.** They share colours, fonts, icons and wording. The website has a card layout, and the phone app is one open white page.
@@ -189,6 +191,8 @@ Simulated prices ──────┘         └── socket: live prices ─
 | Single digits rolled when a price changed   | The whole price flashes              | Halfway through, a rolling price looked like a different one |
 | The chart drew a new line for each period   | It zooms                             | A zoom shows that 1D is the end of 1W                        |
 | The phone's chart drew itself from the left | It appears at once, with its labels  | Waiting for a drawing to finish felt slow                    |
+| Candles faded or slid between periods       | Small candles join into bigger ones  | It flashed, and didn't look like one chart                   |
+| The candle button had a grey background     | Only the icon, spaced like a period  | The background made it look selected                         |
 | Loading rows rolled like a slot machine     | Still grey rows with a band of light | Calmer to look at while waiting                              |
 | Search started with every stock             | It starts with recent searches       | Home already lists every stock                               |
 
@@ -253,13 +257,15 @@ The website and the phone app were tested with data they would rarely get: a $1,
 
 - **One server.** Prices are kept in memory. To run many servers, one price service would send prices to all of them through Redis.
 - **One exchange.** Alpaca's free plan only has trades from IEX, so a price can be slightly different from other apps. It also allows one live connection for each key.
-- **Few real phones were tested.** The phone app ran on one iPhone and one Samsung phone. Most checks were on an iPhone simulator and an Android emulator.
+- **Two real phones.** The phone app was tested on one iPhone and one Samsung phone, and on an iPhone simulator and an Android emulator. Other phones and screen sizes may show something new.
 - **The watchlist stays on one device,** because there are no accounts.
+- **Candles were only checked with simulated prices.** The market was closed when they were finished. The tests cover the format of the real ones.
+- **The green for gains is light.** Its contrast on white is about 3:1, and small text should have 4.5:1. An arrow always shows the direction too.
 
 ## What I'd do next
 
 - **Error tracking.** The server logs its problems, but a crash in someone's browser or phone is not reported anywhere. I would add Sentry to both apps.
-- **Tests on a real phone.** The phone app's tests run without a phone, so they can't see the drawn chart, the animations or the vibration. I would add Maestro, which taps through the real app.
+- **Automatic tests on a phone.** I tested the app by hand on an iPhone and a Samsung phone. Its automatic tests run without a phone, so they can't see the drawn chart, the animations or the vibration. I would add Maestro, which taps through the real app.
 - **An alert on `/health`.** If the market is open and the last trade is a few minutes old, someone should be told.
 
 Logos come from [Elbstream](https://elbstream.com).

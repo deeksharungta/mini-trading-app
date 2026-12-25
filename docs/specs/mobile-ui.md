@@ -6,7 +6,7 @@
 
 1. Use `packages/shared/src/client` as it is: colours, icons, price and date formats, search, Redux state, the saved watchlist, the data hooks and the chart hook. The app only draws.
 2. React Navigation with three bottom tabs, and the stock page in a stack above them, so it covers the tab bar and has a back button.
-3. Dummy data, the same as the website. Connecting both apps to the server comes next and replaces it.
+3. Dummy data first, the same as the website. [Connecting the apps](connect-apps.md) replaced it.
 
 **Look:** an open white page with Sarwa's branding. No boxes, no shadows and no lines between rows: space keeps things apart. Screen titles and the stock's name are in Newsreader, everything else in Figtree, like the website. The price is the largest thing on a stock page.
 
@@ -61,7 +61,7 @@ If it doesn't run on this Expo version or doesn't zoom smoothly, the replacement
 
 **Accessibility:** every row, tab, period and the star has a label for VoiceOver and TalkBack, touch targets are at least 44 points, and a rise or fall has an arrow as well as a colour.
 
-**Not included:** buying and selling, dark mode, landscape, a tablet layout, and pausing the price socket in the background, which comes with the server connection.
+**Not included:** buying and selling, dark mode, landscape, and a tablet layout.
 
 **Tests:** the shared logic is already tested. Logic that moves to `packages/shared` gets tests in the same commit. Jest tests the main journeys in `apps/mobile/tests`. How the screens look is checked by hand on a simulator or a phone.
 
@@ -73,6 +73,8 @@ If it doesn't run on this Expo version or doesn't zoom smoothly, the replacement
 - [x] The watchlist is still there after the app is closed and opened again
 - [ ] Every state above has been seen working
 - [x] The glass bar works on iOS, and the white one on Android
+- [x] Candles work on iPhone and Android
+- [ ] Candles have been seen with real prices
 - [x] `npm run check` passes
 
 **New packages**, all added with `npx expo install` so they match Expo 58:
@@ -84,6 +86,7 @@ If it doesn't run on this Expo version or doesn't zoom smoothly, the replacement
 | Small charts, icons | `react-native-svg`                                                                                                                                            |
 | Glass bottom bar    | `expo-glass-effect`                                                                                                                                           |
 | Saved lists         | `@react-native-async-storage/async-storage`                                                                                                                   |
+| Vibration           | `expo-haptics`                                                                                                                                                |
 | Opening screen      | `expo-splash-screen`                                                                                                                                          |
 | Fonts               | `expo-font`, `@expo-google-fonts/figtree`, `@expo-google-fonts/newsreader`                                                                                    |
 

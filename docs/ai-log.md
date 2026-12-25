@@ -66,7 +66,7 @@ The saved watchlist loaded before the page was ready, so the browser's first ren
 
 ### Better loading and empty screens
 
-> Add skeleton loaders, and make the empty states better, including the drawing.
+> Add skeleton loaders, and improve the empty screens, including their drawings.
 
 The empty watchlist and "no match" screens were very plain. Each now has a small drawing and a button for the next step. The skeleton loaders have the same layout as the real content, so nothing jumps when it arrives.
 
@@ -80,9 +80,9 @@ Liveline's code showed that it zooms smoothly when the line stays the same and o
 
 ### Questioning what was on the screen
 
-> Is the "Previous close" line on the chart needed?
+> Does the chart need the "Previous close" line? Remove it if it adds nothing.
 
-It wasn't. The same price was already shown above the chart, so the line was removed.
+It didn't. The same price was already shown above the chart, so the line was removed.
 
 The back button and the watchlist button were also improved after feedback like this.
 
@@ -105,19 +105,19 @@ The `code-structure` skill told AI to put each feature in `features/<name>/`, so
 
 ### Sorting the shared package and looking for unused code
 
-> What about the shared folder? Search for unused code too.
+> Check that the shared folder is well organised too, and look for code we don't use.
 
 AI had put all 22 client files in one flat folder, with every hook in one file. They are now grouped into `store`, `hooks`, `lib` and `theme`, and the skill names those folders. The search found one leftover image and one type that didn't need to be exported.
 
 ### Hard-coded sizes in the website
 
-> We don't accept hard-coded sizes like `size-[7px]`, right?
+> I can still see hard-coded sizes like `size-[7px]`. Use sizes from the theme instead.
 
-Right. The `ui-build` skill already banned raw values, but AI had still written them in 17 places. They now come from Tailwind's scale or the theme, and the rule has an example.
+The `ui-build` skill already banned raw values, but AI had still written them in 17 places. They now come from Tailwind's scale or the theme, and the rule has an example.
 
 ### A second review of the website
 
-> Review the code once more.
+> Review the website code once more, and fix the problems you find.
 
 All 53 tests passed, but the reviewer agent still found smaller problems, including:
 
@@ -198,6 +198,26 @@ Every stock row slid in each time, so deleting one letter in the search moved 8 
 
 ### A colour that was still in use
 
-> This state can look better.
+> The "In your watchlist" button can look better. Improve how it looks once a stock is starred.
 
 The watchlist button had lost its yellow fill. A cleanup had removed the colour as unused, because the website only uses it by name in its CSS file. The colour is back, and `apps/web/AGENTS.md` has a rule for it.
+
+### Candles that didn't look like one chart
+
+> When I change the period, the candles should zoom the way the line does. The shorter period should look like part of the longer one, with no flashing or fading.
+
+AI's first versions passed every check and still looked wrong. One faded between two sets of candles, one slid them in, and one showed two sets on top of each other. A screen recording made that clear. Now the small candles stretch and join into the bigger ones, and nothing fades.
+
+### A chart that changed height
+
+> Keep the labels and the chart's height still when I switch between the line and the candles. Only the chart itself should change.
+
+The line and the candles each worked out their own height, so everything jumped. They now share one. The phone still moved a little, because its chart library adds space while the live dot pulses. That space is now fixed.
+
+### A test that couldn't fail
+
+Before the candles were committed, the code was broken on purpose. One test still passed, because it rounded too loosely to notice. It now checks exact positions, and fails when it should.
+
+### A phone app looking for the wrong server
+
+The Android build finished and installed without an error, but the app said "Not connected". The build had reused code from an earlier test, with the test server's address in it. The code is now bundled again for each release, and `apps/mobile/AGENTS.md` has a rule for it.

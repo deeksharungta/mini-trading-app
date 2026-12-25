@@ -12,3 +12,4 @@
 - Put screen tests in `tests/`, with one file for each part of the app. They open the whole app with `openApp`.
 - Check safe areas, large text, and both iOS and Android.
 - Expo Go can reuse an old production build. Check that the phone reaches the server before trusting a test.
+- An Android release build can reuse code bundled with an old server address. Rebuild the bundle with `--rerun`, and check the address inside the app.

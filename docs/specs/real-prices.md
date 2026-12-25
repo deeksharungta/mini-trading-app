@@ -16,7 +16,7 @@
 | The connection to Alpaca drops                            | The last real prices for 30 seconds while it reconnects, then simulated ones |
 | Alpaca is back, or the market opens                       | Real prices again                                                            |
 
-**Charts:** history comes from the same place as live prices (IEX), adjusted for stock splits in every period. Every period leaves out the hours when the market is closed: nights, weekends and holidays take no more room than one step of the chart. So 1D is one trading day, 1W is five, and on a Monday morning 1D also shows the end of Friday. The hours come from the prices themselves, so there is no calendar to keep up to date. Simulated prices never stop, so nothing is left out.
+**Charts:** history comes from the same place as live prices (IEX), adjusted for stock splits in every period. Every period leaves out the hours when the market is closed: nights, weekends and holidays take no more room than one step of the chart. So 1D is one trading day, 1W is five, and on a Monday morning 1D also shows the end of Friday. The hours come from the prices themselves, so there is no calendar to keep up to date. Simulated prices never stop, so nothing is left out. Each step also has its open, high and low, for the candles.
 
 **Limits:** the free plan allows 200 history calls a minute, 30 stocks and one live connection for each key. One call loads a period for all 20 stocks and is kept for a minute. Market hours are checked once a minute.
 
@@ -33,7 +33,7 @@
 **Done when:**
 
 - [ ] Each row in the table, and each failure above, has a test
-- [ ] No test needs the internet or a key
+- [x] No test needs the internet or a key
 - [ ] With a real key and an open market, both apps show "Live from IEX", and every chart ends at the live price
 - [ ] The label and charts change when the market closes, without a reload
 - [ ] The key never appears in a log or a response

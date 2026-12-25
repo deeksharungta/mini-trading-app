@@ -6,7 +6,7 @@
 
 1. Everything that isn't a screen goes in `packages/shared/src/client`, so the mobile app can use it too: colours, icons, price and date formats, search, Redux state, saved watchlist and the hooks that load data.
 2. The website only draws. Each part is small: a stock list feature, a stock page feature, and a few shared pieces.
-3. This pull request uses dummy data with the same shape as the server's. Connecting to the server comes next and replaces it.
+3. It was built with dummy data in the server's format first. [Connecting the apps](connect-apps.md) replaced it.
 
 **Screens:**
 
@@ -52,5 +52,7 @@
 - [x] The watchlist is still there after a reload
 - [x] Every state above has been seen working
 - [x] Shared logic has tests
+- [x] A browser test opens a stock, changes the period, switches to candles and stars it
+- [ ] Candles have been seen with real prices
 
 **New packages:** `@reduxjs/toolkit`, `react-redux`, `@tanstack/react-query` and `liveline` for the chart.

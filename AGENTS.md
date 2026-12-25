@@ -25,7 +25,7 @@ Run `npm test` before changing anything, so you know what already works.
 
 - Search for existing code before writing new code.
 - Put anything both apps need in `packages/shared`.
-- Live prices, the watchlist and connection status live in Redux. The stock list and price history live in TanStack Query.
+- Live prices, the watchlist, connection status, and the chosen period and chart live in Redux. The stock list and price history live in TanStack Query.
 - Check data from the server at runtime before using it.
 - Keep every digit of a price visible while it animates. A price with a missing digit looks like a different price.
 - Put tests in the same commit as the code they cover.

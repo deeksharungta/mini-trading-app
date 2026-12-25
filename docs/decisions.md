@@ -1,6 +1,6 @@
 # Decisions
 
-Newest at the bottom. Each entry says what was chosen, why, and what it costs.
+Each entry says what was chosen, why, and what it costs.
 
 ## 1. Separate web and mobile apps
 
@@ -16,7 +16,7 @@ With an Alpaca API key and an open market, prices are real. Without a key, or wh
 
 ## 4. Redux for live data, TanStack Query for requested data
 
-Data we request, such as the stock list and price history, goes in TanStack Query. Data that is pushed to us or set by the user goes in Redux: live prices, the watchlist and connection status. TanStack Query could hold live prices too, but this keeps all live state in one place. Both are part of the stack this project is built for. **Cost:** two tools, and more setup than a smaller store such as Zustand.
+Data we request, such as the stock list and price history, goes in TanStack Query. Data that is pushed to us or set by the user goes in Redux: live prices, the watchlist, connection status, and the chosen period and chart. TanStack Query could hold live prices too, but this keeps all live state in one place. Both are part of the stack this project is built for. **Cost:** two tools, and more setup than a smaller store such as Zustand.
 
 ## 5. React Navigation on mobile
 
@@ -53,3 +53,19 @@ Vitest runs our TypeScript with no setup, so it tests the server, the shared log
 ## 13. Our own candles on both charts
 
 Both libraries can draw candles, but not the way we wanted. Liveline's have fixed colours and can't follow our zoom between periods. The phone's library can only fade from a line to candles. So the libraries draw the line, and we draw the candles on top from the same shared shapes. **Cost:** more code of our own to look after.
+
+## 14. One joined line, so the chart zooms
+
+All five periods are joined into one line, and each period shows a part of it. Changing the period zooms in or out, so it is clear that a day is the end of a week. Candles follow the same idea: small ones join into bigger ones. Drawing a new chart each time would be much simpler. **Cost:** the hardest code in the project. It is in the shared package, so both apps use it and it has tests.
+
+## 15. Open, high and low in the price history
+
+Candles need four prices for each step. They come with the history the apps already load, for real and simulated prices, so switching to candles is instant. A separate request would keep the line's data smaller. **Cost:** bigger answers, and the server has to be updated before the apps, because they refuse history without the new prices.
+
+## 16. Whole prices flash, digits don't roll
+
+A price that changes turns green or red and fades back. Rolling digits looked nicer, but a digit could be missing for a moment, and then the price reads as a different one. **Cost:** a less playful look.
+
+## 17. A brighter green and red than the brand's
+
+Charts are thin lines, and the brand's dark green looked nearly black on them. So charts, profit and loss have their own green and red, and buttons and headings keep the brand's. **Cost:** the green is light for small text, with a contrast of about 3:1. An arrow always shows the direction too.

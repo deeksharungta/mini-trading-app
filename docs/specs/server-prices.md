@@ -37,10 +37,10 @@ On the socket, the app sends the list of symbols it wants and can change it at a
 - [x] `GET /stocks` returns 20 stocks
 - [x] Every period returns history that ends at the live price
 - [x] The socket sends only the stocks that were asked for
-- [ ] Real prices are used when available, simulated ones otherwise, and the apps are told about every switch
+- [x] Real prices are used when available, simulated ones otherwise, and the apps are told about every switch
 - [x] Bad requests and messages are refused without a crash
 - [x] Timers stop when nobody is connected and when the server shuts down
-- [ ] Each of these has a test, and no test needs the internet or an API key
+- [x] Each of these has a test, and no test needs the internet or an API key
 
 **Public link:** works the same way, with the key set on the host.
 
@@ -48,4 +48,4 @@ On the socket, the app sends the list of symbols it wants and can change it at a
 
 **New packages:** `zod`, `@fastify/websocket`, and `@fastify/cors` so the website can call the server. `ws` and `@types/ws` are used only by the tests and types.
 
-**Result:** the first pull request has everything except real prices, which come next. The reviewer agent found that the day's high could drop a second after rising, and that a switch of source could mislabel prices. Both were fixed before the commit.
+**Result:** the first pull request has everything except real prices, which came in [the next one](real-prices.md). The reviewer agent found that the day's high could drop a second after rising, and that a switch of source could mislabel prices. Both were fixed before the commit.
