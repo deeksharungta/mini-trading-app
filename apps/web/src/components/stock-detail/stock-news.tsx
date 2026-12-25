@@ -63,7 +63,9 @@ function NewsCard({ symbol, item }: { symbol: string; item: NewsItem }) {
   return (
     <a href={item.url} target="_blank" rel="noopener noreferrer" className="group block rounded-lg">
       <span className="relative grid aspect-video place-items-center overflow-hidden rounded-lg bg-tint">
-        {item.image && !hasFailed ? (
+        {/* The logo shows until the picture has loaded. */}
+        <StockLogo symbol={symbol} className="size-14" />
+        {item.image && !hasFailed && (
           <Image
             src={item.image}
             alt=""
@@ -73,8 +75,6 @@ function NewsCard({ symbol, item }: { symbol: string; item: NewsItem }) {
             onError={() => setHasFailed(true)}
             className="object-cover"
           />
-        ) : (
-          <StockLogo symbol={symbol} className="size-14" />
         )}
       </span>
       <span className="mt-3 line-clamp-3 font-medium wrap-anywhere group-hover:underline">

@@ -40,14 +40,14 @@ function NewsCard({ symbol, item }: { symbol: string; item: NewsItem }) {
       style={styles.card}
     >
       <View style={styles.picture}>
-        {image && !hasFailed ? (
+        {/* The logo shows until the picture has loaded. */}
+        <StockLogo symbol={symbol} size={LARGE_LOGO_SIZE} />
+        {image && !hasFailed && (
           <Image
             source={{ uri: image }}
             onError={() => setHasFailed(true)}
             style={StyleSheet.absoluteFill}
           />
-        ) : (
-          <StockLogo symbol={symbol} size={LARGE_LOGO_SIZE} />
         )}
       </View>
       <Text size="link" font="medium" numberOfLines={3} style={styles.headline}>
