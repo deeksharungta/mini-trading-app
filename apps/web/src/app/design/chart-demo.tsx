@@ -1,9 +1,9 @@
 'use client';
 
 import { useStocks } from '@mini-trading/shared/client';
-import { LoadError } from '@/components/shared/load-error';
-import { Skeleton } from '@/components/shared/skeleton';
 import { StockPanel } from '@/components/stock-detail/stock-panel';
+import { LoadError } from '@/components/ui/load-error';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export function ChartDemo() {
   const { stocks, isError, refetch } = useStocks();

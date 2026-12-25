@@ -1,13 +1,16 @@
 'use client';
 
-import type { TabName } from '@mini-trading/shared/client';
-import { useState } from 'react';
+import { TAB_ICONS, type TabName } from '@mini-trading/shared/client';
+import { useState, type CSSProperties } from 'react';
 import { ChoiceRow } from '../choice-row';
 import { ExampleRows } from '../example-rows';
 import { InTheApp } from '../section';
 import { SourceLink } from '../source-link';
-import { BARS, ICON_STYLES, type IconStyle } from './bars';
-import { BottomBar } from './bottom-bar';
+import { BARS, ICON_STYLES, type BarLook, type IconStyle } from './bars';
+import styles from './bars.module.css';
+import { TabArt } from './tab-art';
+
+const TABS = Object.keys(TAB_ICONS) as TabName[];
 
 const CHOICES = [{ id: 'own', name: 'A different one for each bar' }, ...ICON_STYLES] as const;
 
@@ -41,6 +44,39 @@ export function BarDemos() {
           </li>
         ))}
       </ul>
+    </div>
+  );
+}
+
+interface BottomBarProps {
+  name: string;
+  look: BarLook;
+  icons: IconStyle;
+  tab: TabName;
+  onChoose: (tab: TabName) => void;
+}
+
+function BottomBar({ name, look, icons, tab, onChoose }: BottomBarProps) {
+  const position = { '--index': TABS.indexOf(tab) } as CSSProperties;
+  return (
+    <div
+      role="group"
+      aria-label={`${name} bar`}
+      style={position}
+      className={`${styles.bar} ${styles[look]}`}
+    >
+      <span className={styles.mark} />
+      {TABS.map((option) => (
+        <button
+          key={option}
+          onClick={() => onChoose(option)}
+          aria-pressed={option === tab}
+          className={styles.tab}
+        >
+          <TabArt name={option} look={icons} isOn={option === tab} />
+          <span className={styles.label}>{option}</span>
+        </button>
+      ))}
     </div>
   );
 }

@@ -1,5 +1,6 @@
 'use client';
 
+import { catchError } from 'next/error';
 import { Button } from './button';
 import { Message } from './message';
 
@@ -11,3 +12,6 @@ export function CrashMessage({ retry }: { retry: () => void }) {
     </Message>
   );
 }
+
+// For the parts of a page that error.tsx doesn't cover, such as the ones in a layout.
+export const CrashGuard = catchError((_: object, { retry }) => <CrashMessage retry={retry} />);

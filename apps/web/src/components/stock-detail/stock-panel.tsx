@@ -1,12 +1,17 @@
-import type { Stock } from '@mini-trading/shared';
-import { formatAmount, PERIOD_INFO, useChart, useQuote } from '@mini-trading/shared/client';
+import type { Quote, Stock } from '@mini-trading/shared';
+import {
+  formatAmount,
+  formatPrice,
+  PERIOD_INFO,
+  useChart,
+  useQuote,
+} from '@mini-trading/shared/client';
 import { LivePrice } from '@/components/shared/live-price';
-import { LoadError } from '@/components/shared/load-error';
-import { Message } from '@/components/shared/message';
 import { PercentChange } from '@/components/shared/percent-change';
-import { Skeleton } from '@/components/shared/skeleton';
+import { LoadError } from '@/components/ui/load-error';
+import { Message } from '@/components/ui/message';
+import { Skeleton } from '@/components/ui/skeleton';
 import { ChartSkeleton } from './chart-skeleton';
-import { DayStats } from './day-stats';
 import { PanelLayout } from './panel-layout';
 import { PriceChart } from './price-chart';
 
@@ -46,5 +51,29 @@ export function StockPanel({ stock }: { stock: Stock }) {
       chart={renderChart()}
       direction={change?.direction}
     />
+  );
+}
+
+function DayStats({ quote }: { quote: Quote }) {
+  const stats = [
+    { label: 'Previous close', price: quote.previousClose },
+    { label: 'High', price: quote.high },
+    { label: 'Low', price: quote.low },
+  ];
+  return (
+    // The first line in each row is moved out of view, however the numbers wrap.
+    <div className="overflow-hidden">
+      <dl className="-ml-4.25 flex flex-wrap gap-y-2 lg:-ml-6.25">
+        {stats.map(({ label, price }) => (
+          <div
+            key={label}
+            className="border-l border-line px-4 whitespace-nowrap last:pr-0 lg:px-6"
+          >
+            <dt className="text-label text-muted">{label}</dt>
+            <dd className="mt-0.5 text-stat font-semibold">{formatPrice(price)}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   );
 }

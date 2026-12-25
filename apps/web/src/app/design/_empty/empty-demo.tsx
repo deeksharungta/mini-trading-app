@@ -1,8 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { buttonStyle } from '@/components/shared/button';
-import { Message } from '@/components/shared/message';
+import { buttonStyle } from '@/components/ui/button';
+import { Message } from '@/components/ui/message';
 import { Picker } from '../picker';
 import { EMPTY_SCREENS, OFFLINE_SCREEN, type EmptyScreen } from './screens';
 

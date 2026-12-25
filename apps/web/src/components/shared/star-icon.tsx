@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Icon } from './icon';
+import { Icon } from '@/components/ui/icon';
 
 export function StarIcon({ isWatched, className }: { isWatched: boolean; className: string }) {
   const [star, setStar] = useState({ isWatched, animation: '' });

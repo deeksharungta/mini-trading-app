@@ -1,4 +1,4 @@
-import { Picture, wait } from '@/components/shared/picture';
+import { Picture, wait } from '@/components/ui/picture';
 import styles from './pictures.module.css';
 
 export function LastPrice() {

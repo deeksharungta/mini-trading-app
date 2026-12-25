@@ -1,7 +1,7 @@
-import { Button } from '@/components/shared/button';
-import { Message } from '@/components/shared/message';
-import { Picture, wait } from '@/components/shared/picture';
-import styles from '@/components/shared/pictures.module.css';
+import { Button } from '@/components/ui/button';
+import { Message } from '@/components/ui/message';
+import { Picture, wait } from '@/components/ui/picture';
+import styles from '@/components/ui/pictures.module.css';
 
 const LETTERS = [0, 1, 2, 3, 4];
 

@@ -5,7 +5,8 @@ import { ChartSkeleton } from '@/components/stock-detail/chart-skeleton';
 import { isMotionReduced } from '@/lib/is-motion-reduced';
 import type { Loader } from './loaders';
 import { barsAt, markerAt, priceAt, shapeAt } from './loading-shapes';
-import { PulsingChart } from './pulsing-chart';
+
+const PULSE_LINE = 'M0 28C8 28 10 20 18 21S30 32 38 30 48 14 56 15 68 26 76 23 88 8 100 10';
 
 const FINISH_TIME = 450;
 const LINE = { strokeWidth: 2.5, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
@@ -87,6 +88,25 @@ function MovingChart({ loader, isLoaded }: LoadingTileProps) {
       <path data-part="green" {...LINE} stroke="var(--gain)" />
       {loader === 'scan' && <path data-part="scan" {...LINE} stroke="var(--gain)" />}
       {WITH_DOT.includes(loader) && <circle data-part="dot" r={4.5} className="fill-gain" />}
+    </svg>
+  );
+}
+
+function PulsingChart() {
+  return (
+    <svg
+      viewBox="0 0 100 40"
+      preserveAspectRatio="none"
+      className="size-full animate-pulse px-3 py-6"
+    >
+      <path d={`${PULSE_LINE}V40H0Z`} className="fill-tint" />
+      <path
+        d={PULSE_LINE}
+        fill="none"
+        strokeWidth={2}
+        vectorEffect="non-scaling-stroke"
+        className="stroke-line"
+      />
     </svg>
   );
 }

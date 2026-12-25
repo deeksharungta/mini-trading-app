@@ -1,8 +1,8 @@
 import Link from 'next/link';
-import { buttonStyle } from './button';
-import { Message } from './message';
-import { Picture } from './picture';
-import styles from './pictures.module.css';
+import { buttonStyle } from '@/components/ui/button';
+import { Message } from '@/components/ui/message';
+import { Picture } from '@/components/ui/picture';
+import styles from '@/components/ui/pictures.module.css';
 
 const ROUTE = 'M22 70C54 6 84 98 112 48S160 4 164 40S128 92 138 62S190 88 214 42';
 

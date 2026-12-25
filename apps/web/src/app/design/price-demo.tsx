@@ -1,9 +1,10 @@
 'use client';
 
+import { formatPrice } from '@mini-trading/shared/client';
 import { useState } from 'react';
-import { Button } from '@/components/shared/button';
 import { LivePrice } from '@/components/shared/live-price';
-import { DigitPrice } from './_tried/digit-price';
+import { Button } from '@/components/ui/button';
+import styles from './_tried/tried.module.css';
 import { Dropped, InTheApp } from './section';
 
 const START = 342.23;
@@ -40,5 +41,26 @@ export function PriceDemo() {
         <Button onClick={() => setPrice(price - STEP)}>Price down</Button>
       </div>
     </div>
+  );
+}
+
+// The first version of the price: only the digits that changed move and take a colour.
+function DigitPrice({ price, className }: { price: number; className: string }) {
+  const [shown, setShown] = useState({ price, previous: price });
+  if (shown.price !== price) setShown({ price, previous: shown.price });
+
+  const before = formatPrice(shown.previous);
+  const move = price > shown.previous ? styles.digitUp : styles.digitDown;
+  return (
+    <p className={className}>
+      {[...formatPrice(price)].map((digit, index) => (
+        <span
+          key={`${index}${digit}`}
+          className={`inline-block ${digit === before[index] ? '' : move}`}
+        >
+          {digit}
+        </span>
+      ))}
+    </p>
   );
 }

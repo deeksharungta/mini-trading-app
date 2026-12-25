@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { Icon } from '@/components/shared/icon';
+import { Icon } from '@/components/ui/icon';
 
 interface SearchBoxProps {
   value: string;

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Icon } from '@/components/shared/icon';
+import { Icon } from '@/components/ui/icon';
 import styles from './pictures.module.css';
 
 const CHART_LINE = 'M1 19 9 14l7 4 9-9 8 4 9-8 6 3 7-6';

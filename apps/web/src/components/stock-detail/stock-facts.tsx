@@ -1,8 +1,9 @@
 import type { Stock } from '@mini-trading/shared';
-import { useStockFacts } from '@mini-trading/shared/client';
+import { useStockFacts, type Change, type StockFacts as Facts } from '@mini-trading/shared/client';
 import type { ReactNode } from 'react';
-import { KeyNumbers } from './key-numbers';
-import { Performance } from './performance';
+import { PercentChange } from '@/components/shared/percent-change';
+import { Skeleton } from '@/components/ui/skeleton';
+import { DIRECTION_COLORS } from '@/lib/direction-colors';
 
 export function StockFacts({ stock }: { stock: Stock }) {
   const { description, numbers, isYearLoading, bars } = useStockFacts(stock);
@@ -35,5 +36,52 @@ function Section({ title, className = '', children }: SectionProps) {
       <h2 className="mb-3 text-stat font-semibold">{title}</h2>
       {children}
     </section>
+  );
+}
+
+function KeyNumbers({ numbers, isYearLoading }: Pick<Facts, 'numbers' | 'isYearLoading'>) {
+  return (
+    <dl className="grid grid-cols-2 gap-4 @max-tight:grid-cols-1">
+      {numbers.map(({ label, value, isWord }) => (
+        <div key={label} className="min-w-0">
+          <dt className="text-label text-muted">{label}</dt>
+          {/* A word looks heavier than digits of the same weight, so it is thinner. */}
+          <dd className={`mt-0.5 text-stat ${isWord ? 'truncate font-medium' : 'font-semibold'}`}>
+            {!value && isYearLoading ? <Skeleton className="h-6 w-20 rounded" /> : (value ?? '–')}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function Performance({ bars }: Pick<Facts, 'bars'>) {
+  return (
+    <ul className="grid grid-cols-performance gap-x-3 gap-y-4 @max-tight:grid-cols-performance-tight">
+      {bars.map(({ period, label, change, share, isPending }) => (
+        <li key={period} className="col-span-full grid grid-cols-subgrid items-center text-sm">
+          <span className="text-muted">{label}</span>
+          <span className="relative h-2 rounded-full bg-line @max-tight:hidden">
+            {change && <Bar change={change} share={share} />}
+            <span className="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-card" />
+          </span>
+          <span className="flex justify-end font-medium">
+            {change && <PercentChange change={change} />}
+            {!change && (isPending ? <Skeleton className="h-4 w-14 rounded" /> : '–')}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// Rises go right from the middle and falls go left.
+function Bar({ change, share }: { change: Change; share: number }) {
+  const side = change.direction === 'down' ? 'right-1/2' : 'left-1/2';
+  return (
+    <span
+      style={{ width: `${share * 50}%` }}
+      className={`absolute inset-y-0 min-w-1 rounded-full bg-current ${side} ${DIRECTION_COLORS[change.direction]}`}
+    />
   );
 }

@@ -1,19 +1,21 @@
+import type { Period } from '@mini-trading/shared';
 import {
   candleRoom,
   foldLine,
   mixPrice,
   mixRooms,
+  MORPH,
   priceRange,
   rangeAt,
   secondsAt,
   useZoomRanges,
   withRoom,
+  ZOOM,
   type PriceChartProps,
 } from '@mini-trading/shared/client';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { placeOfPrice, priceAt, timeAt, toPlaces, type ChartScale } from '@/lib/chart-scale';
-import { useMorph } from './use-morph';
-import { useZoomProgress } from './use-zoom-progress';
+import { runFrames } from '@/lib/run-frames';
 
 export function useChartData(chart: PriceChartProps['chart'], livePrice: number) {
   const {
@@ -81,4 +83,39 @@ export function useChartData(chart: PriceChartProps['chart'], livePrice: number)
     morph,
     isZooming,
   ]);
+}
+
+// Goes from 0 to 1 during each zoom, slowly at the start and the end.
+function useZoomProgress(period: Period, isZooming: boolean) {
+  const [zoom, setZoom] = useState({ period, isZooming, progress: 0 });
+  if (zoom.period !== period || zoom.isZooming !== isZooming) {
+    setZoom({ period, isZooming, progress: 0 });
+  }
+
+  useEffect(() => {
+    if (!isZooming) return;
+    return runFrames(ZOOM.duration, (share) =>
+      setZoom({ period, isZooming, progress: ZOOM.easing(share) }),
+    );
+  }, [period, isZooming]);
+
+  return zoom.progress;
+}
+
+// 0 is the line and 1 is candles. Pressing the button halfway turns back from there.
+function useMorph(isCandles: boolean) {
+  const target = isCandles ? 1 : 0;
+  const [morph, setMorph] = useState(target);
+  const shown = useRef(target);
+
+  useEffect(() => {
+    const from = shown.current;
+    if (from === target) return;
+    return runFrames(MORPH.duration, (share) => {
+      shown.current = from + (target - from) * MORPH.easing(share);
+      setMorph(shown.current);
+    });
+  }, [target]);
+
+  return morph;
 }

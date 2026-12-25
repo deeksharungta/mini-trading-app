@@ -1,14 +1,17 @@
 'use client';
 
 import { useStocks } from '@mini-trading/shared/client';
-import { LoadError } from '@/components/shared/load-error';
 import { NotFound } from '@/components/shared/not-found';
+import { StarIcon } from '@/components/shared/star-icon';
 import { StockLogo } from '@/components/shared/stock-logo';
+import { LoadError } from '@/components/ui/load-error';
+import { useStarPress } from '@/hooks/use-star-press';
 import { DetailSkeleton } from './detail-skeleton';
 import { StockFacts } from './stock-facts';
 import { StockLayout } from './stock-layout';
 import { StockPanel } from './stock-panel';
-import { WatchButton } from './watch-button';
+
+const WATCH_LABEL = 'col-start-1 row-start-1 transition duration-300';
 
 export function StockDetail({ symbol }: { symbol: string }) {
   const { stocks, isError, refetch } = useStocks();
@@ -46,5 +49,38 @@ export function StockDetail({ symbol }: { symbol: string }) {
       panel={<StockPanel stock={stock} />}
       facts={<StockFacts stock={stock} />}
     />
+  );
+}
+
+// Smaller screens show only the star, which leaves room for the stock's name.
+function WatchButton({ symbol }: { symbol: string }) {
+  const { isWatched, handleClick } = useStarPress(symbol);
+
+  return (
+    <button
+      onClick={handleClick}
+      className={`relative flex size-11 shrink-0 items-center justify-center gap-2 rounded-lg border bg-card text-sm font-semibold text-brand transition active:scale-97 lg:w-auto lg:pr-4 lg:pl-3 ${isWatched ? 'border-star/50 hover:border-star' : 'border-line hover:border-brand'}`}
+    >
+      <span className="absolute inset-0 overflow-hidden rounded-lg">
+        <span
+          className={`absolute top-1/2 left-6 -mt-48 -ml-48 size-96 rounded-full bg-star-tint transition-transform duration-300 ${isWatched ? '' : 'scale-0'}`}
+        />
+      </span>
+      <StarIcon isWatched={isWatched} className="size-5.5" />
+      <span className="relative grid overflow-hidden max-lg:sr-only">
+        <span
+          aria-hidden={isWatched}
+          className={`${WATCH_LABEL} ${isWatched ? '-translate-y-full opacity-0' : ''}`}
+        >
+          Add to watchlist
+        </span>
+        <span
+          aria-hidden={!isWatched}
+          className={`${WATCH_LABEL} ${isWatched ? '' : 'translate-y-full opacity-0'}`}
+        >
+          In your watchlist
+        </span>
+      </span>
+    </button>
   );
 }

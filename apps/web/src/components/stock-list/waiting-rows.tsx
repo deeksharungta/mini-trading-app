@@ -1,5 +1,5 @@
-import { Picture, wait } from '@/components/shared/picture';
-import styles from '@/components/shared/pictures.module.css';
+import { Picture, wait } from '@/components/ui/picture';
+import styles from '@/components/ui/pictures.module.css';
 
 // The rows that are missing, in grey.
 export function WaitingRows() {

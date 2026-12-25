@@ -1,11 +1,9 @@
 import {
   candleIndexAt,
-  chartPriceLabels,
   chartSummary,
   CHART_COLORS,
   morphFades,
   realTimeAt,
-  timeLabels,
   withLivePrice,
   type PriceChartProps,
 } from '@mini-trading/shared/client';
@@ -16,12 +14,10 @@ import { labelRoom, PADDING, WINDOW } from '@/lib/chart-scale';
 import { CandleBubble } from './candle-bubble';
 import { Candles } from './candles';
 import { ChartBubble } from './chart-bubble';
-import { LivePriceLabel } from './live-price-label';
-import { PriceLabels } from './price-labels';
-import { TimeLabels } from './time-labels';
+import { ChartLabels } from './chart-labels';
 
 export function PriceChart({ name, quote, chart, change }: PriceChartProps) {
-  const { period, labelPeriod, isZooming, line, labelLine, labelSeconds } = chart;
+  const { period, isZooming, line } = chart;
   const [hovered, setHovered] = useState<HoverPoint | null>(null);
   const touchStart = useRef({ clientX: 0, clientY: 0 });
   const room = labelRoom(quote.price);
@@ -77,7 +73,7 @@ export function PriceChart({ name, quote, chart, change }: PriceChartProps) {
           momentum={false}
           grid={false}
           padding={{ ...PADDING, right: room }}
-          // TimeLabels draws these.
+          // ChartLabels draws these.
           formatTime={() => ''}
           onHover={setHovered}
           // Moves Liveline's own tooltip out of view, because ChartBubble replaces it.
@@ -96,17 +92,11 @@ export function PriceChart({ name, quote, chart, change }: PriceChartProps) {
           hovered={candleIndex}
         />
       )}
-      <div
-        className="pointer-events-none absolute right-0"
-        style={{ top: PADDING.top, bottom: PADDING.bottom, width: room - 16 }}
-      >
-        <PriceLabels labels={chartPriceLabels(chart, quote.price)} isZooming={isZooming} />
-        <LivePriceLabel price={quote.price} position={1 - value} isZooming={isMoving} />
-      </div>
-      <TimeLabels
-        labels={timeLabels({ line: labelLine, seconds: labelSeconds }, labelPeriod)}
-        period={labelPeriod}
-        isHidden={isZooming}
+      <ChartLabels
+        chart={chart}
+        price={quote.price}
+        position={1 - value}
+        isMoving={isMoving}
         room={room}
       />
       {pointed && candleIndex !== undefined && (

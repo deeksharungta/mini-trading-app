@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { Icon } from '@/components/shared/icon';
+import { Icon } from '@/components/ui/icon';
 
 interface StockLayoutProps {
   header: ReactNode;

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Button } from '@/components/shared/button';
+import { Button } from '@/components/ui/button';
 import { isMotionReduced } from '@/lib/is-motion-reduced';
 
 const TIME = 320;

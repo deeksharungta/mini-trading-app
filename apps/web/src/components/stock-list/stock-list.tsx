@@ -3,11 +3,11 @@
 import { searchStocks, useStocks, useWatchedStocks } from '@mini-trading/shared/client';
 import { useParams, usePathname } from 'next/navigation';
 import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { LoadError } from '@/components/shared/load-error';
-import { Message } from '@/components/shared/message';
+import { CrashGuard } from '@/components/ui/crash-message';
+import { LoadError } from '@/components/ui/load-error';
+import { Message } from '@/components/ui/message';
 import { DEFAULT_SYMBOL } from '@/lib/routes';
 import { EmptyWatchlist } from './empty-watchlist';
-import { ListGuard } from './list-guard';
 import { ListSkeleton } from './list-skeleton';
 import { ListTabs, type ListTab } from './list-tabs';
 import { NoMatches } from './no-matches';
@@ -109,7 +109,7 @@ export function StockList() {
       </div>
       <div className="relative min-h-0 flex-1 floating-scrollbar">
         <div className="split:h-full split:overflow-y-auto">
-          <ListGuard>{renderStocks()}</ListGuard>
+          <CrashGuard>{renderStocks()}</CrashGuard>
         </div>
       </div>
     </section>

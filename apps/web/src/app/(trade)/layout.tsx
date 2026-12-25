@@ -1,6 +1,6 @@
 import { Suspense, type ReactNode } from 'react';
 import { Header } from '@/components/layout/header';
-import { ListFallback } from '@/components/stock-list/list-fallback';
+import { ListFallback } from '@/components/stock-list/list-skeleton';
 import { StockList } from '@/components/stock-list/stock-list';
 
 export default function TradeLayout({ children }: { children: ReactNode }) {

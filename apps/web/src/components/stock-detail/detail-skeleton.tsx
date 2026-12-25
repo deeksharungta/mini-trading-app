@@ -1,6 +1,6 @@
 'use client';
 
-import { Skeleton } from '@/components/shared/skeleton';
+import { Skeleton } from '@/components/ui/skeleton';
 import { ChartSkeleton } from './chart-skeleton';
 import { PanelLayout } from './panel-layout';
 import { StockLayout } from './stock-layout';

@@ -1,8 +1,8 @@
 import { DRAWINGS } from '@mini-trading/shared/client';
-import { Button } from '@/components/shared/button';
-import { Message } from '@/components/shared/message';
-import { Picture, Star, wait } from '@/components/shared/picture';
-import styles from '@/components/shared/pictures.module.css';
+import { Button } from '@/components/ui/button';
+import { Message } from '@/components/ui/message';
+import { Picture, Star, wait } from '@/components/ui/picture';
+import styles from '@/components/ui/pictures.module.css';
 
 export function EmptyWatchlist({ onBrowse }: { onBrowse: () => void }) {
   return (
