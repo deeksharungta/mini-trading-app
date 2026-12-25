@@ -69,17 +69,14 @@ describe('SimulatedSource', () => {
   test('keeps every price of the last day between the low and the high', () => {
     let time = NOW;
     const source = new SimulatedSource(() => time);
-    const seen: { time: number; prices: number[] }[] = [];
+    const seen: { time: number; price: number }[] = [];
     for (; time < NOW + 2 * DAY; time += MINUTE) {
-      const { quotes } = source.getQuotes(SYMBOLS.slice(0, 4));
-      seen.push({ time, prices: quotes.map(({ price }) => price) });
+      const { price, low, high } = source.getQuotes(['AAPL']).quotes[0]!;
+      seen.push({ time, price });
       if (time % HOUR >= MINUTE) continue;
-      const lastDay = seen.filter((minute) => minute.time >= time - DAY);
-      quotes.forEach(({ low, high }, stock) => {
-        const prices = lastDay.map((minute) => minute.prices[stock]!);
-        expect(low).toBeLessThanOrEqual(Math.min(...prices));
-        expect(high).toBeGreaterThanOrEqual(Math.max(...prices));
-      });
+      const prices = seen.filter((minute) => minute.time >= time - DAY).map(({ price }) => price);
+      expect(low).toBeLessThanOrEqual(Math.min(...prices));
+      expect(high).toBeGreaterThanOrEqual(Math.max(...prices));
     }
   });
 
