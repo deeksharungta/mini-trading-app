@@ -36,7 +36,7 @@ const TIMEFRAMES: Record<Period, string> = {
   '5Y': '1Week',
 };
 
-const isWholeDays = (period: Period) => period === '1Y' || period === '5Y';
+const isWholeDays = (period: Period) => /Day|Week|Month/.test(TIMEFRAMES[period]);
 
 export interface AlpacaKeys {
   id: string;
