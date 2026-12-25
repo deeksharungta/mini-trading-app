@@ -1,9 +1,10 @@
 import type { Period, Quote } from '@mini-trading/shared';
-import { sparklinePath, useHistory, type Change } from '@mini-trading/shared/client';
+import { CHART_COLORS, sparklinePath, useHistory, type Change } from '@mini-trading/shared/client';
 import { View } from 'react-native';
-import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg';
+import Svg, { Path } from 'react-native-svg';
 import { useRowSpace } from '@/hooks/use-row-space';
-import { DIRECTION_COLORS, SPARKLINE } from '@/theme';
+import { SPARKLINE } from '@/theme';
+import { FadeFill } from './fade-fill';
 import { Skeleton } from './skeleton';
 
 interface SparklineProps {
@@ -28,17 +29,11 @@ export function Sparkline({
   if (!width) return null;
   if (isPending) return <Skeleton width={width} height={lineHeight} />;
   if (!points?.length) return <View style={{ width, height }} />;
-  const color = DIRECTION_COLORS[change?.direction ?? 'flat'];
+  const color = CHART_COLORS[change?.direction ?? 'flat'];
   const line = sparklinePath([...points.map(({ price }) => price), quote.price], width, lineHeight);
   return (
     <Svg width={width} height={height} viewBox={`0 -1 ${width} ${height}`}>
-      <Defs>
-        <LinearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
-          <Stop offset="0" stopColor={color} stopOpacity={0.22} />
-          <Stop offset="1" stopColor={color} stopOpacity={0} />
-        </LinearGradient>
-      </Defs>
-      <Path d={`${line}L${width} ${height}L0 ${height}Z`} fill="url(#fill)" />
+      <FadeFill shape={`${line}L${width} ${height}L0 ${height}Z`} color={color} />
       <Path d={line} fill="none" stroke={color} strokeWidth={1.5} strokeLinejoin="round" />
     </Svg>
   );

@@ -15,6 +15,8 @@
   --color-line: var(--line);
   --color-gain: var(--gain);
   --color-loss: var(--loss);
+  --color-chart-up: var(--chartUp);
+  --color-chart-down: var(--chartDown);
   --color-star: var(--star);
   --color-star-edge: var(--starEdge);
   --color-star-tint: var(--starTint);

@@ -4,7 +4,6 @@ type ColorName = keyof typeof COLORS;
 
 const FROM_BRAND: { name: ColorName; use: string }[] = [
   { name: 'brand', use: 'Headings, buttons and whatever is selected' },
-  { name: 'gain', use: 'Prices going up' },
   { name: 'star', use: 'Stars in the watchlist' },
   { name: 'ink', use: 'Text' },
   { name: 'page', use: 'Background' },
@@ -13,7 +12,10 @@ const FROM_BRAND: { name: ColorName; use: string }[] = [
 
 const ADDED: { name: ColorName; use: string }[] = [
   { name: 'muted', use: 'Small text. Darker than the brand’s grey, so it is easy to read.' },
-  { name: 'loss', use: 'Prices going down. Calm enough to sit next to the green.' },
+  { name: 'gain', use: 'Text for a price going up' },
+  { name: 'loss', use: 'Text for a price going down' },
+  { name: 'chartUp', use: 'Charts and candles going up. Brighter than the text.' },
+  { name: 'chartDown', use: 'Charts and candles going down. Brighter than the text.' },
   { name: 'tint', use: 'Selected rows and loading shapes' },
 ];
 
