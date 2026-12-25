@@ -3,7 +3,7 @@ import { valuesAt, type PeriodLine } from './chart-time';
 import { formatPrice } from '../format';
 import { positionIn, rangeAround, type PriceRange } from './price-labels';
 
-export interface Candle {
+interface Candle {
   // Where the candle starts on the chart, like a ChartPoint's time.
   time: number;
   realTime: number;

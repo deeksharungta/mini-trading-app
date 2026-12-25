@@ -4,7 +4,7 @@ import { remember } from '../remember';
 const VOLUME_MAX_AGE_MS = 10 * 60_000;
 const DAY_MS = 24 * 60 * 60_000;
 
-export interface DetailSources {
+interface DetailSources {
   getVolume?: (symbol: string) => Promise<number>;
   getBeta?: (symbol: string) => Promise<number | undefined>;
   getMetrics?: (symbol: string) => Promise<Metrics>;

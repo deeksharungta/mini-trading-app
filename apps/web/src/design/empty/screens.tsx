@@ -6,7 +6,7 @@ import { NumberLine, OffTheEdge, Torn, TurnedCards } from './missing-pictures';
 import { LastPrice, Squiggle, Trying } from './offline-pictures';
 import { Coin, Falling, OneByOne } from './watchlist-pictures';
 
-export interface EmptyOption extends Option<string> {
+interface EmptyOption extends Option<string> {
   picture: ReactNode;
 }
 

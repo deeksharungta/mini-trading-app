@@ -1,5 +1,5 @@
 // Both apps use these. The mobile app runs them on the UI thread, which needs the 'worklet' lines.
-export interface Timing {
+interface Timing {
   duration: number;
   easing: (share: number) => number;
 }

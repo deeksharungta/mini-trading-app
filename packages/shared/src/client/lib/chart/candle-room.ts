@@ -3,7 +3,7 @@ import type { ChartPoint } from './chart-time';
 import { priceLabels, priceRange, type PriceRange } from './price-labels';
 
 // How much further candles reach than their line, as a share of the line's height.
-export interface CandleRoom {
+interface CandleRoom {
   above: number;
   below: number;
 }

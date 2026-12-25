@@ -16,7 +16,7 @@ export interface CandleShape {
   isUp: boolean;
 }
 
-export interface TimeWindow {
+interface TimeWindow {
   end: number;
   span: number;
 }

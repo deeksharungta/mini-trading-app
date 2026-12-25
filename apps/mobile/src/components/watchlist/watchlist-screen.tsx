@@ -30,7 +30,7 @@ export function WatchlistScreen() {
     <StockList
       stocks={stocks}
       renderRow={(stock) => <WatchlistRow stock={stock} period={period} />}
-      header={stocks?.length ? <WatchlistTop stocks={stocks} /> : undefined}
+      header={stocks?.length ? <WatchlistTop stocks={stocks} period={period} /> : undefined}
       empty={
         <Message
           title="Your watchlist is empty"
@@ -43,8 +43,7 @@ export function WatchlistScreen() {
   );
 }
 
-function WatchlistTop({ stocks }: { stocks: Stock[] }) {
-  const { period } = usePeriod();
+function WatchlistTop({ stocks, period }: { stocks: Stock[]; period: Period }) {
   const summary = useRisingSummary(stocks, period);
   return (
     <View style={styles.top}>
