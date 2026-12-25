@@ -19,7 +19,8 @@ export function Performance({ changes }: { changes: Changes }) {
   const largest = Math.max(...changes.map(({ change }) => sizeOf(change)));
   return changes.map(({ period, change, isPending }) => {
     const { label } = PERIOD_INFO[period];
-    const value = change ? `${change.direction} ${formatPercent(change.percent)}` : 'not available';
+    const missing = isPending ? 'loading' : 'not available';
+    const value = change ? `${change.direction} ${formatPercent(change.percent)}` : missing;
     return (
       <View key={period} accessible accessibilityLabel={`${label}: ${value}`} style={styles.row}>
         <Text size="row" color={COLORS.muted} style={styles.label}>
