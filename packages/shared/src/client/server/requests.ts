@@ -27,8 +27,8 @@ export async function fetchHistory(
   return history;
 }
 
-export const fetchDetails = (serverUrl: string, symbol: string) =>
-  get(addressOf(serverUrl, `/stocks/${symbol}/details`), detailsResponseSchema);
+export const fetchDetails = (serverUrl: string, symbol: string, timeoutMs?: number) =>
+  get(addressOf(serverUrl, `/stocks/${symbol}/details`), detailsResponseSchema, timeoutMs);
 
 async function get<T>(url: string, schema: ZodType<T>, timeoutMs = TIMEOUT_MS): Promise<T> {
   const response = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });

@@ -29,6 +29,6 @@ export * from './lib/time-labels';
 export * from './lib/timings';
 export * from './lib/zoom-ranges';
 export type { DeviceStorage } from './store/saved-lists';
-export { fetchStocks, historyUrl, stocksUrl } from './server/requests';
+export { fetchDetails, fetchStocks, historyUrl, stocksUrl } from './server/requests';
 export * from './theme/colors';
 export * from './theme/icons';

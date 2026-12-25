@@ -1,5 +1,6 @@
 'use client';
 
+import type { DetailsResponse } from '@mini-trading/shared';
 import { useStocks } from '@mini-trading/shared/client';
 import { StarIcon } from '@/components/shared/star-icon';
 import { StockLogo } from '@/components/shared/stock-logo';
@@ -13,7 +14,12 @@ import { StockPanel } from './stock-panel';
 
 const WATCH_LABEL = 'col-start-1 row-start-1 transition duration-300';
 
-export function StockDetail({ symbol }: { symbol: string }) {
+interface StockDetailProps {
+  symbol: string;
+  firstDetails?: Promise<DetailsResponse | undefined>;
+}
+
+export function StockDetail({ symbol, firstDetails }: StockDetailProps) {
   const { stocks, isError, refetch } = useStocks();
   if (!stocks) {
     if (!isError) return <DetailSkeleton />;
@@ -52,7 +58,7 @@ export function StockDetail({ symbol }: { symbol: string }) {
         </>
       }
       panel={<StockPanel stock={stock} />}
-      facts={<StockFacts stock={stock} />}
+      facts={<StockFacts stock={stock} firstDetails={firstDetails} />}
     />
   );
 }

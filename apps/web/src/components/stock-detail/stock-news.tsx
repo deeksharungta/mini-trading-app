@@ -72,6 +72,9 @@ function NewsCard({ symbol, item }: { symbol: string; item: NewsItem }) {
             fill
             // The pictures come from many websites, so Next.js can't be told which to allow.
             unoptimized
+            // Loads before the news is in view, but after the price and the chart.
+            loading="eager"
+            fetchPriority="low"
             onError={() => setHasFailed(true)}
             className="object-cover"
           />
@@ -80,7 +83,8 @@ function NewsCard({ symbol, item }: { symbol: string; item: NewsItem }) {
       <span className="mt-3 line-clamp-3 font-medium wrap-anywhere group-hover:underline">
         {item.headline}
       </span>
-      <span className="mt-1 block truncate text-label text-muted">
+      {/* The server's clock and time zone can give a slightly different age. */}
+      <span suppressHydrationWarning className="mt-1 block truncate text-label text-muted">
         {item.source} · {newsAge(item.time)}
       </span>
     </a>

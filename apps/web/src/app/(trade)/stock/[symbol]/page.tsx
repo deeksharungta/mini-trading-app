@@ -3,7 +3,7 @@ import { historyUrl } from '@mini-trading/shared/client';
 import type { Metadata } from 'next';
 import { preload } from 'react-dom';
 import { StockDetail } from '@/components/stock-detail/stock-detail';
-import { getFirstStocks } from '@/lib/first-stocks';
+import { getFirstDetails, getFirstStocks } from '@/lib/first-data';
 import { SERVER_URL, stockPath } from '@/lib/constants';
 
 type StockPageProps = PageProps<'/stock/[symbol]'>;
@@ -28,5 +28,7 @@ export default async function StockPage(props: StockPageProps) {
   if (COMPANIES[symbol]) {
     preload(historyUrl(SERVER_URL, symbol, '1D'), { as: 'fetch', crossOrigin: 'anonymous' });
   }
-  return <StockDetail symbol={symbol} />;
+  // Not awaited, so the price and chart don't wait for the news.
+  const firstDetails = COMPANIES[symbol] ? getFirstDetails(symbol) : undefined;
+  return <StockDetail symbol={symbol} firstDetails={firstDetails} />;
 }

@@ -4,7 +4,7 @@ import { preload } from 'react-dom';
 import { Header } from '@/components/layout/header';
 import { ListFallback } from '@/components/stock-list/list-skeleton';
 import { StockList } from '@/components/stock-list/stock-list';
-import { getFirstStocks } from '@/lib/first-stocks';
+import { getFirstStocks } from '@/lib/first-data';
 import { SERVER_URL } from '@/lib/constants';
 
 export default function TradeLayout({ children }: { children: ReactNode }) {

@@ -1,19 +1,40 @@
-import type { Stock } from '@mini-trading/shared';
+import type { DetailsResponse, Stock } from '@mini-trading/shared';
 import {
   useStockFacts,
   type Change,
   type Fact,
-  type StockFacts as Facts,
+  type StockFacts as StockFactsData,
 } from '@mini-trading/shared/client';
-import type { ReactNode } from 'react';
+import { Suspense, use, type ReactNode } from 'react';
 import { PercentChange } from '@/components/shared/price';
 import { Skeleton } from '@/components/ui/skeleton';
 import { DIRECTION_COLORS } from '@/lib/constants';
 import { StockNews } from './stock-news';
 
-export function StockFacts({ stock }: { stock: Stock }) {
-  const { description, companyFacts, numbers, areNumbersLoading, bars, news } =
-    useStockFacts(stock);
+interface StockFactsProps {
+  stock: Stock;
+  firstDetails?: Promise<DetailsResponse | undefined>;
+}
+
+// Until the news and company numbers arrive, everything else is already there.
+export function StockFacts({ stock, firstDetails }: StockFactsProps) {
+  if (!firstDetails) return <Facts stock={stock} />;
+  return (
+    <Suspense fallback={<Facts stock={stock} />}>
+      <FactsWithDetails stock={stock} firstDetails={firstDetails} />
+    </Suspense>
+  );
+}
+
+const FactsWithDetails = ({ stock, firstDetails }: Required<StockFactsProps>) => (
+  <Facts stock={stock} details={use(firstDetails)} />
+);
+
+function Facts({ stock, details }: { stock: Stock; details?: DetailsResponse }) {
+  const { description, companyFacts, numbers, areNumbersLoading, bars, news } = useStockFacts(
+    stock,
+    details,
+  );
   return (
     <div className="grid gap-8 lg:grid-cols-2 lg:gap-x-14">
       {description && (
@@ -70,7 +91,7 @@ function FactGrid({ facts, isLoading }: { facts: Fact[]; isLoading?: boolean }) 
   );
 }
 
-function Performance({ bars }: Pick<Facts, 'bars'>) {
+function Performance({ bars }: Pick<StockFactsData, 'bars'>) {
   return (
     <ul className="grid grid-cols-performance gap-x-3 gap-y-4 @max-tight:grid-cols-performance-tight">
       {bars.map(({ period, label, change, share, isPending }) => (
