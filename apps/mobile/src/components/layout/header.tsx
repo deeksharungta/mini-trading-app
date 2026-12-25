@@ -1,9 +1,9 @@
 import { COLORS, type TabName } from '@mini-trading/shared/client';
 import { Image, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Text } from '@/components/shared/text';
+import { PriceStatus } from '@/components/shared/price-status';
+import { Text } from '@/components/ui/text';
 import { SCREEN_MARGIN, space } from '@/theme';
-import { PriceStatus } from './price-status';
 
 export function Header({ tab }: { tab: TabName }) {
   const { top } = useSafeAreaInsets();

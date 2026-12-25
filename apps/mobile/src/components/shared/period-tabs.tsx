@@ -1,6 +1,6 @@
 import { PERIODS } from '@mini-trading/shared';
 import { PERIOD_INFO, usePeriod } from '@mini-trading/shared/client';
-import { PillTabs } from './pill-tabs';
+import { PillTabs } from '@/components/ui/pill-tabs';
 
 export function PeriodTabs() {
   const { period, setPeriod } = usePeriod();

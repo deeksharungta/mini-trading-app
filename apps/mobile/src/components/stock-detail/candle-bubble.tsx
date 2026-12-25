@@ -11,7 +11,7 @@ import {
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import type { ChartOverlayContext } from 'react-native-livechart';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
-import { Text } from '@/components/shared/text';
+import { Text } from '@/components/ui/text';
 import { CARD_SHADOW, RADII, space } from '@/theme';
 
 interface CandleBubbleProps {

@@ -10,16 +10,19 @@ import {
 } from '@mini-trading/shared/client';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import type { SharedValue } from 'react-native-reanimated';
-import { PriceStatus } from '@/components/layout/price-status';
-import { PeriodTabs } from '@/components/shared/period-tabs';
 import { LivePrice } from '@/components/shared/live-price';
 import { PercentChange } from '@/components/shared/percent-change';
-import { Skeleton } from '@/components/shared/skeleton';
-import { Text } from '@/components/shared/text';
-import { SCREEN_MARGIN, space } from '@/theme';
-import { ChartArea } from './chart-area';
+import { PeriodTabs } from '@/components/shared/period-tabs';
+import { PriceStatus } from '@/components/shared/price-status';
+import { StockLogo } from '@/components/shared/stock-logo';
+import { LoadError } from '@/components/ui/load-error';
+import { Message } from '@/components/ui/message';
+import { Skeleton } from '@/components/ui/skeleton';
+import { Text } from '@/components/ui/text';
+import { LOGO_SIZE, SCREEN_MARGIN, space } from '@/theme';
+import { ChartSkeleton } from './chart-skeleton';
 import { ChartTypeButton } from './chart-type-button';
-import { StockName } from './stock-name';
+import { PriceChart } from './price-chart';
 
 // How much of the phone's height the chart gets.
 const CHART_SHARE = 0.38;
@@ -36,11 +39,18 @@ export function StockPanel({ stock, priceEnd }: StockPanelProps) {
   const { height } = useWindowDimensions();
   const quote = useQuote(stock);
   const chart = useChart(quote, DETAIL);
-  const { period, change } = chart;
+  const { period, points, change, hasFailed, retry } = chart;
   const price = formatPrice(quote.price);
   const label =
     change &&
     `${price}, ${change.direction} ${formatPercent(change.percent)} ${PERIOD_INFO[period].label}`;
+
+  function renderChart() {
+    if (hasFailed) return <LoadError title="Couldn't load the chart" onRetry={retry} />;
+    if (!points) return <ChartSkeleton />;
+    if (!change) return <Message title="No prices for this period" text="Try another one." />;
+    return <PriceChart name={stock.name} quote={quote} chart={chart} change={change} />;
+  }
 
   return (
     <View style={styles.panel}>
@@ -57,7 +67,7 @@ export function StockPanel({ stock, priceEnd }: StockPanelProps) {
         <View style={styles.line}>
           {/* Hidden because the price's label already says it. */}
           <View aria-hidden style={styles.change}>
-            {!chart.points && !chart.hasFailed && <Skeleton width={space(36)} height={space(4)} />}
+            {!points && !hasFailed && <Skeleton width={space(36)} height={space(4)} />}
             {change && (
               <>
                 <Text font="semibold">{formatAmount(change.amount, quote.price)}</Text>
@@ -69,9 +79,7 @@ export function StockPanel({ stock, priceEnd }: StockPanelProps) {
           <PriceStatus />
         </View>
       </View>
-      <View style={{ height: height * CHART_SHARE }}>
-        <ChartArea name={stock.name} quote={quote} chart={chart} />
-      </View>
+      <View style={{ height: height * CHART_SHARE }}>{renderChart()}</View>
       <View style={styles.periods}>
         <View style={styles.tabs}>
           <PeriodTabs />
@@ -79,6 +87,28 @@ export function StockPanel({ stock, priceEnd }: StockPanelProps) {
         <View style={styles.type}>
           <ChartTypeButton />
         </View>
+      </View>
+    </View>
+  );
+}
+
+function StockName({ stock }: { stock: Stock }) {
+  return (
+    <View style={styles.stock}>
+      <StockLogo symbol={stock.symbol} size={LOGO_SIZE} />
+      <View style={styles.name}>
+        <Text
+          accessibilityRole="header"
+          size="name"
+          font="heading"
+          color={COLORS.brand}
+          numberOfLines={2}
+        >
+          {stock.name}
+        </Text>
+        <Text size="label" color={COLORS.muted} numberOfLines={1}>
+          {stock.symbol} · {stock.exchange}
+        </Text>
       </View>
     </View>
   );
@@ -101,4 +131,6 @@ const styles = StyleSheet.create({
     rowGap: space(1),
   },
   change: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space(2) },
+  stock: { flexDirection: 'row', alignItems: 'center', gap: space(3) },
+  name: { flex: 1, gap: space(0.5) },
 });

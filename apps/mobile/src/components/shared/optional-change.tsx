@@ -1,8 +1,8 @@
 import { COLORS, type Change } from '@mini-trading/shared/client';
 import { space } from '@/theme';
 import { PercentChange } from './percent-change';
-import { Skeleton } from './skeleton';
-import { Text } from './text';
+import { Skeleton } from '@/components/ui/skeleton';
+import { Text } from '@/components/ui/text';
 
 // The change for a period that may still be loading, or may have failed.
 export function OptionalChange({ change, isLoading }: { change?: Change; isLoading?: boolean }) {

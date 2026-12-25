@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
-import { PressScale } from '@/components/shared/press-scale';
-import type { TappableProps } from '@/components/shared/tappable';
+import { PressScale } from '@/components/ui/press-scale';
+import type { TappableProps } from '@/components/ui/tappable';
 import { space } from '@/theme';
 
 export function IconButton(props: TappableProps) {

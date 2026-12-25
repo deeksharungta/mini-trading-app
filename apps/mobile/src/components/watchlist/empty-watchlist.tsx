@@ -2,8 +2,8 @@ import { COLORS, DRAWINGS } from '@mini-trading/shared/client';
 import { StyleSheet, View } from 'react-native';
 import Animated, { Easing, Keyframe } from 'react-native-reanimated';
 import Svg, { Circle, Path } from 'react-native-svg';
-import { Icon } from '@/components/shared/icon';
-import { Message } from '@/components/shared/message';
+import { Icon } from '@/components/ui/icon';
+import { Message } from '@/components/ui/message';
 import { CARD, EASE_OUT, ICON_SIZE, RADII, space } from '@/theme';
 
 const PICTURE = { width: space(60), height: space(24), viewBox: '0 0 240 96' };

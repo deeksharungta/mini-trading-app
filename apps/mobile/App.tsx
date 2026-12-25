@@ -2,16 +2,23 @@ import { Figtree_400Regular } from '@expo-google-fonts/figtree/400Regular';
 import { Figtree_500Medium } from '@expo-google-fonts/figtree/500Medium';
 import { Figtree_600SemiBold } from '@expo-google-fonts/figtree/600SemiBold';
 import { Newsreader_700Bold } from '@expo-google-fonts/newsreader/700Bold';
-import { AppProvider } from '@mini-trading/shared/client';
+import { DEFAULT_SERVER_PORT } from '@mini-trading/shared';
+import { AppProvider, focusManager } from '@mini-trading/shared/client';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import Constants from 'expo-constants';
 import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { AppState } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { usePauseInBackground } from '@/hooks/use-pause-in-background';
-import { SERVER_URL } from '@/lib/server-url';
 import { AppNavigation } from '@/navigation';
+
+// While developing, Expo knows the address of the computer it runs on. The server runs there too.
+const computer = Constants.expoConfig?.hostUri?.split(':')[0] ?? 'localhost';
+
+const SERVER_URL =
+  process.env.EXPO_PUBLIC_SERVER_URL ?? `http://${computer}:${DEFAULT_SERVER_PORT}`;
 
 // The splash screen stays until the fonts are ready, so there is no blank screen in between.
 SplashScreen.preventAutoHideAsync();
@@ -42,4 +49,14 @@ export default function App() {
       </AppProvider>
     </GestureHandlerRootView>
   );
+}
+
+function usePauseInBackground() {
+  useEffect(() => {
+    // iOS says "inactive" while the app is still visible, such as under Control Center.
+    const subscription = AppState.addEventListener('change', (state) =>
+      focusManager.setFocused(state !== 'background'),
+    );
+    return () => subscription.remove();
+  }, []);
 }

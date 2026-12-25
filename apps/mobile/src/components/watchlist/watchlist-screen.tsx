@@ -1,13 +1,25 @@
-import type { Stock } from '@mini-trading/shared';
-import { COLORS, usePeriod, useRisingSummary, useWatchedStocks } from '@mini-trading/shared/client';
+import type { Period, Stock } from '@mini-trading/shared';
+import {
+  changeOver,
+  COLORS,
+  useHistory,
+  usePeriod,
+  useQuote,
+  useRisingSummary,
+  useWatchedStocks,
+} from '@mini-trading/shared/client';
+import { useIsFocused } from '@react-navigation/native';
+import { memo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { PeriodTabs } from '@/components/shared/period-tabs';
+import { RowLayout } from '@/components/shared/row-layout';
+import { Sparkline } from '@/components/shared/sparkline';
 import { StockList } from '@/components/shared/stock-list';
-import { Text } from '@/components/shared/text';
+import { Text } from '@/components/ui/text';
 import { useAppNavigation } from '@/hooks/use-app-navigation';
-import { space } from '@/theme';
+import { stockLabel } from '@/lib/stock-label';
+import { space, WIDE_SPARKLINE } from '@/theme';
 import { EmptyWatchlist } from './empty-watchlist';
-import { WatchlistRow } from './watchlist-row';
 
 export function WatchlistScreen() {
   const navigation = useAppNavigation();
@@ -36,6 +48,27 @@ function WatchlistTop({ stocks }: { stocks: Stock[] }) {
     </View>
   );
 }
+
+interface WatchlistRowProps {
+  stock: Stock;
+  period: Period;
+}
+
+const WatchlistRow = memo(function WatchlistRow({ stock, period }: WatchlistRowProps) {
+  const quote = useQuote(stock, !useIsFocused());
+  const { data, isPending } = useHistory(stock.symbol, period);
+  const change = changeOver(period, quote, data);
+  return (
+    <RowLayout
+      stock={stock}
+      price={quote.price}
+      change={change}
+      label={stockLabel(stock, quote.price, period, change)}
+      isLoading={isPending}
+      chart={<Sparkline quote={quote} change={change} period={period} {...WIDE_SPARKLINE} />}
+    />
+  );
+});
 
 const styles = StyleSheet.create({
   top: { gap: space(3), paddingBottom: space(2) },

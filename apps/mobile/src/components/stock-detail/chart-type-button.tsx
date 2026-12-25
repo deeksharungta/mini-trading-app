@@ -1,9 +1,9 @@
 import { COLORS, ICONS, useChartType } from '@mini-trading/shared/client';
 import { StyleSheet, View } from 'react-native';
 import Svg from 'react-native-svg';
-import { FadeFill } from '@/components/shared/fade-fill';
-import { Icon } from '@/components/shared/icon';
-import { PressScale } from '@/components/shared/press-scale';
+import { FadeFill } from '@/components/ui/fade-fill';
+import { Icon } from '@/components/ui/icon';
+import { PressScale } from '@/components/ui/press-scale';
 import { ICON_SIZE, space } from '@/theme';
 
 export function ChartTypeButton() {

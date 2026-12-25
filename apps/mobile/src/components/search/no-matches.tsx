@@ -1,8 +1,8 @@
 import { COLORS } from '@mini-trading/shared/client';
 import { StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, Keyframe } from 'react-native-reanimated';
-import { Icon } from '@/components/shared/icon';
-import { Message } from '@/components/shared/message';
+import { Icon } from '@/components/ui/icon';
+import { Message } from '@/components/ui/message';
 import { CARD, RADII, space } from '@/theme';
 
 const LETTERS = [0, 1, 2, 3, 4];

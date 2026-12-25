@@ -6,7 +6,7 @@ import { LARGE_LOGO_SIZE, space } from '@/theme';
 import { PercentChange } from './percent-change';
 import { StockLink } from './stock-link';
 import { StockLogo } from './stock-logo';
-import { Text } from './text';
+import { Text } from '@/components/ui/text';
 
 interface StripItemProps {
   stock: Stock;

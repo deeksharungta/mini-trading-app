@@ -1,6 +1,6 @@
 import { COLORS, usePriceStatus, type PriceStatus as Status } from '@mini-trading/shared/client';
 import { StyleSheet, View } from 'react-native';
-import { Text } from '@/components/shared/text';
+import { Text } from '@/components/ui/text';
 import { RADII, space } from '@/theme';
 
 const DOT_COLORS: Record<Status, string> = {

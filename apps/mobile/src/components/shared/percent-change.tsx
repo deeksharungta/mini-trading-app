@@ -1,8 +1,8 @@
 import { ARROWS, formatPercent, type Change } from '@mini-trading/shared/client';
 import { StyleSheet, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
+import { Text, type TextSize } from '@/components/ui/text';
 import { DIRECTION_COLORS, space } from '@/theme';
-import { Text, type TextSize } from './text';
 
 interface PercentChangeProps {
   change: Change;

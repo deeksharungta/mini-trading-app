@@ -1,15 +1,16 @@
 import type { Stock } from '@mini-trading/shared';
-import { changeBetween, COLORS, useQuote } from '@mini-trading/shared/client';
+import { changeBetween, COLORS, useQuote, useWatched } from '@mini-trading/shared/client';
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle, withTiming, type SharedValue } from 'react-native-reanimated';
-import { Icon } from '@/components/shared/icon';
 import { LivePrice } from '@/components/shared/live-price';
 import { PercentChange } from '@/components/shared/percent-change';
 import { StockLogo } from '@/components/shared/stock-logo';
+import { Icon } from '@/components/ui/icon';
+import { IconButton } from '@/components/ui/icon-button';
 import { useAppNavigation } from '@/hooks/use-app-navigation';
-import { space } from '@/theme';
-import { IconButton } from './icon-button';
-import { StarButton } from './star-button';
+import { tapFirmly } from '@/lib/haptics';
+import { space, starAdd, starRemove } from '@/theme';
 
 interface StockHeaderProps {
   stock: Stock;
@@ -35,6 +36,34 @@ export function StockHeader({ stock, isPricePassed }: StockHeaderProps) {
       </Animated.View>
       <StarButton symbol={stock.symbol} />
     </View>
+  );
+}
+
+function StarButton({ symbol }: { symbol: string }) {
+  const { isWatched, toggle } = useWatched(symbol);
+  const [isPressed, setIsPressed] = useState(false);
+  const change = isWatched ? starAdd() : starRemove();
+
+  function press() {
+    toggle();
+    setIsPressed(true);
+  }
+
+  return (
+    <IconButton
+      accessibilityLabel={isWatched ? 'Remove from watchlist' : 'Add to watchlist'}
+      haptic={isWatched ? undefined : tapFirmly}
+      onPress={press}
+    >
+      {/* A new key restarts the animation. */}
+      <Animated.View key={String(isWatched)} entering={isPressed ? change : undefined}>
+        <Icon
+          name="star"
+          color={isWatched ? COLORS.starEdge : COLORS.brand}
+          fill={isWatched ? COLORS.star : undefined}
+        />
+      </Animated.View>
+    </IconButton>
   );
 }
 

@@ -1,8 +1,8 @@
 import { COLORS, logoUrl } from '@mini-trading/shared/client';
 import { useState } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
+import { Text } from '@/components/ui/text';
 import { RADII } from '@/theme';
-import { Text } from './text';
 
 export function StockLogo({ symbol, size }: { symbol: string; size: number }) {
   const [hasFailed, setHasFailed] = useState(false);

@@ -12,7 +12,7 @@ import { StyleSheet, View } from 'react-native';
 import type { TooltipRenderProps } from 'react-native-livechart';
 import { useAnimatedReaction } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
-import { Text } from '@/components/shared/text';
+import { Text } from '@/components/ui/text';
 import { CARD_SHADOW, RADII, space } from '@/theme';
 
 interface ChartBubbleProps extends Pick<TooltipRenderProps, 'time' | 'value'> {

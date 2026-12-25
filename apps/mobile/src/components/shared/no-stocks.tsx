@@ -1,4 +1,4 @@
-import { Message } from './message';
+import { Message } from '@/components/ui/message';
 import { WaitingRows } from './waiting-rows';
 
 export function NoStocks() {

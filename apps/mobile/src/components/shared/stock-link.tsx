@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 import Animated from 'react-native-reanimated';
+import { Tappable } from '@/components/ui/tappable';
 import { useAppNavigation } from '@/hooks/use-app-navigation';
 import { ENTER } from '@/theme';
-import { Tappable } from './tappable';
 
 interface StockLinkProps {
   symbol: string;

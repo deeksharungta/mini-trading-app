@@ -2,10 +2,10 @@ import type { Period, Quote } from '@mini-trading/shared';
 import { CHART_COLORS, sparklinePath, useHistory, type Change } from '@mini-trading/shared/client';
 import { View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
+import { FadeFill } from '@/components/ui/fade-fill';
+import { Skeleton } from '@/components/ui/skeleton';
 import { useRowSpace } from '@/hooks/use-row-space';
 import { SPARKLINE } from '@/theme';
-import { FadeFill } from './fade-fill';
-import { Skeleton } from './skeleton';
 
 interface SparklineProps {
   quote: Quote;

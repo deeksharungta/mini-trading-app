@@ -1,20 +1,21 @@
-import { COLORS, type TabName } from '@mini-trading/shared/client';
+import { COLORS, TAB_ICONS, type TabName } from '@mini-trading/shared/client';
 import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { GlassView, isLiquidGlassAvailable } from 'expo-glass-effect';
 import { StyleSheet, View } from 'react-native';
 import Animated, { cubicBezier } from 'react-native-reanimated';
-import { Tappable } from '@/components/shared/tappable';
-import { Text } from '@/components/shared/text';
+import Svg, { Path } from 'react-native-svg';
+import { Tappable } from '@/components/ui/tappable';
+import { Text } from '@/components/ui/text';
 import { useTabBarSpace } from '@/hooks/use-tab-bar-space';
 import {
   FLOATING_SHADOW,
+  ICON_SIZE,
   RADII,
   SCREEN_MARGIN,
   SMOOTH_CURVE,
   space,
   TAB_BAR_HEIGHT,
 } from '@/theme';
-import { TabIcon } from './tab-icon';
 
 const SLIDE = {
   transitionProperty: 'transform',
@@ -68,6 +69,29 @@ export function TabBar({ state, navigation }: BottomTabBarProps) {
         })}
       </View>
     </GlassView>
+  );
+}
+
+interface TabIconProps {
+  name: TabName;
+  color: string;
+  isActive: boolean;
+}
+
+function TabIcon({ name, color, isActive }: TabIconProps) {
+  const { outline, solid } = TAB_ICONS[name];
+  const isFilled = isActive && solid !== null;
+  return (
+    <Svg width={ICON_SIZE} height={ICON_SIZE} viewBox="0 0 24 24">
+      <Path
+        d={isFilled ? solid : outline}
+        fill={isFilled ? color : 'none'}
+        stroke={color}
+        strokeWidth={isActive && !isFilled ? 2.9 : 1.9}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </Svg>
   );
 }
 

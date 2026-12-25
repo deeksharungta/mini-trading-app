@@ -1,8 +1,8 @@
 import { COLORS } from '@mini-trading/shared/client';
 import { useRef, useState } from 'react';
 import { StyleSheet, TextInput, View, type TextInputInstance } from 'react-native';
-import { Icon } from '@/components/shared/icon';
-import { Tappable } from '@/components/shared/tappable';
+import { Icon } from '@/components/ui/icon';
+import { Tappable } from '@/components/ui/tappable';
 import { FONT_SIZES, FONTS, LARGEST_TEXT, RADII, SCREEN_MARGIN, space } from '@/theme';
 
 interface SearchBoxProps {

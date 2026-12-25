@@ -2,8 +2,8 @@ import { COLORS, formatPrice, usePriceFlash } from '@mini-trading/shared/client'
 import { useEffect, useState } from 'react';
 import { Animated, StyleSheet, View } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
+import { Text, type TextSize } from '@/components/ui/text';
 import { EASE_IN_OUT, FONT_SIZES } from '@/theme';
-import { Text, type TextSize } from './text';
 
 interface LivePriceProps {
   price: number;
