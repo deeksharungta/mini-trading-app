@@ -46,15 +46,15 @@ function answer(address: string) {
   if (pathname.endsWith('/details')) return { symbol: 'AAPL', news: [NEWS], beta: 1.2 };
   const period = searchParams.get('period') as Period;
   const start = Date.now() - PERIOD_DAYS[period] * DAY;
-  return {
-    source: 'simulated',
-    symbol: pathname.split('/')[2],
-    period,
-    points: [
-      { time: start, price: 80, open: 78, high: 81, low: 77 },
-      { time: start + DAY / 2, price: 85, open: 80, high: 86, low: 79 },
-    ],
-  };
+  const points = [
+    { time: start, price: 80, open: 78, high: 81, low: 77 },
+    { time: start + DAY / 2, price: 85, open: 80, high: 86, low: 79 },
+  ];
+  if (pathname === '/stocks/history') {
+    const histories = Object.fromEntries(STOCKS.map(({ symbol }) => [symbol, points]));
+    return { source: 'simulated', period, histories };
+  }
+  return { source: 'simulated', symbol: pathname.split('/')[2], period, points };
 }
 
 // The whole app, talking to a small fake server.

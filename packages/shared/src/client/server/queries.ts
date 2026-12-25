@@ -1,7 +1,7 @@
 import { QueryClient, queryOptions, skipToken } from '@tanstack/react-query';
 import type { Period } from '../../history';
 import type { PriceSourceName } from '../../stocks';
-import { fetchHistory } from './requests';
+import { fetchHistories, fetchHistory } from './requests';
 
 export const createQueryClient = () =>
   new QueryClient({
@@ -28,4 +28,24 @@ export const historyQuery = (
     queryKey: ['history', source, symbol, period],
     queryFn: source ? () => fetchHistory(serverUrl, source, symbol, period) : skipToken,
     select: (response) => response.points,
+  });
+
+// One request for every stock. Each one is also saved for its own chart, which then opens at once.
+export const historiesQuery = (
+  serverUrl: string,
+  source: PriceSourceName | undefined,
+  period: Period,
+) =>
+  queryOptions({
+    queryKey: ['history', source, period],
+    queryFn: source
+      ? async ({ client }) => {
+          const { histories } = await fetchHistories(serverUrl, source, period);
+          for (const [symbol, points] of Object.entries(histories)) {
+            const { queryKey } = historyQuery(serverUrl, source, symbol, period);
+            client.setQueryData(queryKey, { source, symbol, period, points });
+          }
+          return histories;
+        }
+      : skipToken,
   });

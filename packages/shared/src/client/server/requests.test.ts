@@ -1,5 +1,5 @@
 import { afterEach, expect, test, vi } from 'vitest';
-import { fetchDetails, fetchHistory, fetchStocks } from './requests';
+import { fetchDetails, fetchHistories, fetchHistory, fetchStocks } from './requests';
 
 const SERVER = 'http://server.test';
 const apple = {
@@ -71,6 +71,8 @@ test('fails when a price is missing', async () => {
 test('never returns simulated history as live', async () => {
   serverAnswers(history);
   await expect(fetchHistory(SERVER, 'live', 'AAPL', '1W')).rejects.toThrow('Expected live prices');
+  serverAnswers({ source: 'simulated', period: '1D', histories: {} });
+  await expect(fetchHistories(SERVER, 'live', '1D')).rejects.toThrow('Expected live prices');
 });
 
 test('gives up after 10 seconds', async () => {

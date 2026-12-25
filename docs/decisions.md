@@ -81,3 +81,11 @@ The website's server asks the price server for the stocks on every visit and sen
 ## 20. News and company numbers are extras
 
 They come from one separate request, so a slow or missing service can't hold back the price and the chart. Alpaca has news and volume but no company numbers, so those come from Finnhub. Descriptions are our own words, because the text other services show belongs to them. News pictures come from many websites, some slow and some several megabytes, so the server keeps a small copy of each, made with sharp. **Cost:** a second key to look after, the copies are made again after a restart, and a new stock needs its own description. Finnhub's free plan is for personal use, so a real product would need a paid one.
+
+## 21. One request for every small chart
+
+Each row used to load its own small chart, which was fine for 20 stocks but meant 300 requests for 300 stocks. Now the list asks once and gets the history of every stock. The answer is also saved for each stock's own chart, so opening one shows its line at once. **Cost:** the answer grows with the list, so thousands of stocks would need it in parts.
+
+## 22. Providers of real prices share one interface
+
+`MarketData` lists what the server needs from a provider: market hours, prices, history and live trades. Alpaca is one version of it, so another provider would be one new folder and one line in `index.ts`. **Cost:** none yet with one provider, but the interface is a guess until there is a second one. News, volume and beta still come straight from Alpaca, and the "Live from IEX" label has to change with the provider.

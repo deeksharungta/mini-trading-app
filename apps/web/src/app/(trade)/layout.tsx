@@ -1,4 +1,4 @@
-import { FirstStocks, stocksUrl } from '@mini-trading/shared/client';
+import { FirstStocks, historiesUrl, stocksUrl } from '@mini-trading/shared/client';
 import { Suspense, type ReactNode } from 'react';
 import { preload } from 'react-dom';
 import { Header } from '@/components/layout/header';
@@ -9,6 +9,7 @@ import { SERVER_URL } from '@/lib/constants';
 
 export default function TradeLayout({ children }: { children: ReactNode }) {
   preload(stocksUrl(SERVER_URL), { as: 'fetch', crossOrigin: 'anonymous' });
+  preload(historiesUrl(SERVER_URL, '1D'), { as: 'fetch', crossOrigin: 'anonymous' });
   const main = (
     <main className="flex min-h-0 flex-1 flex-col split:grid split:grid-cols-page split:grid-rows-1">
       <div className="min-h-0 border-line bg-card not-has-[>.hidden]:grow split:border-r">

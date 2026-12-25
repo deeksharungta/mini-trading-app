@@ -1,6 +1,6 @@
 import { onlineManager, QueryObserver } from '@tanstack/react-query';
 import { afterEach, beforeEach, expect, onTestFinished, test, vi } from 'vitest';
-import { createQueryClient, historyQuery } from './queries';
+import { createQueryClient, historiesQuery, historyQuery } from './queries';
 
 beforeEach(() => {
   vi.useFakeTimers();
@@ -8,6 +8,7 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.useRealTimers();
+  vi.unstubAllGlobals();
   onlineManager.setOnline(true);
 });
 
@@ -51,4 +52,18 @@ test('never shows a saved simulated chart as a live one', () => {
   });
   expect(queryClient.getQueryData(keyFor('simulated'))).toMatchObject({ points });
   expect(queryClient.getQueryData(keyFor('live'))).toBeUndefined();
+});
+
+test('one request loads every row, and the chart of each stock', async () => {
+  const points = [{ time: 1, price: 230, open: 229, high: 231, low: 228 }];
+  const answer = { source: 'live', period: '1D', histories: { AAPL: points, MSFT: points } };
+  const load = vi.fn(async (_url: string) => Response.json(answer));
+  vi.stubGlobal('fetch', load);
+  const queryClient = createQueryClient();
+  const rows = historiesQuery('http://server.test', 'live', '1D');
+  await Promise.all([queryClient.fetchQuery(rows), queryClient.fetchQuery(rows)]);
+  await queryClient.fetchQuery(historyQuery('http://server.test', 'live', 'MSFT', '1D'));
+  expect(load.mock.calls.map(([url]) => url)).toEqual([
+    'http://server.test/stocks/history?period=1D',
+  ]);
 });

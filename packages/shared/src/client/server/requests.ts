@@ -1,6 +1,6 @@
 import type { ZodType } from 'zod';
 import { detailsResponseSchema } from '../../details';
-import { historyResponseSchema, type HistoryResponse, type Period } from '../../history';
+import { historiesResponseSchema, historyResponseSchema, type Period } from '../../history';
 import { stocksResponseSchema, type PriceSourceName } from '../../stocks';
 import { addressOf } from './address';
 
@@ -11,24 +11,35 @@ export const stocksUrl = (serverUrl: string) => addressOf(serverUrl, '/stocks');
 export const historyUrl = (serverUrl: string, symbol: string, period: Period) =>
   addressOf(serverUrl, `/stocks/${symbol}/history?period=${period}`);
 
+export const historiesUrl = (serverUrl: string, period: Period) =>
+  addressOf(serverUrl, `/stocks/history?period=${period}`);
+
 export const fetchStocks = (serverUrl: string, timeoutMs?: number) =>
   get(stocksUrl(serverUrl), stocksResponseSchema, timeoutMs);
 
-export async function fetchHistory(
+export const fetchHistory = (
   serverUrl: string,
   source: PriceSourceName,
   symbol: string,
   period: Period,
-): Promise<HistoryResponse> {
-  const url = historyUrl(serverUrl, symbol, period);
-  const history = await get(url, historyResponseSchema);
-  // The server can switch just before the app hears about it.
-  if (history.source !== source) throw new Error(`Expected ${source} prices from ${url}`);
-  return history;
-}
+) => getFrom(source, historyUrl(serverUrl, symbol, period), historyResponseSchema);
+
+export const fetchHistories = (serverUrl: string, source: PriceSourceName, period: Period) =>
+  getFrom(source, historiesUrl(serverUrl, period), historiesResponseSchema);
 
 export const fetchDetails = (serverUrl: string, symbol: string, timeoutMs?: number) =>
   get(addressOf(serverUrl, `/stocks/${symbol}/details`), detailsResponseSchema, timeoutMs);
+
+// The server can switch between real and simulated just before the app hears about it.
+async function getFrom<T extends { source: PriceSourceName }>(
+  source: PriceSourceName,
+  url: string,
+  schema: ZodType<T>,
+) {
+  const answer = await get(url, schema);
+  if (answer.source !== source) throw new Error(`Expected ${source} prices from ${url}`);
+  return answer;
+}
 
 async function get<T>(url: string, schema: ZodType<T>, timeoutMs = TIMEOUT_MS): Promise<T> {
   const response = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });

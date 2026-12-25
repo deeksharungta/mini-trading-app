@@ -1,6 +1,5 @@
 'use client';
 
-import { useQueries } from '@tanstack/react-query';
 import { useCallback } from 'react';
 import { shallowEqual, useStore } from 'react-redux';
 import type { Period } from '../../history';
@@ -9,7 +8,7 @@ import type { Direction } from '../lib/format';
 import { biggestMoves, changeOver, risingSummary } from '../lib/performance';
 import type { AppState } from '../store/store';
 import { useAppSelector } from './use-app-selector';
-import { useHistoryQueries } from './use-history';
+import { useHistories } from './use-history';
 
 const quoteOf = (stock: Stock, { prices }: AppState) => prices.quotes[stock.symbol] ?? stock;
 
@@ -32,13 +31,10 @@ export function useSortByMove() {
 }
 
 export function useRisingSummary(stocks: Stock[], period: Period) {
-  const queriesFor = useHistoryQueries();
-  const histories = useQueries({
-    queries: stocks.map(({ symbol }) => queriesFor(symbol, period)),
-  });
+  const { data: histories } = useHistories(period);
   return useAppSelector((state) => {
-    const changes = stocks.map((stock, index) =>
-      changeOver(period, quoteOf(stock, state), histories[index]?.data),
+    const changes = stocks.map((stock) =>
+      changeOver(period, quoteOf(stock, state), histories?.[stock.symbol]),
     );
     return risingSummary(changes, period);
   });

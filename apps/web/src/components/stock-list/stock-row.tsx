@@ -3,7 +3,7 @@ import {
   changeBetween,
   CHART_COLORS,
   sparklinePath,
-  useHistory,
+  useListHistory,
   useQuote,
   type Change,
 } from '@mini-trading/shared/client';
@@ -78,7 +78,7 @@ function StarToggle({ stock }: { stock: Stock }) {
 }
 
 function Sparkline({ quote, change }: { quote: Quote; change: Change }) {
-  const { data: points, isPending } = useHistory(quote.symbol, '1D');
+  const { points, isPending } = useListHistory(quote.symbol, '1D');
   if (isPending) return <Skeleton className="h-5 rounded" />;
   if (!points?.length) return <span />;
   const prices = [...points.map((point) => point.price), quote.price];

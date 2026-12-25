@@ -2,7 +2,7 @@ import type { Period, Stock } from '@mini-trading/shared';
 import {
   changeOver,
   COLORS,
-  useHistory,
+  useListHistory,
   usePeriod,
   useQuote,
   useRisingSummary,
@@ -64,8 +64,8 @@ interface WatchlistRowProps {
 
 const WatchlistRow = memo(function WatchlistRow({ stock, period }: WatchlistRowProps) {
   const quote = useQuote(stock, !useIsFocused());
-  const { data, isPending } = useHistory(stock.symbol, period);
-  const change = changeOver(period, quote, data);
+  const { points, isPending } = useListHistory(stock.symbol, period);
+  const change = changeOver(period, quote, points);
   return (
     <RowLayout
       stock={stock}
