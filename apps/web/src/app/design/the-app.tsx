@@ -15,15 +15,15 @@ const CHOICES = [
   },
   {
     choice: 'Green and red only mean up and down',
-    why: 'The price’s change, the chart and its period tabs share the same colour. Buttons use the brand’s dark green, so they are never mistaken for a gain.',
+    why: 'The price’s change and the chart share the same colour. Buttons use the brand’s dark green, so they are never mistaken for a gain.',
   },
   {
     choice: 'The list stays open on the website',
     why: 'There is room for both, so moving between stocks takes one click and nothing disappears.',
   },
   {
-    choice: 'A bar at the bottom on the phone',
-    why: 'Home, search and the watchlist are always within reach of a thumb.',
+    choice: 'A floating glass bar on the phone',
+    why: 'Home, search and the watchlist are always within reach of a thumb, and the list stays visible behind them.',
   },
   {
     choice: 'Starred stocks are at the top',
