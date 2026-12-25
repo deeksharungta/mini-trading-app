@@ -3,12 +3,10 @@
 import type { NewsItem } from '@mini-trading/shared';
 import { newsAge } from '@mini-trading/shared/client';
 import Image from 'next/image';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { StockLogo } from '@/components/shared/stock-logo';
 import { Icon } from '@/components/ui/icon';
 import { isMotionReduced } from '@/lib/browser';
-
-const LONGEST_PICTURE_WAIT_MS = 8_000;
 
 interface StockNewsProps {
   symbol: string;
@@ -60,16 +58,13 @@ function ScrollButton({ label, icon, onClick }: ScrollButtonProps) {
   );
 }
 
-function NewsCard({ symbol, item }: { symbol: string; item: NewsItem }) {
-  const picture = useRef<HTMLImageElement>(null);
-  const [hasFailed, setHasFailed] = useState(false);
+// Loads a picture before it is in view. It starts lazy, so a stuck one can't hold up the page.
+function loadNow(picture: HTMLImageElement | null) {
+  if (picture) picture.loading = 'eager';
+}
 
-  // A website that never answers would keep the browser's loading sign on.
-  useEffect(() => {
-    const giveUp = () => setHasFailed(!picture.current?.complete);
-    const timer = setTimeout(giveUp, LONGEST_PICTURE_WAIT_MS);
-    return () => clearTimeout(timer);
-  }, []);
+function NewsCard({ symbol, item }: { symbol: string; item: NewsItem }) {
+  const [hasFailed, setHasFailed] = useState(false);
 
   return (
     <a href={item.url} target="_blank" rel="noopener noreferrer" className="group block rounded-lg">
@@ -78,14 +73,12 @@ function NewsCard({ symbol, item }: { symbol: string; item: NewsItem }) {
         <StockLogo symbol={symbol} className="size-14" />
         {item.image && !hasFailed && (
           <Image
-            ref={picture}
             src={item.image}
             alt=""
             fill
             // The pictures come from many websites, so Next.js can't be told which to allow.
             unoptimized
-            // Loads before the news is in view, but after the price and the chart.
-            loading="eager"
+            ref={loadNow}
             fetchPriority="low"
             onError={() => setHasFailed(true)}
             className="object-cover"
