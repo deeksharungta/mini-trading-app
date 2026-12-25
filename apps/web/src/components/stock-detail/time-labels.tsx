@@ -12,7 +12,7 @@ interface TimeLabelsProps {
 export function TimeLabels({ labels, period, isHidden }: TimeLabelsProps) {
   return (
     <div
-      className="pointer-events-none absolute inset-x-0 bottom-0 h-6.75 bg-card font-mono text-xs text-ink/40"
+      className="pointer-events-none absolute inset-x-0 bottom-0 h-6.75 bg-card text-xs text-ink/40"
       style={{ paddingLeft: PADDING.left, paddingRight: PADDING.right }}
     >
       <div
