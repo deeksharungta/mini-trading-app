@@ -49,6 +49,8 @@ test('cheap and expensive stocks get a similar number of labels', () => {
   }
 });
 
-test('a price that never moved has no labels', () => {
-  expect(priceLabels(priceRange([], 100, DAY / 1000), 100)).toEqual([]);
+test('a price that never moved sits in the middle, with labels around it', () => {
+  const flat = priceRange([{ time: 0, price: 100 }], 100, DAY / 1000);
+  expect(flat).toEqual({ min: 99, max: 101 });
+  expect(priceLabels(flat, 100).map(({ price }) => price)).toEqual([100.5, 99.5]);
 });

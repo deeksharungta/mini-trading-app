@@ -2,6 +2,8 @@ import type { HistoryPoint } from '../../history';
 
 // The mobile chart library leaves this much room above and below the line, and the website copies it.
 const PRICE_EDGE = 0.12;
+// A price that never moved has no height of its own, so it gets this share of the price.
+const FLAT_EDGE = 0.01;
 const MOST_STEPS = 7;
 // A label this close to the live price would sit under it.
 const CLOSE = 0.08;
@@ -25,14 +27,13 @@ export function priceRange(line: HistoryPoint[], livePrice: number, seconds: num
   const prices = line.filter(({ time }) => time >= start).map(({ price }) => price);
   const low = Math.min(...prices, livePrice);
   const high = Math.max(...prices, livePrice);
-  const edge = (high - low) * PRICE_EDGE;
+  const edge = (high - low) * PRICE_EDGE || low * FLAT_EDGE;
   return { min: low - edge, max: high + edge };
 }
 
 // The libraries' own labels crowd together after a zoom and can't fade, so the apps draw these.
 export function priceLabels({ min, max }: PriceRange, livePrice: number): PriceLabel[] {
   const size = max - min;
-  if (size === 0) return [];
   const step = roundUp(size / MOST_STEPS);
   const first = Math.floor(max / step);
   const last = Math.ceil(min / step);
