@@ -12,7 +12,7 @@ export class LiveFeed {
   readonly source: LiveSource;
   onLive?: () => void;
   private closeStream?: () => void;
-  // Infinity while connected, and 0 when there are no live prices.
+  // Infinity while connected, 30 seconds after a drop, and 0 when the market is closed.
   private liveUntil = 0;
   private timer?: NodeJS.Timeout;
   private lastProblem?: string;

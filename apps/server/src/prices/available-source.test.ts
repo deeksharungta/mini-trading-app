@@ -85,7 +85,7 @@ test('starts simulated prices again from a trading day that nobody watched', asy
   expect([source(), price()]).toEqual(['simulated', 600]);
 });
 
-test('keeps the last real prices for 30 seconds while it reconnects', async () => {
+test('keeps the last real prices for 30 seconds, even when a reconnect fails', async () => {
   const { stream, openStream, source, price } = await startPrices();
   expect(source()).toBe('simulated');
   await stream().onReady();
@@ -93,6 +93,7 @@ test('keeps the last real prices for 30 seconds while it reconnects', async () =
   stream().onLost();
   await vi.advanceTimersByTimeAsync(5_000);
   expect(openStream).toHaveBeenCalledTimes(2);
+  stream().onLost(406);
   await vi.advanceTimersByTimeAsync(24_999);
   expect([source(), price()]).toEqual(['live', 600]);
   await vi.advanceTimersByTimeAsync(1);
