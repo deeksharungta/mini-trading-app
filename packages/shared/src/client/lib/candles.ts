@@ -99,10 +99,3 @@ export const candleText = ({ open, high, low, close }: Candle) =>
     label,
     price: formatPrice(price),
   }));
-
-export const CANDLE_BUBBLE_WIDTH = 148;
-const BUBBLE_GAP = 12;
-
-// Beside the candle, so that it never hides the one it describes.
-export const bubbleLeft = (x: number) =>
-  x < CANDLE_BUBBLE_WIDTH + BUBBLE_GAP ? x + BUBBLE_GAP : x - BUBBLE_GAP - CANDLE_BUBBLE_WIDTH;

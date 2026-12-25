@@ -119,7 +119,16 @@ export function PriceChart({ name, quote, chart, change }: PriceChartProps) {
             endSpace={END_SPACE}
             isZooming={isZooming}
           />
-          {touched && <CandleBubble {...touched} period={period} scale={scale} />}
+          {touched && (
+            <CandleBubble
+              // A new box for each candle. Reused, it keeps its old place after changing sides.
+              key={touched.index}
+              {...touched}
+              period={period}
+              scale={scale}
+              endSpace={END_SPACE}
+            />
+          )}
         </>
       )}
       renderTooltip={({ time, value }) =>

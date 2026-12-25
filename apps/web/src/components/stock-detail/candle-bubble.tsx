@@ -1,49 +1,55 @@
 import type { Period } from '@mini-trading/shared';
 import {
-  bubbleLeft,
-  CANDLE_BUBBLE_WIDTH,
+  boxSide,
   candleLevel,
   candleText,
   formatTime,
   PERIOD_INFO,
   type CandleSet,
 } from '@mini-trading/shared/client';
-import { PADDING } from '@/lib/chart-scale';
+import { CUT_OFF, PADDING } from '@/lib/chart-scale';
+
+const GAP = 8;
 
 interface CandleBubbleProps {
-  x: number;
   set: CandleSet;
   index: number;
   period: Period;
+  room: number;
 }
 
-export function CandleBubble({ x, set, index, period }: CandleBubbleProps) {
+export function CandleBubble({ set, index, period, room }: CandleBubbleProps) {
   const candle = set.candles[index]!;
   const level = candleLevel(set, candle);
+  const { isOnRight, reach } = boxSide(set, index);
+  const width = `(100% - ${PADDING.left + room}px)`;
+  const reached = reach * (1 - CUT_OFF);
+  const space = isOnRight
+    ? `${PADDING.left + GAP}px + ${width} * ${reached}`
+    : `${room + GAP}px + ${width} * ${reached + CUT_OFF}`;
   return (
     <div
-      className="pointer-events-none absolute flex flex-col"
-      style={{
-        top: PADDING.top,
-        bottom: PADDING.bottom,
-        left: bubbleLeft(x),
-        width: CANDLE_BUBBLE_WIDTH,
-      }}
+      className={`pointer-events-none absolute inset-x-0 flex ${isOnRight ? '' : 'flex-row-reverse'}`}
+      style={{ top: PADDING.top, bottom: PADDING.bottom }}
     >
-      {/* The space above and below keeps the box beside its candle and inside the chart. */}
-      <div style={{ flexGrow: level }} />
-      <div className="rounded-2xl border border-line bg-card px-3.5 py-2 text-xs shadow-lg shadow-brand/10">
-        <p className="mb-1 text-muted">
-          {formatTime(candle.realTime, PERIOD_INFO[period].pointTime)}
-        </p>
-        {candleText(candle).map(({ label, price }) => (
-          <p key={label} className="flex justify-between gap-2">
-            <span className="text-muted">{label}</span>
-            <span className="font-semibold text-ink">{price}</span>
+      {/* It shrinks when the box needs its room, so a wide box stays on the screen. */}
+      <div style={{ flexBasis: `calc(${space})` }} />
+      <div className="flex shrink-0 flex-col whitespace-nowrap">
+        {/* The space above and below keeps the box beside its candle and inside the chart. */}
+        <div style={{ flexGrow: level }} />
+        <div className="min-w-37 rounded-2xl border border-line bg-card px-3.5 py-2 text-xs shadow-lg shadow-brand/10">
+          <p className="mb-1 text-muted">
+            {formatTime(candle.realTime, PERIOD_INFO[period].pointTime)}
           </p>
-        ))}
+          {candleText(candle).map(({ label, price }) => (
+            <p key={label} className="flex justify-between gap-2">
+              <span className="text-muted">{label}</span>
+              <span className="font-semibold text-ink">{price}</span>
+            </p>
+          ))}
+        </div>
+        <div style={{ flexGrow: 1 - level }} />
       </div>
-      <div style={{ flexGrow: 1 - level }} />
     </div>
   );
 }

@@ -72,6 +72,14 @@ export function candleIndexAt(set: CandleSet, x: number) {
   );
 }
 
+// The price box goes beside its candle, on the side with more room, so that it never hides it.
+// `reach` is how far the candle comes from the chart's other side, from 0 to 1.
+export function boxSide(set: CandleSet, index: number) {
+  const middle = middleOf(set, windowOf(set), index);
+  const isOnRight = middle < 0.5;
+  return { isOnRight, reach: (isOnRight ? middle : 1 - middle) + set.size / set.span / 2 };
+}
+
 // Turns the line into the one through each candle's last price, which is where the candles fold.
 export function foldLine(line: ChartPoint[], seconds: number, set: CandleSet): ZoomPoint[] {
   const end = line.at(-1)?.time ?? 0;

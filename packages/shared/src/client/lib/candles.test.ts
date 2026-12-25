@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import type { HistoryPoint } from '../../history';
-import { candleIndexAt, candleShapes, foldLine } from './candle-shapes';
-import { bubbleLeft, candleLevel, candleRange, periodCandles, withLivePrice } from './candles';
+import { boxSide, candleIndexAt, candleShapes, foldLine } from './candle-shapes';
+import { candleLevel, candleRange, periodCandles, withLivePrice } from './candles';
 
 const MINUTE = 60_000;
 const START = 1000 * MINUTE;
@@ -86,8 +86,12 @@ test("the line folds through the candles' last prices", () => {
 });
 
 test('the price box sits beside the candle, on the side with room', () => {
-  expect(bubbleLeft(100)).toBeGreaterThan(100);
-  expect(bubbleLeft(300) + 148).toBeLessThan(300);
+  candleShapes(set, candleRange(set)).forEach(({ x, width }, index) => {
+    const { isOnRight, reach } = boxSide(set, index);
+    expect(isOnRight).toBe(x < 0.5);
+    if (isOnRight) expect(reach).toBeGreaterThan(x + width / 2);
+    else expect(1 - reach).toBeLessThan(x - width / 2);
+  });
 });
 
 test('the price box is level with its candle', () => {

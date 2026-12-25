@@ -111,10 +111,10 @@ export function PriceChart({ name, quote, chart, change }: PriceChartProps) {
       />
       {pointed && candleIndex !== undefined && (
         <CandleBubble
-          x={pointed.x}
           set={withLivePrice(chart.candles, quote.price)}
           index={candleIndex}
           period={period}
+          room={room}
         />
       )}
       {pointed && candleIndex === undefined && (
