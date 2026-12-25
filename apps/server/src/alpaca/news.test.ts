@@ -1,5 +1,5 @@
-import { expect, test } from 'vitest';
-import { newsFrom, newsSymbols } from './news';
+import { expect, test, vi } from 'vitest';
+import { loadNews, newsSymbols } from './news';
 
 const article = {
   id: 1,
@@ -7,10 +7,11 @@ const article = {
   created_at: '2026-12-24T10:00:00Z',
   url: 'https://www.news.test/1',
 };
-const idsOf = (symbol: string, news: object[]) => newsFrom(symbol, { news }).map(({ id }) => id);
+const idsOf = async (symbol: string, news: object[]) =>
+  (await loadNews(symbol, async () => ({ news }))).map(({ id }) => id);
 
-test('makes a headline readable and names the website', () => {
-  expect(newsFrom('AAPL', { news: [article] })).toEqual([
+test('makes a headline readable and names the website', async () => {
+  expect(await loadNews('AAPL', async () => ({ news: [article] }))).toEqual([
     {
       id: 1,
       headline: "Apple's sales & profits rise",
@@ -21,22 +22,31 @@ test('makes a headline readable and names the website', () => {
   ]);
 });
 
-test('leaves out only the news without a safe link', () => {
+test('leaves out only the news without a safe link', async () => {
   const links = [null, 'javascript:alert(1)', 'https://not a link'];
   const unsafe = links.map((url) => ({ ...article, id: 2, url }));
-  expect(idsOf('AAPL', [...unsafe, article])).toEqual([1]);
+  expect(await idsOf('AAPL', [...unsafe, article])).toEqual([1]);
 });
 
-test('leaves out news about another company', () => {
+test('leaves out news about another company', async () => {
   const headline = 'Polenergia signs an energy agreement';
-  expect(idsOf('PEP', [{ ...article, headline }])).toEqual([]);
-  expect(idsOf('INTC', [{ ...article, headline: 'An intelligence report' }])).toEqual([]);
+  expect(await idsOf('PEP', [{ ...article, headline }])).toEqual([]);
+  expect(await idsOf('INTC', [{ ...article, headline: 'An intelligence report' }])).toEqual([]);
 });
 
-test('finds news about Google under both of its names', () => {
+test('finds news about Google under both of its names', async () => {
   expect(newsSymbols('AAPL')).toBe('AAPL');
   expect(newsSymbols('GOOGL')).toBe('GOOGL,GOOG');
   const headlines = ['Google opens an office', 'Alphabet reports its results'];
   const news = headlines.map((headline, id) => ({ ...article, id, headline }));
-  expect(idsOf('GOOGL', news)).toEqual([0, 1]);
+  expect(await idsOf('GOOGL', news)).toEqual([0, 1]);
+});
+
+test('looks through four pages of news at most', async () => {
+  const loadPage = vi.fn(async (_token?: string) => ({ news: [article], next_page_token: 'next' }));
+  expect(await loadNews('AAPL', loadPage)).toHaveLength(4);
+  expect(loadPage.mock.calls).toEqual([[undefined], ['next'], ['next'], ['next']]);
+
+  loadPage.mockResolvedValue({ news: [article], next_page_token: '' });
+  expect(await loadNews('AAPL', loadPage)).toHaveLength(1);
 });

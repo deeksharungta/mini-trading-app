@@ -5,6 +5,10 @@ import { remember } from '../remember';
 import { savePicture } from './picture-store';
 
 const MAX_ITEMS = 8;
+// With this many pictures, news without one is left out.
+const ENOUGH = 4;
+const PAGES_AT_ONCE = 40;
+const MAX_PAGES = 120;
 // Pictures of a website itself. The Manila Times also sends one that says "No image available".
 const NOT_NEWS = /logo|default|\/og-|fb\.png|manilatimes/i;
 const DAY_MS = 24 * 60 * 60_000;
@@ -33,21 +37,27 @@ function smaller(address: string) {
 const rememberedPicture = remember(findPicture, DAY_MS);
 
 export async function addPictures(news: NewsItem[]): Promise<NewsItem[]> {
-  const pictures = await Promise.all(
-    news.map(({ url }) => rememberedPicture(url).catch(() => undefined)),
-  );
-  const items = news.map((item, index) => {
-    const image = pictures[index];
+  const pictures: (string | undefined)[] = [];
+  let found: NewsItem[] = [];
+  while (found.length < MAX_ITEMS && pictures.length < Math.min(news.length, MAX_PAGES)) {
+    const next = news.slice(pictures.length, pictures.length + PAGES_AT_ONCE);
+    const more = next.map(({ url }) => rememberedPicture(url).catch(() => undefined));
+    pictures.push(...(await Promise.all(more)));
+    found = withPictures(news, pictures);
+  }
+  const small = await Promise.all(found.slice(0, MAX_ITEMS).map(withSmallPicture));
+  const shown = small.filter(({ image }) => image);
+  const others = news.filter(({ id }) => !shown.some((item) => item.id === id));
+  // Each group stays newest first.
+  return [...shown, ...others.slice(0, Math.max(0, ENOUGH - shown.length))];
+}
+
+function withPictures(news: NewsItem[], pictures: (string | undefined)[]) {
+  return pictures.flatMap((image, index) => {
     // The same picture on several articles belongs to the website, not to the news.
     const isShared = pictures.filter((picture) => picture === image).length > 1;
-    const isLogo = isShared || NOT_NEWS.test(image ?? '');
-    return { ...item, image: isLogo ? undefined : image };
+    return image && !isShared && !NOT_NEWS.test(image) ? [{ ...news[index]!, image }] : [];
   });
-  // Each group stays newest first.
-  const withImage = items.filter(({ image }) => image);
-  const withoutImage = items.filter(({ image }) => !image);
-  const shown = [...withImage, ...withoutImage].slice(0, MAX_ITEMS);
-  return Promise.all(shown.map(withSmallPicture));
 }
 
 async function withSmallPicture(item: NewsItem): Promise<NewsItem> {

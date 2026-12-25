@@ -14,6 +14,8 @@ const PAGES: Record<string, string> = {
   'https://c.test/1': pictureTag('https://c.test/Logo.png'),
   'https://c.test/2': pictureTag('https://c.test/og-5.png'),
 };
+const good = Array.from({ length: 10 }, (_, index) => `https://d.test/${index}`);
+for (const url of good) PAGES[url] = pictureTag(`${url}.jpg`);
 vi.mock('./picture-store', () => ({
   savePicture: async (address: string) => {
     if (address.includes('damaged')) throw new Error('Not a picture');
@@ -53,5 +55,16 @@ test("leaves out unsafe and broken pictures, and a website's own logo", async ()
     'https://c.test/1',
     'https://c.test/2',
   );
-  expect((await addPictures(news)).map(({ image }) => image)).toEqual(Array(7).fill(undefined));
+  expect((await addPictures(news)).map(({ image }) => image)).toEqual(Array(4).fill(undefined));
+});
+
+test('leaves out news without a picture when there is enough with one', async () => {
+  const news = newsAt('https://a.test/plain', ...good.slice(0, 4));
+  expect((await addPictures(news)).map(({ id }) => id)).toEqual([1, 2, 3, 4]);
+});
+
+test('looks at older news until there are eight pictures', async () => {
+  const plain = Array<string>(45).fill('https://a.test/plain');
+  const found = await addPictures(newsAt(...plain, ...good));
+  expect(found.map(({ url }) => url)).toEqual(good.slice(0, 8));
 });

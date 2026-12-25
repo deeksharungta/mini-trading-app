@@ -3,8 +3,8 @@ import { z } from 'zod';
 import { readable } from '../readable';
 import { findStock } from '../stocks/catalog';
 
-// More than the apps show, because many articles have no picture.
-const MAX_ITEMS = 40;
+// Far more than the apps show, because many articles have no picture.
+const MAX_PAGES = 4;
 
 const newsSchema = z.object({
   news: z.array(
@@ -15,6 +15,7 @@ const newsSchema = z.object({
       url: z.string().nullish(),
     }),
   ),
+  next_page_token: z.string().nullish(),
 });
 
 // Google has two kinds of shares, and its news uses either name.
@@ -34,8 +35,20 @@ function isAbout(symbol: string, headline: string) {
   });
 }
 
-export function newsFrom(symbol: string, answer: unknown): NewsItem[] {
-  const items = newsSchema.parse(answer).news.flatMap((item) => {
+export async function loadNews(symbol: string, loadPage: (token?: string) => Promise<unknown>) {
+  const items: NewsItem[] = [];
+  let token: string | undefined;
+  for (let page = 0; page < MAX_PAGES; page++) {
+    const answer = newsSchema.parse(await loadPage(token));
+    items.push(...newsFrom(symbol, answer));
+    if (!answer.next_page_token) break;
+    token = answer.next_page_token;
+  }
+  return items;
+}
+
+function newsFrom(symbol: string, { news }: z.infer<typeof newsSchema>): NewsItem[] {
+  return news.flatMap((item) => {
     const url = webAddressSchema.safeParse(item.url).data;
     const headline = readable(item.headline).trim();
     if (!url || !URL.canParse(url) || !isAbout(symbol, headline)) return [];
@@ -43,5 +56,4 @@ export function newsFrom(symbol: string, answer: unknown): NewsItem[] {
     const source = new URL(url).hostname.replace(/^www\./, '');
     return [{ id: item.id, headline, source, url, time: item.created_at.getTime() }];
   });
-  return items.slice(0, MAX_ITEMS);
 }

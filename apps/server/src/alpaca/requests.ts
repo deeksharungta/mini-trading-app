@@ -2,7 +2,7 @@ import type { Period, Quote } from '@mini-trading/shared';
 import type { FollowOptions, Histories, MarketData } from '../prices/market-data';
 import { periodStart } from '../prices/periods';
 import { betaFrom } from './beta';
-import { newsFrom, newsSymbols } from './news';
+import { loadNews, newsSymbols } from './news';
 import { isMarketHours } from './market-day';
 import {
   allTradesSchema,
@@ -103,7 +103,10 @@ export class Alpaca implements MarketData {
     // Without a start, Alpaca only sends today's news.
     const start = new Date(Date.now() - NEWS_DAYS * DAY_MS).toISOString();
     const query = new URLSearchParams({ symbols: newsSymbols(symbol), start, limit: '50' });
-    return newsFrom(symbol, await this.get(`${NEWS_URL}?${query}`, DETAILS_TIMEOUT_MS));
+    return loadNews(symbol, (token) => {
+      if (token) query.set('page_token', token);
+      return this.get(`${NEWS_URL}?${query}`, DETAILS_TIMEOUT_MS);
+    });
   }
 
   // The shares traded on the latest market day.

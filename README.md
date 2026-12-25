@@ -141,7 +141,7 @@ Simulated prices ──────┘         └── socket: live prices ─
 
 | Tool                                  | What it does here                                                        |
 | ------------------------------------- | ------------------------------------------------------------------------ |
-| Vitest                                | 269 tests for the server, the shared logic and the website's chart scale |
+| Vitest                                | 272 tests for the server, the shared logic and the website's chart scale |
 | Jest and React Native Testing Library | 8 tests that open the whole phone app and press its buttons              |
 | Playwright                            | 6 tests in a real browser, each on two screen sizes                      |
 | ESLint, Prettier and jscpd            | Find mistakes, keep one code style, and stop duplicate code              |
