@@ -50,6 +50,7 @@ If it doesn't run on this Expo version or doesn't zoom smoothly, the replacement
 - A period has no prices: a message in place of the chart
 - A logo doesn't load: the first letter of the symbol
 - The saved watchlist or recent searches are broken: start with an empty one
+- The server has no stocks: a message in place of the list, on Home and Search
 - A price or percentage is very long: the small chart gives up its space first, then the name is cut. Digits are never cut.
 - Large text is turned on: text grows up to a limit, and rows don't break. A small chart with no room left is hidden.
 - A notch or home bar: content stays inside the safe area

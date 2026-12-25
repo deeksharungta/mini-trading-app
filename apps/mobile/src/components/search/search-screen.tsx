@@ -1,5 +1,6 @@
 import { searchStocks, useSaveSearch, useStocks } from '@mini-trading/shared/client';
 import { useState } from 'react';
+import { NoStocks } from '@/components/shared/no-stocks';
 import { SectionTitle } from '@/components/shared/section-title';
 import { StockList } from '@/components/shared/stock-list';
 import { StockRow } from '@/components/shared/stock-row';
@@ -27,8 +28,10 @@ export function SearchScreen() {
             onOpen={isSearching ? saveSearch : undefined}
           />
         )}
-        header={isSearching ? undefined : <SearchStart />}
-        empty={<NoMatches query={query} onClear={() => setQuery('')} />}
+        header={isSearching || !stocks?.length ? undefined : <SearchStart />}
+        empty={
+          stocks?.length ? <NoMatches query={query} onClear={() => setQuery('')} /> : <NoStocks />
+        }
       />
     </>
   );

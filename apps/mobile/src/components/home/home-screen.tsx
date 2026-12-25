@@ -2,6 +2,7 @@ import { useMovingStocks, useStocks, type Direction } from '@mini-trading/shared
 import { useState } from 'react';
 import { StyleSheet } from 'react-native';
 import { Message } from '@/components/shared/message';
+import { NoStocks } from '@/components/shared/no-stocks';
 import { PillTabs } from '@/components/shared/pill-tabs';
 import { StockList } from '@/components/shared/stock-list';
 import { StockRow } from '@/components/shared/stock-row';
@@ -38,10 +39,14 @@ export function HomeScreen() {
         </>
       }
       empty={
-        <Message
-          title={`No stocks are ${filter.toLowerCase()} today`}
-          text="This updates as prices move."
-        />
+        stocks?.length ? (
+          <Message
+            title={`No stocks are ${filter.toLowerCase()} today`}
+            text="This updates as prices move."
+          />
+        ) : (
+          <NoStocks />
+        )
       }
     />
   );
