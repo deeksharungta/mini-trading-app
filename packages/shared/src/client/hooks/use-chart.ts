@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { PERIODS, type HistoryPoint, type Period } from '../../history';
 import type { Quote } from '../../stocks';
 import { pairLines, periodChange, showPeriod, ZOOM_TIME, type ShownPeriod } from '../lib/chart';
-import { periodLines } from '../lib/chart-time';
+import { periodLines, thinOut } from '../lib/chart-time';
 import type { Change } from '../lib/format';
 import { useHistoryQueries } from './use-history';
 import { usePeriod } from './use-period';
@@ -15,7 +15,8 @@ import { usePriceSource } from './use-prices';
 const SETTLE_TIME = ZOOM_TIME + 50;
 const REFRESH_TIME = 60_000;
 
-export function useChart(quote: Quote) {
+// Narrow charts need fewer points, or the line looks like a thick band.
+export function useChart(quote: Quote, mostPoints = Infinity) {
   const { period } = usePeriod();
   const queriesFor = useHistoryQueries();
   const historyQuery = (option: Period) => queriesFor(quote.symbol, option);
@@ -30,11 +31,11 @@ export function useChart(quote: Quote) {
     (histories: UseQueryResult<HistoryPoint[]>[]) => ({
       histories,
       lines: periodLines(
-        histories.map(({ data }) => data ?? []),
+        histories.map(({ data }) => thinOut(data ?? [], mostPoints)),
         isLive,
       ),
     }),
-    [isLive],
+    [isLive, mostPoints],
   );
   const { histories, lines } = useQueries({ queries: PERIODS.map(historyQuery), combine });
   // On its own, so choosing a period that failed or is out of date loads it again.

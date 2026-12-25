@@ -56,3 +56,19 @@ test('the live price goes straight to its new place, whatever comes into view', 
   const step = (places.at(-1)! - places[0]!) / (places.length - 1);
   places.forEach((place, index) => expect(place).toBeCloseTo(places[0]! + step * index));
 });
+
+test('the height never stalls and speeds up again during a zoom', () => {
+  // Two peaks with a calm stretch between them, which used to make the zoom stop and start.
+  const peaks = line.map((point, index) => {
+    const hoursAgo = 1999 - index;
+    const price = LIVE + (hoursAgo > 800 ? 300 : hoursAgo > 30 ? 40 : 2);
+    return { ...point, from: price, to: price };
+  });
+  const sizes = zoomRanges(peaks, LIVE, 10 * HOUR, 2000 * HOUR).map(({ min, max }) => max - min);
+  const growth = sizes.slice(1).map((size, step) => Math.log(size / sizes[step]!));
+
+  // The first and last steps ease in and out.
+  growth.slice(5, -4).forEach((now, step) => {
+    expect(now).toBeLessThanOrEqual(growth[step + 4]! + 0.001);
+  });
+});

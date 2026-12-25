@@ -19,6 +19,8 @@ import { ChartBubble } from './chart-bubble';
 import { ChartLabels } from './chart-labels';
 import { ChartReveal } from './chart-reveal';
 
+// The library's own line is as thick as the website's, which is too heavy on a chart this small.
+const LINE = { width: 1.5 };
 const FONT = { typeface: Figtree_500Medium, fontSize: FONT_SIZES.tab };
 const INSETS = { left: 0, bottom: space(7) };
 const BADGE = {
@@ -63,6 +65,7 @@ export function PriceChart({ name, quote, chart, change }: PriceChartProps) {
       snapKey={snapKey}
       theme="light"
       accentColor={change.direction === 'down' ? COLORS.loss : COLORS.gain}
+      line={LINE}
       style={styles.chart}
       font={FONT}
       insets={INSETS}
