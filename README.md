@@ -7,7 +7,7 @@ A small trading app for the web and for phones. It has a live list of 20 US stoc
 The website runs on Vercel and the price server on Railway.
 
 - **Stock list:** names, logos and prices that update live over a socket. You can search it.
-- **Stock page:** the live price, the day's high and low, and a chart for 1D, 1W, 1M, 1Y and 5Y.
+- **Stock page:** the live price, the day's high and low, and a chart for 1D, 1W, 1M, 1Y and 5Y, as a line or as candles.
 - **Watchlist:** star a stock and it shows everywhere. It is saved on the device.
 
 With an Alpaca key, prices are real while the US market is open. The rest of the time, or without a key, they are simulated. The app always says which one you are looking at.
@@ -53,14 +53,14 @@ npm run check
 
 This runs formatting, lint, a search for duplicate code, types and tests. The tests need no internet and no key. The same checks run on GitHub for every pull request and every push to `main`.
 
-Vitest tests the server, the shared logic and the website. Jest opens the whole phone app against a small fake server and presses its buttons: prices change, a stock opens, its chart changes period, a failed chart is tried again, and a star is saved.
+Vitest tests the server, the shared logic and the website. Jest opens the whole phone app against a small fake server and presses its buttons: prices change, a stock opens, its chart changes period and switches to candles, a failed chart is tried again, and a star is saved.
 
 ```bash
 npx playwright install chromium
 npm run test:browser
 ```
 
-This opens the website in a real browser, on a computer-sized and a phone-sized screen. It checks that prices move, a stock's chart changes period, and a star is still there after a refresh. The first command is only needed once.
+This opens the website in a real browser, on a computer-sized and a phone-sized screen. It checks that prices move, a stock's chart changes period and switches to candles, and a star is still there after a refresh. The first command is only needed once.
 
 ### Is it running?
 
@@ -139,9 +139,9 @@ Simulated prices ──────┘         └── socket: live prices ─
 
 | Tool                                  | What it does here                                                        |
 | ------------------------------------- | ------------------------------------------------------------------------ |
-| Vitest                                | 197 tests for the server, the shared logic and the website's chart scale |
-| Jest and React Native Testing Library | 6 tests that open the whole phone app and press its buttons              |
-| Playwright                            | 3 tests in a real browser, each on two screen sizes                      |
+| Vitest                                | 213 tests for the server, the shared logic and the website's chart scale |
+| Jest and React Native Testing Library | 7 tests that open the whole phone app and press its buttons              |
+| Playwright                            | 4 tests in a real browser, each on two screen sizes                      |
 | ESLint, Prettier and jscpd            | Find mistakes, keep one code style, and stop duplicate code              |
 | GitHub Actions                        | Runs all of the above, and the AI review on pull requests                |
 
@@ -175,6 +175,7 @@ Simulated prices ──────┘         └── socket: live prices ─
 
 - **It follows Sarwa's branding,** so it feels like part of the same product.
 - **The chart zooms between periods.** It doesn't draw a new line each time. All the periods are joined into one line, and each one shows a part of it.
+- **The line comes first, candles are one tap away.** A line is easier to read. Candles also show where the price opened, and how high and low it went.
 - **Prices stay readable while they change.** The whole price flashes green or red and fades back. No digit moves on its own, because a price with a missing digit looks like a different price.
 - **Nothing jumps while loading.** Grey shapes sit where the content will be. Errors have a "Try again" button, and empty screens suggest what to do next.
 - **The two apps match, but aren't copies.** They share colours, fonts, icons and wording. The website has a card layout, and the phone app is one open white page.

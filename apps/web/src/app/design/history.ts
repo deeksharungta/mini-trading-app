@@ -2,6 +2,16 @@ import type { Change } from './changes';
 
 export const CHART_CHANGES: Change[] = [
   {
+    before: 'Only a line.',
+    now: 'A line or candles, and one turns into the other.',
+    why: 'Candles also show the open, high, low and close of each step. The price labels stay where they are, so the two are easy to compare.',
+  },
+  {
+    before: 'The brand’s dark green, and a dull red.',
+    now: 'A brighter green and red.',
+    why: 'A chart is mostly thin lines, and dark colours looked nearly black on them. Buttons still use the dark green.',
+  },
+  {
     before: 'A new line was drawn for every period.',
     now: 'The chart zooms in or out.',
     why: 'All five periods are joined into one line, and each one shows a part of it. Longer periods use fewer points, so the line stays thin, and it changes bit by bit during the zoom.',

@@ -26,7 +26,7 @@ const LOOK = [
   {
     id: 'colours',
     title: 'Colours',
-    text: 'It should look like it belongs to Sarwa, so the greens and the gold are theirs.',
+    text: 'It should look like it belongs to Sarwa, so the dark green and the gold are theirs. Profit and loss use a brighter green and red.',
     demo: <Colors />,
   },
   {
@@ -47,7 +47,7 @@ const ELEMENTS = [
   {
     id: 'chart',
     title: 'Chart',
-    text: 'This is the real one from the stock page, running now. Change the period to see it zoom.',
+    text: 'This is the real one from the stock page, running now. Change the period to see it zoom, or press the button next to the periods to turn the line into candles.',
     demo: (
       <>
         <ChartDemo />
