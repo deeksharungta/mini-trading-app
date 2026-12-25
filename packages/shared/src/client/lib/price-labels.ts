@@ -5,6 +5,8 @@ const PRICE_EDGE = 0.12;
 const MOST_STEPS = 7;
 // A label this close to the live price would sit under it.
 const CLOSE = 0.08;
+// A label this close to the top or bottom would be cut off.
+const EDGE = 0.04;
 
 export interface PriceRange {
   min: number;
@@ -37,7 +39,10 @@ export function priceLabels({ min, max }: PriceRange, livePrice: number): PriceL
   return Array.from({ length: first - last + 1 }, (_, index) => {
     const price = (first - index) * step;
     return { price, position: (max - price) / size };
-  }).filter(({ price }) => Math.abs(price - livePrice) / size > CLOSE);
+  }).filter(
+    ({ price, position }) =>
+      Math.abs(price - livePrice) / size > CLOSE && position > EDGE && position < 1 - EDGE,
+  );
 }
 
 function roundUp(step: number) {

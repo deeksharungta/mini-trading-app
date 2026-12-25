@@ -32,6 +32,11 @@ test('a label under the live price is left out', () => {
   expect(prices).toEqual([200, 180, 140, 120, 100]);
 });
 
+test('a label that the edge of the chart would cut off is left out', () => {
+  const prices = priceLabels({ min: 99, max: 201 }, 150).map(({ price }) => price);
+  expect(prices).toEqual([180, 160, 140, 120]);
+});
+
 test('cheap and expensive stocks get a similar number of labels', () => {
   for (const [min, max] of [
     [4.01, 4.09],
