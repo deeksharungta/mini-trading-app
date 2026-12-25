@@ -31,6 +31,7 @@ export default function App() {
     Figtree_600SemiBold,
     Newsreader_700Bold,
   });
+  // If a font fails to load, the phone's own font is used instead.
   const isReady = areFontsLoaded || Boolean(fontError);
   usePauseInBackground();
 
@@ -38,13 +39,11 @@ export default function App() {
     if (isReady) SplashScreen.hide();
   }, [isReady]);
 
-  // If a font fails to load, the phone's own font is used instead.
-  if (!isReady) return null;
-
   return (
     <GestureHandlerRootView>
+      {/* Already here while the fonts load, so the prices load at the same time. */}
       <AppProvider serverUrl={SERVER_URL} storage={AsyncStorage} waitForLists>
-        <AppNavigation />
+        {isReady && <AppNavigation />}
         <StatusBar style="dark" />
       </AppProvider>
     </GestureHandlerRootView>
