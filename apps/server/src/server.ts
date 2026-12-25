@@ -1,6 +1,5 @@
 import cors from '@fastify/cors';
-import Fastify from 'fastify';
-import { registerHealthRoute } from './health';
+import Fastify, { type FastifyInstance } from 'fastify';
 import type { PriceSource } from './prices/price-source';
 import { SimulatedSource } from './prices/simulated-source';
 import { registerPriceSocket, type PriceSocketOptions } from './socket/price-socket';
@@ -24,4 +23,14 @@ export function buildServer({
   registerStockRoutes(server, prices);
   registerPriceSocket(server, prices, socket);
   return server;
+}
+
+// Simulated prices are normal when the market is closed, so the status stays ok.
+function registerHealthRoute(server: FastifyInstance, prices: PriceSource) {
+  server.get('/health', async () => ({
+    status: 'ok',
+    prices: prices.getQuotes([]).source,
+    lastTradeAt: prices.lastTradeAt ?? null,
+    connections: server.websocketServer.clients.size,
+  }));
 }
