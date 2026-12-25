@@ -15,6 +15,7 @@
     "typecheck": "npm run typecheck --workspaces",
     "lint": "eslint . --max-warnings 0",
     "test": "vitest run",
+    "test:browser": "npm run test:browser -w @mini-trading/web",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check": "npm run format:check && npm run lint && npm run duplicates && npm run typecheck && npm test",

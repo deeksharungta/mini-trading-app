@@ -3,6 +3,8 @@ dist/
 .expo/
 .DS_Store
 *.log
+test-results/
+playwright-report/
 .env
 .env.*
 !.env.example

@@ -1,0 +1,34 @@
+import { expect, test } from '@playwright/test';
+
+test('the list shows 20 stocks and their prices move', async ({ page }) => {
+  await page.goto('/');
+  const rows = page.getByRole('region', { name: 'Stocks' }).getByRole('listitem');
+  await expect(rows).toHaveCount(20);
+
+  const prices = rows.getByText(/^\$[\d,.]+$/);
+  const before = await prices.allTextContents();
+  expect(before).toHaveLength(20);
+  await expect.poll(() => prices.allTextContents()).not.toEqual(before);
+});
+
+test('a stock opens, and its chart changes period', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Microsoft' }).click();
+  await expect(page).toHaveURL('/stock/MSFT');
+  await expect(page.getByRole('heading', { name: 'Microsoft' })).toBeVisible();
+
+  await page.getByRole('button', { name: '5Y' }).click();
+  const chart = page.getByRole('img', { name: 'Microsoft chart, past 5 years' });
+  await expect(chart).toContainText(/[A-Z][a-z]{2} 20\d\d/);
+});
+
+test('a starred stock is still in the watchlist after a refresh', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Microsoft in watchlist' }).click();
+  await page.reload();
+
+  await page.getByRole('button', { name: 'Watchlist 1' }).click();
+  const rows = page.getByRole('region', { name: 'Stocks' }).getByRole('listitem');
+  await expect(rows).toHaveCount(1);
+  await expect(rows).toContainText('Microsoft');
+});
