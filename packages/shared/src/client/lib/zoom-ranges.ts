@@ -3,7 +3,7 @@ import { priceRange, type PriceRange } from './price-labels';
 
 const STEPS = 45;
 // How many steps before and after are looked at, so the height glides and makes room for peaks early.
-const REACH = 4;
+const REACH = 3;
 
 // The mobile chart calls these on the UI thread, which needs the 'worklet' lines.
 export function mixPrice({ from, to }: ZoomPoint, progress: number) {
@@ -44,16 +44,36 @@ export function zoomRanges(
     Math.max((livePrice - min) / places[step]!, (max - livePrice) / (1 - places[step]!)),
   );
   const widest = combineNear(sizes, (near) => Math.max(...near));
-  return combineNear(widest, average).map((size, step) => ({
-    min: livePrice - places[step]! * size,
-    max: livePrice + (1 - places[step]!) * size,
-  }));
+  // Logarithms, so growing from $2 to $4 looks as fast as growing from $20 to $40.
+  const steady = withoutDips(widest.map(Math.log));
+  return combineNear(steady, average).map((logarithm, step) => {
+    const size = Math.exp(logarithm);
+    return {
+      min: livePrice - places[step]! * size,
+      max: livePrice + (1 - places[step]!) * size,
+    };
+  });
 }
 
 export function rangeAt(ranges: PriceRange[], progress: number) {
   'worklet';
   const step = Math.min(Math.floor(progress * STEPS), STEPS - 1);
   return mixRanges(ranges[step]!, ranges[step + 1]!, progress * STEPS - step);
+}
+
+// Like a string pulled tight over the sizes: it touches the highest ones and goes straight between.
+function withoutDips(sizes: number[]) {
+  return sizes.map((size, step) => {
+    const before = sizes.slice(0, step);
+    const after = sizes.slice(step + 1);
+    const heights = before.flatMap((from, start) =>
+      after.map((to, index) => {
+        const share = (step - start) / (step + 1 + index - start);
+        return from + (to - from) * share;
+      }),
+    );
+    return Math.max(size, ...heights);
+  });
 }
 
 function combineNear(sizes: number[], combine: (near: number[]) => number) {

@@ -44,8 +44,8 @@ export function periodChange(period: Period, quote: Quote, points: HistoryPoint[
 export const chartSummary = (name: string, period: Period, change: Change, price: number) =>
   `${name} chart, ${PERIOD_INFO[period].label}: ${change.direction} ${formatPercent(change.percent)}, now ${formatPrice(price)}`;
 
-// How long a zoom takes in both apps, the same as Liveline's own.
-export const ZOOM_TIME = 750;
+// How long a zoom takes in both apps. Faster than this, 1D to 5Y looks like a jump.
+export const ZOOM_TIME = 900;
 
 export interface ShownPeriod {
   period: Period;
