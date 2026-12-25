@@ -1,3 +1,4 @@
+import type { DeviceStorage } from '@mini-trading/shared/client';
 import type { KeyboardEvent } from 'react';
 
 export const isMotionReduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -11,3 +12,13 @@ export function moveWithArrowKeys(event: KeyboardEvent<HTMLUListElement>) {
   event.preventDefault();
   links[current + step]?.focus();
 }
+
+export const browserStorage: DeviceStorage = {
+  getItem: async (key) => localStorage.getItem(key),
+  setItem: async (key, value) => localStorage.setItem(key, value),
+  onChange(key, listener) {
+    const onStorage = (event: StorageEvent) => event.key === key && listener(event.newValue);
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  },
+};

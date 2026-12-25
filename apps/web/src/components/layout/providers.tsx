@@ -1,18 +1,9 @@
 'use client';
 
-import { AppProvider, type DeviceStorage } from '@mini-trading/shared/client';
+import { AppProvider } from '@mini-trading/shared/client';
 import type { ReactNode } from 'react';
+import { browserStorage } from '@/lib/browser';
 import { SERVER_URL } from '@/lib/constants';
-
-const browserStorage: DeviceStorage = {
-  getItem: async (key) => localStorage.getItem(key),
-  setItem: async (key, value) => localStorage.setItem(key, value),
-  onChange(key, listener) {
-    const onStorage = (event: StorageEvent) => event.key === key && listener(event.newValue);
-    window.addEventListener('storage', onStorage);
-    return () => window.removeEventListener('storage', onStorage);
-  },
-};
 
 export function Providers({ children }: { children: ReactNode }) {
   return (
