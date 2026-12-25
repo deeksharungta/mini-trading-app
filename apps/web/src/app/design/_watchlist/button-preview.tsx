@@ -16,7 +16,7 @@ export function ButtonPreview({ move, shape, isOn, onToggle }: ButtonPreviewProp
   return (
     <button
       onClick={onToggle}
-      className={`relative flex h-11 items-center gap-2 rounded-lg border bg-card pr-4 pl-3 text-sm font-semibold text-brand transition active:scale-97 ${isOn ? 'border-star' : 'border-line hover:border-brand'}`}
+      className={`relative flex h-11 items-center gap-2 rounded-lg border bg-card pr-4 pl-3 text-sm font-semibold text-brand transition active:scale-97 ${isOn ? 'border-star/50' : 'border-line hover:border-brand'}`}
     >
       <span className="absolute inset-0 overflow-hidden rounded-lg">
         <span
