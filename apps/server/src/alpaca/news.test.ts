@@ -1,46 +1,42 @@
 import { expect, test } from 'vitest';
-import { newsFrom } from './news';
+import { newsFrom, newsSymbols } from './news';
 
 const article = {
   id: 1,
   headline: 'Apple&#39;s sales &amp; profits rise',
   created_at: '2026-12-24T10:00:00Z',
   url: 'https://www.news.test/1',
-  images: [
-    { size: 'large', url: 'https://news.test/large.jpg' },
-    { size: 'small', url: 'https://news.test/small.jpg' },
-  ],
 };
+const idsOf = (symbol: string, news: object[]) => newsFrom(symbol, { news }).map(({ id }) => id);
 
-test('makes a headline readable, names the website and picks the small picture', () => {
-  expect(newsFrom({ news: [article] })).toEqual([
+test('makes a headline readable and names the website', () => {
+  expect(newsFrom('AAPL', { news: [article] })).toEqual([
     {
       id: 1,
       headline: "Apple's sales & profits rise",
       source: 'news.test',
       url: 'https://www.news.test/1',
-      image: 'https://news.test/small.jpg',
       time: Date.UTC(2026, 11, 24, 10),
     },
   ]);
 });
 
-test('leaves out news without a safe link, and pictures without one', () => {
-  const news = [
-    { ...article, url: null },
-    { ...article, url: 'javascript:alert(1)' },
-    { ...article, images: [{ size: 'small', url: 'data:text/html,x' }] },
-  ];
-  expect(newsFrom({ news })).toMatchObject([{ url: article.url, image: undefined }]);
+test('leaves out only the news without a safe link', () => {
+  const links = [null, 'javascript:alert(1)', 'https://not a link'];
+  const unsafe = links.map((url) => ({ ...article, id: 2, url }));
+  expect(idsOf('AAPL', [...unsafe, article])).toEqual([1]);
 });
 
-test('shows eight at most, those with a picture first', () => {
-  expect(newsFrom({ news: Array(9).fill(article) })).toHaveLength(8);
-  const plain = { ...article, id: 2, images: [] };
-  expect(newsFrom({ news: [plain, article] }).map(({ id }) => id)).toEqual([1, 2]);
+test('leaves out news about another company', () => {
+  const headline = 'Polenergia signs an energy agreement';
+  expect(idsOf('PEP', [{ ...article, headline }])).toEqual([]);
+  expect(idsOf('INTC', [{ ...article, headline: 'An intelligence report' }])).toEqual([]);
 });
 
-test('a broken link hides only its own article', () => {
-  const broken = { ...article, id: 2, url: 'https://not a link' };
-  expect(newsFrom({ news: [broken, article] }).map(({ id }) => id)).toEqual([1]);
+test('finds news about Google under both of its names', () => {
+  expect(newsSymbols('AAPL')).toBe('AAPL');
+  expect(newsSymbols('GOOGL')).toBe('GOOGL,GOOG');
+  const headlines = ['Google opens an office', 'Alphabet reports its results'];
+  const news = headlines.map((headline, id) => ({ ...article, id, headline }));
+  expect(idsOf('GOOGL', news)).toEqual([0, 1]);
 });

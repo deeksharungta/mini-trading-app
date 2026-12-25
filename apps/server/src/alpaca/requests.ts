@@ -1,6 +1,6 @@
 import type { HistoryPoint, Period, Quote, Volume } from '@mini-trading/shared';
 import { periodStart } from '../prices/periods';
-import { newsFrom } from './news';
+import { newsFrom, newsSymbols } from './news';
 import { isMarketHours, isToday } from './market-day';
 import { barsSchema, clockSchema, snapshotsSchema, volumesSchema, type Snapshot } from './schemas';
 
@@ -85,8 +85,8 @@ export class AlpacaRequests {
   async getNews(symbol: string) {
     // Without a start, Alpaca only sends today's news.
     const start = new Date(Date.now() - NEWS_DAYS * DAY_MS).toISOString();
-    const query = new URLSearchParams({ symbols: symbol, start, limit: '50' });
-    return newsFrom(await this.get(`${NEWS_URL}?${query}`, DETAILS_TIMEOUT_MS));
+    const query = new URLSearchParams({ symbols: newsSymbols(symbol), start, limit: '50' });
+    return newsFrom(symbol, await this.get(`${NEWS_URL}?${query}`, DETAILS_TIMEOUT_MS));
   }
 
   async getVolume(symbol: string): Promise<Volume> {

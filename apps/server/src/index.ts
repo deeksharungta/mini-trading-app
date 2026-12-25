@@ -5,6 +5,7 @@ import { AvailableSource } from './prices/available-source';
 import { LiveFeed } from './prices/live-feed';
 import { buildServer } from './server';
 import { detailsFrom } from './stocks/details';
+import { addPictures } from './stocks/news-pictures';
 
 const port = Number(process.env.PORT ?? DEFAULT_SERVER_PORT);
 const id = process.env.ALPACA_API_KEY;
@@ -18,7 +19,7 @@ const server = buildServer({
   logger: true,
   prices: feed && new AvailableSource(feed),
   loadDetails: detailsFrom({
-    getNews: alpaca && ((symbol) => alpaca.getNews(symbol)),
+    getNews: alpaca && (async (symbol) => addPictures(await alpaca.getNews(symbol))),
     getVolume: alpaca && ((symbol) => alpaca.getVolume(symbol)),
     getMetrics: finnhubKey ? finnhubMetrics(finnhubKey) : undefined,
     log: console.warn,

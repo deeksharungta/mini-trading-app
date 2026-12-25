@@ -29,13 +29,13 @@ test('one can fail while the others still show', async () => {
   expect(await loadDetails('AAPL')).toEqual({ symbol: 'AAPL', news, volume, metrics });
 });
 
-test('asks for news every 10 minutes and for metrics once a day, for each stock', async () => {
+test('asks for news every 30 minutes and for metrics once a day, for each stock', async () => {
   const getNews = vi.fn(async () => news);
   const getMetrics = vi.fn(async () => metrics);
   const loadDetails = detailsFrom({ getNews, getMetrics });
   await Promise.all([loadDetails('AAPL'), loadDetails('AAPL'), loadDetails('MSFT')]);
   expect(getNews.mock.calls).toEqual([['AAPL'], ['MSFT']]);
-  vi.advanceTimersByTime(10 * MINUTE);
+  vi.advanceTimersByTime(30 * MINUTE);
   await loadDetails('AAPL');
   expect(getNews).toHaveBeenCalledTimes(3);
   expect(getMetrics).toHaveBeenCalledTimes(2);
