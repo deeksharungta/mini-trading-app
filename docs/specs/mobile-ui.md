@@ -38,6 +38,8 @@ If it doesn't run on this Expo version or doesn't zoom smoothly, the replacement
 
 **Haptics:** a light tap on everything that can be pressed, and when holding the chart shows a price. A firmer tap when a stock is added to the watchlist. They follow the phone's own haptics setting.
 
+**While opening:** the app icon's line and dot on Sarwa's dark green, until the fonts are ready.
+
 **While loading:** grey shapes in the same places as the real content. A band of light moves across them.
 
 **What can go wrong:**
@@ -80,6 +82,7 @@ If it doesn't run on this Expo version or doesn't zoom smoothly, the replacement
 | Small charts, icons | `react-native-svg`                                                                                                                                            |
 | Glass bottom bar    | `expo-glass-effect`                                                                                                                                           |
 | Saved lists         | `@react-native-async-storage/async-storage`                                                                                                                   |
+| Opening screen      | `expo-splash-screen`                                                                                                                                          |
 | Fonts               | `expo-font`, `@expo-google-fonts/figtree`, `@expo-google-fonts/newsreader`                                                                                    |
 
 **Pull requests**, each about 400 lines of code at most: setup, stock list, home, search, watchlist, stock page, then the chart. Navigation and chart packages are added in the pull request that first uses them.
