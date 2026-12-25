@@ -51,6 +51,46 @@
   --default-transition-timing-function: var(--ease-out);
 }
 
+/* The browser's own scrollbar takes a strip of its own. This one lies on top of the content. */
+@utility floating-scrollbar {
+  @supports (timeline-scope: --scroll) {
+    @media (hover: hover) {
+      timeline-scope: --scroll;
+
+      & > * {
+        scroll-timeline: --scroll;
+        scrollbar-width: none;
+      }
+
+      &:hover::after {
+        content: '';
+        position: absolute;
+        right: --spacing(0.5);
+        width: --spacing(1.5);
+        height: 40%;
+        border-radius: 9999px;
+        background: color-mix(in srgb, var(--muted) 55%, transparent);
+        pointer-events: none;
+        visibility: hidden;
+        animation: scroll-thumb linear both;
+        animation-timeline: --scroll;
+      }
+    }
+  }
+}
+
+/* Without anything to scroll this never runs, so the bar stays hidden. */
+@keyframes scroll-thumb {
+  from {
+    top: 0;
+    visibility: visible;
+  }
+  to {
+    top: 60%;
+    visibility: visible;
+  }
+}
+
 @keyframes flash-gain {
   25% {
     color: var(--gain);
@@ -110,7 +150,7 @@
 @layer base {
   * {
     scrollbar-width: thin;
-    scrollbar-color: color-mix(in srgb, var(--muted) 35%, transparent) transparent;
+    scrollbar-color: color-mix(in srgb, var(--muted) 55%, transparent) transparent;
   }
 
   /* Touch screens can't hover, so they keep theirs. */

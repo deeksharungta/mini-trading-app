@@ -98,8 +98,10 @@ export function StockList() {
         <SearchBox value={query} onChange={search} />
         <ListTabs selected={tab} onSelect={selectTab} watchlistCount={watched?.length} />
       </div>
-      <div className="min-h-0 flex-1 split:overflow-y-auto">
-        <ListGuard>{renderStocks()}</ListGuard>
+      <div className="relative min-h-0 flex-1 floating-scrollbar">
+        <div className="split:h-full split:overflow-y-auto">
+          <ListGuard>{renderStocks()}</ListGuard>
+        </div>
       </div>
     </section>
   );
