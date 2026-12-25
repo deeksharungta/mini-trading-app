@@ -1,5 +1,4 @@
 import { Suspense, type ReactNode } from 'react';
-import { Footer } from '@/components/layout/footer';
 import { Header } from '@/components/layout/header';
 import { ListFallback } from '@/components/stock-list/list-fallback';
 import { StockList } from '@/components/stock-list/stock-list';
@@ -18,7 +17,6 @@ export default function TradeLayout({ children }: { children: ReactNode }) {
           {children}
         </div>
       </main>
-      <Footer />
     </div>
   );
 }

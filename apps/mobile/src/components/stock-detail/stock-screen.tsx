@@ -3,7 +3,6 @@ import type { StaticScreenProps } from '@react-navigation/native';
 import { StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Footer } from '@/components/shared/footer';
 import { space } from '@/theme';
 import { StockFacts } from './stock-facts';
 import { StockHeader } from './stock-header';
@@ -27,11 +26,10 @@ export function StockScreen({ route }: StaticScreenProps<{ symbol: string }>) {
       <StockHeader stock={stock} isPricePassed={isPricePassed} />
       <Animated.ScrollView
         onScroll={onScroll}
-        contentContainerStyle={[styles.content, { paddingBottom: bottom }]}
+        contentContainerStyle={[styles.content, { paddingBottom: bottom + space(5) }]}
       >
         <StockPanel stock={stock} priceEnd={priceEnd} />
         <StockFacts stock={stock} />
-        <Footer />
       </Animated.ScrollView>
     </View>
   );

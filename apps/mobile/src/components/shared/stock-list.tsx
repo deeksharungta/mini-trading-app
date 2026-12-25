@@ -5,7 +5,6 @@ import { FlatList, StyleSheet } from 'react-native';
 import { LayoutAnimationConfig } from 'react-native-reanimated';
 import { useTabBarSpace } from '@/hooks/use-tab-bar-space';
 import { SCREEN_MARGIN } from '@/theme';
-import { Footer } from './footer';
 import { FIRST_ROWS, ListSkeleton } from './list-skeleton';
 import { LoadError } from './load-error';
 import { WaitingRows } from './waiting-rows';
@@ -36,8 +35,6 @@ export function StockList({ name, stocks, header, empty, renderRow }: StockListP
         renderItem={({ item }) => renderRow(item)}
         ListHeaderComponent={header}
         ListEmptyComponent={stocks ? empty : waiting}
-        ListFooterComponent={Footer}
-        ListFooterComponentStyle={styles.footer}
         initialNumToRender={FIRST_ROWS}
         automaticallyAdjustKeyboardInsets
         keyboardDismissMode="on-drag"
@@ -50,5 +47,4 @@ export function StockList({ name, stocks, header, empty, renderRow }: StockListP
 
 const styles = StyleSheet.create({
   list: { flexGrow: 1, paddingHorizontal: SCREEN_MARGIN },
-  footer: { marginTop: 'auto' },
 });

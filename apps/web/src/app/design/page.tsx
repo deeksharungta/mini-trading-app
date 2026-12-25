@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { Footer } from '@/components/layout/footer';
 import { Header } from '@/components/layout/header';
 import { Section } from './section';
 import { GROUPS } from './sections';
@@ -34,7 +33,6 @@ export default function DesignPage() {
           ))}
         </main>
       </div>
-      <Footer />
     </div>
   );
 }
