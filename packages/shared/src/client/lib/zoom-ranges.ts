@@ -1,5 +1,5 @@
 import type { ZoomPoint } from './chart';
-import { rangeOver, type PriceRange } from './price-labels';
+import { priceRange, type PriceRange } from './price-labels';
 
 const STEPS = 45;
 // How many steps before and after are looked at, so the height glides and makes room for peaks early.
@@ -13,7 +13,7 @@ export const mixRanges = (from: PriceRange, to: PriceRange, progress: number): P
   max: from.max + (to.max - from.max) * progress,
 });
 
-// Moves evenly through years, months and days, because 5Y is 1,825 times longer than 1D.
+// Moves evenly through years, months and days, because 5Y is over a thousand times longer than 1D.
 export const secondsAt = (from: number, to: number, progress: number) =>
   from * (to / from) ** progress;
 
@@ -27,7 +27,7 @@ export function zoomRanges(
   const ranges = Array.from({ length: STEPS + 1 }, (_, step) => {
     const progress = step / STEPS;
     const points = line.map((point) => ({ time: point.time, price: mixPrice(point, progress) }));
-    return rangeOver(points, livePrice, secondsAt(fromSeconds, toSeconds, progress));
+    return priceRange(points, livePrice, secondsAt(fromSeconds, toSeconds, progress));
   });
   // The live price goes straight from its old place to its new one, and the rest fits around it.
   const placeIn = ({ min, max }: PriceRange) => (livePrice - min) / (max - min);

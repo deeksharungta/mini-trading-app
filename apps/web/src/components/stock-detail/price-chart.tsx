@@ -3,20 +3,21 @@ import {
   COLORS,
   priceLabels,
   priceRange,
+  realTimeAt,
   timeLabels,
   type PriceChartProps,
 } from '@mini-trading/shared/client';
 import { Liveline, type HoverPoint } from 'liveline';
 import { useRef, useState, type PointerEvent, type TouchEvent } from 'react';
 import { useChartData } from '@/hooks/use-chart-data';
-import { CUT_OFF, PADDING, WINDOW } from '@/lib/chart-scale';
+import { PADDING, WINDOW } from '@/lib/chart-scale';
 import { ChartBubble } from './chart-bubble';
 import { LivePriceLabel } from './live-price-label';
 import { PriceLabels } from './price-labels';
 import { TimeLabels } from './time-labels';
 
 export function PriceChart({ name, quote, chart, change }: PriceChartProps) {
-  const { period, labelPeriod, isZooming, labelLine } = chart;
+  const { period, labelPeriod, isZooming, line, labelLine, labelSeconds } = chart;
   const [hovered, setHovered] = useState<HoverPoint | null>(null);
   const touchStart = useRef({ clientX: 0, clientY: 0 });
   const { data, value, toPrice, toTime } = useChartData(chart, quote.price);
@@ -74,16 +75,13 @@ export function PriceChart({ name, quote, chart, change }: PriceChartProps) {
         style={{ top: PADDING.top, bottom: PADDING.bottom }}
       >
         <PriceLabels
-          labels={priceLabels(
-            priceRange(labelLine, quote.price, labelPeriod, CUT_OFF),
-            quote.price,
-          )}
+          labels={priceLabels(priceRange(labelLine, quote.price, labelSeconds), quote.price)}
           isHidden={isZooming}
         />
         <LivePriceLabel price={quote.price} position={1 - value} isZooming={isZooming} />
       </div>
       <TimeLabels
-        labels={timeLabels(labelLine.at(-1)!.time, labelPeriod, CUT_OFF)}
+        labels={timeLabels({ line: labelLine, seconds: labelSeconds }, labelPeriod)}
         period={labelPeriod}
         isHidden={isZooming}
       />
@@ -91,7 +89,7 @@ export function PriceChart({ name, quote, chart, change }: PriceChartProps) {
         <ChartBubble
           {...hovered}
           price={toPrice(hovered.value)}
-          time={toTime(hovered.time)}
+          time={realTimeAt(line, toTime(hovered.time))}
           period={period}
         />
       )}

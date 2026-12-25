@@ -16,7 +16,7 @@
 | The connection to Alpaca drops                            | The last real prices for 30 seconds while it reconnects, then simulated ones |
 | Alpaca is back, or the market opens                       | Real prices again                                                            |
 
-**Charts:** history comes from the same place as live prices (IEX), adjusted for stock splits in every period. 1D is still the last 24 hours. After a weekend it starts from the last close, so it is never empty.
+**Charts:** history comes from the same place as live prices (IEX), adjusted for stock splits in every period. Every period leaves out the hours when the market is closed: nights, weekends and holidays take no more room than one step of the chart. So 1D is one trading day, 1W is five, and on a Monday morning 1D also shows the end of Friday. The hours come from the prices themselves, so there is no calendar to keep up to date. Simulated prices never stop, so nothing is left out.
 
 **Limits:** the free plan allows 200 history calls a minute, 30 stocks and one live connection for each key. One call loads a period for all 20 stocks and is kept for a minute. Market hours are checked once a minute.
 

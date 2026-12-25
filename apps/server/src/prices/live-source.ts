@@ -2,7 +2,7 @@ import type { HistoryPoint, Period, Quote } from '@mini-trading/shared';
 import { isToday } from '../alpaca/market-day';
 import type { AlpacaRequests, Histories } from '../alpaca/requests';
 import { CATALOG } from '../stocks/catalog';
-import { periodStart } from './periods';
+import { PERIOD_STEPS } from './periods';
 import type { History, PriceSource, Quotes } from './price-source';
 
 const HISTORY_MAX_AGE_MS = 60_000;
@@ -45,8 +45,10 @@ export class LiveSource implements PriceSource {
     const { price, previousClose } = this.quotes.get(symbol)!;
     const line: HistoryPoint[] = [...points, { time: Date.now(), price }];
     // After a weekend the last 24 hours start empty, so 1D starts from the last close.
-    if (period === '1D' && isToday(line[0]!.time)) {
-      line.unshift({ time: periodStart(period, Date.now()), price: previousClose });
+    // One step before the first price, so no time falls on the weekend.
+    const first = line[0]!.time;
+    if (period === '1D' && isToday(first)) {
+      line.unshift({ time: first - PERIOD_STEPS[period], price: previousClose });
     }
     return { source: 'live', points: line };
   }

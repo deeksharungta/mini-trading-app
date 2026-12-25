@@ -83,6 +83,27 @@ test('joins every page of history', async () => {
   expect(secondUrl).toContain('page_token=page-2');
 });
 
+test('leaves out trades before and after market hours', async () => {
+  // New York is five hours behind in winter and four in summer.
+  const times = [
+    '2026-12-23T14:25Z',
+    '2026-12-23T14:30Z',
+    '2026-12-23T20:55Z',
+    '2026-12-23T21:00Z',
+  ];
+  const summer = ['2026-07-23T13:25Z', '2026-07-23T13:30Z'];
+  alpacaAnswers(
+    Response.json({
+      bars: { AAPL: [...summer, ...times].map((time) => bar(time, 230)) },
+      next_page_token: null,
+    }),
+  );
+  const { AAPL } = await alpaca.getHistories(['AAPL'], '1D');
+  expect(AAPL!.map(({ time }) => time)).toEqual(
+    [summer[1]!, times[1]!, times[2]!].map((time) => Date.parse(time)),
+  );
+});
+
 test('fails on an error, a missing stock or a broken price', async () => {
   alpacaAnswers(
     new Response('no', { status: 401 }),

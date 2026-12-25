@@ -7,6 +7,7 @@ export { usePriceFlash, usePriceStatus, useQuote } from './hooks/use-prices';
 export { useStocks } from './hooks/use-stocks';
 export { useWatched, useWatchedStocks, useWatchlist } from './hooks/use-watchlist';
 export * from './lib/chart';
+export { realTimeAt, type ChartPoint } from './lib/chart-time';
 export * from './lib/format';
 export * from './lib/logo';
 export * from './lib/price-labels';

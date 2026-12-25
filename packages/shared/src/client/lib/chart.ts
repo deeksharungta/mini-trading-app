@@ -1,5 +1,6 @@
-import { PERIOD_DAYS, PERIODS, type HistoryPoint, type Period } from '../../history';
+import { PERIODS, type HistoryPoint, type Period } from '../../history';
 import type { Quote } from '../../stocks';
+import { valuesAt } from './chart-time';
 import { changeBetween, formatPercent, formatPrice, type Change } from './format';
 
 type TimeFormat = Intl.DateTimeFormatOptions;
@@ -31,12 +32,6 @@ export const PERIOD_INFO: Record<
 export function formatTime(time: number, format: TimeFormat) {
   'worklet';
   return new Date(time).toLocaleString('en-GB', format);
-}
-
-// Both charts cut off their oldest prices. Making 1D or 1W longer would break their time labels.
-export function windowSeconds(period: Period, cutOff: number) {
-  const days = PERIOD_DAYS[period];
-  return (days * 86_400) / (days > 7 ? 1 - cutOff : 1);
 }
 
 // Today's change is measured from yesterday's close. Longer periods start at their first price.
@@ -72,20 +67,6 @@ export function showPeriod(
   return { ...shown, period, isZooming: true };
 }
 
-// Starts with the shortest period, so recent prices keep the most detail.
-function joinHistories(histories: HistoryPoint[][]) {
-  let line: HistoryPoint[] = [];
-  for (const points of histories) {
-    const start = line[0]?.time ?? Infinity;
-    line = [...points.filter((point) => point.time < start), ...line];
-  }
-  return line;
-}
-
-// Each period's line has its own points, then those of the longer periods before it.
-export const periodLines = (histories: HistoryPoint[][]) =>
-  histories.map((_, index) => joinHistories(histories.slice(index)));
-
 export interface ZoomPoint {
   time: number;
   from: number;
@@ -104,15 +85,9 @@ export function pairLines(from: HistoryPoint[], to: HistoryPoint[]): ZoomPoint[]
   }));
 }
 
-// Expects both the times and the line from oldest to newest.
-function pricesAt(times: number[], line: HistoryPoint[]) {
-  let next = 0;
-  return times.map((time) => {
-    while (next < line.length - 1 && line[next]!.time < time) next += 1;
-    const after = line[next]!;
-    const before = line[next - 1];
-    if (!before || time >= after.time) return after.price;
-    const share = (time - before.time) / (after.time - before.time);
-    return before.price + (after.price - before.price) * share;
-  });
-}
+const pricesAt = (times: number[], line: HistoryPoint[]) =>
+  valuesAt(
+    times,
+    line.map(({ time }) => time),
+    line.map(({ price }) => price),
+  );

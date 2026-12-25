@@ -1,4 +1,12 @@
-import { COLORS, formatNumber, type PriceLabel } from '@mini-trading/shared/client';
+import type { Period } from '@mini-trading/shared';
+import {
+  COLORS,
+  formatNumber,
+  formatTime,
+  PERIOD_INFO,
+  type PriceLabel,
+  type TimeLabel,
+} from '@mini-trading/shared/client';
 import { StyleSheet, Text } from 'react-native';
 import type { ChartOverlayContext } from 'react-native-livechart';
 import Animated, { useAnimatedStyle, withTiming } from 'react-native-reanimated';
@@ -8,55 +16,70 @@ const FADE = { duration: 200 };
 
 interface ChartLabelsProps {
   scale: ChartOverlayContext['scale'];
-  labels: PriceLabel[];
+  prices: PriceLabel[];
+  times: TimeLabel[];
+  period: Period;
+  // The empty part of the chart after the live price, from 0 to 1.
+  endSpace: number;
   isZooming: boolean;
 }
 
-export function ChartLabels({ scale, labels, isZooming }: ChartLabelsProps) {
-  const pricesFade = useAnimatedStyle(() => ({ opacity: withTiming(isZooming ? 0 : 1, FADE) }));
-  const coverFade = useAnimatedStyle(() => ({ opacity: withTiming(isZooming ? 1 : 0, FADE) }));
-  const prices = useAnimatedStyle(() => {
+export function ChartLabels({
+  scale,
+  prices,
+  times,
+  period,
+  endSpace,
+  isZooming,
+}: ChartLabelsProps) {
+  const fade = useAnimatedStyle(() => ({ opacity: withTiming(isZooming ? 0 : 1, FADE) }));
+  const pricesPlace = useAnimatedStyle(() => {
     const { top, bottom } = scale.get().plot;
     // The chart has no size on its first frame.
     return { top, height: bottom - top, display: bottom > top ? 'flex' : 'none' };
   });
-  const cover = useAnimatedStyle(() => ({ top: scale.get().plot.bottom + 1 }));
+  const timesPlace = useAnimatedStyle(() => {
+    const { left, right, bottom } = scale.get().plot;
+    return { left, top: bottom, width: (right - left) * (1 - endSpace) };
+  });
   return (
     <>
-      <Animated.View aria-hidden style={[styles.prices, prices, pricesFade]}>
-        {labels.map(({ price, position }) => (
+      <Animated.View aria-hidden style={[styles.prices, pricesPlace, fade]}>
+        {prices.map(({ price, position }) => (
           // The chart's other text doesn't grow with the phone's text size either.
           <Text
             key={price}
             allowFontScaling={false}
-            style={[styles.price, { top: `${position * 100}%` }]}
+            style={[styles.label, styles.price, { top: `${position * 100}%` }]}
           >
             {formatNumber(price)}
           </Text>
         ))}
       </Animated.View>
-      {/* The library can't fade its time labels, so this covers them while a zoom moves them. */}
-      <Animated.View style={[styles.cover, cover, coverFade]} />
+      <Animated.View aria-hidden style={[styles.times, timesPlace, fade]}>
+        {times.map(({ time, position }) => (
+          <Text
+            key={time}
+            allowFontScaling={false}
+            style={[styles.label, styles.time, { left: `${position * 100}%` }]}
+          >
+            {formatTime(time, PERIOD_INFO[period].axisTime)}
+          </Text>
+        ))}
+      </Animated.View>
     </>
   );
 }
 
 const styles = StyleSheet.create({
   prices: { position: 'absolute', left: 0, right: space(3.5), pointerEvents: 'none' },
-  price: {
+  times: { position: 'absolute', pointerEvents: 'none' },
+  price: { right: 0, transform: [{ translateY: '-50%' }] },
+  time: { top: space(2), transform: [{ translateX: '-50%' }] },
+  label: {
     position: 'absolute',
-    right: 0,
-    transform: [{ translateY: '-50%' }],
     fontFamily: FONTS.medium,
     fontSize: FONT_SIZES.tab,
     color: COLORS.muted,
-  },
-  cover: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    bottom: 0,
-    backgroundColor: COLORS.card,
-    pointerEvents: 'none',
   },
 });

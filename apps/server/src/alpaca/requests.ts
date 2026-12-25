@@ -1,6 +1,6 @@
 import type { HistoryPoint, Period, Quote } from '@mini-trading/shared';
 import { periodStart } from '../prices/periods';
-import { isToday } from './market-day';
+import { isMarketHours, isToday } from './market-day';
 import { barsSchema, clockSchema, snapshotsSchema, type Snapshot } from './schemas';
 
 const STOCKS_URL = 'https://data.alpaca.markets/v2/stocks';
@@ -10,10 +10,12 @@ const TIMEOUT_MS = 10_000;
 const TIMEFRAMES: Record<Period, string> = {
   '1D': '5Min',
   '1W': '15Min',
-  '1M': '1Hour',
+  '1M': '30Min',
   '1Y': '1Day',
   '5Y': '1Week',
 };
+
+const isWholeDays = (period: Period) => period === '1Y' || period === '5Y';
 
 export interface AlpacaKeys {
   id: string;
@@ -54,7 +56,9 @@ export class AlpacaRequests {
     do {
       const page = barsSchema.parse(await this.get(`${STOCKS_URL}/bars?${query}`));
       for (const [symbol, bars] of Object.entries(page.bars)) {
-        const points = bars.map((bar) => ({ time: bar.t.getTime(), price: bar.c }));
+        // Alpaca's high and low leave out trades before and after market hours, so charts do too.
+        const shown = isWholeDays(period) ? bars : bars.filter((bar) => isMarketHours(bar.t));
+        const points = shown.map((bar) => ({ time: bar.t.getTime(), price: bar.c }));
         (histories[symbol] ??= []).push(...points);
       }
       nextPage = page.next_page_token;
