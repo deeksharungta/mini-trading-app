@@ -2,6 +2,7 @@ import { COLORS, searchStocks, useStocks } from '@mini-trading/shared/client';
 import { useState } from 'react';
 import { StyleSheet } from 'react-native';
 import { StockList } from '@/components/shared/stock-list';
+import { StockRow } from '@/components/shared/stock-row';
 import { Text } from '@/components/shared/text';
 import { space } from '@/theme';
 import { NoMatches } from './no-matches';
@@ -17,6 +18,7 @@ export function SearchScreen() {
       <SearchBox value={query} onChange={setQuery} />
       <StockList
         stocks={matches}
+        renderRow={(stock) => <StockRow stock={stock} hasChart />}
         header={
           count > 0 ? (
             <Text size="label" color={COLORS.muted} style={styles.count}>

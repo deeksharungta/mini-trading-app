@@ -2,8 +2,8 @@ import { COLORS } from '@mini-trading/shared/client';
 import { StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 import { useLoop } from '@/hooks/use-loop';
-import { CARD, RADII, space, SPARKLINE } from '@/theme';
-import { rowStyles } from './stock-row';
+import { LOGO_SIZE, RADII, space, SPARKLINE } from '@/theme';
+import { rowStyles } from './row-layout';
 
 // Enough rows to fill a tall phone.
 export const FIRST_ROWS = 14;
@@ -16,7 +16,7 @@ export function ListSkeleton() {
   }));
 
   return (
-    <View accessible accessibilityLabel="Loading stocks" style={styles.card}>
+    <View accessible accessibilityLabel="Loading stocks" style={styles.list}>
       <Animated.View style={rolling}>
         <Rows />
         {/* A second copy, so there is no gap when the first rolls away. */}
@@ -30,7 +30,7 @@ export function ListSkeleton() {
 
 function Rows() {
   return Array.from({ length: FIRST_ROWS }, (_, index) => (
-    <View key={index} style={[rowStyles.row, styles.row]}>
+    <View key={index} style={rowStyles.row}>
       <View style={styles.logo} />
       <View style={rowStyles.name}>
         <View style={[styles.block, styles.name]} />
@@ -46,18 +46,17 @@ function Rows() {
 }
 
 const styles = StyleSheet.create({
-  card: { ...CARD, overflow: 'hidden' },
+  list: { overflow: 'hidden' },
   copy: { position: 'absolute', top: '100%', left: 0, right: 0 },
-  row: { borderBottomWidth: 1, borderColor: COLORS.line },
   block: { borderRadius: RADII.skeleton, backgroundColor: COLORS.line },
   logo: {
-    width: space(10),
-    height: space(10),
+    width: LOGO_SIZE,
+    height: LOGO_SIZE,
     borderRadius: RADII.round,
     backgroundColor: COLORS.line,
   },
   name: { width: space(24), height: space(3.5) },
   price: { width: space(16), height: space(3.5) },
   small: { width: space(12), height: space(3) },
-  line: { width: SPARKLINE.width, height: SPARKLINE.lineHeight },
+  line: { width: SPARKLINE.width, height: SPARKLINE.height * SPARKLINE.lineShare },
 });
