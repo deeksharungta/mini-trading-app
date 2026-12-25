@@ -5,6 +5,7 @@ import { BlockList, isIP, isIPv4, type LookupFunction } from 'node:net';
 
 const TIMEOUT_MS = 3_000;
 const MAX_LENGTH = 200_000;
+const MAX_PICTURE_BYTES = 10_000_000;
 const MAX_REDIRECTS = 3;
 
 const PRIVATE = new BlockList();
@@ -68,9 +69,21 @@ export async function readPageHead(url: string) {
   return page.slice(0, MAX_LENGTH);
 }
 
-// Some websites name a picture that never loads, which would keep the browser waiting.
+// Some websites name a picture that never loads.
 export async function isPicture(url: string) {
   const response = await open(new URL(url), AbortSignal.timeout(TIMEOUT_MS));
   response.destroy();
   return response.headers['content-type']?.startsWith('image/') ?? false;
+}
+
+export async function readPicture(url: string) {
+  const response = await open(new URL(url), AbortSignal.timeout(TIMEOUT_MS));
+  const parts: Buffer[] = [];
+  let size = 0;
+  for await (const part of response) {
+    size += part.length;
+    if (size > MAX_PICTURE_BYTES) throw new Error(`${url} is too large`);
+    parts.push(part);
+  }
+  return Buffer.concat(parts);
 }

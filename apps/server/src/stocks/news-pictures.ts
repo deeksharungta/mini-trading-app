@@ -2,6 +2,7 @@ import { webAddressSchema, type NewsItem } from '@mini-trading/shared';
 import { isPicture, readPageHead } from '../public-page';
 import { readable } from '../readable';
 import { remember } from '../remember';
+import { savePicture } from './picture-store';
 
 const MAX_ITEMS = 8;
 // Pictures of a website itself. The Manila Times also sends one that says "No image available".
@@ -45,5 +46,11 @@ export async function addPictures(news: NewsItem[]): Promise<NewsItem[]> {
   // Each group stays newest first.
   const withImage = items.filter(({ image }) => image);
   const withoutImage = items.filter(({ image }) => !image);
-  return [...withImage, ...withoutImage].slice(0, MAX_ITEMS);
+  const shown = [...withImage, ...withoutImage].slice(0, MAX_ITEMS);
+  return Promise.all(shown.map(withSmallPicture));
+}
+
+async function withSmallPicture(item: NewsItem): Promise<NewsItem> {
+  const image = item.image && (await savePicture(item.image).catch(() => undefined));
+  return { ...item, image };
 }

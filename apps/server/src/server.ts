@@ -19,7 +19,8 @@ export function buildServer({
   loadDetails = detailsFrom(),
   socket,
 }: ServerOptions = {}) {
-  const server = Fastify({ logger });
+  // Railway passes requests on, and says there which address was asked for.
+  const server = Fastify({ logger, trustProxy: true });
   // Any website may read these prices: they are public and there are no accounts.
   server.register(cors);
   registerHealthRoute(server, prices);

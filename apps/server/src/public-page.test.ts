@@ -1,7 +1,7 @@
 import type { RequestOptions } from 'node:https';
 import { PassThrough, Readable } from 'node:stream';
 import { beforeEach, expect, test, vi } from 'vitest';
-import { isPicture, readPageHead } from './public-page';
+import { isPicture, readPageHead, readPicture } from './public-page';
 
 const ADDRESSES: Record<string, string> = {
   'news.test': '93.184.216.34',
@@ -79,4 +79,12 @@ test('knows a picture from a page', async () => {
   answer.mockReturnValueOnce(pageOf('', 'image/png')).mockReturnValueOnce(pageOf(''));
   expect(await isPicture('https://news.test/1.png')).toBe(true);
   expect(await isPicture('https://news.test/1.png')).toBe(false);
+});
+
+test('reads a picture, unless it is too large', async () => {
+  const pictureOf = (size: number) =>
+    Object.assign(Readable.from([Buffer.alloc(size)]), { statusCode: 200, headers: {} });
+  answer.mockReturnValueOnce(pictureOf(5)).mockReturnValueOnce(pictureOf(10_000_001));
+  expect(await readPicture('https://news.test/1.png')).toHaveLength(5);
+  await expect(readPicture('https://news.test/1.png')).rejects.toThrow('too large');
 });

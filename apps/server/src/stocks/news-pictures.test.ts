@@ -8,11 +8,18 @@ const PAGES: Record<string, string> = {
   'https://a.test/large': pictureTag('https://mmx.prnewswire.com/1.jpg?id=5&amp;p=facebook'),
   'https://a.test/unsafe': pictureTag('javascript:alert(1)'),
   'https://a.test/lost': pictureTag('https://a.test/broken.jpg'),
+  'https://a.test/damaged': pictureTag('https://a.test/damaged.jpg'),
   'https://b.test/1': pictureTag('https://b.test/site.png'),
   'https://b.test/2': pictureTag('https://b.test/site.png'),
   'https://c.test/1': pictureTag('https://c.test/Logo.png'),
   'https://c.test/2': pictureTag('https://c.test/og-5.png'),
 };
+vi.mock('./picture-store', () => ({
+  savePicture: async (address: string) => {
+    if (address.includes('damaged')) throw new Error('Not a picture');
+    return `/small?of=${address}`;
+  },
+}));
 vi.mock('../public-page', () => ({
   isPicture: async (url: string) => !url.includes('broken'),
   readPageHead: async (url: string) => {
@@ -28,22 +35,23 @@ test("finds each article's picture, and shows those first", async () => {
   const news = newsAt('https://a.test/plain', 'https://a.test/broken', 'https://a.test/picture');
   const found = await addPictures(news);
   expect(found.map(({ id }) => id)).toEqual([2, 0, 1]);
-  expect(found[0]!.image).toBe('https://a.test/1.jpg?w=5&h=3');
+  expect(found[0]!.image).toBe('/small?of=https://a.test/1.jpg?w=5&h=3');
 });
 
 test('asks PR Newswire for a small picture', async () => {
   const [item] = await addPictures(newsAt('https://a.test/large'));
-  expect(item!.image).toBe('https://mmx.prnewswire.com/1.jpg?id=5&w=600');
+  expect(item!.image).toBe('/small?of=https://mmx.prnewswire.com/1.jpg?id=5&w=600');
 });
 
 test("leaves out unsafe and broken pictures, and a website's own logo", async () => {
   const news = newsAt(
     'https://a.test/unsafe',
     'https://a.test/lost',
+    'https://a.test/damaged',
     'https://b.test/1',
     'https://b.test/2',
     'https://c.test/1',
     'https://c.test/2',
   );
-  expect((await addPictures(news)).map(({ image }) => image)).toEqual(Array(6).fill(undefined));
+  expect((await addPictures(news)).map(({ image }) => image)).toEqual(Array(7).fill(undefined));
 });

@@ -128,19 +128,20 @@ Simulated prices ──────┘         └── socket: live prices ─
 
 ### Server and hosting
 
-| Tool                             | What it does here                                                                                      |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| [Fastify](https://fastify.dev)   | The price server. It is small, easy to test, and has an official socket plugin                         |
-| [Alpaca](https://alpaca.markets) | Real prices and news. One free account gives live trades over a socket, years of history and headlines |
-| [Finnhub](https://finnhub.io)    | Company numbers such as market cap, P/E ratio and dividend yield                                       |
-| Railway                          | Runs the server, which has to stay on to keep its sockets open and its prices in memory                |
-| Vercel                           | Runs the website                                                                                       |
+| Tool                                     | What it does here                                                                                      |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| [Fastify](https://fastify.dev)           | The price server. It is small, easy to test, and has an official socket plugin                         |
+| [Alpaca](https://alpaca.markets)         | Real prices and news. One free account gives live trades over a socket, years of history and headlines |
+| [Finnhub](https://finnhub.io)            | Company numbers such as market cap, P/E ratio and dividend yield                                       |
+| [sharp](https://sharp.pixelplumbing.com) | Makes small copies of the news pictures, so they load quickly                                          |
+| Railway                                  | Runs the server, which has to stay on to keep its sockets open and its prices in memory                |
+| Vercel                                   | Runs the website                                                                                       |
 
 ### Tests and checks
 
 | Tool                                  | What it does here                                                        |
 | ------------------------------------- | ------------------------------------------------------------------------ |
-| Vitest                                | 254 tests for the server, the shared logic and the website's chart scale |
+| Vitest                                | 259 tests for the server, the shared logic and the website's chart scale |
 | Jest and React Native Testing Library | 8 tests that open the whole phone app and press its buttons              |
 | Playwright                            | 5 tests in a real browser, each on two screen sizes                      |
 | ESLint, Prettier and jscpd            | Find mistakes, keep one code style, and stop duplicate code              |

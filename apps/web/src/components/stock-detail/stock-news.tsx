@@ -58,11 +58,6 @@ function ScrollButton({ label, icon, onClick }: ScrollButtonProps) {
   );
 }
 
-// Loads a picture before it is in view. It starts lazy, so a stuck one can't hold up the page.
-function loadNow(picture: HTMLImageElement | null) {
-  if (picture) picture.loading = 'eager';
-}
-
 function NewsCard({ symbol, item }: { symbol: string; item: NewsItem }) {
   const [hasFailed, setHasFailed] = useState(false);
 
@@ -76,9 +71,9 @@ function NewsCard({ symbol, item }: { symbol: string; item: NewsItem }) {
             src={item.image}
             alt=""
             fill
-            // The pictures come from many websites, so Next.js can't be told which to allow.
+            // Our server has already made it small.
             unoptimized
-            ref={loadNow}
+            loading="eager"
             fetchPriority="low"
             onError={() => setHasFailed(true)}
             className="object-cover"
