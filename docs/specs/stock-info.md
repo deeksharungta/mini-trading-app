@@ -1,0 +1,27 @@
+# Company info, numbers and news
+
+**Goal:** the stock page tells you what a company does, how it is valued and what is in the news about it.
+
+**Approach:**
+
+1. A longer description, the industry, headquarters and founding year of each company are kept in the shared package.
+2. A new address on the server, `/stocks/:symbol/details`, sends the news and the company's numbers. The other addresses and the socket messages stay as they are.
+3. News comes from Alpaca, with the key we already use. Market cap, P/E ratio, earnings per share, dividend yield, beta and average volume come from Finnhub, with a second free key.
+4. The server keeps news for 10 minutes and numbers for a day, so the free plans' limits are never close.
+5. Key numbers stays a two-column grid and gets longer. News is a list below it: headline, source, age and a small picture. A tap opens the article.
+
+**Not included:** analyst ratings, a page of all news, reading articles inside the app, and names of chief executives or employee counts, which go out of date.
+
+**What can go wrong:**
+
+- No key, or a service is down: that part is left out, and the rest of the page works. News and numbers are never made up
+- A number that doesn't exist, such as the dividend of a company that pays none: it shows "–"
+- A link that isn't a web address: the news item is left out
+
+**Done when:**
+
+- [x] Both apps show the company info without any key
+- [x] News and numbers can each fail without hiding the other
+- [x] No test needs the internet or a key
+- [ ] The live website shows real news
+- [ ] The live website shows real numbers, once the Finnhub key is set

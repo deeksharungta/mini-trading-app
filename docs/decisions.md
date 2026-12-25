@@ -77,3 +77,7 @@ Charts are thin lines, and the brand's dark green looked nearly black on them. S
 ## 19. The first prices come with the page
 
 The website's server asks the price server for the stocks on every visit and sends them inside the page. The browser starts its own requests before its JavaScript has loaded. On a slow phone connection, prices now show after 0.7 seconds instead of 2.9, and search engines can read them. They are never cached, because an old price is worse than a short wait. **Cost:** each visit makes one more request to the price server. After 1.5 seconds the page stops waiting and loads the way it did before.
+
+## 20. News and company numbers are extras
+
+They come from one separate request, so a slow or missing service can't hold back the price and the chart. Alpaca has news but no company numbers, so those come from Finnhub. Descriptions are our own words: the services that have them charge for them, and theirs are long and hard to read. **Cost:** a second key to look after, and a new stock needs its own description. Finnhub's free plan is for personal use, so a real product would need a paid one.
