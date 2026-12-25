@@ -1,6 +1,6 @@
 import { useWatched } from '@mini-trading/shared/client';
 import type { MouseEvent } from 'react';
-import { isMotionReduced } from '@/lib/is-motion-reduced';
+import { isMotionReduced } from '@/lib/browser';
 
 const FLIGHT = { duration: 550, fill: 'forwards' } as const;
 const SMALLEST = 0.4;

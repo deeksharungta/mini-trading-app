@@ -1,4 +1,4 @@
-import { isMotionReduced } from '@/lib/is-motion-reduced';
+import { isMotionReduced } from '@/lib/browser';
 
 export const OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
 export const SPRING = 'cubic-bezier(0.34, 1.56, 0.64, 1)';

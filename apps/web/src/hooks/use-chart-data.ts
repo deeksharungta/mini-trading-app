@@ -15,7 +15,7 @@ import {
 } from '@mini-trading/shared/client';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { placeOfPrice, priceAt, timeAt, toPlaces, type ChartScale } from '@/lib/chart-scale';
-import { isMotionReduced } from '../lib/is-motion-reduced';
+import { isMotionReduced } from '../lib/browser';
 
 export function useChartData(chart: PriceChartProps['chart'], livePrice: number) {
   const {

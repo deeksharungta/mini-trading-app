@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { isMotionReduced } from '@/lib/is-motion-reduced';
+import { isMotionReduced } from '@/lib/browser';
 
 const TIME = 320;
 const COUNT = 120;
