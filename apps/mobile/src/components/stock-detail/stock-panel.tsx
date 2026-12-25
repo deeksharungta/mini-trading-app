@@ -9,6 +9,7 @@ import {
   useQuote,
 } from '@mini-trading/shared/client';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import type { SharedValue } from 'react-native-reanimated';
 import { PriceStatus } from '@/components/layout/price-status';
 import { PeriodTabs } from '@/components/shared/period-tabs';
 import { LivePrice } from '@/components/shared/live-price';
@@ -22,7 +23,13 @@ import { StockName } from './stock-name';
 // How much of the phone's height the chart gets.
 const CHART_SHARE = 0.38;
 
-export function StockPanel({ stock }: { stock: Stock }) {
+interface StockPanelProps {
+  stock: Stock;
+  // How far down the page the price ends, which depends on the phone's text size.
+  priceEnd: SharedValue<number>;
+}
+
+export function StockPanel({ stock, priceEnd }: StockPanelProps) {
   const { height } = useWindowDimensions();
   const quote = useQuote(stock);
   const chart = useChart(quote);
@@ -36,7 +43,12 @@ export function StockPanel({ stock }: { stock: Stock }) {
     <View style={styles.panel}>
       <View style={styles.top}>
         <StockName stock={stock} />
-        <View accessible accessibilityLabel={label ?? price} style={styles.price}>
+        <View
+          accessible
+          accessibilityLabel={label ?? price}
+          onLayout={({ nativeEvent: { layout } }) => priceEnd.set(layout.y + layout.height)}
+          style={styles.price}
+        >
           <LivePrice price={quote.price} size="price" />
         </View>
         <View style={styles.line}>
