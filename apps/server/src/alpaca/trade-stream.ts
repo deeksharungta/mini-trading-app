@@ -4,6 +4,8 @@ import { streamMessageSchema } from './schemas';
 
 const STREAM_URL = 'wss://stream.data.alpaca.markets/v2/iex';
 const LONGEST_SILENCE_MS = 30_000;
+// Alpaca's free plan refuses more, and then no stock has real prices.
+export const MAX_LIVE_STOCKS = 30;
 
 interface TradeStreamOptions {
   keys: AlpacaKeys;
