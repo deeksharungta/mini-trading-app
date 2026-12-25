@@ -24,6 +24,8 @@
 
 **How the zoom works:** the chart moves smoothly only if it keeps the same line and changes how much of it is shown. So all the periods are joined into one line. A year drawn with a point for every hour looks thick, so each period has its own level of detail, and the line changes from one to the other bit by bit during the zoom.
 
+**Line or candles:** a button beside the periods switches the chart between a line and candles. It starts as a line, and the choice stays while the app is open. Each candle shows where the price opened and closed, and how high and low it went. There are 60 at most on the website and 40 on the phone, on every period. The newest one moves with the live price. When it switches, each candle folds into its last price while the line fades in, and the other way round. The chart keeps the same height and time, so nothing else moves. Changing the period zooms the candles at the same speed as the line. The shorter period stays part of the longer one: the older days have candles just as small, made from real prices, and the whole chart shrinks together. The small candles then stretch and join into the bigger ones. Nothing fades. Pointing at one shows its four prices and dims the others.
+
 **While loading:** grey shapes in the same places as the real content, so nothing jumps when it arrives. A band of light moves across them.
 
 **What can go wrong:**

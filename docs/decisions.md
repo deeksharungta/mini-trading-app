@@ -49,3 +49,7 @@ Vercel is made for Next.js. The price server has to keep running, with its socke
 ## 12. Vitest for most tests, Jest for the phone app
 
 Vitest runs our TypeScript with no setup, so it tests the server, the shared logic and the website. Expo's own test setup is made for Jest, so the phone app uses that with React Native Testing Library. **Cost:** two test tools. `npm test` runs both, and their tests are written almost the same way.
+
+## 13. Our own candles on both charts
+
+Both libraries can draw candles, but not the way we wanted. Liveline's have fixed colours and can't follow our zoom between periods. The phone's library can only fade from a line to candles. So the libraries draw the line, and we draw the candles on top from the same shared shapes. **Cost:** more code of our own to look after.

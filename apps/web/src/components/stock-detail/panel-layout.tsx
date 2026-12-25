@@ -1,5 +1,6 @@
 import type { Direction } from '@mini-trading/shared/client';
 import type { ReactNode } from 'react';
+import { ChartTypeButton } from './chart-type-button';
 import { PeriodSwitcher } from './period-switcher';
 
 interface PanelLayoutProps {
@@ -20,7 +21,10 @@ export function PanelLayout({ price, stats, chart, direction = 'flat' }: PanelLa
       <div className="relative my-3.5 min-h-70 flex-1 split:min-h-50">
         <div className="absolute inset-y-0 right-3 left-1 lg:left-4">{chart}</div>
       </div>
-      <PeriodSwitcher direction={direction} />
+      <div className="mx-3 flex items-center lg:mx-auto">
+        <PeriodSwitcher direction={direction} />
+        <ChartTypeButton />
+      </div>
     </div>
   );
 }

@@ -18,12 +18,13 @@ import { Skeleton } from '@/components/shared/skeleton';
 import { Text } from '@/components/shared/text';
 import { SCREEN_MARGIN, space } from '@/theme';
 import { ChartArea } from './chart-area';
+import { ChartTypeButton } from './chart-type-button';
 import { StockName } from './stock-name';
 
 // How much of the phone's height the chart gets.
 const CHART_SHARE = 0.38;
 // The website's chart is twice as wide. With as many points, the line here looks thick and busy.
-const MOST_POINTS = 120;
+const DETAIL = { mostPoints: 120, mostCandles: 40 };
 
 interface StockPanelProps {
   stock: Stock;
@@ -34,7 +35,7 @@ interface StockPanelProps {
 export function StockPanel({ stock, priceEnd }: StockPanelProps) {
   const { height } = useWindowDimensions();
   const quote = useQuote(stock);
-  const chart = useChart(quote, MOST_POINTS);
+  const chart = useChart(quote, DETAIL);
   const { period, change } = chart;
   const price = formatPrice(quote.price);
   const label =
@@ -72,7 +73,12 @@ export function StockPanel({ stock, priceEnd }: StockPanelProps) {
         <ChartArea name={stock.name} quote={quote} chart={chart} />
       </View>
       <View style={styles.periods}>
-        <PeriodTabs />
+        <View style={styles.tabs}>
+          <PeriodTabs />
+        </View>
+        <View style={styles.type}>
+          <ChartTypeButton />
+        </View>
       </View>
     </View>
   );
@@ -82,7 +88,9 @@ const styles = StyleSheet.create({
   panel: { gap: space(4) },
   top: { gap: space(1.5), paddingHorizontal: SCREEN_MARGIN },
   price: { marginTop: space(3) },
-  periods: { paddingHorizontal: SCREEN_MARGIN },
+  periods: { flexDirection: 'row', paddingHorizontal: SCREEN_MARGIN },
+  tabs: { flex: 5 },
+  type: { flex: 1 },
   line: {
     minHeight: space(5),
     flexDirection: 'row',

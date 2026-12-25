@@ -6,6 +6,7 @@ setUpTests();
 jest.mock('react-native-livechart', () => ({
   LiveChart: jest.requireActual('react-native').View,
 }));
+jest.mock('@shopify/react-native-skia', () => ({}));
 jest.mock('react-native-gesture-handler', () => ({
   GestureHandlerRootView: jest.requireActual('react-native').View,
 }));

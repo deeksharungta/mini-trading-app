@@ -19,31 +19,38 @@ export interface PriceLabel {
   price: number;
   // How far down the chart it sits, from 0 to 1.
   position: number;
+  isShown: boolean;
 }
 
 // The prices a chart covers while it shows this much of the line.
 export function priceRange(line: PricePoint[], livePrice: number, seconds: number): PriceRange {
   const start = (line.at(-1)?.time ?? 0) - seconds * 1000;
   const prices = line.filter(({ time }) => time >= start).map(({ price }) => price);
-  const low = Math.min(...prices, livePrice);
-  const high = Math.max(...prices, livePrice);
+  return rangeAround(Math.min(...prices, livePrice), Math.max(...prices, livePrice));
+}
+
+export function rangeAround(low: number, high: number): PriceRange {
   const edge = (high - low) * PRICE_EDGE || low * FLAT_EDGE;
   return { min: low - edge, max: high + edge };
 }
 
+export function positionIn({ min, max }: PriceRange, price: number) {
+  'worklet';
+  return (max - price) / (max - min);
+}
+
 // The libraries' own labels crowd together after a zoom and can't fade, so the apps draw these.
-export function priceLabels({ min, max }: PriceRange, livePrice: number): PriceLabel[] {
-  const size = max - min;
-  const step = roundUp(size / MOST_STEPS);
-  const first = Math.floor(max / step);
-  const last = Math.ceil(min / step);
+export function priceLabels(range: PriceRange, livePrice: number): PriceLabel[] {
+  const step = roundUp((range.max - range.min) / MOST_STEPS);
+  const first = Math.floor(range.max / step);
+  const last = Math.ceil(range.min / step);
+  const livePosition = positionIn(range, livePrice);
   return Array.from({ length: first - last + 1 }, (_, index) => {
     const price = (first - index) * step;
-    return { price, position: (max - price) / size };
-  }).filter(
-    ({ price, position }) =>
-      Math.abs(price - livePrice) / size > CLOSE && position > EDGE && position < 1 - EDGE,
-  );
+    const position = positionIn(range, price);
+    const isClear = Math.abs(position - livePosition) > CLOSE;
+    return { price, position, isShown: isClear && position > EDGE && position < 1 - EDGE };
+  });
 }
 
 function roundUp(step: number) {

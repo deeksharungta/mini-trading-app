@@ -22,6 +22,25 @@ test('a stock opens, and its chart changes period', async ({ page }) => {
   await expect(chart).toContainText(/[A-Z][a-z]{2} 20\d\d/);
 });
 
+test('a chart switches to candles, which show their prices, and back', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Microsoft' }).click();
+  await expect(page.getByRole('heading', { name: 'Microsoft' })).toBeVisible();
+  await page.getByRole('button', { name: 'Show candlestick chart' }).click();
+  const chart = page.getByRole('img', { name: 'Microsoft chart, today' });
+  await expect(async () => {
+    await page.mouse.move(0, 0);
+    await chart.hover();
+    await expect(chart).toContainText(/Open\$[\d.]+High\$[\d.]+Low\$[\d.]+Close\$[\d.]+/, {
+      timeout: 1000,
+    });
+  }).toPass();
+
+  await page.getByRole('button', { name: 'Show line chart' }).click();
+  await expect(page.getByRole('button', { name: 'Show candlestick chart' })).toBeVisible();
+  await expect(chart).not.toContainText('Open');
+});
+
 test('a starred stock is still in the watchlist after a refresh', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Microsoft in watchlist' }).click();

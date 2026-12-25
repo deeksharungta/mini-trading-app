@@ -8,7 +8,7 @@ export function PeriodSwitcher({ direction }: { direction: Direction }) {
     <div
       role="group"
       aria-label="Chart period"
-      className={`relative mx-3 flex lg:mx-auto lg:w-105 ${DIRECTION_COLORS[direction]}`}
+      className={`relative flex flex-5 lg:w-105 lg:flex-none ${DIRECTION_COLORS[direction]}`}
     >
       <span
         style={{

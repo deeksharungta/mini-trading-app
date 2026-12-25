@@ -44,9 +44,6 @@ export function periodChange(period: Period, quote: Quote, points: PricePoint[] 
 export const chartSummary = (name: string, period: Period, change: Change, price: number) =>
   `${name} chart, ${PERIOD_INFO[period].label}: ${change.direction} ${formatPercent(change.percent)}, now ${formatPrice(price)}`;
 
-// How long a zoom takes in both apps. Faster than this, 1D to 5Y looks like a jump.
-export const ZOOM_TIME = 900;
-
 export interface ShownPeriod {
   period: Period;
   // The time labels keep the old period's format until they have faded out.

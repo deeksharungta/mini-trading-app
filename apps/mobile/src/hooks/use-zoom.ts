@@ -1,41 +1,41 @@
 import {
+  candleRoom,
   priceRange,
   rangeAt,
   useZoomRanges,
-  ZOOM_TIME,
+  withRoom,
+  ZOOM,
   type PriceChartProps,
   type PriceRange,
 } from '@mini-trading/shared/client';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import {
-  Easing,
   useAnimatedReaction,
   useDerivedValue,
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated';
 
-const ZOOM = { duration: ZOOM_TIME, easing: Easing.inOut(Easing.sin) };
-
 export function useZoom(chart: PriceChartProps['chart'], livePrice: number, endSpace: number) {
-  const { line, isZooming } = chart;
+  const { line } = chart;
   const seconds = chart.seconds / (1 - endSpace);
   const oldSeconds = chart.labelSeconds / (1 - endSpace);
   const ranges = useZoomRanges(chart, livePrice);
   const { min, max } = priceRange(line, livePrice, chart.seconds);
-  // The chart's own height starts flat and grows, so it gets the right one until its first frame.
-  const [isOpening, setIsOpening] = useState(true);
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => setIsOpening(false));
-    return () => cancelAnimationFrame(frame);
-  }, []);
+  const { above, below } = candleRoom(chart.candles, line, chart.seconds, livePrice);
 
+  const now = useSharedValue<number | null>(null);
   const end = useSharedValue<number | null>(null);
   const window = useSharedValue<number | null>(seconds);
   const range = useSharedValue<PriceRange | null>(null);
   // Animating the logarithm keeps the zoom even, because 5Y is over a thousand times longer than 1D.
   const logarithm = useSharedValue(Math.log(seconds));
   const height = useSharedValue({ min, max });
+  const room = useSharedValue({ above, below });
+
+  useEffect(() => {
+    now.set(Date.now() / 1000);
+  }, [now, livePrice]);
 
   useEffect(() => {
     logarithm.set(withTiming(Math.log(seconds), ZOOM));
@@ -45,6 +45,10 @@ export function useZoom(chart: PriceChartProps['chart'], livePrice: number, endS
   useEffect(() => {
     height.set(withTiming({ min, max }, ZOOM));
   }, [height, min, max]);
+
+  useEffect(() => {
+    room.set(withTiming({ above, below }, ZOOM));
+  }, [room, above, below]);
 
   // From 0 to 1 during a zoom.
   const progress = useDerivedValue(() => {
@@ -57,20 +61,19 @@ export function useZoom(chart: PriceChartProps['chart'], livePrice: number, endS
   useAnimatedReaction(
     () => ({
       shown: Math.exp(logarithm.get()),
-      prices: ranges ? rangeAt(ranges, progress.get()) : height.get(),
+      prices: withRoom(ranges ? rangeAt(ranges, progress.get()) : height.get(), room.get()),
+      time: now.get(),
     }),
-    ({ shown, prices }) => {
+    ({ shown, prices, time }) => {
       window.set(shown);
       range.set(prices);
-      // The chart ignores the range unless it also has an end.
-      end.set(isOpening || isZooming ? Date.now() / 1000 + shown * endSpace : null);
+      // The chart ignores the range unless it also has an end, and its own has no room for candles.
+      end.set((time ?? Date.now() / 1000) + shown * endSpace);
     },
   );
 
   return {
     viewport: { end, window, range, windowSmoothing: false },
-    // The chart jumps to its own height, without easing, when this changes.
-    snapKey: isOpening ? 'opening' : 'open',
     progress,
   };
 }

@@ -1,14 +1,20 @@
 import { formatNumber, type PriceLabel } from '@mini-trading/shared/client';
 
-export function PriceLabels({ labels, isHidden }: { labels: PriceLabel[]; isHidden: boolean }) {
+interface PriceLabelsProps {
+  labels: PriceLabel[];
+  isZooming: boolean;
+}
+
+export function PriceLabels({ labels, isZooming }: PriceLabelsProps) {
   return (
     <div
-      className={`relative h-full text-axis text-ink/40 transition-opacity duration-200 ${isHidden ? 'opacity-0' : ''}`}
+      className={`relative h-full text-axis text-ink/40 transition-opacity duration-200 ${isZooming ? 'opacity-0' : ''}`}
     >
-      {labels.map(({ price, position }) => (
+      {labels.map(({ price, position, isShown }) => (
         <span
           key={price}
-          className="absolute -translate-y-1/2"
+          aria-hidden={!isShown}
+          className="absolute -translate-y-1/2 transition-opacity duration-200 aria-hidden:opacity-0"
           style={{ top: `${position * 100}%` }}
         >
           {formatNumber(price)}

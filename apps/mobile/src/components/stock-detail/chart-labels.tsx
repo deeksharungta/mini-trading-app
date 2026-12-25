@@ -4,6 +4,7 @@ import {
   formatNumber,
   formatTime,
   PERIOD_INFO,
+  positionIn,
   type PriceLabel,
   type TimeLabel,
 } from '@mini-trading/shared/client';
@@ -46,15 +47,8 @@ export function ChartLabels({
     <>
       <Animated.View style={[styles.edge, pricesPlace]} />
       <Animated.View aria-hidden style={[styles.prices, pricesPlace, fade]}>
-        {prices.map(({ price, position }) => (
-          // The chart's other text doesn't grow with the phone's text size either.
-          <Text
-            key={price}
-            allowFontScaling={false}
-            style={[styles.label, styles.price, { top: `${position * 100}%` }]}
-          >
-            {formatNumber(price)}
-          </Text>
+        {prices.map((label) => (
+          <PriceText key={label.price} {...label} scale={scale} isZooming={isZooming} />
         ))}
       </Animated.View>
       <Animated.View aria-hidden style={[styles.times, timesPlace, fade]}>
@@ -69,6 +63,26 @@ export function ChartLabels({
         ))}
       </Animated.View>
     </>
+  );
+}
+
+function PriceText({
+  price,
+  position,
+  isShown,
+  scale,
+  isZooming,
+}: PriceLabel & Pick<ChartLabelsProps, 'scale' | 'isZooming'>) {
+  // The chart eases to a new height, and the labels move with it.
+  const place = useAnimatedStyle(() => ({
+    top: `${(isZooming ? position : positionIn(scale.get(), price)) * 100}%`,
+    opacity: withTiming(isShown ? 1 : 0, FADE),
+  }));
+  return (
+    // The chart's other text doesn't grow with the phone's text size either.
+    <Animated.Text allowFontScaling={false} style={[styles.label, styles.price, place]}>
+      {formatNumber(price)}
+    </Animated.Text>
   );
 }
 

@@ -1,0 +1,26 @@
+import type { PriceRange } from './price-labels';
+
+// How much further candles reach than their line, as a share of the line's height.
+export interface CandleRoom {
+  above: number;
+  below: number;
+}
+
+export function roomFor(line: PriceRange, candles: PriceRange): CandleRoom {
+  const size = line.max - line.min;
+  return { above: (candles.max - line.max) / size, below: (line.min - candles.min) / size };
+}
+
+export function mixRooms(from: CandleRoom, to: CandleRoom, progress: number): CandleRoom {
+  return {
+    above: from.above + (to.above - from.above) * progress,
+    below: from.below + (to.below - from.below) * progress,
+  };
+}
+
+// The line has this height too, so nothing moves when it turns into candles.
+export function withRoom({ min, max }: PriceRange, room: CandleRoom): PriceRange {
+  'worklet';
+  const size = max - min;
+  return { min: min - room.below * size, max: max + room.above * size };
+}

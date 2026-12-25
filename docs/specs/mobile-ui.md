@@ -32,6 +32,8 @@
 
 **Chart:** `react-native-livechart`, which is made for React Native and follows Liveline's ideas. Changing the period zooms in or out, using the same joined line as the website. The live price sits next to the dot, with the other prices down the right side and the times below. Both fade out during a zoom. A label that would touch the live price is hidden. Holding a finger on the chart shows the time and price at that point, and dragging moves it.
 
+**Line or candles:** the same button and the same movement as on the website. Holding a finger on a candle shows its four prices and dims the others, with a light tap for each new candle. The library can only fade between the two, so the candles are drawn on top of it with Skia.
+
 If it doesn't run on this Expo version or doesn't zoom smoothly, the replacement is agreed with a person first.
 
 **Motion:** the same as the website. The chart's line and labels appear together, straight away, when a stock opens. The chart zooms between periods, a price that moves flashes green or red, new rows ease in, the period highlight slides, pages slide side by side when the tab changes, and the star shrinks and springs up when a stock is added. Rows also dim while pressed. All of it respects the phone's Reduce Motion setting.

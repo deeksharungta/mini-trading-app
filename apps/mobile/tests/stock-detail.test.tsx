@@ -28,3 +28,13 @@ test('a chart that fails to load can be tried again', async () => {
   await user.press(screen.getByRole('button', { name: 'Try again' }));
   expect(await screen.findByLabelText(/^Microsoft chart, past month/)).toBeOnTheScreen();
 });
+
+test('the chart switches to candles, and stays that way on the next stock', async () => {
+  const user = userEvent.setup();
+  await user.press(await screen.findByRole('button', { name: /^Apple/ }));
+  await user.press(await screen.findByRole('button', { name: 'Show candlestick chart' }));
+  await user.press(screen.getByRole('button', { name: 'Back' }));
+
+  await user.press(await screen.findByRole('button', { name: /^Microsoft/ }));
+  expect(await screen.findByRole('button', { name: 'Show line chart' })).toBeOnTheScreen();
+});
