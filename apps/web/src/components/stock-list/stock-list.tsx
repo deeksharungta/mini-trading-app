@@ -6,7 +6,7 @@ import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { CrashGuard } from '@/components/ui/crash-message';
 import { Message } from '@/components/ui/message';
 import { HeadShake, TapTheStar, WaitingRows } from '@/components/ui/pictures';
-import { DEFAULT_SYMBOL } from '@/lib/routes';
+import { DEFAULT_SYMBOL } from '@/lib/constants';
 import { ListSkeleton } from './list-skeleton';
 import { ListTabs, type ListTab } from './list-tabs';
 import { LIST_LAYOUT } from './row-layout';

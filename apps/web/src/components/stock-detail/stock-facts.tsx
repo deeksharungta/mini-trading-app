@@ -3,7 +3,7 @@ import { useStockFacts, type Change, type StockFacts as Facts } from '@mini-trad
 import type { ReactNode } from 'react';
 import { PercentChange } from '@/components/shared/percent-change';
 import { Skeleton } from '@/components/ui/skeleton';
-import { DIRECTION_COLORS } from '@/lib/direction-colors';
+import { DIRECTION_COLORS } from '@/lib/constants';
 
 export function StockFacts({ stock }: { stock: Stock }) {
   const { description, numbers, isYearLoading, bars } = useStockFacts(stock);

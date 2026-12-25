@@ -1,7 +1,7 @@
 import { fetchStocks } from '@mini-trading/shared/client';
 import { connection } from 'next/server';
 import { cache } from 'react';
-import { SERVER_URL } from './server-url';
+import { SERVER_URL } from './constants';
 
 // The browser asks for the stocks too, so a slow server shouldn't hold up the page.
 const LONGEST_WAIT_MS = 1500;

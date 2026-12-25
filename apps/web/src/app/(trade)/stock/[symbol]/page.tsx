@@ -4,8 +4,7 @@ import type { Metadata } from 'next';
 import { preload } from 'react-dom';
 import { StockDetail } from '@/components/stock-detail/stock-detail';
 import { getFirstStocks } from '@/lib/first-stocks';
-import { stockPath } from '@/lib/routes';
-import { SERVER_URL } from '@/lib/server-url';
+import { SERVER_URL, stockPath } from '@/lib/constants';
 
 type StockPageProps = PageProps<'/stock/[symbol]'>;
 

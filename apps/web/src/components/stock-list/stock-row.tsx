@@ -16,7 +16,7 @@ import { StockLogo } from '@/components/shared/stock-logo';
 import { FadeFill } from '@/components/ui/fade-fill';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useStarPress } from '@/hooks/use-star-press';
-import { stockPath } from '@/lib/routes';
+import { stockPath } from '@/lib/constants';
 import { ROW_LAYOUT } from './row-layout';
 
 const SPARKLINE_WIDTH = 68;

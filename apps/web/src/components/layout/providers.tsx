@@ -2,7 +2,7 @@
 
 import { AppProvider, type DeviceStorage } from '@mini-trading/shared/client';
 import type { ReactNode } from 'react';
-import { SERVER_URL } from '@/lib/server-url';
+import { SERVER_URL } from '@/lib/constants';
 
 const browserStorage: DeviceStorage = {
   getItem: async (key) => localStorage.getItem(key),

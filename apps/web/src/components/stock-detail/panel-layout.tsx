@@ -3,7 +3,7 @@ import { ICONS, useChartType, usePeriod, type Direction } from '@mini-trading/sh
 import type { ReactNode } from 'react';
 import { FadeFill } from '@/components/ui/fade-fill';
 import { Icon } from '@/components/ui/icon';
-import { DIRECTION_COLORS } from '@/lib/direction-colors';
+import { DIRECTION_COLORS } from '@/lib/constants';
 
 interface PanelLayoutProps {
   price: ReactNode;

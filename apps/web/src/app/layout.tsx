@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from 'next';
 import { Figtree, Newsreader } from 'next/font/google';
 import type { CSSProperties } from 'react';
 import { Providers } from '@/components/layout/providers';
-import { SITE_URL } from '@/lib/routes';
+import { SITE_URL } from '@/lib/constants';
 import './globals.css';
 
 const figtree = Figtree({ subsets: ['latin'], variable: '--font-figtree' });

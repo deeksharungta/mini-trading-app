@@ -1,6 +1,6 @@
 import { DESCRIPTIONS } from '@mini-trading/shared';
 import type { MetadataRoute } from 'next';
-import { SITE_URL, stockPath } from '@/lib/routes';
+import { SITE_URL, stockPath } from '@/lib/constants';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = ['/', ...Object.keys(DESCRIPTIONS).map(stockPath)];
