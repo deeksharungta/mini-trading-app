@@ -1,11 +1,12 @@
 import { TAB_ICONS, type TabName } from '@mini-trading/shared/client';
 import type { IconStyle } from './bars';
 import styles from './bars.module.css';
+import { HEROICONS } from './heroicons';
 
 const ROUNDED = {
   Home: 'M4 11.6a3 3 0 0 1 1.1-2.3l5-4.1a3 3 0 0 1 3.8 0l5 4.1a3 3 0 0 1 1.1 2.3v5.9a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3Z',
   Search: 'M17.5 10.75a6.75 6.75 0 1 1-13.5 0 6.75 6.75 0 0 1 13.5 0ZM15.7 15.7l4.8 4.8',
-  Watchlist: TAB_ICONS.Watchlist.outline,
+  Watchlist: HEROICONS.Watchlist.outline,
 };
 
 const SHARP = {
@@ -42,7 +43,15 @@ export function TabArt({ name, look, isOn }: TabArtProps) {
 }
 
 function Shape({ name, look, isOn }: TabArtProps) {
-  const { outline, solid } = TAB_ICONS[name];
+  const { outline, solid } = HEROICONS[name];
+  if (look === 'simple') {
+    const icon = TAB_ICONS[name];
+    return isOn && icon.solid ? (
+      <path d={icon.solid} fill="currentColor" strokeWidth={1.9} />
+    ) : (
+      <path d={icon.outline} strokeWidth={isOn ? 2.9 : 1.9} />
+    );
+  }
   if (look === 'thin') {
     return <path d={SHARP[name]} strokeWidth={1.3} strokeLinejoin="miter" />;
   }

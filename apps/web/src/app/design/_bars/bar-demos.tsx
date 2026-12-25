@@ -17,7 +17,7 @@ export function BarDemos() {
 
   return (
     <div className="grid gap-6">
-      <ChoiceRow title="Icons" choices={CHOICES} used="fill" chosen={icons} onChoose={setIcons} />
+      <ChoiceRow title="Icons" choices={CHOICES} used="simple" chosen={icons} onChoose={setIcons} />
       <ul className="grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
         {BARS.map(({ id, name, about, icons: own, source }) => (
           <li key={id} className="flex flex-col">
@@ -34,7 +34,7 @@ export function BarDemos() {
               />
             </div>
             <h3 className="flex items-center gap-2 pt-3 font-semibold">
-              {name} {id === 'flat' && <InTheApp />}
+              {name} {id === 'glass' && <InTheApp />}
             </h3>
             <p className="text-sm text-muted">{about}</p>
             {source && <SourceLink source={source} />}
