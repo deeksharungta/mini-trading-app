@@ -25,7 +25,7 @@ export function Text({
           color,
           fontFamily: FONTS[font],
           fontSize: FONT_SIZES[size],
-          fontVariant: ['tabular-nums'],
+          fontVariant: ['lining-nums', 'tabular-nums'],
         },
         style,
       ]}

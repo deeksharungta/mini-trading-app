@@ -21,7 +21,7 @@ export const FONT_SIZES = {
   section: 17,
   brand: 19,
   name: 24,
-  title: 28,
+  title: 32,
   price: 36,
 } as const;
 
@@ -37,8 +37,10 @@ export const CARD = {
   backgroundColor: COLORS.card,
 } as const;
 export const CARD_SHADOW = `0 10px 15px ${COLORS.brand}0d`;
+export const FLOATING_SHADOW = `0 8px 24px ${COLORS.brand}24`;
 
-export const SCREEN_MARGIN = space(3);
+export const SCREEN_MARGIN = space(5);
+export const TAB_BAR_HEIGHT = space(15.5);
 export const CARD_WIDTH = space(34);
 export const ICON_SIZE = space(6);
 export const CHART_HEIGHT = space(50);
@@ -52,6 +54,8 @@ export const DIRECTION_COLORS: Record<Direction, string> = {
 
 export const SHIMMER_TIME = 1400;
 
+// The same curve as the website.
+export const SMOOTH = Easing.bezier(0.23, 1, 0.32, 1);
 export const EASE_OUT = Easing.out(Easing.quad);
 
 export const ENTER = FadeInDown.duration(300)

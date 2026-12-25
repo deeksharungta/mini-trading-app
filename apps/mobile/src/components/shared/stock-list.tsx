@@ -2,6 +2,7 @@ import type { Stock } from '@mini-trading/shared';
 import { useStocks } from '@mini-trading/shared/client';
 import type { ReactElement } from 'react';
 import { FlatList, StyleSheet } from 'react-native';
+import { useTabBarSpace } from '@/hooks/use-tab-bar-space';
 import { SCREEN_MARGIN } from '@/theme';
 import { Footer } from './footer';
 import { ListCell } from './list-cell';
@@ -17,6 +18,7 @@ interface StockListProps {
 
 export function StockList({ stocks, header, empty }: StockListProps) {
   const { isError, refetch } = useStocks();
+  const { listEnd } = useTabBarSpace();
   const waiting = isError ? (
     <LoadError title="Couldn't load stocks" onRetry={refetch} />
   ) : (
@@ -39,7 +41,7 @@ export function StockList({ stocks, header, empty }: StockListProps) {
       automaticallyAdjustKeyboardInsets
       keyboardDismissMode="on-drag"
       keyboardShouldPersistTaps="handled"
-      contentContainerStyle={styles.list}
+      contentContainerStyle={[styles.list, { paddingBottom: listEnd }]}
     />
   );
 }
