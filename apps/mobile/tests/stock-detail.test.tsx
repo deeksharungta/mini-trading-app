@@ -1,5 +1,6 @@
 import { screen, userEvent } from '@testing-library/react-native';
-import { openApp, sendPrice, server } from './open-app';
+import { Linking } from 'react-native';
+import { NEWS, openApp, sendPrice, server } from './open-app';
 
 beforeEach(openApp);
 
@@ -13,6 +14,16 @@ test('a stock opens with its live price, and its chart changes period', async ()
 
   await sendPrice('AAPL', 130);
   expect(screen.getByLabelText(/^\$130\.00/)).toBeOnTheScreen();
+});
+
+test('a stock shows its company, numbers and news, and a tap opens the article', async () => {
+  const openUrl = jest.spyOn(Linking, 'openURL').mockResolvedValue();
+  const user = userEvent.setup();
+  await user.press(await screen.findByRole('button', { name: /^Apple/ }));
+  await user.press(await screen.findByRole('link', { name: new RegExp(NEWS.headline) }));
+  expect(openUrl).toHaveBeenCalledWith(NEWS.url);
+  expect(screen.getByText('Cupertino, CA')).toBeOnTheScreen();
+  expect(screen.getByText('1.20')).toBeOnTheScreen();
 });
 
 test('a chart that fails to load can be tried again', async () => {

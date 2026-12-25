@@ -3,6 +3,7 @@ import {
   COLORS,
   useStockFacts,
   type Change,
+  type Fact,
   type StockFacts as Facts,
 } from '@mini-trading/shared/client';
 import { StyleSheet, View } from 'react-native';
@@ -12,9 +13,10 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Text } from '@/components/ui/text';
 import { useTextScale } from '@/hooks/use-text-scale';
 import { DIRECTION_COLORS, RADII, SCREEN_MARGIN, space } from '@/theme';
+import { StockNews } from './stock-news';
 
 export function StockFacts({ stock }: { stock: Stock }) {
-  const { description, numbers, isYearLoading, bars } = useStockFacts(stock);
+  const { description, companyFacts, numbers, isYearLoading, bars, news } = useStockFacts(stock);
   return (
     <View style={styles.facts}>
       {description && (
@@ -23,27 +25,36 @@ export function StockFacts({ stock }: { stock: Stock }) {
           <Text size="link" color={COLORS.muted} style={styles.description}>
             {description}
           </Text>
+          <View style={styles.company}>
+            <FactGrid facts={companyFacts} />
+          </View>
         </View>
       )}
       <View>
         <SectionTitle title="Key numbers" />
-        <KeyNumbers numbers={numbers} isYearLoading={isYearLoading} />
+        <FactGrid facts={numbers} isLoading={isYearLoading} />
       </View>
       <View>
         <SectionTitle title="Performance" />
         <Performance bars={bars} />
       </View>
+      {news.length > 0 && (
+        <View>
+          <SectionTitle title="News" />
+          <StockNews news={news} />
+        </View>
+      )}
     </View>
   );
 }
 
-function KeyNumbers({ numbers, isYearLoading }: Pick<Facts, 'numbers' | 'isYearLoading'>) {
+function FactGrid({ facts, isLoading }: { facts: Fact[]; isLoading?: boolean }) {
   return (
     <View style={styles.numbers}>
-      {numbers.map(({ label, value, isWord }) => (
+      {facts.map(({ label, value, isWord }) => (
         <View key={label} accessible style={styles.number}>
           <Text color={COLORS.muted}>{label}</Text>
-          {!value && isYearLoading ? (
+          {!value && isLoading ? (
             <Skeleton width={space(20)} height={space(5.5)} />
           ) : (
             // A word looks heavier than digits of the same weight, so it is thinner.
@@ -92,6 +103,7 @@ function Bar({ change, share }: { change: Change; share: number }) {
 const styles = StyleSheet.create({
   facts: { gap: space(6), marginTop: space(2), marginHorizontal: SCREEN_MARGIN },
   description: { lineHeight: space(6) },
+  company: { marginTop: space(4) },
   numbers: { flexDirection: 'row', flexWrap: 'wrap', rowGap: space(4.5), paddingTop: space(1) },
   number: { width: '50%', gap: space(0.5), paddingRight: space(2) },
   // Equal-width digits keep live prices still, but look too spread out next to a word.
