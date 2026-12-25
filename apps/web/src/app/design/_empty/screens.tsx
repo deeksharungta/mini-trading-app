@@ -2,9 +2,8 @@ import type { ReactNode } from 'react';
 import { HeadShake, LostDot, TapTheStar, WaitingRows } from '@/components/ui/pictures';
 import type { Option } from '../picker';
 import { MissingLogo, StarredRow, UnfinishedCard } from './earlier-pictures';
-import { NumberLine, OffTheEdge, Torn } from './missing-pictures';
+import { NumberLine, OffTheEdge, Torn, TurnedCards } from './missing-pictures';
 import { LastPrice, Squiggle, Trying } from './offline-pictures';
-import { TurnedCards } from './search-pictures';
 import { Coin, Falling, OneByOne } from './watchlist-pictures';
 
 export interface EmptyOption extends Option<string> {

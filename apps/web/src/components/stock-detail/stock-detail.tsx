@@ -6,7 +6,7 @@ import { StockLogo } from '@/components/shared/stock-logo';
 import { Message } from '@/components/ui/message';
 import { LostDot } from '@/components/ui/pictures';
 import { useStarPress } from '@/hooks/use-star-press';
-import { DetailSkeleton } from './detail-skeleton';
+import { DetailSkeleton } from './skeletons';
 import { StockFacts } from './stock-facts';
 import { StockLayout } from './stock-layout';
 import { StockPanel } from './stock-panel';

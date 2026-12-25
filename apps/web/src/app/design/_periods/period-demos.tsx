@@ -4,7 +4,7 @@ import type { Quote, Stock } from '@mini-trading/shared';
 import { useChart, useQuote, useStocks } from '@mini-trading/shared/client';
 import { useState, type CSSProperties, type ReactNode } from 'react';
 import { LivePrice } from '@/components/shared/live-price';
-import { ChartSkeleton } from '@/components/stock-detail/chart-skeleton';
+import { ChartSkeleton } from '@/components/stock-detail/skeletons';
 import { PriceChart } from '@/components/stock-detail/price-chart';
 import { Message } from '@/components/ui/message';
 import { Skeleton } from '@/components/ui/skeleton';

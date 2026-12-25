@@ -1,3 +1,6 @@
+'use client';
+
+import { catchError } from 'next/error';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { Button, buttonStyle } from './button';
@@ -40,3 +43,16 @@ function MessageButton({ label = 'Try again', ...action }: NonNullable<MessagePr
     </Link>
   );
 }
+
+export function CrashMessage({ retry }: { retry: () => void }) {
+  return (
+    <Message
+      title="Something went wrong"
+      text="This part of the page stopped working. Trying again usually helps."
+      button={{ onPress: retry }}
+    />
+  );
+}
+
+// For the parts of a page that error.tsx doesn't cover, such as the ones in a layout.
+export const CrashGuard = catchError((_: object, { retry }) => <CrashMessage retry={retry} />);

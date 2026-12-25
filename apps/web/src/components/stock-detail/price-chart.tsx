@@ -11,9 +11,8 @@ import { Liveline, type HoverPoint } from 'liveline';
 import { useRef, useState, type PointerEvent, type TouchEvent } from 'react';
 import { useChartData } from '@/hooks/use-chart-data';
 import { labelRoom, PADDING, WINDOW } from '@/lib/chart-scale';
-import { CandleBubble } from './candle-bubble';
 import { Candles } from './candles';
-import { ChartBubble } from './chart-bubble';
+import { CandleBubble, ChartBubble } from './chart-bubbles';
 import { ChartLabels } from './chart-labels';
 
 export function PriceChart({ name, quote, chart, change }: PriceChartProps) {

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { ChartSkeleton } from '@/components/stock-detail/chart-skeleton';
+import { ChartSkeleton } from '@/components/stock-detail/skeletons';
 import { isMotionReduced } from '@/lib/is-motion-reduced';
 import type { Loader } from './loaders';
 import { barsAt, markerAt, priceAt, shapeAt } from './loading-shapes';

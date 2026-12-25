@@ -10,7 +10,7 @@ import { LivePrice } from '@/components/shared/live-price';
 import { PercentChange } from '@/components/shared/percent-change';
 import { Message } from '@/components/ui/message';
 import { Skeleton } from '@/components/ui/skeleton';
-import { ChartSkeleton } from './chart-skeleton';
+import { ChartSkeleton } from './skeletons';
 import { PanelLayout } from './panel-layout';
 import { PriceChart } from './price-chart';
 

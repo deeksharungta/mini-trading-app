@@ -1,4 +1,4 @@
-import { Picture, Star, wait } from '@/components/ui/picture';
+import { Picture, Star, wait } from '@/components/ui/pictures';
 import styles from './pictures.module.css';
 
 const FALLING = [

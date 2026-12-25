@@ -3,8 +3,7 @@
 import { searchStocks, useStocks, useWatchedStocks } from '@mini-trading/shared/client';
 import { useParams, usePathname } from 'next/navigation';
 import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { CrashGuard } from '@/components/ui/crash-message';
-import { Message } from '@/components/ui/message';
+import { CrashGuard, Message } from '@/components/ui/message';
 import { HeadShake, TapTheStar, WaitingRows } from '@/components/ui/pictures';
 import { DEFAULT_SYMBOL } from '@/lib/constants';
 import { ListSkeleton } from './list-skeleton';
