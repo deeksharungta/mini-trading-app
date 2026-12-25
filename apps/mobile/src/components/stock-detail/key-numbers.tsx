@@ -29,7 +29,7 @@ export function KeyNumbers({ quote, exchange, pastYear, isYearLoading }: KeyNumb
           {!value && isYearLoading ? (
             <Skeleton width={space(20)} height={space(5.5)} />
           ) : (
-            <Text size="heading" font="semibold">
+            <Text size="heading" font="semibold" style={styles.value}>
               {value ?? '–'}
             </Text>
           )}
@@ -42,4 +42,6 @@ export function KeyNumbers({ quote, exchange, pastYear, isYearLoading }: KeyNumb
 const styles = StyleSheet.create({
   numbers: { flexDirection: 'row', flexWrap: 'wrap', rowGap: space(4.5), paddingTop: space(1) },
   number: { width: '50%', gap: space(0.5) },
+  // Equal-width digits keep live prices still, but look too spread out next to a word.
+  value: { fontVariant: ['lining-nums', 'proportional-nums'] },
 });

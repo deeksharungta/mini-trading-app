@@ -17,12 +17,17 @@ const sizeOf = (change?: Change) => Math.sqrt(Math.abs(change?.percent ?? 0));
 
 export function Performance({ changes }: { changes: Changes }) {
   const largest = Math.max(...changes.map(({ change }) => sizeOf(change)));
-  return changes.map(({ period, change, isPending }) => {
+  return changes.map(({ period, change, isPending }, index) => {
     const { label } = PERIOD_INFO[period];
     const missing = isPending ? 'loading' : 'not available';
     const value = change ? `${change.direction} ${formatPercent(change.percent)}` : missing;
     return (
-      <View key={period} accessible accessibilityLabel={`${label}: ${value}`} style={styles.row}>
+      <View
+        key={period}
+        accessible
+        accessibilityLabel={`${label}: ${value}`}
+        style={[styles.row, index > 0 && styles.divider]}
+      >
         <Text size="row" color={COLORS.muted} style={styles.label}>
           {label[0]!.toUpperCase() + label.slice(1)}
         </Text>
@@ -46,7 +51,8 @@ function Bar({ change, share }: { change: Change; share: number }) {
 }
 
 const styles = StyleSheet.create({
-  row: { minHeight: space(10), flexDirection: 'row', alignItems: 'center', gap: space(3) },
+  row: { minHeight: space(12), flexDirection: 'row', alignItems: 'center', gap: space(3) },
+  divider: { borderTopWidth: 1, borderTopColor: COLORS.line },
   label: { width: space(26) },
   bars: { flex: 1, height: space(5), justifyContent: 'center' },
   middle: {

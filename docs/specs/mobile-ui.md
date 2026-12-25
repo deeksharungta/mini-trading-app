@@ -8,7 +8,7 @@
 2. React Navigation with three bottom tabs, and the stock page in a stack above them, so it covers the tab bar and has a back button.
 3. Dummy data, the same as the website. Connecting both apps to the server comes next and replaces it.
 
-**Look:** an open white page with Sarwa's branding. No boxes, no shadows and no lines between rows: space keeps things apart. Screen titles and the stock's name are in Newsreader, everything else in Figtree, like the website. The price is the largest thing on a stock page.
+**Look:** an open white page with Sarwa's branding. No boxes, no shadows and no lines between rows, except in Performance: space keeps things apart. Screen titles and the stock's name are in Newsreader, everything else in Figtree, like the website. The price is the largest thing on a stock page.
 
 **Screens:**
 
