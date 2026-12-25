@@ -15,7 +15,6 @@ interface StockFactsProps {
   firstDetails?: Promise<DetailsResponse | undefined>;
 }
 
-// Until the company numbers arrive, everything else is already there.
 export function StockFacts({ stock, firstDetails }: StockFactsProps) {
   if (!firstDetails) return <Facts stock={stock} />;
   return (
@@ -105,7 +104,6 @@ function Performance({ bars }: Pick<StockFactsData, 'bars'>) {
   );
 }
 
-// Rises go right from the middle and falls go left.
 function Bar({ change, share }: { change: Change; share: number }) {
   const side = change.direction === 'down' ? 'right-1/2' : 'left-1/2';
   return (

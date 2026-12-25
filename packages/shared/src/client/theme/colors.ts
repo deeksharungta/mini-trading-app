@@ -10,7 +10,6 @@ export const COLORS = {
   line: '#e6e7e6',
   gain: '#0faa55',
   loss: '#d9323b',
-  // Brighter than gain and loss, which are for text.
   chartUp: '#0cc25e',
   chartDown: '#f63841',
   star: '#ffb932',

@@ -66,7 +66,6 @@ function SearchStart() {
   );
 }
 
-// Sorted again each time the screen opens.
 function useBiggestMoves() {
   const { stocks } = useStocks();
   const sortByMove = useSortByMove();

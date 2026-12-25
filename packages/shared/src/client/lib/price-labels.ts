@@ -22,7 +22,6 @@ export interface PriceLabel {
   isShown: boolean;
 }
 
-// The prices a chart covers while it shows this much of the line.
 export function priceRange(line: PricePoint[], livePrice: number, seconds: number): PriceRange {
   const start = (line.at(-1)?.time ?? 0) - seconds * 1000;
   const prices = line.filter(({ time }) => time >= start).map(({ price }) => price);

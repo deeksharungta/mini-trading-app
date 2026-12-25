@@ -18,7 +18,6 @@ export function Skeleton({ width, height, radius = RADII.skeleton }: SkeletonPro
   );
 }
 
-// A band of light that crosses the grey shapes it is placed over.
 export function Shimmer() {
   const progress = useLoop(SHIMMER_TIME);
   const moving = useAnimatedStyle(() => ({

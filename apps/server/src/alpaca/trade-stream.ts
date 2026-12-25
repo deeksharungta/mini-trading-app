@@ -12,7 +12,6 @@ interface TradeStreamOptions extends FollowOptions {
   keys: AlpacaKeys;
 }
 
-// Returns a function that closes the stream.
 export function openTradeStream(
   { keys, symbols, onReady, onTrade, onLost }: TradeStreamOptions,
   url = STREAM_URL,

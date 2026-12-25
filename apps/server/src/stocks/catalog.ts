@@ -1,4 +1,3 @@
-// Start prices are rough and only used for simulated prices.
 export const CATALOG = [
   { symbol: 'AAPL', name: 'Apple', exchange: 'Nasdaq', startPrice: 232.14 },
   { symbol: 'MSFT', name: 'Microsoft', exchange: 'Nasdaq', startPrice: 441.58 },

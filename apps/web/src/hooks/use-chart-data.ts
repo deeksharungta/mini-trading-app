@@ -85,7 +85,6 @@ export function useChartData(chart: PriceChartProps['chart'], livePrice: number)
   ]);
 }
 
-// Goes from 0 to 1 during each zoom, slowly at the start and the end.
 function useZoomProgress(period: Period, isZooming: boolean) {
   const [zoom, setZoom] = useState({ period, isZooming, progress: 0 });
   if (zoom.period !== period || zoom.isZooming !== isZooming) {
@@ -120,7 +119,6 @@ function useMorph(isCandles: boolean) {
   return morph;
 }
 
-// Goes from 0 to 1 over this time, and gives back a way to stop early.
 function runFrames(time: number, onFrame: (share: number) => void) {
   let start: number | undefined;
   let frame = requestAnimationFrame(function step(now) {

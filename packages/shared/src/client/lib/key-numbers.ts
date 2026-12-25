@@ -6,7 +6,6 @@ import type { LowAndHigh } from './performance';
 
 export interface Fact {
   label: string;
-  // Missing while it loads, or when it doesn't exist.
   value?: string;
   isWord?: boolean;
 }
@@ -20,7 +19,6 @@ interface KeyNumbers {
   metrics?: Metrics;
 }
 
-// The numbers most trading apps show, in rows of two.
 export const keyNumbers = (numbers: KeyNumbers): Fact[] => {
   const { quote, open, pastYear, volume, beta, metrics } = numbers;
   return [

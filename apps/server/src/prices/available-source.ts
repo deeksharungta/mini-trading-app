@@ -3,7 +3,6 @@ import type { LiveFeed } from './live-feed';
 import type { PriceSource } from './price-source';
 import { SimulatedSource } from './simulated-source';
 
-// Real prices when they are available, simulated ones otherwise.
 export class AvailableSource implements PriceSource {
   private simulated?: SimulatedSource;
 

@@ -29,7 +29,7 @@ description: Use whenever writing, editing or reviewing code in this repo. Cover
 - `components/layout/`: page shells
 - `apps/web/src/design/`: the design page. The app never imports from it
 - `lib/constants.ts`: an app's addresses, colours and other fixed values that several files use. Calculations get their own file, next to their tests
-- `packages/shared`: code used by both apps, grouped into `server/`, `store/`, `hooks/`, `lib/` and `theme/`
+- `packages/shared`: code used by both apps, grouped into `server/`, `store/`, `hooks/`, `lib/` and `theme/`. When a folder holds many files about one subject, they get their own folder, like `lib/chart/`
 
 Imports go one way: features use `shared/` and `ui/`, `shared/` uses `ui/`, and `ui/` uses neither. Features never import from each other.
 
@@ -41,7 +41,7 @@ Format prices and percentages only with the functions in `packages/shared`.
 
 ## Comments
 
-None by default. One line is fine when the reason isn't clear from the code. Never restate the code or add section banners.
+None by default. One line is fine for a reason or a warning that the code can't show. If the name, the type or the next line already says it, leave the comment out. No section banners.
 
 ## Size
 

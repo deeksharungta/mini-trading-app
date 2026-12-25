@@ -8,7 +8,6 @@ const FALL = 'cubic-bezier(0.5, 0, 0.9, 0.4)';
 const FULL = 'inset(-10%)';
 const EMPTY = 'inset(100% -10% -10% -10%)';
 
-// Where each of the five points flies in from, in pixels.
 const awayFrom = (index: number) => {
   const angle = -Math.PI / 2 + (index * 2 * Math.PI) / 5;
   return `translate(${17 * Math.cos(angle)}px, ${17 * Math.sin(angle)}px)`;

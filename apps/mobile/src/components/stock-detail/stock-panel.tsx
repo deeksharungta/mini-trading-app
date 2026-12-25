@@ -22,7 +22,6 @@ import { ChartSkeleton } from './chart-skeleton';
 import { ChartTypeButton } from './chart-type-button';
 import { PriceChart } from './price-chart';
 
-// How much of the phone's height the chart gets.
 const CHART_SHARE = 0.38;
 // The website's chart is twice as wide. With as many points, the line here looks thick and busy.
 const DETAIL = { mostPoints: 120, mostCandles: 40 };

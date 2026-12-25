@@ -86,7 +86,6 @@ function Performance({ bars }: Pick<Facts, 'bars'>) {
   ));
 }
 
-// Rises go right from the middle and falls go left.
 function Bar({ change, share }: { change: Change; share: number }) {
   const side = change.direction === 'down' ? 'right' : 'left';
   const backgroundColor = DIRECTION_COLORS[change.direction];

@@ -5,7 +5,6 @@ import type { LivelinePoint } from 'liveline';
 // Liveline animates its window and height on its own clock, so a zoom could never match it exactly.
 // It always gets the same window and height instead, and this turns times and prices into places on them.
 
-// The space around the line, in pixels.
 export const PADDING = { top: 24, right: 88, bottom: 28, left: 12 };
 // Room for the price labels, which grows with prices of $100,000 and up.
 export const labelRoom = (price: number) =>

@@ -31,7 +31,6 @@ export function withRoom({ min, max }: PriceRange, room: CandleRoom): PriceRange
 const candlePrices = (candles: PeriodCandles, livePrice: number): PriceRange =>
   candleRange(withLivePrice(candles, livePrice));
 
-// How much more height the candles need than their line.
 export const candleRoom = (
   candles: PeriodCandles,
   line: ChartPoint[],

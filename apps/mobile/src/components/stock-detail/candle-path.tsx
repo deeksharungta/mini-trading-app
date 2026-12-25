@@ -17,7 +17,6 @@ interface CandlePathProps {
 
 const chartColor = (isUp: boolean) => (isUp ? COLORS.chartUp : COLORS.chartDown);
 
-// All the candles that start and end a zoom in the same colours.
 export function CandlePath({
   zoomed,
   morph,

@@ -19,7 +19,6 @@ interface CandlesProps extends Pick<PriceChartProps, 'chart'> {
   morph: SharedValue<number>;
   color: string;
   endSpace: number;
-  // Which candle the finger is on.
   touched?: number;
 }
 

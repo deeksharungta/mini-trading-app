@@ -57,7 +57,6 @@ export const DIRECTION_COLORS: Record<Direction, string> = {
 
 export const SHIMMER_TIME = 1400;
 
-// The same curve as the website.
 export const SMOOTH_CURVE = [0.23, 1, 0.32, 1] as const;
 export const EASE_OUT = Easing.out(Easing.quad);
 

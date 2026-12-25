@@ -29,7 +29,6 @@ class FakeSocket {
   }
 }
 
-// Set to true to make every chart fail.
 export const server = { isChartBroken: false };
 
 function answer(address: string) {
@@ -49,7 +48,6 @@ function answer(address: string) {
   return { source: 'simulated', symbol: pathname.split('/')[2], period, points };
 }
 
-// The whole app, talking to a small fake server.
 export async function openApp() {
   globalThis.fetch = async (address: RequestInfo | URL) => {
     const isBroken = server.isChartBroken && String(address).includes('/history');

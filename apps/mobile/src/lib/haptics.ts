@@ -13,7 +13,6 @@ export function tapLightly() {
   else void impactAsync(ImpactFeedbackStyle.Light);
 }
 
-// For something that gets done, such as adding a stock.
 export function tapFirmly() {
   if (IS_ANDROID) void performAndroidHapticsAsync(AndroidHaptics.Long_Press);
   else void impactAsync(ImpactFeedbackStyle.Medium);

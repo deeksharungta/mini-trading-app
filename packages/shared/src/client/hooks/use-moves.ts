@@ -11,7 +11,6 @@ import { useHistories } from './use-history';
 
 const quoteOf = (stock: Stock, { prices }: AppState) => prices.quotes[stock.symbol] ?? stock;
 
-// Stocks that are up or down today. Without a direction, it's all of them.
 export const useMovingStocks = (stocks: Stock[] | undefined, direction?: Direction) =>
   useAppSelector((state) => {
     if (!direction) return stocks;

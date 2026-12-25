@@ -1,6 +1,5 @@
 import { OUT, run, SPRING, type Parts } from './run';
 
-// Goes from the icon's center, outwards.
 const outward = (angle: number, radius: number) => `rotate(${angle}deg) translateY(-${radius}px)`;
 
 function sparkle(sparks: Element[], from: number, to: number, time: number, delay = 0) {

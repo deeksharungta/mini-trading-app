@@ -1,6 +1,5 @@
 import { Defs, LinearGradient, Path, Stop } from 'react-native-svg';
 
-// Fills a shape with a colour that fades out towards the bottom.
 export function FadeFill({ shape, color }: { shape: string; color: string }) {
   return (
     <>

@@ -43,7 +43,6 @@ function EmptyDemo({ screen }: { screen: EmptyScreen }) {
         inert
         className="h-96 overflow-hidden rounded-card border border-line bg-card lg:col-span-2"
       >
-        {/* A new key plays the picture again. */}
         <Message
           key={chosen.plays}
           title={title}

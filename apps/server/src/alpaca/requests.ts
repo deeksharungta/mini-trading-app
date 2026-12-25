@@ -96,7 +96,6 @@ export class Alpaca implements MarketData {
     return openTradeStream({ ...options, keys: this.keys });
   }
 
-  // The shares traded on the latest market day.
   async getVolume(symbol: string) {
     const bars = await this.getAllTrades([symbol], '1Day', VOLUME_DAYS);
     const latest = bars[symbol]?.at(-1);

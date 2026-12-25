@@ -14,7 +14,6 @@ const STEP_HOURS: Record<Period, number> = {
 const SHORT_DAY = 12 * HOUR;
 // A label closer to an edge than this would be cut off.
 const EDGE = 0.04;
-// Labels closer than this would touch.
 const CLOSE = 0.1;
 
 export interface TimeLabel {

@@ -82,7 +82,6 @@ export function PercentChange({ change, size = 'label' }: PercentChangeProps) {
   );
 }
 
-// The change for a period that may still be loading, or may have failed.
 export function OptionalChange({ change, isLoading }: { change?: Change; isLoading?: boolean }) {
   if (change) return <PercentChange change={change} />;
   if (isLoading) return <Skeleton width={space(12)} height={space(4)} />;

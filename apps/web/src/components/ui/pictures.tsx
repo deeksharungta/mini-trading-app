@@ -31,7 +31,6 @@ interface StarProps {
   style?: CSSProperties;
 }
 
-// `x` and `y` are the star's center.
 export function Star({ x, y, size, isOutline = false, className = '', style }: StarProps) {
   const scale = size / 24;
   return (
@@ -47,7 +46,6 @@ export function Star({ x, y, size, isOutline = false, className = '', style }: S
   );
 }
 
-// A pointer shows what to press.
 export function TapTheStar() {
   return (
     <Picture>
@@ -62,7 +60,6 @@ export function TapTheStar() {
   );
 }
 
-// A search box that shakes its head.
 export function HeadShake() {
   return (
     <Picture>
@@ -88,7 +85,6 @@ export function HeadShake() {
   );
 }
 
-// The rows that are missing, in grey.
 export function WaitingRows() {
   return (
     <Picture>
@@ -105,7 +101,6 @@ export function WaitingRows() {
   );
 }
 
-// The live dot wanders off its chart.
 export function LostDot() {
   return (
     <Picture>

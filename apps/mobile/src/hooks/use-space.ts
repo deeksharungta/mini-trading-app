@@ -9,7 +9,6 @@ const SMALLEST_PRICE = space(19);
 const SMALLEST_NAME = space(20);
 const SMALLEST_CHART = space(10);
 export const ROW_GAP = space(3);
-// The width of one digit in a row's price.
 const DIGIT = 9;
 
 const RowSpace = createContext({ price: SMALLEST_PRICE, chart: 0 });
@@ -34,5 +33,4 @@ export function useTabBarSpace() {
   return { bottom, listEnd: bottom + TAB_BAR_HEIGHT };
 }
 
-// How much larger than normal the app's text is.
 export const useTextScale = () => Math.min(useWindowDimensions().fontScale, LARGEST_TEXT);

@@ -24,7 +24,6 @@ export interface ChartPoint {
 
 export interface PeriodLine {
   line: ChartPoint[];
-  // How much of the line the period shows.
   seconds: number;
 }
 
@@ -105,6 +104,5 @@ export function valuesAt(places: number[], linePlaces: number[], values: number[
   });
 }
 
-// The real time of the first price at or after this place on the chart.
 export const realTimeAt = (line: ChartPoint[], time: number) =>
   (line.find((point) => point.time >= time) ?? line.at(-1)!).realTime;

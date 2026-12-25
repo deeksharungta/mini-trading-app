@@ -100,7 +100,6 @@ export function useChart(quote: Quote, { mostPoints, mostCandles } = WIDE_CHART)
   };
 }
 
-// The message to show in place of the chart.
 function chartProblem({ isError, data, refetch }: UseQueryResult, isEmpty?: boolean) {
   if (isError && !data) return { title: "Couldn't load the chart", button: { onPress: refetch } };
   if (isEmpty) return { title: 'No prices for this period', text: 'Try another one.' };

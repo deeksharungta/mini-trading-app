@@ -17,7 +17,6 @@ interface ChartLabelsProps {
   // How far down the chart the live price is, from 0 to 1.
   position: number;
   isMoving: boolean;
-  // Kept free at the right for the price labels.
   room: number;
 }
 

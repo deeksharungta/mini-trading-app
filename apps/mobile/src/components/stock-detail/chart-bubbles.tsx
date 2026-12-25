@@ -26,7 +26,6 @@ interface ChartBubbleProps extends Pick<TooltipRenderProps, 'time' | 'value'> {
   period: Period;
 }
 
-// The price on the line, where the finger is.
 export function ChartBubble({ time, value, line, period }: ChartBubbleProps) {
   const [point, setPoint] = useState({ time: 0, price: 0 });
   useAnimatedReaction(
@@ -53,7 +52,6 @@ interface CandleBubbleProps {
   endSpace: number;
 }
 
-// The four prices of the candle the finger is on.
 export function CandleBubble({ set, index, period, scale, endSpace }: CandleBubbleProps) {
   const candle = set.candles[index]!;
   const level = candleLevel(set, candle);

@@ -16,7 +16,6 @@ const LISTS = {
 };
 const KEYS = Object.keys(LISTS) as (keyof typeof LISTS)[];
 
-// The browser and the phone each pass in their own storage.
 export interface DeviceStorage {
   getItem(key: string): Promise<string | null>;
   setItem(key: string, value: string): Promise<void>;

@@ -7,7 +7,6 @@ import { CARD, RADII, space } from '@/theme';
 const LETTERS = [0, 1, 2, 3, 4];
 
 const moved = (translateX: number) => ({ transform: [{ translateX }] });
-// The letters are typed first. Then the box shakes.
 const SHAKE = new Keyframe({
   0: moved(0),
   69: moved(0),
@@ -18,7 +17,6 @@ const SHAKE = new Keyframe({
   100: moved(0),
 }).duration(1230);
 
-// A search box that shakes its head.
 export function HeadShake() {
   return (
     <Animated.View entering={SHAKE} style={styles.box}>

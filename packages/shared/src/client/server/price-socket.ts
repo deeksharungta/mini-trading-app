@@ -14,7 +14,6 @@ interface PriceSocketOptions {
   onLost: () => void;
 }
 
-// Keeps a connection open until the returned function is called.
 export function followPrices({ serverUrl, symbols, onPrices, onLost }: PriceSocketOptions) {
   let socket: WebSocket;
   let timer: ReturnType<typeof setTimeout>;

@@ -15,7 +15,6 @@ export interface Candle {
 
 export interface CandleSet {
   candles: Candle[];
-  // How long one candle lasts, and how much time the chart shows.
   size: number;
   span: number;
 }

@@ -16,7 +16,6 @@ interface CandlesProps extends Pick<PriceChartProps, 'chart'> {
   morph: number;
   color: string;
   room: number;
-  // Which candle the pointer is on.
   hovered?: number;
 }
 

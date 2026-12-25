@@ -40,7 +40,6 @@ export function useStocks() {
   };
 }
 
-// The message to show in place of the list.
 function listProblem(stocks: Stock[] | undefined, isError: boolean, refetch: () => void) {
   if (!stocks) {
     return isError ? { title: "Couldn't load stocks", button: { onPress: refetch } } : undefined;

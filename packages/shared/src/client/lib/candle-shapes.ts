@@ -3,7 +3,6 @@ import type { ZoomPoint } from './chart';
 import { valuesAt, type ChartPoint } from './chart-time';
 import type { PriceRange } from './price-labels';
 
-// The rest of a candle's place is the gap to the next one.
 const BODY_SHARE = 0.7;
 
 // Every place below goes from 0 to 1, across the chart or down it.
@@ -17,7 +16,6 @@ export interface CandleShape {
   isUp: boolean;
 }
 
-// The stretch of time a chart shows: how long it is, and when it ends.
 export interface TimeWindow {
   end: number;
   span: number;

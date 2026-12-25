@@ -5,7 +5,6 @@ import type { PriceRange } from './price-labels';
 // Small candles turn into bigger ones after this much of a zoom, when they are close together.
 const JOIN_START = 0.4;
 
-// Which bigger candle a small one becomes a slice of.
 interface Slice {
   whole: number;
   place: number;
@@ -54,7 +53,6 @@ export interface CandleZoom {
 
 export interface ZoomShape extends CandleShape {
   wickX: number;
-  // The colour it turns into.
   endsUp: boolean;
 }
 
@@ -117,7 +115,6 @@ export function zoomShapes(
   return { shapes, joined };
 }
 
-// Every mix of colours a candle can start and end with.
 export const COLOR_CHANGES = [
   { isUp: true, endsUp: true },
   { isUp: false, endsUp: false },

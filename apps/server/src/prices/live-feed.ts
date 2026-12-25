@@ -6,7 +6,6 @@ const CHECK_MS = 60_000;
 const RETRY_MS = 5_000;
 const KEEP_LAST_PRICES_MS = 30_000;
 
-// Stays connected to the provider while the market is open.
 export class LiveFeed {
   readonly source: LiveSource;
   onLive?: () => void;

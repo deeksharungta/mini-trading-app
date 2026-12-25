@@ -23,7 +23,6 @@ function mixRanges(from: PriceRange, to: PriceRange, progress: number): PriceRan
 export const secondsAt = (from: number, to: number, progress: number) =>
   from * (to / from) ** progress;
 
-// The prices to show at each step of a zoom, so the line always fits and never looks flat.
 export function zoomRanges(
   line: ZoomPoint[],
   livePrice: number,

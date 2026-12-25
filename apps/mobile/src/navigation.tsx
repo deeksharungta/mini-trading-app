@@ -41,7 +41,6 @@ const Tabs = createBottomTabNavigator<TabParams>({
 
 const TabsView = Tabs.getComponent();
 
-// Pages sit side by side, in the same order as the bar.
 function TabsScreen() {
   const { width } = useWindowDimensions();
   const isMotionReduced = useReducedMotion();

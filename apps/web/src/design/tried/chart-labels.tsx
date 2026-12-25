@@ -3,7 +3,6 @@ import { Dropped, InTheApp } from '../section';
 
 const CELL = 'grid h-24 place-items-center rounded-xl border border-line bg-card';
 
-// The chart's two labels, before and after. The text matches what the chart shows.
 export function ChartLabels() {
   return (
     <div className="grid gap-5 sm:grid-cols-2">

@@ -1,6 +1,5 @@
 import { useId } from 'react';
 
-// Fills a shape with the text colour, fading out towards the bottom.
 export function FadeFill({ shape }: { shape: string }) {
   const id = useId();
   return (

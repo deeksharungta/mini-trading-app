@@ -6,7 +6,6 @@ interface SidebarProps {
   groups: { name: string; sections: { id: string; title: string }[] }[];
 }
 
-// Next to the page on a wide screen, and a bar at the top on a phone.
 export function Sidebar({ groups }: SidebarProps) {
   const list = useRef<HTMLDivElement>(null);
   const [current, setCurrent] = useState(groups[0]?.sections[0]?.id);

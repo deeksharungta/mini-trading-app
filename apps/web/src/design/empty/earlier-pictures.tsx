@@ -21,7 +21,6 @@ export function StarredRow() {
   );
 }
 
-// A row of company logos. The magnifier slides along it and stops at the empty place.
 export function MissingLogo() {
   return (
     <svg viewBox="0 0 240 88" fill="none" aria-hidden="true" className="mb-6 h-22 w-60">
@@ -54,7 +53,6 @@ export function MissingLogo() {
   );
 }
 
-// The logo is missing, and the price line stops partway.
 export function UnfinishedCard() {
   return (
     <CardStack
@@ -80,7 +78,6 @@ export function UnfinishedCard() {
   );
 }
 
-// A pile of stock cards, for the pictures on empty screens.
 function CardStack({ logo, children }: { logo: ReactNode; children: ReactNode }) {
   return (
     <div aria-hidden="true" className="relative mb-7 h-24 w-60">

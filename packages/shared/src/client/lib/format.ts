@@ -35,7 +35,6 @@ const UNITS = [
   { size: 1e3, letter: 'K' },
 ];
 
-// Shortens a large number, so 5,020,000,000,000 becomes 5.02T.
 export function formatLarge(value: number) {
   const unit = UNITS.find(({ size }) => value >= size);
   return unit ? `${formatNumber(value / unit.size, 2)}${unit.letter}` : String(Math.round(value));
@@ -43,7 +42,6 @@ export function formatLarge(value: number) {
 
 export const formatPercent = (percent: number) => `${formatNumber(Math.abs(percent), 2)}%`;
 
-// A change has as many decimals as its price.
 export function formatAmount(amount: number, price: number) {
   const size = formatNumber(Math.abs(amount), decimalsFor(price));
   if (Number(size) === 0) return `$${size}`;

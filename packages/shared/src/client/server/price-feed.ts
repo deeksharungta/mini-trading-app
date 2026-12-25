@@ -11,7 +11,6 @@ interface PriceFeedOptions {
   queryClient: QueryClient;
 }
 
-// Puts live prices in the store for as long as the app is on screen.
 export function startPriceFeed({ serverUrl, symbols, store, queryClient }: PriceFeedOptions) {
   let stop: (() => void) | undefined;
   const onLost = () => store.dispatch(connectionLost());

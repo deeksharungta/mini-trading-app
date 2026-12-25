@@ -112,7 +112,6 @@ interface ButtonPreviewProps {
   onToggle: () => void;
 }
 
-// The stock page's button, with any icon and animation in it.
 function ButtonPreview({ move, shape, isOn, onToggle }: ButtonPreviewProps) {
   return (
     <button

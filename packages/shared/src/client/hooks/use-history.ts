@@ -17,7 +17,6 @@ export function useHistories(period: Period) {
   return useQuery({ ...query, refetchInterval: 5 * 60_000 });
 }
 
-// For rows in a list, which share one request.
 export function useListHistory(symbol: string, period: Period) {
   const { data, isPending } = useHistories(period);
   return { points: data?.[symbol], isPending };

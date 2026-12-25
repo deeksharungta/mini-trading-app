@@ -13,9 +13,7 @@ export interface FollowOptions {
 // The apps show the provider's name from `price-status.ts`.
 export interface MarketData {
   isMarketOpen(): Promise<boolean>;
-  // Leaves out a stock without a usable price.
   getQuotes(symbols: string[]): Promise<Quote[]>;
   getHistories(symbols: string[], period: Period): Promise<Histories>;
-  // Returns a function that stops following.
   followTrades(options: FollowOptions): () => void;
 }

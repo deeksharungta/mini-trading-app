@@ -29,7 +29,6 @@ const RIPPLE = new Keyframe({
   100: { opacity: 0, transform: [{ scale: 1 }], easing: EASE_OUT },
 }).duration(1100);
 
-// A pointer shows what to press.
 export function TapTheStar() {
   return (
     <View style={styles.picture}>

@@ -15,7 +15,6 @@ interface StockStripProps {
   empty?: ReactElement;
 }
 
-// Logos that scroll sideways.
 export function StockStrip({ title, stocks, text, empty }: StockStripProps) {
   return (
     <FlatList

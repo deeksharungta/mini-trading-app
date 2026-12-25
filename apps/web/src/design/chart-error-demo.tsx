@@ -8,7 +8,6 @@ const TIME = 320;
 const COUNT = 120;
 const STEPS = Array.from({ length: COUNT }, (_, index) => index / (COUNT - 1));
 
-// A made-up price line, only for this demo. Drawn on a 640 × 280 grid.
 const LINE = STEPS.map((x) => ({
   x: x * 640,
   y: 190 - 110 * x + 26 * Math.sin(x * 9) + 12 * Math.sin(x * 31) + 7 * Math.sin(x * 67),

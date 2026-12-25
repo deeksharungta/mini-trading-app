@@ -9,7 +9,6 @@ interface Start {
   prices: Map<string, number>;
 }
 
-// How many prices are looked at to find the high and low of each step.
 const LOOKS = 2;
 
 const CATALOG_START: Start = {
@@ -33,7 +32,6 @@ export class SimulatedSource implements PriceSource {
   private readonly startCurves = new Map<string, number>();
   private readonly dayRanges = new Map<string, DayRange>();
 
-  // Each stock is at its start price at the start time, and moves from there.
   constructor(
     private readonly now: () => number = Date.now,
     private readonly start: Start = CATALOG_START,

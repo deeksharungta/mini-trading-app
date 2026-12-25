@@ -10,7 +10,6 @@ import { RowSpaceProvider, useListSpace, useTabBarSpace } from '@/hooks/use-spac
 import { LOGO_SIZE, RADII, SCREEN_MARGIN, space, SPARKLINE } from '@/theme';
 import { rowStyles } from './row-layout';
 
-// Enough rows to fill a tall phone.
 const FIRST_ROWS = 14;
 
 interface StockListProps {

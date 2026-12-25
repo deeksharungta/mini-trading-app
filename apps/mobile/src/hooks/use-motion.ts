@@ -53,7 +53,6 @@ export function useZoom(chart: PriceChartProps['chart'], livePrice: number, endS
     room.set(withTiming({ above, below }, ZOOM));
   }, [room, above, below]);
 
-  // From 0 to 1 during a zoom.
   const progress = useDerivedValue(() => {
     const from = Math.log(oldSeconds);
     const distance = Math.log(seconds) - from;

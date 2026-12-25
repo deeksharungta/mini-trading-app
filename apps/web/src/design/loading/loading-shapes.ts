@@ -4,7 +4,6 @@ const COUNT = 100;
 const STEPS = Array.from({ length: COUNT }, (_, index) => index / (COUNT - 1));
 const BARS = Array.from({ length: 20 }, (_, index) => (index + 0.5) / 20);
 
-// A made-up price line, only for this demo. Drawn on a 320 × 140 grid.
 export const priceAt = (x: number) =>
   95 - 50 * x + 12 * Math.sin(x * 9) + 6 * Math.sin(x * 31) + 3 * Math.sin(x * 67);
 
@@ -50,7 +49,6 @@ export function barsAt(seconds: number, amount: number) {
   }).join('');
 }
 
-// Where the dot or the scan line is, from 0 to 1.
 export function markerAt(loader: Loader, seconds: number) {
   if (loader === 'travel') return 0.5 - 0.5 * Math.cos(seconds * 2);
   if (loader === 'scan') return (seconds * 0.6) % 1;

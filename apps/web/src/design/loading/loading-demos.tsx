@@ -54,7 +54,6 @@ interface PreviewsProps {
   stock: ReactNode;
 }
 
-// The same two screens as the website shows them, and as the phone app does.
 function Previews({ list, stock }: PreviewsProps) {
   return (
     <div className="flex flex-wrap items-start justify-center gap-6">

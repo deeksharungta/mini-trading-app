@@ -5,7 +5,6 @@ import { RADII, space } from '@/theme';
 
 const ROWS = [0, 1, 2];
 
-// The rows that are missing, in grey.
 export function WaitingRows() {
   return (
     <View aria-hidden style={styles.rows}>

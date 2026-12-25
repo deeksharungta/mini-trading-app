@@ -16,7 +16,6 @@ export function useStockSummary(stock: Stock) {
   return { quote, change, label: stockLabel(stock, quote.price, '1D', change) };
 }
 
-// What a screen reader says for a stock.
 export function stockLabel(stock: Stock, price: number, period: Period, change?: Change) {
   const text = `${stock.name}, ${formatPrice(price)}`;
   if (!change) return text;

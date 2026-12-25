@@ -7,7 +7,6 @@ const metricsSchema = z.object({
 });
 export type Metrics = z.infer<typeof metricsSchema>;
 
-// The volume, beta and metrics are missing when the server can't get them.
 export const detailsResponseSchema = z.object({
   symbol: z.string(),
   volume: z.number().optional(),
