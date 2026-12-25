@@ -16,7 +16,7 @@ export function StockLayout({ header, panel, facts }: StockLayoutProps) {
     <article className="h-full bg-card split:bg-page">
       {/* Leaves the top of the facts in view, so people know to scroll. */}
       <div className="flex flex-col gap-4 px-4 pt-4 split:min-h-5/6 lg:gap-5 lg:px-8 lg:pt-6">
-        <div className="flex items-center gap-3 lg:gap-4">
+        <div className="flex items-center gap-3 @container lg:gap-4">
           <Link
             href="/"
             scroll={false}

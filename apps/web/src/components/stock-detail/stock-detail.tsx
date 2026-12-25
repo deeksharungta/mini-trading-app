@@ -28,7 +28,7 @@ export function StockDetail({ symbol }: { symbol: string }) {
     <StockLayout
       header={
         <>
-          <StockLogo symbol={stock.symbol} className="size-12 lg:size-14" />
+          <StockLogo symbol={stock.symbol} className="size-12 @max-tight:hidden lg:size-14" />
           <div className="min-w-0 flex-1">
             <h1
               title={stock.name}
