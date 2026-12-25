@@ -1,4 +1,3 @@
-import type { Stock } from '@mini-trading/shared';
 import { useSortByMove, useStocks } from '@mini-trading/shared/client';
 import { useFocusEffect } from '@react-navigation/native';
 import { useCallback, useState } from 'react';
@@ -9,11 +8,11 @@ const COUNT = 5;
 export function useBiggestMoves() {
   const { stocks } = useStocks();
   const sortByMove = useSortByMove();
-  const [moves, setMoves] = useState<Stock[]>();
-  useFocusEffect(
-    useCallback(() => {
-      if (stocks) setMoves(sortByMove(stocks).slice(0, COUNT));
-    }, [stocks, sortByMove]),
+  const findMoves = useCallback(
+    () => stocks && sortByMove(stocks).slice(0, COUNT),
+    [stocks, sortByMove],
   );
+  const [moves, setMoves] = useState(findMoves);
+  useFocusEffect(useCallback(() => setMoves(findMoves()), [findMoves]));
   return moves;
 }
