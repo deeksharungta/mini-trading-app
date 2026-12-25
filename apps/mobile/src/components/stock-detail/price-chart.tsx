@@ -18,9 +18,8 @@ import { useMorph, useZoom } from '@/hooks/use-motion';
 import { useTouchedCandle } from '@/hooks/use-touched-candle';
 import { tapLightly } from '@/lib/haptics';
 import { FONT_SIZES, space } from '@/theme';
-import { CandleBubble } from './candle-bubble';
 import { Candles } from './candles';
-import { ChartBubble } from './chart-bubble';
+import { CandleBubble, ChartBubble } from './chart-bubbles';
 import { ChartLabels } from './chart-labels';
 
 // The library's own line is as thick as the website's, which is too heavy on a chart this small.

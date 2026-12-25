@@ -4,7 +4,7 @@ import { FlatList, StyleSheet } from 'react-native';
 import { Text } from '@/components/ui/text';
 import { useStockSummary } from '@/hooks/use-stock-summary';
 import { LARGE_LOGO_SIZE, SCREEN_MARGIN, space } from '@/theme';
-import { PercentChange } from './percent-change';
+import { PercentChange } from './price';
 import { StockLink } from './stock-link';
 import { StockLogo } from './stock-logo';
 

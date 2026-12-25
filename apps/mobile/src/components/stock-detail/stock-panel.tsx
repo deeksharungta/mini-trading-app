@@ -10,8 +10,7 @@ import {
 } from '@mini-trading/shared/client';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import type { SharedValue } from 'react-native-reanimated';
-import { LivePrice } from '@/components/shared/live-price';
-import { PercentChange } from '@/components/shared/percent-change';
+import { LivePrice, PercentChange } from '@/components/shared/price';
 import { PeriodTabs } from '@/components/shared/period-tabs';
 import { PriceStatus } from '@/components/shared/price-status';
 import { StockLogo } from '@/components/shared/stock-logo';

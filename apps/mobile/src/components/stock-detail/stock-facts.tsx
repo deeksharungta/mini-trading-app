@@ -7,7 +7,7 @@ import {
   type StockFacts as Facts,
 } from '@mini-trading/shared/client';
 import { StyleSheet, View } from 'react-native';
-import { OptionalChange } from '@/components/shared/percent-change';
+import { OptionalChange } from '@/components/shared/price';
 import { SectionTitle } from '@/components/ui/section-title';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Text } from '@/components/ui/text';

@@ -3,8 +3,7 @@ import { changeBetween, COLORS, useQuote, useWatched } from '@mini-trading/share
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle, withTiming, type SharedValue } from 'react-native-reanimated';
-import { LivePrice } from '@/components/shared/live-price';
-import { PercentChange } from '@/components/shared/percent-change';
+import { LivePrice, PercentChange } from '@/components/shared/price';
 import { StockLogo } from '@/components/shared/stock-logo';
 import { Icon } from '@/components/ui/icon';
 import { IconButton } from '@/components/ui/button';

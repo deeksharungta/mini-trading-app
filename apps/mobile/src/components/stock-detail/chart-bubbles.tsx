@@ -4,15 +4,45 @@ import {
   candleLevel,
   candleText,
   COLORS,
+  formatPrice,
   formatTime,
   PERIOD_INFO,
+  realTimeAt,
   type CandleSet,
+  type ChartPoint,
 } from '@mini-trading/shared/client';
+import { useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
-import type { ChartOverlayContext } from 'react-native-livechart';
-import Animated, { useAnimatedStyle } from 'react-native-reanimated';
+import type { ChartOverlayContext, TooltipRenderProps } from 'react-native-livechart';
+import Animated, { useAnimatedReaction, useAnimatedStyle } from 'react-native-reanimated';
+import { scheduleOnRN } from 'react-native-worklets';
 import { Text } from '@/components/ui/text';
 import { CARD_SHADOW, RADII, space } from '@/theme';
+
+const GAP = space(2);
+
+interface ChartBubbleProps extends Pick<TooltipRenderProps, 'time' | 'value'> {
+  line: ChartPoint[];
+  period: Period;
+}
+
+// The price on the line, where the finger is.
+export function ChartBubble({ time, value, line, period }: ChartBubbleProps) {
+  const [point, setPoint] = useState({ time: 0, price: 0 });
+  useAnimatedReaction(
+    () => ({ time: time.get(), price: value.get() ?? 0 }),
+    (next) => scheduleOnRN(setPoint, next),
+  );
+  return (
+    // It stays invisible until it has a price. It can't be empty, because the chart measures it.
+    <View style={[styles.bubble, styles.linePrice, { opacity: point.price ? 1 : 0 }]}>
+      <Text font="semibold">{formatPrice(point.price)}</Text>
+      <Text size="small" color={COLORS.muted}>
+        {formatTime(realTimeAt(line, point.time * 1000), PERIOD_INFO[period].pointTime)}
+      </Text>
+    </View>
+  );
+}
 
 interface CandleBubbleProps {
   set: CandleSet;
@@ -23,8 +53,7 @@ interface CandleBubbleProps {
   endSpace: number;
 }
 
-const GAP = space(2);
-
+// The four prices of the candle the finger is on.
 export function CandleBubble({ set, index, period, scale, endSpace }: CandleBubbleProps) {
   const candle = set.candles[index]!;
   const level = candleLevel(set, candle);
@@ -48,7 +77,7 @@ export function CandleBubble({ set, index, period, scale, endSpace }: CandleBubb
       <View>
         {/* The space above and below keeps the box beside its candle and inside the chart. */}
         <View style={{ flexGrow: level }} />
-        <View style={styles.bubble}>
+        <View style={[styles.bubble, styles.candlePrices]}>
           <Text size="small" color={COLORS.muted}>
             {formatTime(candle.realTime, PERIOD_INFO[period].pointTime)}
           </Text>
@@ -70,17 +99,27 @@ export function CandleBubble({ set, index, period, scale, endSpace }: CandleBubb
 }
 
 const styles = StyleSheet.create({
-  place: { position: 'absolute', left: 0, right: 0, pointerEvents: 'none' },
-  beside: { flexShrink: 1 },
   bubble: {
-    minWidth: space(37),
-    paddingHorizontal: space(3.5),
-    paddingVertical: space(2),
     borderWidth: 1,
     borderColor: COLORS.line,
-    borderRadius: RADII.card,
     backgroundColor: COLORS.card,
     boxShadow: CARD_SHADOW,
   },
+  linePrice: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    gap: space(2),
+    paddingHorizontal: space(3),
+    paddingVertical: space(1),
+    borderRadius: RADII.round,
+  },
+  candlePrices: {
+    minWidth: space(37),
+    paddingHorizontal: space(3.5),
+    paddingVertical: space(2),
+    borderRadius: RADII.card,
+  },
+  place: { position: 'absolute', left: 0, right: 0, pointerEvents: 'none' },
+  beside: { flexShrink: 1 },
   price: { flexDirection: 'row', justifyContent: 'space-between', gap: space(2) },
 });

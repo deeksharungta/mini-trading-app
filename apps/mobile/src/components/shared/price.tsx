@@ -1,9 +1,18 @@
-import { COLORS, formatPrice, usePriceFlash } from '@mini-trading/shared/client';
+import {
+  ARROWS,
+  COLORS,
+  formatPercent,
+  formatPrice,
+  usePriceFlash,
+  type Change,
+} from '@mini-trading/shared/client';
 import { useEffect, useState } from 'react';
 import { Animated, StyleSheet, View } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
+import Svg, { Path } from 'react-native-svg';
+import { Skeleton } from '@/components/ui/skeleton';
 import { Text, type TextSize } from '@/components/ui/text';
-import { EASE_IN_OUT, FONT_SIZES } from '@/theme';
+import { DIRECTION_COLORS, EASE_IN_OUT, FONT_SIZES, space } from '@/theme';
 
 interface LivePriceProps {
   price: number;
@@ -44,7 +53,45 @@ export function LivePrice({ price, size = 'row' }: LivePriceProps) {
   );
 }
 
+interface PercentChangeProps {
+  change: Change;
+  size?: TextSize;
+}
+
+export function PercentChange({ change, size = 'label' }: PercentChangeProps) {
+  const { direction, percent } = change;
+  const color = DIRECTION_COLORS[direction];
+  return (
+    <View style={styles.change}>
+      {direction !== 'flat' && (
+        <Svg width={space(2)} height={space(1.75)} viewBox="0 0 8 7">
+          <Path d={ARROWS[direction]} fill={color} />
+        </Svg>
+      )}
+      <Text
+        size={size}
+        font="medium"
+        color={color}
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        style={styles.percent}
+      >
+        {formatPercent(percent)}
+      </Text>
+    </View>
+  );
+}
+
+// The change for a period that may still be loading, or may have failed.
+export function OptionalChange({ change, isLoading }: { change?: Change; isLoading?: boolean }) {
+  if (change) return <PercentChange change={change} />;
+  if (isLoading) return <Skeleton width={space(12)} height={space(4)} />;
+  return <Text color={COLORS.muted}>–</Text>;
+}
+
 const styles = StyleSheet.create({
   // The website's `tracking-tight`.
   price: { letterSpacing: -0.025 * FONT_SIZES.price },
+  change: { flexDirection: 'row', alignItems: 'center', gap: space(1) },
+  percent: { flexShrink: 1 },
 });
