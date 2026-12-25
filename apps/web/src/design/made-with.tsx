@@ -1,7 +1,7 @@
-import { LinkList } from './_tools/link-list';
-import { INSPIRATION } from './_tools/inspiration';
-import { APP_PACKAGES, DESIGN_PACKAGES, NOT_CHOSEN } from './_tools/packages';
-import { ANIMATION_SKILLS, OTHER_SKILLS } from './_tools/skills';
+import { LinkList } from './tools/link-list';
+import { INSPIRATION } from './tools/inspiration';
+import { APP_PACKAGES, DESIGN_PACKAGES, NOT_CHOSEN } from './tools/packages';
+import { ANIMATION_SKILLS, OTHER_SKILLS } from './tools/skills';
 
 export const MADE_WITH = [
   {

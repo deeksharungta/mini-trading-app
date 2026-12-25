@@ -1,18 +1,18 @@
-import { BarDemos } from './_bars/bar-demos';
-import { Colors } from './_brand/colors';
-import { Fonts } from './_brand/fonts';
-import { DifficultData } from './_difficult/difficult-data';
-import { EmptyDemos, OfflineDemo } from './_empty/empty-demo';
-import { LoadingDemos } from './_loading/loading-demos';
-import { ChartLabels } from './_tried/chart-labels';
-import { WatchDemos } from './_watchlist/watch-demos';
+import { BarDemos } from './bars/bar-demos';
+import { Colors } from './brand/colors';
+import { Fonts } from './brand/fonts';
+import { DifficultData } from './difficult/difficult-data';
+import { EmptyDemos, OfflineDemo } from './empty/empty-demo';
+import { LoadingDemos } from './loading/loading-demos';
+import { ChartLabels } from './tried/chart-labels';
+import { WatchDemos } from './watchlist/watch-demos';
 import { Changes } from './changes';
 import { ChartDemo } from './chart-demo';
 import { ChartErrorDemo } from './chart-error-demo';
 import { CHART_CHANGES } from './history';
 import { ListDemo } from './list-demo';
 import { MADE_WITH } from './made-with';
-import { PeriodDemos } from './_periods/period-demos';
+import { PeriodDemos } from './periods/period-demos';
 import { PriceDemo } from './price-demo';
 import { TheApp } from './the-app';
 

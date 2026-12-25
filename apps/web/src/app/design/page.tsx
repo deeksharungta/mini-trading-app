@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { Header } from '@/components/layout/header';
-import { Section } from './section';
-import { GROUPS } from './sections';
-import { Sidebar } from './sidebar';
+import { Section } from '@/design/section';
+import { GROUPS } from '@/design/sections';
+import { Sidebar } from '@/design/sidebar';
 
 export const metadata: Metadata = {
   title: 'Design exploration',

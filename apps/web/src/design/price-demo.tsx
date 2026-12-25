@@ -4,7 +4,7 @@ import { formatPrice } from '@mini-trading/shared/client';
 import { useState } from 'react';
 import { LivePrice } from '@/components/shared/price';
 import { Button } from '@/components/ui/button';
-import styles from './_tried/tried.module.css';
+import styles from './tried/tried.module.css';
 import { Dropped, InTheApp } from './section';
 
 const START = 342.23;

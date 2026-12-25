@@ -141,7 +141,7 @@ Simulated prices ──────┘         └── socket: live prices ─
 
 | Tool                                  | What it does here                                                        |
 | ------------------------------------- | ------------------------------------------------------------------------ |
-| Vitest                                | 259 tests for the server, the shared logic and the website's chart scale |
+| Vitest                                | 265 tests for the server, the shared logic and the website's chart scale |
 | Jest and React Native Testing Library | 8 tests that open the whole phone app and press its buttons              |
 | Playwright                            | 6 tests in a real browser, each on two screen sizes                      |
 | ESLint, Prettier and jscpd            | Find mistakes, keep one code style, and stop duplicate code              |
@@ -244,15 +244,15 @@ The website and the phone app were tested with data they would rarely get: a $1,
 
 **Website:** the longest price ran under the star, and a price of $0.0042 showed as $0.00.
 
-| Before                                                                                   | Now                                                                                  |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| ![Website list before](apps/web/src/app/design/_difficult/pictures/web-list-before.webp) | ![Website list now](apps/web/src/app/design/_difficult/pictures/web-list-after.webp) |
+| Before                                                                              | Now                                                                             |
+| ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| ![Website list before](apps/web/src/design/difficult/pictures/web-list-before.webp) | ![Website list now](apps/web/src/design/difficult/pictures/web-list-after.webp) |
 
 **Phone app, with the largest text:** names were cut to one letter, and symbols broke in two.
 
-| Before                                                                                   | Now                                                                                  |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| ![Phone list before](apps/web/src/app/design/_difficult/pictures/phone-list-before.webp) | ![Phone list now](apps/web/src/app/design/_difficult/pictures/phone-list-after.webp) |
+| Before                                                                              | Now                                                                             |
+| ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| ![Phone list before](apps/web/src/design/difficult/pictures/phone-list-before.webp) | ![Phone list now](apps/web/src/design/difficult/pictures/phone-list-after.webp) |
 
 The [design page](https://mini-trading-app.vercel.app/design#difficult-data) shows more of what broke and how it was fixed.
 

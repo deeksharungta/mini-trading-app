@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import phone from './_screens/phone.webp';
-import web from './_screens/web.webp';
+import phone from './screens/phone.webp';
+import web from './screens/web.webp';
 
 const SCREENS = [
   { picture: web, label: 'Website' },

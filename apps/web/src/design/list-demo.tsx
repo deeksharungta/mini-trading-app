@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { ListTabs, type ListTab } from '@/components/stock-list/list-tabs';
-import styles from './_tried/tried.module.css';
+import styles from './tried/tried.module.css';
 import { ExampleRows } from './example-rows';
 import { Dropped, InTheApp } from './section';
 
