@@ -75,6 +75,18 @@ test('a narrow chart gets fewer points, evenly spread, and always the newest pri
   expect(thinOut(week, 150)).toEqual(week);
 });
 
+test('nights without prices do not make the points any further apart', () => {
+  // Starts with the last price of a day, so the first gap is a whole night.
+  const days = Array.from({ length: 20 }, (_, index) => MONDAY_OPEN + index * DAY);
+  const prices = days.flatMap((open) =>
+    Array.from({ length: 13 }, (_, index) => open + index * 30 * MINUTE),
+  );
+  const thin = timesOf(thinOut(at(FRIDAY_CLOSE, ...prices), 150));
+  const inOneDay = gaps(thin).filter((gap) => gap < 12 * HOUR);
+  expect(Math.max(...inOneDay)).toBe(HOUR);
+  expect(thin.length).toBeGreaterThan(100);
+});
+
 test('a chart with fewer points still has a price at each round time, for its time labels', () => {
   const start = MONDAY_OPEN - 30 * MINUTE;
   const times = Array.from({ length: 280 }, (_, index) => start + index * 5 * MINUTE);
