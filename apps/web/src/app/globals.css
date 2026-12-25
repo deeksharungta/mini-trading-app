@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './animations.css';
 
 /* A phone held sideways is wide enough for two columns but too short, so height counts too. */
 @custom-variant split (@media (width >= 48rem) and (height >= 480px));
@@ -95,67 +96,6 @@
         animation-timeline: --scroll;
       }
     }
-  }
-}
-
-/* Without anything to scroll this never runs, so the bar stays hidden. */
-@keyframes scroll-thumb {
-  from {
-    top: 0;
-    visibility: visible;
-  }
-  to {
-    top: 60%;
-    visibility: visible;
-  }
-}
-
-@keyframes flash-gain {
-  25% {
-    color: var(--gain);
-  }
-}
-
-@keyframes flash-loss {
-  25% {
-    color: var(--loss);
-  }
-}
-
-@keyframes enter {
-  from {
-    transform: translateY(8px);
-    opacity: 0;
-  }
-}
-
-@keyframes shimmer {
-  to {
-    translate: 100%;
-  }
-}
-
-@keyframes shimmer-line {
-  from {
-    translate: -33%;
-  }
-  to {
-    translate: 33%;
-  }
-}
-
-@keyframes star-add {
-  25% {
-    transform: scale(0.6) rotate(-36deg);
-  }
-  60% {
-    transform: scale(1.35) rotate(15deg);
-  }
-}
-
-@keyframes star-remove {
-  40% {
-    transform: scale(0.75) rotate(-15deg);
   }
 }
 
