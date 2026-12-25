@@ -17,7 +17,7 @@ export function changeBetween(from: number, to: number): Change {
 // With two decimals, a price under a cent would show as $0.00.
 function decimalsFor(price: number) {
   'worklet';
-  return price < 1 ? 4 : 2;
+  return price > 0 && price < 1 ? 4 : 2;
 }
 
 // The mobile chart calls this on the UI thread, which needs 'worklet' and can't share an Intl formatter.

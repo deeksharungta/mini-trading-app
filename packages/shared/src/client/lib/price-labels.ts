@@ -41,7 +41,9 @@ export function positionIn({ min, max }: PriceRange, price: number) {
 
 // The libraries' own labels crowd together after a zoom and can't fade, so the apps draw these.
 export function priceLabels(range: PriceRange, livePrice: number): PriceLabel[] {
-  const step = roundUp((range.max - range.min) / MOST_STEPS);
+  // Closer together than this, two labels would show the same price.
+  const smallest = range.max < 1 ? 0.0001 : 0.01;
+  const step = Math.max(roundUp((range.max - range.min) / MOST_STEPS), smallest);
   const first = Math.floor(range.max / step);
   const last = Math.ceil(range.min / step);
   const livePosition = positionIn(range, livePrice);

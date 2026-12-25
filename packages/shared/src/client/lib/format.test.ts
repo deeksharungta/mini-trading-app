@@ -16,6 +16,7 @@ test('prices have a comma for thousands and two decimals', () => {
 
 test('prices under a dollar show four decimals, and so do their changes', () => {
   expect(formatPrice(0.0042)).toBe('$0.0042');
+  expect(formatPrice(0)).toBe('$0.00');
   expect(formatPrice(1)).toBe('$1.00');
   expect(formatAmount(0.0001, 0.0042)).toBe('+$0.0001');
   expect(formatPercent(0.5)).toBe('0.50%');

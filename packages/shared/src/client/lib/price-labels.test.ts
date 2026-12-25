@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import { formatNumber } from './format';
 import { priceLabels, priceRange } from './price-labels';
 
 const DAY = 86_400_000;
@@ -48,6 +49,17 @@ test('cheap and expensive stocks get a similar number of labels', () => {
     const { length } = shownLabels({ min, max }, max);
     expect(length).toBeGreaterThanOrEqual(3);
     expect(length).toBeLessThanOrEqual(8);
+  }
+});
+
+test('a price that barely moves never gets the same label twice', () => {
+  for (const [min, max] of [
+    [345.66, 345.69],
+    [0.004, 0.0043],
+  ] as const) {
+    const texts = shownLabels({ min, max }, max).map(({ price }) => formatNumber(price));
+    expect(texts.length).toBeGreaterThan(1);
+    expect(new Set(texts).size).toBe(texts.length);
   }
 });
 
