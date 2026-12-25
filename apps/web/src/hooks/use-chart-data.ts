@@ -15,7 +15,7 @@ import {
 } from '@mini-trading/shared/client';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { placeOfPrice, priceAt, timeAt, toPlaces, type ChartScale } from '@/lib/chart-scale';
-import { runFrames } from '@/lib/run-frames';
+import { isMotionReduced } from '../lib/is-motion-reduced';
 
 export function useChartData(chart: PriceChartProps['chart'], livePrice: number) {
   const {
@@ -118,4 +118,16 @@ function useMorph(isCandles: boolean) {
   }, [target]);
 
   return morph;
+}
+
+// Goes from 0 to 1 over this time, and gives back a way to stop early.
+function runFrames(time: number, onFrame: (share: number) => void) {
+  let start: number | undefined;
+  let frame = requestAnimationFrame(function step(now) {
+    start ??= now;
+    const share = isMotionReduced() ? 1 : Math.min((now - start) / time, 1);
+    onFrame(share);
+    if (share < 1) frame = requestAnimationFrame(step);
+  });
+  return () => cancelAnimationFrame(frame);
 }
