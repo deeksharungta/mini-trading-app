@@ -1,7 +1,8 @@
 import { expect, test, vi } from 'vitest';
 import type { Quote } from '../../stocks';
 import { pricesReceived } from './prices-slice';
-import { loadWatchlist, syncWatchlist, type DeviceStorage } from './saved-watchlist';
+import { stockViewed } from './recently-viewed-slice';
+import { loadLists, syncLists, type DeviceStorage } from './saved-lists';
 import { createStore } from './store';
 import { watchToggled } from './watchlist-slice';
 
@@ -45,19 +46,33 @@ test('starring a stock twice removes it', () => {
 test('the watchlist is still there next time', async () => {
   const storage = memoryStorage();
   const first = createStore();
-  syncWatchlist(first, storage);
+  syncLists(first, storage);
   first.dispatch(watchToggled('NVDA'));
 
   const next = createStore();
-  await loadWatchlist(next, storage);
+  await loadLists(next, storage);
   expect(next.getState().watchlist).toEqual(['NVDA']);
+});
+
+test('remembers the last five stocks viewed, newest first', async () => {
+  const storage = memoryStorage();
+  const first = createStore();
+  syncLists(first, storage);
+  for (const symbol of ['AAPL', 'MSFT', 'KO', 'V', 'BA', 'NKE', 'KO']) {
+    first.dispatch(stockViewed(symbol));
+  }
+
+  const next = createStore();
+  next.dispatch(stockViewed('DIS'));
+  await loadLists(next, storage);
+  expect(next.getState().recentlyViewed).toEqual(['DIS', 'KO', 'NKE', 'BA', 'V']);
 });
 
 test('leaves the saved watchlist alone when it cannot be read', async () => {
   const storage = memoryStorage('["NVDA"]');
   const store = createStore();
-  syncWatchlist(store, storage);
-  await loadWatchlist(store, { ...storage, getItem: () => Promise.reject(new Error('locked')) });
+  syncLists(store, storage);
+  await loadLists(store, { ...storage, getItem: () => Promise.reject(new Error('locked')) });
   expect(storage.items.get('watchlist')).toBe('["NVDA"]');
 });
 
@@ -66,13 +81,14 @@ test('follows a change made in another tab', () => {
   const stopListening = vi.fn();
   const storage: DeviceStorage = {
     ...memoryStorage(),
-    onChange: (_, listener) => {
+    onChange: (key, listener) => {
+      if (key !== 'watchlist') return () => {};
       changeInOtherTab = listener;
       return stopListening;
     },
   };
   const store = createStore();
-  const stop = syncWatchlist(store, storage);
+  const stop = syncLists(store, storage);
   store.dispatch(watchToggled('AAPL'));
   changeInOtherTab('["AAPL","MSFT"]');
   expect(store.getState().watchlist).toEqual(['AAPL', 'MSFT']);
@@ -86,7 +102,7 @@ test('follows a change made in another tab', () => {
 
 test('keeps a star added before the saved watchlist has loaded', async () => {
   const store = createStore();
-  const loading = loadWatchlist(store, memoryStorage('["NVDA","KO"]'));
+  const loading = loadLists(store, memoryStorage('["NVDA","KO"]'));
   store.dispatch(watchToggled('AAPL'));
   await loading;
   expect(store.getState().watchlist).toEqual(['NVDA', 'KO', 'AAPL']);
@@ -96,7 +112,7 @@ test.each(['not json', '{"a":1}', '[1,2]'])(
   'ignores a broken saved watchlist: %s',
   async (saved) => {
     const store = createStore();
-    await loadWatchlist(store, memoryStorage(saved));
+    await loadLists(store, memoryStorage(saved));
     expect(store.getState().watchlist).toEqual([]);
   },
 );
