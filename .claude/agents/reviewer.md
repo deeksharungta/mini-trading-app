@@ -16,7 +16,8 @@ Review the uncommitted changes, or the pull request you are given. Do not edit f
    - Anything the spec or the pull request promises that the code doesn't do
    - Tests that would still pass if the code broke, and new logic without a test
    - Missing loading, empty, error or offline states
-   - Code that repeats something in `packages/shared`
+   - Code that repeats something in `packages/shared`, `components/ui` or `components/shared`
+   - Code in the wrong place: a small component used once in its own file, stock code in `components/ui`, or one feature importing from another
    - Unnecessary code: anything unused, options nobody sets, checks that can't fail, wrappers that add nothing, tests that repeat each other, or a simpler way to do the same thing
    - Broken rules from `AGENTS.md`
 
