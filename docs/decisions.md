@@ -80,4 +80,4 @@ The website's server asks the price server for the stocks on every visit and sen
 
 ## 20. News and company numbers are extras
 
-They come from one separate request, so a slow or missing service can't hold back the price and the chart. Alpaca has news but no company numbers, so those come from Finnhub. Descriptions are our own words: the services that have them charge for them, and theirs are long and hard to read. **Cost:** a second key to look after, and a new stock needs its own description. Finnhub's free plan is for personal use, so a real product would need a paid one.
+They come from one separate request, so a slow or missing service can't hold back the price and the chart. Alpaca has news and volume but no company numbers, so those come from Finnhub. Descriptions are our own words: the services that have them charge for them, and theirs are long and hard to read. **Cost:** a second key to look after, and a new stock needs its own description. Finnhub's free plan is for personal use, so a real product would need a paid one.

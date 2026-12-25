@@ -6,15 +6,16 @@
 
 1. A longer description, the industry, headquarters and founding year of each company are kept in the shared package.
 2. A new address on the server, `/stocks/:symbol/details`, sends the news and the company's numbers. The other addresses and the socket messages stay as they are.
-3. News comes from Alpaca, with the key we already use. Market cap, P/E ratio, earnings per share, dividend yield, beta and average volume come from Finnhub, with a second free key.
-4. The server keeps news for 10 minutes and numbers for a day, so the free plans' limits are never close.
-5. Key numbers stays a two-column grid and gets longer. News is a list below it: headline, source, age and a small picture. A tap opens the article.
+3. News comes from Alpaca, with the key we already use. So does the volume, counted over every US exchange and up to 15 minutes old. Market cap, P/E ratio, earnings per share, dividend yield and beta come from Finnhub, with a second free key.
+4. The server keeps news and volume for 10 minutes and numbers for a day, so the free plans' limits are never close.
+5. Key numbers stays a two-column grid and gets longer. News is a row of cards that moves sideways, each with a picture, headline, website and age. A tap opens the article.
 
 **Not included:** analyst ratings, a page of all news, reading articles inside the app, and names of chief executives or employee counts, which go out of date.
 
 **What can go wrong:**
 
 - No key, or a service is down: that part is left out, and the rest of the page works. News and numbers are never made up
+- An article without a picture, or a picture that doesn't load: the card shows the company's logo
 - A number that doesn't exist, such as the dividend of a company that pays none: it shows "–"
 - A link that isn't a web address: the news item is left out
 
