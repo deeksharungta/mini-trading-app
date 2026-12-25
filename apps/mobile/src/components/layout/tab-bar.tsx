@@ -1,11 +1,11 @@
 import { COLORS, type TabName } from '@mini-trading/shared/client';
 import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { GlassView, isLiquidGlassAvailable } from 'expo-glass-effect';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, { LinearTransition } from 'react-native-reanimated';
+import { Tappable } from '@/components/shared/tappable';
 import { Text } from '@/components/shared/text';
 import { useTabBarSpace } from '@/hooks/use-tab-bar-space';
-import { tapLightly } from '@/lib/haptics';
 import { FLOATING_SHADOW, RADII, SCREEN_MARGIN, SMOOTH, space, TAB_BAR_HEIGHT } from '@/theme';
 import { TabIcon } from './tab-icon';
 
@@ -18,7 +18,6 @@ export function TabBar({ state, navigation }: BottomTabBarProps) {
   function open(name: string, key: string, isActive: boolean) {
     const event = navigation.emit({ type: 'tabPress', target: key, canPreventDefault: true });
     if (isActive || event.defaultPrevented) return;
-    tapLightly();
     navigation.navigate(name);
   }
   return (
@@ -32,7 +31,7 @@ export function TabBar({ state, navigation }: BottomTabBarProps) {
           const isActive = index === state.index;
           const color = isActive ? COLORS.brand : COLORS.muted;
           return (
-            <Pressable
+            <Tappable
               key={key}
               accessibilityRole="tab"
               accessibilityLabel={name}
@@ -50,7 +49,7 @@ export function TabBar({ state, navigation }: BottomTabBarProps) {
               >
                 {name}
               </Text>
-            </Pressable>
+            </Tappable>
           );
         })}
       </View>

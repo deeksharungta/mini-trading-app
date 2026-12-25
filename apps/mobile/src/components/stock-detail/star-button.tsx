@@ -2,7 +2,7 @@ import { COLORS, useWatched } from '@mini-trading/shared/client';
 import { useState } from 'react';
 import Animated from 'react-native-reanimated';
 import { Icon } from '@/components/shared/icon';
-import { tapFirmly, tapLightly } from '@/lib/haptics';
+import { tapFirmly } from '@/lib/haptics';
 import { starAdd, starRemove } from '@/theme';
 import { IconButton } from './icon-button';
 
@@ -12,8 +12,6 @@ export function StarButton({ symbol }: { symbol: string }) {
   const change = isWatched ? starAdd() : starRemove();
 
   function press() {
-    if (isWatched) tapLightly();
-    else tapFirmly();
     toggle();
     setIsPressed(true);
   }
@@ -21,6 +19,7 @@ export function StarButton({ symbol }: { symbol: string }) {
   return (
     <IconButton
       accessibilityLabel={isWatched ? 'Remove from watchlist' : 'Add to watchlist'}
+      haptic={isWatched ? undefined : tapFirmly}
       onPress={press}
     >
       {/* A new key restarts the animation. */}

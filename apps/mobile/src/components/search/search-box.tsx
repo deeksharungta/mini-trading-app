@@ -1,7 +1,8 @@
 import { COLORS } from '@mini-trading/shared/client';
 import { useRef, useState } from 'react';
-import { Pressable, StyleSheet, TextInput, View, type TextInputInstance } from 'react-native';
+import { StyleSheet, TextInput, View, type TextInputInstance } from 'react-native';
 import { Icon } from '@/components/shared/icon';
+import { Tappable } from '@/components/shared/tappable';
 import { FONT_SIZES, FONTS, LARGEST_TEXT, RADII, SCREEN_MARGIN, space } from '@/theme';
 
 interface SearchBoxProps {
@@ -38,14 +39,14 @@ export function SearchBox({ value, onChange }: SearchBoxProps) {
         style={styles.input}
       />
       {value !== '' && (
-        <Pressable
+        <Tappable
           accessibilityRole="button"
           accessibilityLabel="Clear search"
           onPress={clear}
           style={styles.icon}
         >
           <Icon name="close" color={COLORS.brand} />
-        </Pressable>
+        </Tappable>
       )}
     </View>
   );

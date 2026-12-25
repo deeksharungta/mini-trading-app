@@ -1,7 +1,8 @@
 import { COLORS, useRecentSearches } from '@mini-trading/shared/client';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { SectionTitle } from '@/components/shared/section-title';
 import { StockStrip } from '@/components/shared/stock-strip';
+import { Tappable } from '@/components/shared/tappable';
 import { Text } from '@/components/shared/text';
 import { space } from '@/theme';
 
@@ -13,7 +14,7 @@ export function RecentSearches() {
   return (
     <View style={styles.recent}>
       <SectionTitle title={TITLE}>
-        <Pressable
+        <Tappable
           accessibilityRole="button"
           accessibilityLabel="Clear recent searches"
           onPress={clear}
@@ -22,7 +23,7 @@ export function RecentSearches() {
           <Text font="medium" color={COLORS.muted}>
             Clear
           </Text>
-        </Pressable>
+        </Tappable>
       </SectionTitle>
       <StockStrip title={TITLE} stocks={stocks} text="symbol" />
     </View>

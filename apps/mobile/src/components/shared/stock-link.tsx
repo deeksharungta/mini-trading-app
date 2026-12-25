@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useAppNavigation } from '@/hooks/use-app-navigation';
 import { ENTER } from '@/theme';
+import { Tappable } from './tappable';
 
 interface StockLinkProps {
   symbol: string;
@@ -20,14 +21,14 @@ export function StockLink({ symbol, label, onOpen, style, children }: StockLinkP
   }
   return (
     <Animated.View entering={ENTER}>
-      <Pressable
+      <Tappable
         accessibilityRole="button"
         accessibilityLabel={label}
         onPress={open}
         style={({ pressed }) => [style, pressed && styles.pressed]}
       >
         {children}
-      </Pressable>
+      </Tappable>
     </Animated.View>
   );
 }

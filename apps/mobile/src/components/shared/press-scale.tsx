@@ -1,7 +1,7 @@
-import { Pressable, type PressableProps } from 'react-native';
 import Animated, { useSharedValue, withTiming } from 'react-native-reanimated';
+import { Tappable, type TappableProps } from './tappable';
 
-interface PressScaleProps extends PressableProps {
+interface PressScaleProps extends TappableProps {
   scaleTo?: number;
 }
 
@@ -10,7 +10,7 @@ export function PressScale({ scaleTo = 0.97, ...props }: PressScaleProps) {
   const animateTo = (value: number) => scale.set(withTiming(value, { duration: 150 }));
   return (
     <Animated.View style={{ transform: [{ scale }] }}>
-      <Pressable
+      <Tappable
         accessibilityRole="button"
         onPressIn={() => animateTo(scaleTo)}
         onPressOut={() => animateTo(1)}

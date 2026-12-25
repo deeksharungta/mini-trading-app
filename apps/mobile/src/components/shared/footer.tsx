@@ -1,6 +1,7 @@
 import { COLORS } from '@mini-trading/shared/client';
-import { Linking, Pressable, StyleSheet, View } from 'react-native';
+import { Linking, StyleSheet, View } from 'react-native';
 import { space } from '@/theme';
+import { Tappable } from './tappable';
 import { Text } from './text';
 
 // Stops at the gap below, so a tap on the next line doesn't open the link.
@@ -9,7 +10,7 @@ const TAP_AREA = { top: space(5), bottom: space(2), left: space(4), right: space
 export function Footer() {
   return (
     <View style={styles.footer}>
-      <Pressable
+      <Tappable
         accessibilityRole="link"
         hitSlop={TAP_AREA}
         onPress={() => Linking.openURL('https://elbstream.com/logos')}
@@ -18,7 +19,7 @@ export function Footer() {
         <Text size="link" color={COLORS.muted} style={styles.link}>
           Logos by Elbstream
         </Text>
-      </Pressable>
+      </Tappable>
       <Text size="label" color={COLORS.muted}>
         Take-home demo, not a Sarwa product
       </Text>
