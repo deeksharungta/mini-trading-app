@@ -36,8 +36,9 @@ export async function addPictures(news: NewsItem[]): Promise<NewsItem[]> {
   );
   const items = news.map((item, index) => {
     const image = pictures[index];
-    // The same picture on several articles is the website's logo.
-    const isLogo = pictures.filter((picture) => picture === image).length > 1;
+    // The same picture on several articles belongs to the website, not to the news.
+    const isShared = pictures.filter((picture) => picture === image).length > 1;
+    const isLogo = isShared || /logo|default/i.test(image ?? '');
     return { ...item, image: isLogo ? undefined : image };
   });
   // Each group stays newest first.

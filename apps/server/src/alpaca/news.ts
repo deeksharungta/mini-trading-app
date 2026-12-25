@@ -3,7 +3,8 @@ import { z } from 'zod';
 import { readable } from '../readable';
 import { findStock } from '../stocks/catalog';
 
-const MAX_ITEMS = 16;
+// More than the apps show, because many articles have no picture.
+const MAX_ITEMS = 40;
 
 const newsSchema = z.object({
   news: z.array(

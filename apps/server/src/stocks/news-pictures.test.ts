@@ -6,8 +6,9 @@ const PAGES: Record<string, string> = {
   'https://a.test/plain': '<head></head>',
   'https://a.test/picture': pictureTag('https://a.test/1.jpg?w=5&amp;h=3'),
   'https://a.test/unsafe': pictureTag('javascript:alert(1)'),
-  'https://b.test/1': pictureTag('https://b.test/logo.png'),
-  'https://b.test/2': pictureTag('https://b.test/logo.png'),
+  'https://b.test/1': pictureTag('https://b.test/site.png'),
+  'https://b.test/2': pictureTag('https://b.test/site.png'),
+  'https://c.test/1': pictureTag('https://c.test/Logo.png'),
 };
 const newsAt = (...urls: string[]) =>
   urls.map((url, id) => ({ id, url, headline: 'Hello', source: 'a.test', time: 1 }));
@@ -34,8 +35,13 @@ test("finds each article's picture, and shows those first", async () => {
 
 test("leaves out unsafe pictures and a website's own logo", async () => {
   websitesAnswer();
-  const news = newsAt('https://a.test/unsafe', 'https://b.test/1', 'https://b.test/2');
-  expect((await addPictures(news)).map(({ image }) => image)).toEqual(Array(3).fill(undefined));
+  const news = newsAt(
+    'https://a.test/unsafe',
+    'https://b.test/1',
+    'https://b.test/2',
+    'https://c.test/1',
+  );
+  expect((await addPictures(news)).map(({ image }) => image)).toEqual(Array(4).fill(undefined));
 });
 
 test('never opens an address next to the server', async () => {
