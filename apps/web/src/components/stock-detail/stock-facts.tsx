@@ -12,7 +12,8 @@ import { DIRECTION_COLORS } from '@/lib/constants';
 import { StockNews } from './stock-news';
 
 export function StockFacts({ stock }: { stock: Stock }) {
-  const { description, companyFacts, numbers, isYearLoading, bars, news } = useStockFacts(stock);
+  const { description, companyFacts, numbers, areNumbersLoading, bars, news } =
+    useStockFacts(stock);
   return (
     <div className="grid gap-8 lg:grid-cols-2 lg:gap-x-14">
       {description && (
@@ -24,14 +25,14 @@ export function StockFacts({ stock }: { stock: Stock }) {
         </Section>
       )}
       <Section title="Key numbers">
-        <FactGrid facts={numbers} isLoading={isYearLoading} />
+        <FactGrid facts={numbers} isLoading={areNumbersLoading} />
       </Section>
       <Section title="Performance">
         <Performance bars={bars} />
       </Section>
       {news.length > 0 && (
         <Section title="News" className="lg:col-span-2">
-          <StockNews news={news} />
+          <StockNews symbol={stock.symbol} news={news} />
         </Section>
       )}
     </div>

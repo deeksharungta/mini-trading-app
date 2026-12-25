@@ -34,13 +34,21 @@ export function useStockFacts(stock: Stock) {
     const { data, isPending } = histories[index]!;
     return { period, isPending, change: changeOver(period, quote, data) };
   });
+  const day = histories[PERIODS.indexOf('1D')]!;
   const year = histories[PERIODS.indexOf('1Y')]!;
   return {
     description: company?.description,
     companyFacts: company ? companyFacts(company) : [],
     news: details?.news ?? [],
-    numbers: keyNumbers(quote, stock.exchange, yearRange(year.data, quote), details?.metrics),
-    isYearLoading: year.isPending,
+    numbers: keyNumbers({
+      quote,
+      exchange: stock.exchange,
+      open: day.data?.[0]?.open,
+      pastYear: yearRange(year.data, quote),
+      volume: details?.volume,
+      metrics: details?.metrics,
+    }),
+    areNumbersLoading: day.isPending || year.isPending,
     bars: performanceBars(changes),
   };
 }

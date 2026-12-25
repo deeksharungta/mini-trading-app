@@ -60,7 +60,6 @@
   --default-transition-timing-function: var(--ease-out);
 }
 
-/* The browser's own scrollbar takes a strip of its own. This one lies on top of the content. */
 /* The rows share the list's columns, so a long price moves every row the same.
    A narrow list has no room for the small chart. With large text, the price goes under the name. */
 @utility stock-list {
@@ -71,6 +70,7 @@
   @apply col-span-full grid grid-cols-subgrid items-center border-b border-line py-2.5 pr-3 pl-4 lg:pl-5;
 }
 
+/* The browser's own scrollbar takes a strip of its own. This one lies on top of the content. */
 @utility floating-scrollbar {
   @supports (timeline-scope: --scroll) {
     @media (hover: hover) {
