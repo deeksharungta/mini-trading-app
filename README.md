@@ -138,13 +138,13 @@ Simulated prices ──────┘         └── socket: live prices ─
 
 ### Tests and checks
 
-| Tool                                  | What it does here                                                        |
-| ------------------------------------- | ------------------------------------------------------------------------ |
-| Vitest                                | 234 tests for the server, the shared logic and the website's chart scale |
-| Jest and React Native Testing Library | 9 tests that open the whole phone app and press its buttons              |
-| Playwright                            | 6 tests in a real browser, each on two screen sizes                      |
-| ESLint, Prettier and jscpd            | Find mistakes, keep one code style, and stop duplicate code              |
-| GitHub Actions                        | Runs all of the above, and the AI review on pull requests                |
+| Tool                                  | What it does here                                                  |
+| ------------------------------------- | ------------------------------------------------------------------ |
+| Vitest                                | 235 tests for the server, the shared logic and some of the website |
+| Jest and React Native Testing Library | 9 tests that open the whole phone app and press its buttons        |
+| Playwright                            | 6 tests in a real browser, each on two screen sizes                |
+| ESLint, Prettier and jscpd            | Find mistakes, keep one code style, and stop duplicate code        |
+| GitHub Actions                        | Runs all of the above, and the AI review on pull requests          |
 
 ## Decisions
 

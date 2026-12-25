@@ -22,10 +22,10 @@ export function useStockFacts(stock: Stock, firstDetails?: DetailsResponse) {
   const quote = useQuote(stock);
   const serverUrl = useServerUrl();
   // The page works without these, so they are left out until they arrive.
-  const { data: details } = useQuery({
+  const { data: details = firstDetails } = useQuery({
     queryKey: ['details', stock.symbol],
     queryFn: () => fetchDetails(serverUrl, stock.symbol),
-    initialData: firstDetails,
+    // No `initialData`, because the website's server would keep it for the next visitor.
     staleTime: DETAILS_MAX_AGE_MS,
   });
   const company = COMPANIES[stock.symbol];
