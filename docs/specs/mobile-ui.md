@@ -61,7 +61,7 @@ If it doesn't run on this Expo version or doesn't zoom smoothly, the replacement
 
 **Not included:** buying and selling, dark mode, landscape, a tablet layout, and pausing the price socket in the background, which comes with the server connection.
 
-**Tests:** the shared logic is already tested. Logic that moves to `packages/shared` gets tests in the same commit. Screens have no automated tests yet, the same as the website. They are checked by hand on a simulator or a phone.
+**Tests:** the shared logic is already tested. Logic that moves to `packages/shared` gets tests in the same commit. Jest tests the main journeys in `apps/mobile/tests`. How the screens look is checked by hand on a simulator or a phone.
 
 **Done when:**
 

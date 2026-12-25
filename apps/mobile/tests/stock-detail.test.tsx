@@ -1,0 +1,30 @@
+import { screen, userEvent } from '@testing-library/react-native';
+import { openApp, sendPrice, server } from './open-app';
+
+beforeEach(openApp);
+
+test('a stock opens with its live price, and its chart changes period', async () => {
+  const user = userEvent.setup();
+  await user.press(await screen.findByRole('button', { name: /^Apple/ }));
+  expect(await screen.findByLabelText(/^Apple chart, today/)).toBeOnTheScreen();
+
+  await user.press(screen.getByRole('button', { name: 'past year' }));
+  expect(await screen.findByLabelText(/^Apple chart, past year/)).toBeOnTheScreen();
+
+  await sendPrice('AAPL', 130);
+  expect(screen.getByLabelText(/^\$130\.00/)).toBeOnTheScreen();
+});
+
+test('a chart that fails to load can be tried again', async () => {
+  const user = userEvent.setup();
+  const stock = await screen.findByRole('button', { name: /^Microsoft/ });
+  server.isChartBroken = true;
+  await user.press(stock);
+  await user.press(await screen.findByRole('button', { name: 'past month' }));
+  // The app tries once more by itself before it says so.
+  await screen.findByText("Couldn't load the chart", {}, { timeout: 3000 });
+
+  server.isChartBroken = false;
+  await user.press(screen.getByRole('button', { name: 'Try again' }));
+  expect(await screen.findByLabelText(/^Microsoft chart, past month/)).toBeOnTheScreen();
+});

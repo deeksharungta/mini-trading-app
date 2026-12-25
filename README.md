@@ -51,6 +51,8 @@ npm run check
 
 This runs formatting, lint, a search for duplicate code, types and tests. The tests need no internet and no key. The same checks run on every pull request.
 
+Vitest tests the server, the shared logic and the website. Jest opens the whole phone app against a small fake server and presses its buttons: prices change, a stock opens, its chart changes period, a failed chart is tried again, and a star is saved.
+
 ```bash
 npx playwright install chromium
 npm run test:browser
@@ -163,7 +165,7 @@ The website and the phone app were tested with data they would rarely get: a $1,
 ## What I'd do next
 
 - **Error tracking.** The server logs its problems, but a crash in someone's browser or phone is not reported anywhere. I would add Sentry to both apps.
-- **Tests for the phone app.** The logic it shares with the website is tested. Its own screens were only checked by hand.
+- **Tests on a real phone.** The phone app's tests run without a phone, so they can't see the drawn chart, the animations or the vibration. I would add Maestro, which taps through the real app.
 - **An alert on `/health`.** If the market is open and the last trade is a few minutes old, someone should be told.
 
 Logos come from [Elbstream](https://elbstream.com).

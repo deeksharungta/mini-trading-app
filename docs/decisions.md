@@ -45,3 +45,7 @@ One free account gives live trades over a socket and years of history, for all 2
 ## 11. Vercel for the website, Railway for the server
 
 Vercel is made for Next.js. The price server has to keep running, with its sockets open and prices in memory, so it is one long-running process on Railway. Both update when `main` changes. **Cost:** two places to deploy, and updating the server closes every socket for a moment. The apps reconnect by themselves.
+
+## 12. Vitest for most tests, Jest for the phone app
+
+Vitest runs our TypeScript with no setup, so it tests the server, the shared logic and the website. Expo's own test setup is made for Jest, so the phone app uses that with React Native Testing Library. **Cost:** two test tools. `npm test` runs both, and their tests are written almost the same way.

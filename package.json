@@ -14,7 +14,7 @@
     "dev:server": "npm run dev -w @mini-trading/server",
     "typecheck": "npm run typecheck --workspaces",
     "lint": "eslint . --max-warnings 0",
-    "test": "vitest run",
+    "test": "vitest run --exclude 'apps/mobile/**' && npm test -w @mini-trading/mobile",
     "test:browser": "npm run test:browser -w @mini-trading/web",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

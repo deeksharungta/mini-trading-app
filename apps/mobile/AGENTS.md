@@ -9,5 +9,6 @@
 - Pause the price socket in the background and reconnect when the app returns.
 - Android can't close a WebSocket that is still connecting. Close it once it opens.
 - Code inside `useAnimatedStyle` runs on the UI thread. Calling a normal function there crashes the app.
+- Put screen tests in `tests/`, with one file for each part of the app. They open the whole app with `openApp`.
 - Check safe areas, large text, and both iOS and Android.
 - Expo Go can reuse an old production build. Check that the phone reaches the server before trusting a test.

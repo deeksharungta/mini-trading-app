@@ -1,0 +1,68 @@
+import { PERIOD_DAYS, type Period, type Quote, type ServerMessage } from '@mini-trading/shared';
+import { act, render } from '@testing-library/react-native';
+import App from '../App';
+
+const DAY = 24 * 60 * 60 * 1000;
+
+const quoteOf = (symbol: string, price: number): Quote => ({
+  symbol,
+  price,
+  previousClose: 100,
+  high: 500,
+  low: 50,
+});
+
+const STOCKS = [
+  { ...quoteOf('AAPL', 110), name: 'Apple', exchange: 'Nasdaq' },
+  { ...quoteOf('MSFT', 90), name: 'Microsoft', exchange: 'Nasdaq' },
+];
+
+class FakeSocket {
+  static latest: FakeSocket;
+  onopen?: () => void;
+  onmessage?: (event: { data: string }) => void;
+  send = jest.fn();
+  close = jest.fn();
+
+  constructor(readonly url: string) {
+    FakeSocket.latest = this;
+  }
+}
+
+// Set to true to make every chart fail.
+export const server = { isChartBroken: false };
+
+function answer(address: string) {
+  const { pathname, searchParams } = new URL(address);
+  if (pathname === '/stocks') return { source: 'simulated', stocks: STOCKS };
+  const period = searchParams.get('period') as Period;
+  const start = Date.now() - PERIOD_DAYS[period] * DAY;
+  return {
+    source: 'simulated',
+    symbol: pathname.split('/')[2],
+    period,
+    points: [
+      { time: start, price: 80 },
+      { time: start + DAY / 2, price: 85 },
+    ],
+  };
+}
+
+// The whole app, talking to a small fake server.
+export async function openApp() {
+  globalThis.fetch = async (address: RequestInfo | URL) => {
+    const isBroken = server.isChartBroken && String(address).includes('/history');
+    return isBroken ? Response.error() : Response.json(answer(String(address)));
+  };
+  globalThis.WebSocket = FakeSocket as unknown as typeof WebSocket;
+  await render(<App />);
+}
+
+export async function sendPrice(symbol: string, price: number) {
+  const message: ServerMessage = {
+    type: 'prices',
+    source: 'simulated',
+    quotes: [quoteOf(symbol, price)],
+  };
+  await act(async () => FakeSocket.latest.onmessage?.({ data: JSON.stringify(message) }));
+}
