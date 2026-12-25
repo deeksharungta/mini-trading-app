@@ -17,7 +17,14 @@ export function Header({ tab }: { tab: TabName }) {
           </Text>
         </View>
       ) : (
-        <Text accessibilityRole="header" size="title" font="heading" color={COLORS.brand}>
+        <Text
+          accessibilityRole="header"
+          size="title"
+          font="heading"
+          color={COLORS.brand}
+          // The title is already large, and the price status needs the rest of the line.
+          maxFontSizeMultiplier={1.1}
+        >
           {tab}
         </Text>
       )}

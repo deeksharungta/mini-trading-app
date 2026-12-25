@@ -90,6 +90,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     columnGap: space(3),
+    rowGap: space(1),
   },
   change: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space(2) },
 });

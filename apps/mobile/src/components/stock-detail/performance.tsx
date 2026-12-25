@@ -2,12 +2,14 @@ import { COLORS, type Change, type StockFacts } from '@mini-trading/shared/clien
 import { StyleSheet, View } from 'react-native';
 import { OptionalChange } from '@/components/shared/optional-change';
 import { Text } from '@/components/shared/text';
+import { useTextScale } from '@/hooks/use-text-scale';
 import { DIRECTION_COLORS, RADII, space } from '@/theme';
 
 export function Performance({ bars }: Pick<StockFacts, 'bars'>) {
+  const labelWidth = space(24) * useTextScale();
   return bars.map(({ period, label, text, change, share, isPending }) => (
     <View key={period} accessible accessibilityLabel={`${label}: ${text}`} style={styles.row}>
-      <Text size="row" color={COLORS.muted} style={styles.label}>
+      <Text size="row" color={COLORS.muted} style={{ width: labelWidth }}>
         {label}
       </Text>
       <View style={styles.bars}>
@@ -30,7 +32,6 @@ function Bar({ change, share }: { change: Change; share: number }) {
 
 const styles = StyleSheet.create({
   row: { minHeight: space(9), flexDirection: 'row', alignItems: 'center', gap: space(3) },
-  label: { width: space(24) },
   bars: {
     flex: 1,
     height: space(2),

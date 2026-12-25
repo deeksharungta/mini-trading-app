@@ -15,11 +15,11 @@ export function StockName({ stock }: { stock: Stock }) {
           size="name"
           font="heading"
           color={COLORS.brand}
-          numberOfLines={1}
+          numberOfLines={2}
         >
           {stock.name}
         </Text>
-        <Text size="label" color={COLORS.muted}>
+        <Text size="label" color={COLORS.muted} numberOfLines={1}>
           {stock.symbol} · {stock.exchange}
         </Text>
       </View>

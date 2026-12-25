@@ -50,7 +50,8 @@ If it doesn't run on this Expo version or doesn't zoom smoothly, the replacement
 - A period has no prices: a message in place of the chart
 - A logo doesn't load: the first letter of the symbol
 - The saved watchlist or recent searches are broken: start with an empty one
-- Large text is turned on: text grows up to a limit, and rows don't break
+- A price or percentage is very long: the small chart gives up its space first, then the name is cut. Digits are never cut.
+- Large text is turned on: text grows up to a limit, and rows don't break. A small chart with no room left is hidden.
 - A notch or home bar: content stays inside the safe area
 
 **Accessibility:** every row, tab, period and the star has a label for VoiceOver and TalkBack, touch targets are at least 44 points, and a rise or fall has an arrow as well as a colour.

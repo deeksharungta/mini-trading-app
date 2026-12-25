@@ -2,6 +2,7 @@ import type { Period, Quote } from '@mini-trading/shared';
 import { sparklinePath, useHistory, type Change } from '@mini-trading/shared/client';
 import { View } from 'react-native';
 import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg';
+import { useRowSpace } from '@/hooks/use-row-space';
 import { DIRECTION_COLORS, SPARKLINE } from '@/theme';
 import { Skeleton } from './skeleton';
 
@@ -17,12 +18,14 @@ export function Sparkline({
   quote,
   change,
   period = '1D',
-  width = SPARKLINE.width,
+  width: widest = SPARKLINE.width,
   height = SPARKLINE.height,
 }: SparklineProps) {
+  const width = Math.min(widest, useRowSpace().chart);
   // Leaves room for the colour below the lowest price.
   const lineHeight = height * SPARKLINE.lineShare;
   const { data: points, isPending } = useHistory(quote.symbol, period);
+  if (!width) return null;
   if (isPending) return <Skeleton width={width} height={lineHeight} />;
   if (!points?.length) return <View style={{ width, height }} />;
   const color = DIRECTION_COLORS[change?.direction ?? 'flat'];

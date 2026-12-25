@@ -16,7 +16,14 @@ export function KeyNumbers({ numbers, isYearLoading }: KeyNumbersProps) {
             <Skeleton width={space(20)} height={space(5.5)} />
           ) : (
             // A word looks heavier than digits of the same weight, so it is thinner.
-            <Text size="heading" font={isWord ? 'medium' : 'semibold'} style={styles.value}>
+            <Text
+              size="heading"
+              font={isWord ? 'medium' : 'semibold'}
+              numberOfLines={1}
+              // A cut word still reads fine, but a cut price looks like a different one.
+              adjustsFontSizeToFit={!isWord}
+              style={styles.value}
+            >
               {value ?? '–'}
             </Text>
           )}
@@ -28,7 +35,7 @@ export function KeyNumbers({ numbers, isYearLoading }: KeyNumbersProps) {
 
 const styles = StyleSheet.create({
   numbers: { flexDirection: 'row', flexWrap: 'wrap', rowGap: space(4.5), paddingTop: space(1) },
-  number: { width: '50%', gap: space(0.5) },
+  number: { width: '50%', gap: space(0.5), paddingRight: space(2) },
   // Equal-width digits keep live prices still, but look too spread out next to a word.
   value: { fontVariant: ['lining-nums', 'proportional-nums'] },
 });

@@ -19,7 +19,14 @@ export function PercentChange({ change, size = 'label' }: PercentChangeProps) {
           <Path d={ARROWS[direction]} fill={color} />
         </Svg>
       )}
-      <Text size={size} font="medium" color={color}>
+      <Text
+        size={size}
+        font="medium"
+        color={color}
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        style={styles.percent}
+      >
         {formatPercent(percent)}
       </Text>
     </View>
@@ -28,4 +35,5 @@ export function PercentChange({ change, size = 'label' }: PercentChangeProps) {
 
 const styles = StyleSheet.create({
   change: { flexDirection: 'row', alignItems: 'center', gap: space(1) },
+  percent: { flexShrink: 1 },
 });

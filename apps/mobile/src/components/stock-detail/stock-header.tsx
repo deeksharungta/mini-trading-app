@@ -41,11 +41,16 @@ export function StockHeader({ stock, isPricePassed }: StockHeaderProps) {
 const styles = StyleSheet.create({
   // The buttons are wider than their icons, so less space here lines the icons up with the page.
   header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: space(2.5) },
+  // Large text can make this too wide. The change then wraps to a second line, which is hidden.
   price: {
     flex: 1,
+    height: space(6.5),
+    overflow: 'hidden',
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: space(2),
+    columnGap: space(2),
+    rowGap: space(6.5),
   },
 });
