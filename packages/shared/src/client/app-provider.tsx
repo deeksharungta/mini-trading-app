@@ -7,6 +7,7 @@ import { ServerUrlContext, useServerUrl } from './hooks/use-server-url';
 import { useStocks } from './hooks/use-stocks';
 import { startPriceFeed } from './server/price-feed';
 import { createQueryClient } from './server/queries';
+import { sendEvents, type Analytics } from './store/analytics';
 import { loadLists, syncLists, type DeviceStorage } from './store/saved-lists';
 import { createStore } from './store/store';
 
@@ -18,6 +19,7 @@ const queryClient = createQueryClient();
 interface AppProviderProps {
   serverUrl: string;
   storage: DeviceStorage;
+  analytics?: Analytics;
   // Saves the page from moving when the watchlist arrives. A website can't wait, because its server has no lists.
   waitForLists?: boolean;
   children: ReactNode;
@@ -26,6 +28,7 @@ interface AppProviderProps {
 export function AppProvider({
   serverUrl,
   storage,
+  analytics,
   waitForLists = false,
   children,
 }: AppProviderProps) {
@@ -35,6 +38,8 @@ export function AppProvider({
     loadLists(store, storage).then(() => setAreListsLoaded(true));
     return syncLists(store, storage);
   }, [storage]);
+
+  useEffect(() => analytics && sendEvents(store, analytics), [analytics]);
 
   return (
     <ServerUrlContext value={serverUrl}>

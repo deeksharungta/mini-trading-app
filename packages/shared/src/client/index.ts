@@ -26,6 +26,7 @@ export * from './lib/chart/sparkline';
 export * from './lib/chart/time-labels';
 export * from './lib/chart/timings';
 export * from './lib/chart/zoom-ranges';
+export type { Analytics } from './store/analytics';
 export type { DeviceStorage } from './store/saved-lists';
 export { fetchDetails, fetchStocks, historiesUrl, historyUrl, stocksUrl } from './server/requests';
 export * from './theme/colors';
