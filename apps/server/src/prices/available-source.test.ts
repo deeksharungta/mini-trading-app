@@ -105,3 +105,15 @@ test('uses simulated prices when Alpaca refuses the key, and logs it once', asyn
   expect(market.isMarketOpen).toHaveBeenCalledTimes(6);
   expect(log.mock.calls).toEqual([['Alpaca answered with 401']]);
 });
+
+test('says when it switches, and only then', async () => {
+  const { market, stream, source, onSwitch } = await startPrices();
+  source();
+  await stream().onReady();
+  source();
+  source();
+  market.isMarketOpen.mockResolvedValue(false);
+  await vi.advanceTimersByTimeAsync(60_000);
+  source();
+  expect(onSwitch.mock.calls).toEqual([['live'], ['simulated']]);
+});

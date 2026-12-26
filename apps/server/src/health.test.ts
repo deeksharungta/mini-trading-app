@@ -35,3 +35,19 @@ test('counts the apps that are connected', async () => {
   socket.close();
   await vi.waitFor(async () => expect((await health()).connections).toBe(1));
 });
+
+test('reports its own errors, but not bad requests', async () => {
+  const onError = vi.fn();
+  const problem = new Error('No prices');
+  const prices = {
+    getQuotes: () => {
+      throw problem;
+    },
+    getHistory: vi.fn(),
+  };
+  const server = buildServer({ prices, onError });
+  await server.inject('/stocks/AAPL/history?period=2D');
+  expect(onError).not.toHaveBeenCalled();
+  await server.inject('/stocks');
+  expect(onError.mock.calls).toEqual([[problem]]);
+});

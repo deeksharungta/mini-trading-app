@@ -36,9 +36,11 @@ export async function startPrices({
   };
   const log = vi.fn();
   const feed = new LiveFeed(market as MarketData, log);
-  const prices = new AvailableSource(feed);
+  const onSwitch = vi.fn();
+  const prices = new AvailableSource(feed, onSwitch);
   await feed.start();
   return {
+    onSwitch,
     prices,
     market,
     log,

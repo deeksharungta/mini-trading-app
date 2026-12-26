@@ -1,6 +1,7 @@
 import { DEFAULT_SERVER_PORT } from '@mini-trading/shared';
 import { Alpaca } from './alpaca/requests';
 import { finnhubMetrics } from './finnhub/metrics';
+import { startMonitoring } from './monitoring';
 import { AvailableSource } from './prices/available-source';
 import { LiveFeed } from './prices/live-feed';
 import { buildServer } from './server';
@@ -12,6 +13,7 @@ const secret = process.env.ALPACA_API_SECRET;
 const keys = id && secret ? { id, secret } : undefined;
 const alpaca = keys && new Alpaca(keys);
 const finnhubKey = process.env.FINNHUB_API_KEY;
+const monitoring = process.env.POSTHOG_KEY ? startMonitoring(process.env.POSTHOG_KEY) : undefined;
 const feed = alpaca && new LiveFeed(alpaca, console.warn);
 await feed?.start();
 const loadDetails = detailsFrom({
@@ -22,8 +24,9 @@ const loadDetails = detailsFrom({
 });
 const server = buildServer({
   logger: true,
-  prices: feed && new AvailableSource(feed),
+  prices: feed && new AvailableSource(feed, monitoring?.onSwitch),
   loadDetails,
+  onError: monitoring?.onError,
 });
 
 // 0.0.0.0 lets a phone on the same Wi-Fi reach the server.

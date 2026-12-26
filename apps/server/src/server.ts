@@ -11,6 +11,7 @@ interface ServerOptions {
   prices?: PriceSource;
   loadDetails?: LoadDetails;
   socket?: PriceSocketOptions;
+  onError?: (error: Error) => void;
 }
 
 export function buildServer({
@@ -18,10 +19,15 @@ export function buildServer({
   prices = new SimulatedSource(),
   loadDetails = detailsFrom(),
   socket,
+  onError,
 }: ServerOptions = {}) {
   const server = Fastify({ logger });
   // Any website may read these prices: they are public and there are no accounts.
   server.register(cors);
+  // An error with a status below 500 is a bad request, not a problem here.
+  server.addHook('onError', async (_request, _reply, error) => {
+    if ((error.statusCode ?? 500) >= 500) onError?.(error);
+  });
   registerHealthRoute(server, prices);
   registerStockRoutes(server, prices, loadDetails);
   registerPriceSocket(server, prices, socket);
