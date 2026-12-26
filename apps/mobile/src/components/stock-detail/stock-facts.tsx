@@ -8,6 +8,7 @@ import {
 } from '@mini-trading/shared/client';
 import { StyleSheet, View } from 'react-native';
 import { OptionalChange } from '@/components/shared/price';
+import { ReadMore } from '@/components/ui/read-more';
 import { SectionTitle } from '@/components/ui/section-title';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Text } from '@/components/ui/text';
@@ -21,9 +22,7 @@ export function StockFacts({ stock }: { stock: Stock }) {
       {description && (
         <View>
           <SectionTitle title="About" />
-          <Text size="link" color={COLORS.muted} style={styles.description}>
-            {description}
-          </Text>
+          <ReadMore text={description} />
           <View style={styles.company}>
             <FactGrid facts={companyFacts} />
           </View>
@@ -94,7 +93,6 @@ function Bar({ change, share }: { change: Change; share: number }) {
 
 const styles = StyleSheet.create({
   facts: { gap: space(6), marginTop: space(2), marginHorizontal: SCREEN_MARGIN },
-  description: { lineHeight: space(6) },
   company: { marginTop: space(4) },
   numbers: { flexDirection: 'row', flexWrap: 'wrap', rowGap: space(4.5), paddingTop: space(1) },
   number: { width: '50%', gap: space(0.5), paddingRight: space(2) },

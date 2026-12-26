@@ -2,6 +2,7 @@ import type { DetailsResponse, Stock } from '@mini-trading/shared';
 import { useStockFacts } from '@mini-trading/shared/client';
 import { Suspense, use, type ReactNode } from 'react';
 import { PercentChange } from '@/components/shared/price';
+import { ReadMore } from '@/components/ui/read-more';
 import { Skeleton } from '@/components/ui/skeleton';
 
 interface StockFactsProps {
@@ -31,7 +32,7 @@ function Facts({ stock, details }: { stock: Stock; details?: DetailsResponse }) 
     <div className="grid gap-8">
       {description && (
         <Section title="About">
-          <p className="text-muted">{description}</p>
+          <ReadMore key={stock.symbol} text={description} />
           <dl className="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-sm">
             {companyFacts.map(({ label, value }) => (
               <div key={label} className="flex gap-1">

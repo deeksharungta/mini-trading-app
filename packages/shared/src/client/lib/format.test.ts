@@ -7,6 +7,7 @@ import {
   formatPercent,
   formatPrice,
   priceFlash,
+  splitText,
 } from './format';
 
 test('prices have a comma for thousands and two decimals', () => {
@@ -60,4 +61,12 @@ test('a price flashes in the direction it moved, but only when the shown price c
   expect(priceFlash(138.95, 138.97)).toBe('gain');
   expect(priceFlash(138.95, 138.92)).toBe('loss');
   expect(priceFlash(138.951, 138.953)).toBeUndefined();
+});
+
+test('a long text is cut after a whole word and loses nothing, and a short one is left alone', () => {
+  const text = `${'word '.repeat(28)}Windows, tablets and phones`;
+  const { start, rest } = splitText(text, 150);
+  expect(start).toMatch(/Windows$/);
+  expect(start + rest).toBe(text);
+  expect(splitText('A bank.')).toEqual({ start: 'A bank.', rest: '' });
 });

@@ -22,6 +22,14 @@ test('a stock shows its company and numbers', async () => {
   expect(await screen.findByText('1.20')).toBeOnTheScreen();
 });
 
+test('a description opens in full and closes again', async () => {
+  const user = userEvent.setup();
+  await user.press(await screen.findByRole('button', { name: /^Apple/ }));
+  await user.press(await screen.findByRole('button', { name: 'Read more' }));
+  await user.press(await screen.findByRole('button', { name: 'Read less' }));
+  expect(screen.getByRole('button', { name: 'Read more' })).toBeOnTheScreen();
+});
+
 test('a chart that fails to load can be tried again', async () => {
   const user = userEvent.setup();
   const stock = await screen.findByRole('button', { name: /^Microsoft/ });

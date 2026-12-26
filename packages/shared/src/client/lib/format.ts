@@ -56,3 +56,12 @@ export function priceFlash(before: number, after: number) {
   if (formatPrice(before) === formatPrice(after)) return undefined;
   return after > before ? 'gain' : 'loss';
 }
+
+export const SHORT_TEXT = 130;
+
+// Cuts a long text after a whole word. The rest starts with what was left out, such as a comma.
+export function splitText(text: string, length = SHORT_TEXT) {
+  if (text.length <= length) return { start: text, rest: '' };
+  const start = text.slice(0, length).replace(/[,.]?\s\S*$/, '');
+  return { start, rest: text.slice(start.length) };
+}

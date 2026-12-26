@@ -41,6 +41,16 @@ test('a chart switches to candles, which show their prices, and back', async ({ 
   await expect(chart).not.toContainText('Open');
 });
 
+test('a description opens in full', async ({ page }) => {
+  await page.goto('/stock/MSFT');
+  const description = page.getByRole('paragraph').filter({ hasText: /^Microsoft develops/ });
+  await expect(description).toContainText('… Read more', { useInnerText: true });
+  await expect(description).not.toContainText('OpenAI', { useInnerText: true });
+
+  await page.getByRole('button', { name: 'Read more' }).click();
+  await expect(description).toContainText('OpenAI. Read less', { useInnerText: true });
+});
+
 test('a starred stock is still in the watchlist after a refresh', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Microsoft in watchlist' }).click();
