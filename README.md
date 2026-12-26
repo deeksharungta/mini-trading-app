@@ -70,21 +70,44 @@ This opens the website in a real browser, on a computer-sized and a phone-sized 
 
 ![Alpaca and Finnhub send data to the server. The server sends live prices over a socket and everything else over REST. The shared package keeps both, and the website and phone app show them.](docs/architecture.excalidraw.png)
 
-To change this drawing, open the picture in [Excalidraw](https://excalidraw.com).
-
-| Folder            | What it is                                                      |
-| ----------------- | --------------------------------------------------------------- |
-| `apps/web`        | Website: Next.js, Tailwind, Liveline                            |
-| `apps/mobile`     | Phone app: Expo, React Native, React Navigation                 |
-| `apps/server`     | Price server: Fastify                                           |
-| `packages/shared` | Used by both apps: types, API and socket client, Redux, formats |
-| `docs`            | Decisions, the spec for each feature, and how AI was used       |
-| `.claude`         | AI setup: skills, a reviewer agent and settings                 |
-
 - **One price source.** The server reads prices through one interface with a real and a simulated version. Nothing else knows which one is running.
 - **Checked at the edges.** Every server answer and socket message is checked with zod before it is used.
 - **Lost connections.** The apps keep the last prices, say that they are reconnecting, and recover by themselves. The phone app stops the socket in the background.
 - **Only what you see.** A price change re-renders one row, not the whole list.
+
+### Folders
+
+```
+apps/
+├── web/                  Website: Next.js, Tailwind, Liveline
+│   ├── src/app/          Pages
+│   ├── src/components/   One folder per feature, plus shared/ and ui/
+│   ├── src/design/       The design page, kept apart from the app
+│   └── e2e/              Browser tests
+├── mobile/               Phone app: Expo, React Native, React Navigation
+│   ├── src/components/   One folder per feature, plus shared/ and ui/
+│   ├── src/hooks/        Phone-only hooks
+│   └── tests/            Screen tests
+└── server/               Price server: Fastify
+    ├── src/prices/       One interface for prices, with a real and a simulated version
+    ├── src/alpaca/       One folder for each data provider
+    ├── src/finnhub/
+    ├── src/socket/       Sends live prices to the apps
+    └── src/stocks/       The stock list and company numbers
+packages/
+└── shared/               Used by both apps
+    ├── src/              Types and checks for everything the server sends
+    └── src/client/
+        ├── server/       API and socket client
+        ├── store/        Redux: live prices, watchlist, recent searches
+        ├── hooks/        What the screens call
+        ├── lib/          Formats, search and chart maths
+        └── theme/        Colours and icons
+docs/                     Decisions, the spec for each feature, and how AI was used
+.claude/                  AI setup: skills, a reviewer agent and settings
+```
+
+A feature gets its own folder. Code two features need moves to `shared/`, and code both apps need moves to `packages/shared`. Features never import from each other.
 
 ## Everything used
 
