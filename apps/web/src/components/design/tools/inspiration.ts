@@ -9,7 +9,7 @@ export const INSPIRATION: Tool[] = [
   {
     name: 'Finany',
     url: 'https://in.pinterest.com/pin/987625393259541060/',
-    text: 'The watchlist cards on the phone, the arrows next to each change, and the stock page as one card.',
+    text: 'The arrows next to each change, and the website’s stock page as one card.',
   },
   {
     name: 'Perps screen',

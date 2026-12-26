@@ -78,6 +78,16 @@ export const APP_PACKAGES: Tool[] = [
     url: 'https://alpaca.markets',
     text: 'Real prices while the market is open.',
   },
+  {
+    name: 'Finnhub',
+    url: 'https://finnhub.io',
+    text: 'Company numbers, such as market cap and P/E ratio.',
+  },
+  {
+    name: 'PostHog',
+    url: 'https://posthog.com',
+    text: 'Shows which features people use, and what crashes.',
+  },
 ];
 
 export const NOT_CHOSEN: Tool[] = [

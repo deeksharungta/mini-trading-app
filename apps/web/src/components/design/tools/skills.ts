@@ -26,11 +26,6 @@ export const ANIMATION_SKILLS: Tool[] = [
     url: 'https://aiforui.dev/skills/fix-layout-shift',
     text: 'A last check that nothing jumps while a page loads.',
   },
-  {
-    name: 'animate-expo',
-    url: 'https://aiforui.dev/skills/animate-expo',
-    text: 'Advice for the phone app. Read, but not used yet.',
-  },
 ];
 
 export const OTHER_SKILLS: Tool[] = [
