@@ -12,6 +12,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { AppState } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { posthog } from '@/lib/analytics';
 import { AppNavigation } from '@/navigation';
 
 // While developing, Expo knows the address of the computer it runs on. The server runs there too.
@@ -42,7 +43,7 @@ export default function App() {
   return (
     <GestureHandlerRootView>
       {/* Already here while the fonts load, so the prices load at the same time. */}
-      <AppProvider serverUrl={SERVER_URL} storage={AsyncStorage} waitForLists>
+      <AppProvider serverUrl={SERVER_URL} storage={AsyncStorage} analytics={posthog} waitForLists>
         {isReady && <AppNavigation />}
         <StatusBar style="dark" />
       </AppProvider>

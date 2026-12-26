@@ -3,7 +3,12 @@ import {
   createBottomTabNavigator,
   type BottomTabNavigationOptions,
 } from '@react-navigation/bottom-tabs';
-import { createStaticNavigation, DefaultTheme } from '@react-navigation/native';
+import {
+  createNavigationContainerRef,
+  createStaticNavigation,
+  DefaultTheme,
+  type ParamListBase,
+} from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { Animated, Easing, useWindowDimensions } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
@@ -16,6 +21,7 @@ import { StockScreen } from '@/components/stock-detail/stock-screen';
 import { WatchlistScreen } from '@/components/watchlist/watchlist-screen';
 import type { TabParams } from '@/hooks/use-app-navigation';
 import { useAnnounce } from '@/hooks/use-announce';
+import { posthog } from '@/lib/analytics';
 
 // The curve iPhones use when one page pushes another.
 const PAGE_CHANGE: BottomTabNavigationOptions['transitionSpec'] = {
@@ -63,6 +69,15 @@ const Stack = createNativeStackNavigator({
 });
 
 const Navigation = createStaticNavigation(Stack);
+const navigation = createNavigationContainerRef<ParamListBase>();
+let lastScreen: string | undefined;
+
+function sendScreen() {
+  const route = navigation.getCurrentRoute();
+  if (!route || route.key === lastScreen) return;
+  lastScreen = route.key;
+  posthog?.screen(route.name, { ...route.params });
+}
 
 const theme = {
   ...DefaultTheme,
@@ -77,5 +92,7 @@ const theme = {
 
 export function AppNavigation() {
   useAnnounce(usePriceStatus().label);
-  return <Navigation theme={theme} />;
+  return (
+    <Navigation ref={navigation} theme={theme} onReady={sendScreen} onStateChange={sendScreen} />
+  );
 }
