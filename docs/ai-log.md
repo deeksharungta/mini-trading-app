@@ -8,7 +8,7 @@ Built with Claude Code. This log shows how the work was directed, what AI got wr
 2. **Build:** shared code first, then server, web and mobile.
 3. **Check:** formatting runs after every edit. `npm run check` covers the rest.
 4. **Review:** a separate reviewer agent reads the change.
-5. **Commit:** each commit is approved first.
+5. **Commit:** small commits, each with its tests.
 
 ## The setup
 
@@ -243,3 +243,15 @@ The home page logged a React error after someone opened Apple's page. The server
 > On a small screen, "Read more" seems to press itself when I open a stock.
 
 Next.js keeps the page you leave, so a description opened once was still open on the next visit, and the page scrolled down to it. It now closes when you leave the stock. A test covers it, and `apps/web/AGENTS.md` has a rule for it.
+
+### News that was built, then removed
+
+> If the news comes from an API, it has to be the latest. Otherwise, remove it from both apps and the server.
+
+AI added news with pictures to the stock page. Few companies had recent articles with a picture, so the row was often old or half empty. After two hours of fixing it, all of it was removed. The brief never asked for news.
+
+### Analytics that held the page back
+
+> Add PostHog to the website, the phone app and the server. First, research how teams use it in production. Then use what you find to write a spec that explains how it would work in each of the three, what it should track, and what it should leave out. We'll decide from the spec before any code is written.
+
+AI's first version loaded PostHog as soon as the page could be used. On a slow connection, the main content then took 3.6 seconds instead of 0.7. PostHog now loads after everything else, and the page is just as fast with it as without.
