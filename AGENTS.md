@@ -17,6 +17,7 @@ Each app has its own `AGENTS.md` with the rules for that app. Reasons behind cho
 npm run dev          # server and website
 npm run dev:mobile   # mobile app
 npm run check        # format, lint, duplicates, types, tests
+npm run test:browser # the website in a real browser
 ```
 
 Run `npm test` before changing anything, so you know what already works.
@@ -43,6 +44,7 @@ Run `npm test` before changing anything, so you know what already works.
 
 - Read, print or commit `.env` files or API keys.
 - Show simulated prices as real ones.
+- Send anything private to PostHog, such as search text. New events go in `analytics.ts`.
 - Skip, delete or weaken a test or lint rule to make a check pass.
 - Add login, a database, or buying and selling. They are out of scope.
 

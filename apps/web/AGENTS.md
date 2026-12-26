@@ -6,7 +6,7 @@
 - Everything works with a keyboard and shows a visible focus state.
 - Check pages at 200% text size on a phone-sized screen.
 - Re-render only the row whose price changed.
-- The first stocks and prices come with the page, through `FirstStocks`. Show any other saved or loaded data only after the page has hydrated, so the server and browser render the same thing first.
+- The first stocks, prices and company numbers come with the page, through `first-data.ts`. Show any other saved or loaded data only after the page has hydrated, so the server and browser render the same thing first.
 - Next.js keeps the pages you leave, with their state. Reset what shouldn't still be open when someone comes back.
 - Don't pass `initialData` to a query. The server shares its saved data between visitors.
 - `globals.css` uses the shared `COLORS` by name. Search it before removing a colour, because no check notices a missing one.

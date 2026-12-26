@@ -14,7 +14,7 @@ description: Use when asked to commit. Runs the checks and writes a Conventional
    feat(server): stream live prices over a socket
    ```
 
-   - Types: `feat`, `fix`, `docs`, `test`, `refactor`, `perf`, `ci`, `chore`
+   - Types: `feat`, `fix`, `docs`, `test`, `refactor`, `perf`, `style`, `ci`, `chore`
    - Scopes: `web`, `mobile`, `server`, `shared`, or none
    - Say what the change does. Add a body only when the reason isn't obvious.
 

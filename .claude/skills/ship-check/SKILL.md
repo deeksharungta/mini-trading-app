@@ -26,5 +26,6 @@ Report each item as pass, fail or not applicable.
 - [ ] A starred stock is still starred after a refresh
 - [ ] The app recovers after the network drops
 - [ ] The browser console has no errors
+- [ ] Starring a stock shows up in PostHog. It can take a few minutes
 
 If something fails, roll back to the last working deployment first, then fix it.
