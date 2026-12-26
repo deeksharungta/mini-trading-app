@@ -2,7 +2,8 @@
 
 import { catchError } from 'next/error';
 import Link from 'next/link';
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
+import { reportError } from '@/lib/analytics';
 import { Button, buttonStyle } from './button';
 
 interface MessageProps {
@@ -44,7 +45,13 @@ function MessageButton({ label = 'Try again', ...action }: NonNullable<MessagePr
   );
 }
 
-export function CrashMessage({ retry }: { retry: () => void }) {
+interface CrashMessageProps {
+  error: unknown;
+  retry: () => void;
+}
+
+export function CrashMessage({ error, retry }: CrashMessageProps) {
+  useEffect(() => reportError(error), [error]);
   return (
     <Message
       title="Something went wrong"
@@ -55,4 +62,6 @@ export function CrashMessage({ retry }: { retry: () => void }) {
 }
 
 // For the parts of a page that error.tsx doesn't cover, such as the ones in a layout.
-export const CrashGuard = catchError((_: object, { retry }) => <CrashMessage retry={retry} />);
+export const CrashGuard = catchError((_: object, { error, retry }) => (
+  <CrashMessage error={error} retry={retry} />
+));

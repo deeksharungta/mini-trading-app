@@ -7,6 +7,9 @@ export const SITE_URL = DOMAIN ? `https://${DOMAIN}` : 'http://localhost:3000';
 export const SERVER_URL =
   process.env.NEXT_PUBLIC_SERVER_URL ?? `http://localhost:${DEFAULT_SERVER_PORT}`;
 
+// Our own address in front of PostHog, because ad blockers often block theirs.
+export const POSTHOG_PATH = '/pulse';
+
 export const DEFAULT_SYMBOL = 'AAPL';
 export const stockPath = (symbol: string) => `/stock/${symbol}`;
 

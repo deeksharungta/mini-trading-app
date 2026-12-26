@@ -1,10 +1,11 @@
 'use client';
 
 import { searchStocks, useStocks, useWatchedStocks } from '@mini-trading/shared/client';
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
 import { CrashGuard, Message } from '@/components/ui/message';
 import { HeadShake, TapTheStar, WaitingRows } from '@/components/ui/pictures';
 import { useAddress } from '@/hooks/use-address';
+import { analytics } from '@/lib/analytics';
 import { moveWithArrowKeys } from '@/lib/browser';
 import { DEFAULT_SYMBOL } from '@/lib/constants';
 import { ListSkeleton } from './list-skeleton';
@@ -40,6 +41,12 @@ export function StockList() {
   function selectTab(next: ListTab) {
     setTab(next);
     scrollToFirstRow();
+  }
+
+  function leaveList({ target }: MouseEvent) {
+    savedScroll.current = window.scrollY;
+    if (!query || !(target instanceof HTMLAnchorElement)) return;
+    analytics.capture('search:stock_open', { symbol: target.pathname.split('/')[2]! });
   }
 
   const matches = searchStocks(stocks ?? [], query);
@@ -83,7 +90,7 @@ export function StockList() {
         key={tab}
         className="stock-list **:scroll-mt-48 split:**:scroll-mt-3"
         onKeyDown={moveWithArrowKeys}
-        onClick={() => (savedScroll.current = window.scrollY)}
+        onClick={leaveList}
       >
         {found.map((stock) => (
           <StockRow

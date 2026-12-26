@@ -19,12 +19,13 @@ export default defineConfig({
       cwd: '../..',
       url: `${SERVER_URL}/health`,
       // An empty key keeps the prices simulated, even when there is one in `.env`.
-      env: { PORT: '4100', ALPACA_API_KEY: '' },
+      env: { PORT: '4100', ALPACA_API_KEY: '', POSTHOG_KEY: '' },
     },
     {
       command: 'npm run build && npm start -- -p 3200',
       url: WEB_URL,
-      env: { NEXT_PUBLIC_SERVER_URL: SERVER_URL },
+      // Not a real key, so analytics can be tested.
+      env: { NEXT_PUBLIC_SERVER_URL: SERVER_URL, NEXT_PUBLIC_POSTHOG_KEY: 'test' },
       timeout: 180_000,
     },
   ],
