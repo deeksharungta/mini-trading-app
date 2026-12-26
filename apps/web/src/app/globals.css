@@ -40,8 +40,6 @@
   --spacing: 4px;
   --container-phone: 23.4375rem;
   --container-tight: 15rem;
-  --grid-template-columns-performance: 6rem 1fr minmax(4.5rem, max-content);
-  --grid-template-columns-performance-tight: 1fr auto;
   --grid-template-columns-page: clamp(320px, 40%, 408px) 1fr;
   --grid-template-columns-stock-row: auto minmax(4.5rem, 1fr) minmax(0, 68px)
     minmax(4.75rem, max-content) auto;
