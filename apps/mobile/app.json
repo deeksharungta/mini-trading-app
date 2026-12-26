@@ -21,8 +21,13 @@
       "expo-font",
       [
         "expo-splash-screen",
-        { "backgroundColor": "#07351a", "image": "./assets/splash-icon.png", "imageWidth": 200 }
-      ]
+        {
+          "backgroundColor": "#07351a",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200
+        }
+      ],
+      "expo-localization"
     ]
   }
 }
