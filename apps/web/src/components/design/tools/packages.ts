@@ -44,7 +44,7 @@ export const DESIGN_PACKAGES: Tool[] = [
   {
     name: 'Heroicons',
     url: 'https://heroicons.com',
-    text: 'One set of icons for both apps, so a star looks the same everywhere.',
+    text: 'The icons in both apps.',
   },
   {
     name: 'Elbstream',

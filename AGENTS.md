@@ -2,12 +2,12 @@
 
 A small trading app: a live stock list, a stock page with a price chart, and a watchlist.
 
-| Folder            | What it is                                              |
-| ----------------- | ------------------------------------------------------- |
-| `apps/web`        | Next.js website                                         |
-| `apps/mobile`     | Expo / React Native app                                 |
-| `apps/server`     | Fastify API and price socket                            |
-| `packages/shared` | Types, API and socket client, Redux logic, price format |
+| Folder            | What it is                                                          |
+| ----------------- | ------------------------------------------------------------------- |
+| `apps/web`        | Next.js website                                                     |
+| `apps/mobile`     | Expo / React Native app                                             |
+| `apps/server`     | Fastify API and price socket                                        |
+| `packages/shared` | The stocks, types, API and socket client, Redux logic, price format |
 
 Each app has its own `AGENTS.md` with the rules for that app. Reasons behind choices are in `docs/decisions.md`.
 
@@ -26,7 +26,8 @@ Run `npm test` before changing anything, so you know what already works.
 
 - Search for existing code before writing new code.
 - Put anything both apps need in `packages/shared`.
-- Live prices, the watchlist, connection status, and the chosen period and chart live in Redux. The stock list and price history live in TanStack Query.
+- Live prices, the watchlist, recent searches, connection status, and the chosen period and chart live in Redux. The stock list, price history and company numbers live in TanStack Query.
+- Add or change a stock only in `packages/shared/src/companies.json`. Alpaca's free plan allows 30.
 - Check data from the server at runtime before using it.
 - Keep every digit of a price visible while it animates. A price with a missing digit looks like a different price.
 - Put tests in the same commit as the code they cover.

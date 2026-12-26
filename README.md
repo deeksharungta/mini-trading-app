@@ -1,20 +1,17 @@
 # Mini Trading App
 
-A small trading app for the web and for phones. It has a live list of 20 US stocks, a page for each stock with a chart, and a watchlist.
+A small trading app for the web and for phones, with 20 US stocks.
 
 **Try it:** https://mini-trading-app.vercel.app
-
-The website runs on Vercel and the price server on Railway.
 
 ![The website: the stock list beside Apple's page, with its live price and chart](apps/web/src/components/design/screens/web.webp)
 
 ![The phone app: the stock list, a stock with candles, and the watchlist](apps/web/src/components/design/screens/phone.webp)
 
-- **Stock list:** names, logos and prices that update live over a socket. You can search it.
-- **Stock page:** the live price, the day's high and low, and a chart for 1D, 1W, 1M, 1Y and 5Y, as a line or as candles.
-- **Watchlist:** star a stock and it shows everywhere. It is saved on the device.
-
-With an Alpaca key, prices are real while the US market is open. The rest of the time, or without a key, they are simulated. The app always says which one you are looking at.
+- **Stock list:** each stock's name, logo, price, change for the day and a small chart. Prices update live over a socket. You can search by name, by symbol, or by something the company is known for, such as "iphone" for Apple.
+- **Stock page:** the price and a chart for 1D, 1W, 1M, 1Y and 5Y, as a line or as candles. Prices are real, from Alpaca, while the US market is open and simulated the rest of the time, and a label always says which one you are looking at. Move along the chart to see the price at any point. Below it are what the company does, its key numbers and its performance.
+- **Watchlist:** star a stock and it shows in the watchlist tab, and at the top of the phone's home screen. It is saved on the device, in `localStorage` on the website and AsyncStorage on the phone.
+- **Only on the phone:** Home can show just the rising or falling stocks. Search shows your recent searches and the day's biggest moves.
 
 **In this file:** [Run it](#run-it) · [How it works](#how-it-works) · [Everything used](#everything-used) · [Decisions](#decisions) · [How AI was used](#how-ai-was-used) · [What I'd do next](#what-id-do-next)
 
@@ -47,11 +44,11 @@ Without a key the server simulates prices. To see real ones, create a free [Alpa
 cp apps/server/.env.example apps/server/.env
 ```
 
-Put your key and secret in `apps/server/.env`, then restart the server. The same key brings the volume and beta on the stock page. For market cap, P/E ratio and other company numbers, add a free [Finnhub](https://finnhub.io) key to the same file. Anything without a key is left out, never made up. Real prices show while the US market is open: 9:30 am to 4:00 pm in New York on trading days, and shorter on a few days such as Christmas Eve.
+Put your key and secret in `apps/server/.env`, then restart the server. The same key brings the volume and beta on the stock page. For the other company numbers, add a free [Finnhub](https://finnhub.io) key to the same file.
 
 ### Analytics (optional)
 
-Usage and crashes can go to [PostHog](https://posthog.com). Without a key, nothing is sent. To turn it on, create a project in PostHog's EU region and switch on cookieless tracking in its settings. Then put the project's key in the `.env` file of `apps/web`, `apps/mobile` and `apps/server`. Each has a `.env.example` with the right name for it.
+Usage and crashes can go to [PostHog](https://posthog.com). Without a key, nothing is sent. To turn it on, create a project in PostHog's EU region and switch on cookieless tracking and exception autocapture in its settings. Then put the project's key in the `.env` file of `apps/web`, `apps/mobile` and `apps/server`. Each has a `.env.example` with the right name for it.
 
 Pages, screens and the events in [`analytics.ts`](packages/shared/src/client/store/analytics.ts) are sent. Names, search text and cookies are not.
 
@@ -63,14 +60,14 @@ npm run check
 
 This runs formatting, lint, a search for duplicate code, types and tests. The tests need no internet and no key. The same checks run on GitHub for every pull request and every push to `main`.
 
-Vitest tests the server, the shared logic and the website. Jest opens the whole phone app against a small fake server and presses its buttons: prices change, a stock opens, its chart changes period and switches to candles, a failed chart is tried again, and a star is saved.
+The browser tests have their own command. The first line is only needed once.
 
 ```bash
 npx playwright install chromium
 npm run test:browser
 ```
 
-This opens the website in a real browser, on a computer-sized and a phone-sized screen. It checks that prices move, a stock's chart changes period and switches to candles, and a star is still there after a refresh. The first command is only needed once.
+The phone and browser tests go through the main steps: prices change, a chart changes period and switches to candles, and a star is saved. The phone app was also tested by hand in Expo Go, and on an iPhone simulator, an Android emulator, an iPhone and a Samsung phone.
 
 ### Is it running?
 
@@ -78,104 +75,126 @@ This opens the website in a real browser, on a computer-sized and a phone-sized 
 
 ## How it works
 
-![Alpaca and Finnhub send data to the server. The server sends live prices over a socket and everything else over REST. The shared package keeps both, and the website and phone app show them.](docs/architecture.excalidraw.png)
+![Alpaca and Finnhub send data to the server on Railway. The server sends live prices over a socket and everything else over REST. The shared package keeps both, and the phone app and the website use all of it. The website, on Vercel, also gets the first prices for the page. The apps and the server send usage and crashes to PostHog.](docs/architecture.excalidraw.png)
 
 - **One price source.** The server reads prices through one interface with a real and a simulated version. Nothing else knows which one is running.
-- **Checked at the edges.** Every server answer and socket message is checked with zod before it is used.
 - **Lost connections.** The apps keep the last prices, say that they are reconnecting, and recover by themselves. The phone app stops the socket in the background.
-- **Only what you see.** A price change re-renders one row, not the whole list.
+- **When a service fails.** If Alpaca stops answering, the server continues with simulated prices from the last real ones, and the label changes. If the company numbers don't load, the price and chart still do.
+- **One row at a time.** A price change re-renders its own row, not the whole list.
+- **Built to grow.** One request brings the history for every small chart, instead of one for each row. A new stock is one entry in `companies.json`, and a new price provider is one new folder, connected in `index.ts`.
+- **Limits on the server.** One address can make 1,000 requests a minute. The socket limits how big a message is, how many it accepts, and how many stocks one app can follow. A slow connection gets no new prices until it has received the last ones.
+- **A link for every stock.** Each has its own address, title and description, and a shared link shows a picture. A sitemap lists them for search engines.
+- **Usage and crashes.** Both apps and the server send them to PostHog. Six named events show what people use: adding or removing a star, changing the period or the chart type, opening a stock from search, and losing the connection.
 
 ### Folders
 
 ```
 apps/
-├── web/                  Website: Next.js, Tailwind, Liveline
-│   ├── src/app/          Pages
-│   ├── src/components/   One folder per feature, plus shared/, ui/ and the design page
-│   └── e2e/              Browser tests
-├── mobile/               Phone app: Expo, React Native, React Navigation
-│   ├── src/components/   One folder per feature, plus shared/ and ui/
-│   ├── src/hooks/        Phone-only hooks
-│   └── tests/            Screen tests
-└── server/               Price server: Fastify
-    ├── src/prices/       One interface for prices, with a real and a simulated version
-    ├── src/alpaca/       One folder for each data provider
-    ├── src/finnhub/
-    ├── src/socket/       Sends live prices to the apps
-    └── src/stocks/       The stock list and company numbers
+├── web/                      The website: Next.js, Tailwind, Liveline
+│   ├── src/app/              Pages and global styles
+│   ├── src/components/
+│   │   ├── stock-list/       The list, its tabs and its search box
+│   │   ├── stock-detail/     The stock page: chart, key numbers and performance
+│   │   ├── layout/           The header, the live or simulated label, and the app's setup
+│   │   ├── shared/           Used by both features: price, logo and star
+│   │   ├── ui/               Used anywhere: buttons, icons, messages, loading shapes
+│   │   └── design/           The design page, with the versions that were tried
+│   ├── src/hooks/            useChartData, useStarPress, useAddress
+│   ├── src/lib/              The first prices, saving in the browser, analytics
+│   └── e2e/                  Tests in a real browser
+├── mobile/                   The phone app: Expo, React Native, React Navigation
+│   ├── src/components/
+│   │   ├── home/             The first screen: the stock list and its filters
+│   │   ├── stock-detail/     The stock page, with the chart drawn for touch
+│   │   ├── search/           Search, recent searches and the day's biggest moves
+│   │   ├── watchlist/        Starred stocks, and how they did over each period
+│   │   ├── layout/           The header, the bottom bar and the crash screen
+│   │   ├── shared/           Used by several screens: rows, price, logo, small charts
+│   │   └── ui/               Used anywhere: buttons, text, messages, loading shapes
+│   ├── src/hooks/            useZoom, useTouchedCandle, useListSpace, useAnnounce, more
+│   ├── src/lib/              Vibration and analytics
+│   └── tests/                Tests that open the whole app
+└── server/                   The price server: Fastify
+    ├── src/prices/           Chooses real or simulated prices, and makes the simulated ones
+    ├── src/alpaca/           Asks Alpaca for history, and listens to live trades
+    ├── src/finnhub/          Asks Finnhub for company numbers
+    ├── src/socket/           Sends price changes to every open app
+    └── src/stocks/           The REST routes, their limit, and the company numbers
 packages/
-└── shared/               Used by both apps
-    ├── src/              Types and checks for everything the server sends
-    └── src/client/
-        ├── server/       API and socket client
-        ├── store/        Redux: live prices, watchlist, recent searches
-        ├── hooks/        What the screens call
-        ├── lib/          Formats, search and chart maths
-        └── theme/        Colours and icons
-docs/                     Decisions, the spec for each feature, and how AI was used
-.claude/                  AI setup: skills, a reviewer agent and settings
+└── shared/
+    ├── src/                  Types, zod checks and the 20 stocks, for the server too
+    └── src/client/           Code for both apps
+        ├── server/           Requests, the socket and reconnecting
+        ├── store/            Redux slices, and saving lists on the device
+        ├── hooks/            useStocks, useQuote, useChart, useStockFacts, useWatched, more
+        ├── lib/              Price formats, search and key numbers
+        │   └── chart/        Chart maths: zoom, candles and labels
+        └── theme/            Colours and icons
+docs/                         Decisions, a spec for each feature, and the AI log
+.claude/                      AI setup: skills, a reviewer agent and settings
+.github/                      Runs the checks and the AI review on GitHub
 ```
 
-A feature gets its own folder. Code two features need moves to `shared/`, and code both apps need moves to `packages/shared`. Features never import from each other. Only the design page does, to show them.
+This is a monorepo: the website (Next.js), the phone app (Expo), the server (Fastify) and a shared package are in one repo. Each app builds its own screens. Everything behind them is in `packages/shared`: server requests, the socket, live prices, the watchlist, search and chart maths. The server uses the same package for its types and checks.
 
 ## Everything used
 
-### Both apps
+### Web and mobile
 
-| Tool                                          | What it does here                                                                                         |
-| --------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| TypeScript                                    | Every app and the server, in strict mode                                                                  |
-| npm workspaces                                | Keeps the apps, the server and the shared code in one repo, with no extra tool                            |
-| [Redux Toolkit](https://redux-toolkit.js.org) | Live prices, the watchlist, the connection status and the chosen chart. Each row reads only its own price |
-| [TanStack Query](https://tanstack.com/query)  | Loading, errors and caching for the stock list and price history                                          |
-| [zod](https://zod.dev)                        | Checks what the server sends, because TypeScript can't check data that arrives while the app is running   |
-| [PostHog](https://posthog.com)                | Which features people use, and crashes in the apps and the server. Off without a key                      |
-| [Heroicons](https://heroicons.com)            | One set of icons, so a star looks the same everywhere                                                     |
-| Figtree and Newsreader                        | Free Google fonts: Figtree for text and prices, Newsreader for headings                                   |
-| [Elbstream](https://elbstream.com)            | Company logos. If one doesn't load, the first letter of the symbol takes its place                        |
+| Tool                                          | What it does here                                                   |
+| --------------------------------------------- | ------------------------------------------------------------------- |
+| TypeScript                                    | The language for both apps and the server, in strict mode           |
+| npm workspaces                                | Links the apps, the server and the shared package in one install    |
+| [Redux Toolkit](https://redux-toolkit.js.org) | State: live prices, watchlist, connection status and chosen chart   |
+| [TanStack Query](https://tanstack.com/query)  | Requests and caching: stock list, price history and company numbers |
+| [zod](https://zod.dev)                        | Checks server answers and socket messages while the app runs        |
+| [PostHog](https://posthog.com)                | Usage and crash reports from the apps and the server                |
+| [Heroicons](https://heroicons.com)            | Icons                                                               |
+| Figtree and Newsreader                        | Google fonts: Figtree for text and prices, Newsreader for headings  |
+| [Elbstream](https://elbstream.com)            | Company logos, with the symbol's first letter as a fallback         |
 
-### Website
+### Web only
 
-| Tool                                    | What it does here                                                                                                  |
-| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| [Next.js](https://nextjs.org)           | Pages. Every stock has its own link                                                                                |
-| [Tailwind CSS](https://tailwindcss.com) | Styles. Colours, fonts and sizes come from one theme                                                               |
-| [Liveline](https://benji.org/liveline)  | The chart's line. It is made for live prices: it moves smoothly and zooms between periods. The candles are our own |
+| Tool                                    | What it does here                                  |
+| --------------------------------------- | -------------------------------------------------- |
+| [Next.js](https://nextjs.org)           | Pages, links and server rendering                  |
+| [Tailwind CSS](https://tailwindcss.com) | Styles, from one theme of colours, fonts and sizes |
+| [Liveline](https://benji.org/liveline)  | The line chart. The candles are our own code       |
 
-### Phone app
+### Mobile only
 
-| Tool                                                                              | What it does here                                                              |
-| --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| [Expo](https://expo.dev) and React Native                                         | One codebase for iPhone and Android                                            |
-| [React Navigation](https://reactnavigation.org)                                   | The tabs, and swiping back from a stock                                        |
-| [react-native-livechart](https://github.com/brandtnewlabs/react-native-livechart) | The same kind of chart as the website, because Liveline only runs in a browser |
-| React Native Skia                                                                 | Draws that chart, and our own candles on top of it                             |
-| Reanimated and Gesture Handler                                                    | Most animations, and touching the chart to see a price                         |
-| React Native SVG                                                                  | The small charts in the list, the icons and the pictures                       |
-| Expo GlassEffect                                                                  | The glass bottom bar on iPhones that support it. Other phones get a white one  |
-| Expo Haptics                                                                      | A small vibration on every tap, and a firmer one when a stock is starred       |
-| Expo SplashScreen                                                                 | The app icon on dark green while the app opens                                 |
-| AsyncStorage                                                                      | Saves the watchlist and recent searches on the phone                           |
+| Tool                                                                              | What it does here                                    |
+| --------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| [Expo](https://expo.dev) and React Native                                         | The iPhone and Android app, from one codebase        |
+| [React Navigation](https://reactnavigation.org)                                   | Bottom tabs and the stock screen                     |
+| [react-native-livechart](https://github.com/brandtnewlabs/react-native-livechart) | The line chart. Liveline only works in a browser     |
+| React Native Skia                                                                 | Draws the line chart and our own candles             |
+| Reanimated and Gesture Handler                                                    | Animations, and touch on the chart                   |
+| React Native SVG                                                                  | Small charts, icons and pictures on empty screens    |
+| Expo GlassEffect                                                                  | The glass bottom bar, white on phones without glass  |
+| Expo Haptics                                                                      | Vibration on taps and stars                          |
+| Expo SplashScreen                                                                 | The opening screen                                   |
+| AsyncStorage                                                                      | Saves the watchlist and recent searches on the phone |
 
 ### Server and hosting
 
-| Tool                             | What it does here                                                                       |
-| -------------------------------- | --------------------------------------------------------------------------------------- |
-| [Fastify](https://fastify.dev)   | The price server. It is small, easy to test, and has an official socket plugin          |
-| [Alpaca](https://alpaca.markets) | Real prices. One free account gives live trades over a socket and years of history      |
-| [Finnhub](https://finnhub.io)    | Company numbers such as market cap, P/E ratio and dividend yield                        |
-| Railway                          | Runs the server, which has to stay on to keep its sockets open and its prices in memory |
-| Vercel                           | Runs the website                                                                        |
+| Tool                             | What it does here                                                                |
+| -------------------------------- | -------------------------------------------------------------------------------- |
+| [Fastify](https://fastify.dev)   | The price server, with its official plugins for the socket and the request limit |
+| [Alpaca](https://alpaca.markets) | Live trades over a socket, and years of price history                            |
+| [Finnhub](https://finnhub.io)    | Market cap, P/E ratio and dividend yield                                         |
+| Railway                          | Runs the server                                                                  |
+| Vercel                           | Runs the website                                                                 |
 
 ### Tests and checks
 
-| Tool                                  | What it does here                                                  |
-| ------------------------------------- | ------------------------------------------------------------------ |
-| Vitest                                | 241 tests for the server, the shared logic and some of the website |
-| Jest and React Native Testing Library | 12 tests that open the whole phone app and press its buttons       |
-| Playwright                            | 12 tests in a real browser, each on two screen sizes               |
-| ESLint, Prettier and jscpd            | Find mistakes, keep one code style, and stop duplicate code        |
-| GitHub Actions                        | Runs all of the above, and the AI review on pull requests          |
+| Tool                                  | What it does here                                                                         |
+| ------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Vitest                                | 243 tests for the server, the shared logic and some of the website                        |
+| Jest and React Native Testing Library | 14 tests. Most open the whole phone app against a small fake server and press its buttons |
+| Playwright                            | 12 tests in a real browser, each on a computer-sized and a phone-sized screen             |
+| ESLint, Prettier and jscpd            | Lint, formatting and duplicate code                                                       |
+| GitHub Actions                        | Runs the checks and the AI review                                                         |
 
 ## Decisions
 
@@ -183,35 +202,31 @@ A feature gets its own folder. Code two features need moves to `shared/`, and co
 
 ### What else was considered
 
-| Chosen                      | Instead of             | Why                                                                                                       |
-| --------------------------- | ---------------------- | --------------------------------------------------------------------------------------------------------- |
-| Next.js and Expo            | One Expo app for both  | Each feels right on its own platform. The cost is building screens twice                                  |
-| React Navigation            | Expo Router            | Simple to follow for a few screens. The cost is that links don't open in the phone app yet                |
-| Redux Toolkit               | Zustand                | Part of the stack this app is built for, with one clear place for live data. The cost is more setup       |
-| TanStack Query beside Redux | Only one of them       | Requested data needs caching and retries. Live data needs one place that changes many times a minute      |
-| Fastify                     | Hono, Express, Next.js | Route testing, logging and types are included. It is separate from Next.js because it has to keep running |
-| Railway for the server      | Vercel for everything  | Prices need one process that keeps running                                                                |
-| Vitest and Jest             | One test tool          | Vitest needs no setup here, but Expo's test setup is made for Jest                                        |
-| npm workspaces              | Turborepo              | Checks are fast enough without its caching                                                                |
+| Chosen                        | Instead of                           | Why                                                                                                                                                                                                                                                                                                                   |
+| ----------------------------- | ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A website and a phone app     | Only one of them                     | The brief doesn't say web or mobile, and Sarwa has both, so I built both: Next.js for web and Expo for mobile. Prices, the watchlist, search and the chart maths are written once and shared. Only the screens are built twice.                                                                                       |
+| React Navigation              | Expo Router                          | It is in Sarwa's tech stack. The screens, the bottom bar and the page animations are all set in one file, screens stay in their feature's folder, and it also works without Expo. Expo Router's main gains are automatic links and web pages, and the website here is Next.js.                                        |
+| Redux Toolkit                 | Zustand                              | It is in Sarwa's tech stack. Every change is a named action, such as a stock being starred. Analytics listens to those actions in one file, instead of having code in every screen. The cost: more setup than Zustand.                                                                                                |
+| TanStack Query beside Redux   | Only one of them                     | They hold two kinds of data. Price history is requested, and TanStack Query already handles loading, errors, retries and caching. Live prices arrive by themselves every second, with nothing to request, and go into Redux. Both are in Sarwa's tech stack.                                                          |
+| Fastify                       | Hono, Express                        | Fastify fits this server better than Express. Logging, route testing and TypeScript types come with it, and Express needs a separate package for each. Hono is made to run on many platforms, such as Cloudflare and Bun. At this scale, with five routes and one socket on a single Node server, that wasn't needed. |
+| A separate server, on Railway | Next.js routes on Vercel             | Alpaca allows one live connection per key, so one process has to hold it and send the prices to everyone. Vercel closes a socket when its time limit is reached, five minutes on the free plan. Railway keeps one process running.                                                                                    |
+| Vitest and Jest               | One test tool                        | Vitest runs the TypeScript of the server, the shared code and the website with no setup. The phone app needs stand-ins for the native parts of a phone, and Expo's official test setup provides them for Jest.                                                                                                        |
+| PostHog                       | Separate tools for usage and crashes | At this size, one tool is enough. It shows what people use and what breaks, on the website, the phone app and the server. On the website it loads after the page, and doesn't slow it down.                                                                                                                           |
+| npm workspaces                | Turborepo                            | npm already links the packages and runs the scripts of each one. Turborepo adds caching, which skips work that hasn't changed. All the checks take about a minute on GitHub without it, and it can be added later without moving any files.                                                                           |
 
 ### How it is built
 
-- **Two apps, one shared package.** Next.js for the web and Expo for phones, so each feels right on its platform. Screens are written twice; everything else is shared.
-- **A real server instead of mock data in the app.** Live prices need a connection that stays open, and both apps need the same prices.
-- **Real prices when available, simulated otherwise.** The app works right after cloning and always shows live updates. A label says which prices you are looking at.
-- **With real prices, 1D means one trading day,** not the last 24 hours. The charts leave out the hours when the market is closed. Simulated prices never stop, so there 1D is the last 24 hours.
-- **Simulated prices behave like real ones.** They come from the server in the same format, change all the time, and every chart ends at the live price.
-- **One request for both charts.** Each step of the history has its open, high, low and last price, so switching between line and candles loads nothing new.
-- **No login, database, buying or selling.** The brief asks for a list, a stock page and a watchlist, so the time went there.
+- **A real server instead of mock data in the app.** Both apps get the same prices, over a real socket.
+- **With real prices, 1D means one trading day,** not the last 24 hours. The charts leave out the hours when the market is closed. With simulated prices, 1D is the last 24 hours.
+- **Simulated prices behave like real ones.** With them, the app works right after cloning and when the market is closed. They come from the server in the same format, change all the time, and every chart ends at the live price.
+- **One request for both charts.** Each step of the history has its open, high, low and last price. The line and the candles use the same data.
+- **How the watchlist is saved.** Starring a stock adds its symbol to a list in Redux, and the list is saved on the device straight away. Only symbols are saved, such as `["AAPL", "MSFT"]`. When the app opens again, it reads the saved list, checks it with zod and puts it back in Redux. A damaged list is ignored, and the watchlist starts empty. Open website tabs update each other. Two devices don't, because there are no accounts.
 
 ### Design
 
-- **It follows Sarwa's branding,** so it feels like part of the same product. Charts, profit and loss use a brighter green and red, because the brand's dark green looks nearly black on a thin line.
-- **The chart zooms between periods.** It doesn't draw a new line each time. All the periods are joined into one line, and each one shows a part of it.
-- **The line comes first, candles are one tap away.** A line is easier to read. Candles also show where the price opened, and how high and low it went. Both charts have the same height and labels, so nothing moves when you switch.
-- **Candles zoom too.** Small candles stretch and join into the bigger ones, so a day still looks like part of its week.
-- **Prices stay readable while they change.** The whole price flashes green or red and fades back. No digit moves on its own, because a price with a missing digit looks like a different price.
-- **Prices come with the page.** The website's server puts the stocks and prices in the page itself, so they show in 0.7 seconds instead of 2.9. Both versions were timed side by side in Chrome, on a slow 4G connection and a processor slowed down four times.
+- **It follows Sarwa's branding:** their logo, dark green and gold. Charts, profit and loss use a brighter green and red.
+- **The line comes first, candles are one tap away.** A line is easier to read. Candles also show the open, high and low. Both charts have the same height and labels.
+- **Prices come with the page.** The website's server puts the stocks and prices in the page itself. They show in 0.7 seconds instead of 2.9, timed side by side in Chrome on a slow 4G connection and a processor slowed down four times.
 - **Nothing jumps while loading.** Grey shapes sit where the content will be. Errors have a "Try again" button, and empty screens suggest what to do next.
 - **The two apps match, but aren't copies.** They share colours, fonts, icons and wording. The website has a card layout, and the phone app is one open white page.
 - **It uses the space it has.** On a wide screen the list and the stock are side by side. On a small one they are separate pages, and the phone app has tabs for Home, Search and Watchlist.
@@ -219,15 +234,15 @@ A feature gets its own folder. Code two features need moves to `shared/`, and co
 
 **Tried and changed:**
 
-| First version                               | Now                                  | Why                                                          |
-| ------------------------------------------- | ------------------------------------ | ------------------------------------------------------------ |
-| Single digits rolled when a price changed   | The whole price flashes              | Halfway through, a rolling price looked like a different one |
-| The chart drew a new line for each period   | It zooms                             | A zoom shows that 1D is the end of 1W                        |
-| The phone's chart drew itself from the left | It appears at once, with its labels  | Waiting for a drawing to finish felt slow                    |
-| Candles faded or slid between periods       | Small candles join into bigger ones  | It flashed, and didn't look like one chart                   |
-| The candle button had a grey background     | Only the icon, spaced like a period  | The background made it look selected                         |
-| Loading rows rolled like a slot machine     | Still grey rows with a band of light | Calmer to look at while waiting                              |
-| Search started with every stock             | It starts with recent searches       | Home already lists every stock                               |
+| First version                               | Now                                                                 | Why                                                          |
+| ------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------ |
+| Single digits rolled when a price changed   | The whole price flashes green or red                                | Halfway through, a rolling price looked like a different one |
+| The chart drew a new line for each period   | It zooms. All the periods are one line, and each shows a part of it | A zoom shows that 1D is the end of 1W                        |
+| The phone's chart drew itself from the left | It appears at once, with its labels                                 | Waiting for a drawing to finish felt slow                    |
+| Candles faded or slid between periods       | Small candles join into bigger ones                                 | It flashed, and didn't look like one chart                   |
+| The candle button had a grey background     | Only the icon, spaced like a period                                 | The background made it look selected                         |
+| Loading rows rolled like a slot machine     | They stay still, with a band of light                               | Calmer to look at while waiting                              |
+| Search started with every stock             | It starts with recent searches                                      | Home already lists every stock                               |
 
 The [design page](https://mini-trading-app.vercel.app/design) shows the other versions, moving, with the apps and designs that inspired them.
 
@@ -238,9 +253,9 @@ This project was built with Claude Code.
 1. **Spec.** Each feature starts with a short spec in [docs/specs](docs/specs).
 2. **Build.** Claude follows the rules in [AGENTS.md](AGENTS.md) and the skills in [.claude/skills](.claude/skills).
 3. **Check.** `npm run check` runs before every commit, and new tests are proven by breaking the code once.
-4. **Break it.** Both apps are filled with difficult data to see what breaks. See [Breaking it on purpose](#breaking-it-on-purpose).
-5. **Review.** A [reviewer agent](.claude/agents/reviewer.md) reads the change. It also runs on GitHub for every pull request.
-6. **Merge.** Work went through pull requests that a person merged, up to [number 44](https://github.com/deeksharungta/mini-trading-app/pull/44). After that it went straight to `main` in small commits, including the candles, company numbers and PostHog. The same checks ran there, but not the review on GitHub. In a team, everything would go through a pull request.
+4. **Break it.** Both apps are filled with [difficult data](#breaking-it-on-purpose) to see what breaks.
+5. **Review.** A [reviewer agent](.claude/agents/reviewer.md) reads the change before it is committed.
+6. **Merge.** Every pull request gets the checks, the reviewer agent and a human review before it is merged.
 
 [docs/ai-log.md](docs/ai-log.md) has the prompts, what AI got wrong, and what changed because of it.
 
@@ -256,21 +271,19 @@ This project was built with Claude Code.
 | [commit](.claude/skills/commit/SKILL.md)                 | Runs the checks and writes the commit message                            |
 | [pull-request](.claude/skills/pull-request/SKILL.md)     | Splits work into small pull requests, and handles their review           |
 | [ship-check](.claude/skills/ship-check/SKILL.md)         | What to check before and after going live                                |
-| [reviewer](.claude/agents/reviewer.md)                   | An agent that reviews a change without editing it, also on GitHub        |
+| [reviewer](.claude/agents/reviewer.md)                   | An agent that reviews a change without editing it                        |
 | [settings.json](.claude/settings.json)                   | Formats every file after an edit, and stops Claude from reading API keys |
 
 ### Skills from other people
 
 - [Emil Kowalski's animation skills](https://github.com/emilkowalski/skills), in the order from [AI for UI](https://aiforui.dev/existing-app), helped decide what should move and what should stay still. Some of their changes were undone because the list felt rushed.
-- [break-ui](https://www.ui-skills.com/skills/emilkowalski/break-ui) was used to test difficult data.
+- [break-ui](https://www.ui-skills.com/skills/emilkowalski/break-ui), also by Emil Kowalski, has the difficult data to try.
 - [tstack](https://github.com/t3dotgg/tstack) was the starting point for the pull request skill.
 - [frontend-design](https://github.com/anthropics/claude-plugins-official) was used for the first design.
 
-**Tested on:** an iPhone simulator, an Android emulator, Expo Go, and two real phones.
-
 ### Breaking it on purpose
 
-The website and the phone app were tested with data they would rarely get: a $1,234,567.89 price, a price under a cent, very long names, a price that never moves, no stocks at all, and very large text. This follows Emil Kowalski's [break-ui](https://www.ui-skills.com/skills/emilkowalski/break-ui) skill.
+The website and the phone app were tested with data they would rarely get: a $1,234,567.89 price, a price under a cent, very long names, a price that never moves, no stocks at all, and very large text.
 
 **Website:** the longest price ran under the star, and a price of $0.0042 showed as $0.00.
 
@@ -288,9 +301,20 @@ The [design page](https://mini-trading-app.vercel.app/design#difficult-data) sho
 
 ## What I'd do next
 
-- **More than one server.** Prices are kept in memory, so one server runs today. To run several, one price service would send prices to all of them through Redis.
-- **Better crash reports.** Crashes on the website and server reach PostHog, but they point at the built code. Uploading source maps would point them at ours. A crash on a phone still has to be tested.
-- **Automatic tests on a phone.** I tested the app by hand on an iPhone and a Samsung phone. Its automatic tests run without a phone, so they can't see the drawn chart, the animations or the vibration. I would add Maestro, which taps through the real app.
-- **An alert on `/health`.** If the market is open and the last trade is a few minutes old, someone should be told.
+**For more stocks**
 
-Logos come from [Elbstream](https://elbstream.com).
+- **More stocks, and search for any US stock.** I will connect search to Alpaca's full list, and people will be able to open and star any stock, not only these 20. This needs Alpaca's paid plan, because the free one gives live prices for 30 stocks at most.
+- **Draw only the rows on screen, on the website too.** The phone app already does this. With 20 stocks, it didn't feel important on the website. As the list grows I will add it there, and both apps will load live prices and small charts only for the rows people can see.
+
+**For more people**
+
+- **Sentry.** I will add Sentry for crashes. It shows the exact line of our code that broke, the release it started in, and which screens are slow. PostHog stays for usage.
+- **Several servers.** Today one server does everything. I will move prices into their own service, which sends them to every server through Redis.
+- **Caching.** The server already keeps price history for a minute, and company numbers for up to a day, in its own memory. I will move that to Redis, where every server can use it, and put a CDN in front so repeated chart requests don't reach the server at all.
+- **Opening without internet.** I will save the last prices on the device and show them with the time they are from.
+
+**For a bigger team**
+
+- **A speed limit in the checks.** A pull request should fail if it slows down the website's first load or adds too much JavaScript.
+- **Screenshot tests.** Playwright already checks that the website works. I will also use it to check how it looks, by comparing each screen with its last approved picture.
+- **Tests on a real phone.** I will add Maestro, which taps through the real app like a person, chart and animations included.

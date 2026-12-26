@@ -7,7 +7,7 @@
 1. One Alpaca client does all the talking to Alpaca: current prices, price history, market hours and the live trade stream. Every answer is checked with a zod schema.
 2. A live `PriceSource` keeps the latest price of each stock in memory, so requests and sockets never wait for Alpaca.
 3. A third `PriceSource` chooses between live and simulated. Routes, sockets and both apps stay as they are.
-4. Simulated prices start from the last real price, or from the catalog price if there has never been one.
+4. Simulated prices start from the last real price, or from the stock's start price in `companies.json` if there has never been one.
 
 | When                                                      | The app shows                                                                |
 | --------------------------------------------------------- | ---------------------------------------------------------------------------- |
@@ -36,9 +36,9 @@
 - [x] No test needs the internet or a key
 - [x] With a real key and an open market, both apps show "Live from IEX", and every chart ends at the live price
 - [ ] The label and charts change when the market closes, without a reload
-- [ ] The key never appears in a log or a response
+- [x] The key never appears in a log or a response
 
-**Still to check with an open market:** whether free history includes the last 15 minutes. If not, the chart joins its last point to the live price with a straight line.
+**The newest minutes:** Alpaca's free plan holds back the last 15 minutes of prices from all exchanges together. The charts use IEX only. If a chart's last point is ever old, it joins the live price with a straight line.
 
 **Result:** built as planned, and running on the live server with a real key. Real prices were tested in the app while the market was open. While it is closed, the simulated prices carry on from the last real ones. The boxes left open are partly covered by tests, but not every case is.
 

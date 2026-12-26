@@ -25,12 +25,13 @@
 - The server is off, answers with an error, or sends a list or chart in the wrong shape: the "Try again" message that is already built
 - The stock list can't load: the label says "Not connected". The website tries again by itself when the internet returns
 - A request takes more than 10 seconds: it counts as failed. A failed request is tried once more, so "Try again" shows after about 20 seconds at most
+- Too many requests from one address: the server refuses them for up to a minute, and they count as failed
 - The connection is lost while prices are on screen: they stay, and the label says "Reconnecting", or "Simulated, reconnecting"
 - A socket message in the wrong shape: it is ignored, and the app keeps working
 
 **Not included:** real prices, which came [in the next step](real-prices.md).
 
-**Tests:** the shared code gets tests with a fake server, a fake socket and a fake clock, so they need no internet and no waiting. The screens are checked by hand in both apps.
+**Tests:** the shared code gets tests with a fake server, a fake socket and a fake clock, so they need no internet and no waiting. The screens were checked by hand at first. Playwright now tests the website and Jest tests the phone app.
 
 **Done when:**
 

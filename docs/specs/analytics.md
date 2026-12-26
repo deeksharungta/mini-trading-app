@@ -44,7 +44,7 @@ What we take from this: a short list of named events, nothing private, and error
 
 1. Also needs four Expo packages: file-system, application, device and localization. Both phones need a new build.
 2. Screen views are sent by hand, because PostHog's automatic ones only work up to React Navigation 6 and we use 7.
-3. JavaScript crashes only. Crashes in native code need another plugin.
+3. JavaScript crashes only. Crashes in native code need another plugin. A crash outside a screen, such as in a timer, is only sent when exception autocapture is on in PostHog's settings.
 
 **Server:** `posthog-node`
 
@@ -62,7 +62,7 @@ What we take from this: a short list of named events, nothing private, and error
 - **Tracking every click.** It is noise. Named events answer our questions.
 - **Feature flags and A/B tests.** Nothing to roll out yet.
 - **Search text, names, emails or accounts.**
-- **Readable stack traces from uploaded source maps.** They need a secret key in the build. A good next step.
+- **Readable stack traces.** They need source maps, uploaded with a secret key in the build. Sentry is [the next step](../../README.md#what-id-do-next) for this.
 
 ## What can go wrong
 
@@ -73,12 +73,15 @@ What we take from this: a short list of named events, nothing private, and error
 
 ## Done when
 
-- [ ] An event and a test crash from each app show up in PostHog
+- [x] Events from the website and both phones show up in PostHog
+- [x] A test crash from the website and from the server shows up
+- [x] A test crash on a screen shows up from both phones
+- [x] A test crash outside a screen shows up from both phones, including one that closes the app
 - [x] Without a key, no app sends anything
 - [x] The website sets no PostHog cookie, and opens as fast as before
 - [x] Tests cover the event list without using the internet
-- [x] The README says PostHog where it suggests Sentry today
+- [x] The README lists PostHog and says what is sent
 
 ## Result
 
-Built for the website, phone app and server. On the live website and on two real phones, screens, stars and chart periods reach PostHog in about three minutes. Test crashes from the website and the server arrive too. A crash on a phone is still to be tested, because it needs a build that crashes on purpose. One change from the plan: the website loads PostHog after the page instead of in `instrumentation-client.ts`, because loading it first held the page back.
+Built for the website, phone app and server. On the live website and on two real phones, screens, stars and chart periods reach PostHog in about three minutes. Test crashes from the website, the server and both phones arrive too. When a crash closes the phone app, the report is sent the next time it opens. One change from the plan: the website loads PostHog after the page instead of in `instrumentation-client.ts`, because loading it first held the page back.
