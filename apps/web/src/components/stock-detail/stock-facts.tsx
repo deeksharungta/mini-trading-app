@@ -37,9 +37,11 @@ function Facts({ stock, details }: { stock: Stock; details?: DetailsResponse }) 
     <div className="grid gap-8 lg:grid-cols-2 lg:gap-x-14">
       {description && (
         <Section title="About" className="lg:col-span-2">
-          <div className="grid gap-5 lg:grid-cols-2 lg:gap-x-14">
-            <p className="max-w-prose text-muted">{description}</p>
-            <FactGrid facts={companyFacts} />
+          <p className="mb-5 text-muted">{description}</p>
+          {/* Two grids, so the facts line up with the sections below. */}
+          <div className="grid gap-4 lg:grid-cols-2 lg:gap-x-14">
+            <FactGrid facts={companyFacts.slice(0, 2)} />
+            <FactGrid facts={companyFacts.slice(2)} />
           </div>
         </Section>
       )}
