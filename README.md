@@ -6,6 +6,10 @@ A small trading app for the web and for phones. It has a live list of 20 US stoc
 
 The website runs on Vercel and the price server on Railway.
 
+![The website: the stock list beside Apple's page, with its live price and chart](apps/web/src/components/design/screens/web.webp)
+
+![The phone app: the stock list, a stock with candles, and the watchlist](apps/web/src/components/design/screens/phone.webp)
+
 - **Stock list:** names, logos and prices that update live over a socket. You can search it.
 - **Stock page:** the live price, the day's high and low, and a chart for 1D, 1W, 1M, 1Y and 5Y, as a line or as candles.
 - **Watchlist:** star a stock and it shows everywhere. It is saved on the device.
@@ -16,7 +20,7 @@ With an Alpaca key, prices are real while the US market is open. The rest of the
 
 ## Run it
 
-You need Node 22.13 or newer. No account or API key is needed.
+You need Node 24. No account or API key is needed.
 
 ```bash
 npm install
@@ -47,7 +51,9 @@ Put your key and secret in `apps/server/.env`, then restart the server. The same
 
 ### Analytics (optional)
 
-Usage and crashes can go to [PostHog](https://posthog.com). Set the project's key as `NEXT_PUBLIC_POSTHOG_KEY` for the website, `EXPO_PUBLIC_POSTHOG_KEY` for the phone app and `POSTHOG_KEY` for the server. Without a key, nothing is sent. The full list of events is in [`analytics.ts`](packages/shared/src/client/store/analytics.ts). No names, search text or cookies.
+Usage and crashes can go to [PostHog](https://posthog.com). Without a key, nothing is sent. To turn it on, create a project in PostHog's EU region and switch on cookieless tracking in its settings. Then put the project's key in the `.env` file of `apps/web`, `apps/mobile` and `apps/server`. Each has a `.env.example` with the right name for it.
+
+Pages, screens and the events in [`analytics.ts`](packages/shared/src/client/store/analytics.ts) are sent. Names, search text and cookies are not.
 
 ### Checks
 
@@ -205,7 +211,7 @@ A feature gets its own folder. Code two features need moves to `shared/`, and co
 - **The line comes first, candles are one tap away.** A line is easier to read. Candles also show where the price opened, and how high and low it went. Both charts have the same height and labels, so nothing moves when you switch.
 - **Candles zoom too.** Small candles stretch and join into the bigger ones, so a day still looks like part of its week.
 - **Prices stay readable while they change.** The whole price flashes green or red and fades back. No digit moves on its own, because a price with a missing digit looks like a different price.
-- **Prices come with the page.** The website's server puts the stocks and prices in the page itself, so they show in 0.7 seconds on a slow phone connection, down from 2.9.
+- **Prices come with the page.** The website's server puts the stocks and prices in the page itself, so they show in 0.7 seconds instead of 2.9. Both versions were timed side by side in Chrome, on a slow 4G connection and a processor slowed down four times.
 - **Nothing jumps while loading.** Grey shapes sit where the content will be. Errors have a "Try again" button, and empty screens suggest what to do next.
 - **The two apps match, but aren't copies.** They share colours, fonts, icons and wording. The website has a card layout, and the phone app is one open white page.
 - **It uses the space it has.** On a wide screen the list and the stock are side by side. On a small one they are separate pages, and the phone app has tabs for Home, Search and Watchlist.
@@ -234,7 +240,7 @@ This project was built with Claude Code.
 3. **Check.** `npm run check` runs before every commit, and new tests are proven by breaking the code once.
 4. **Break it.** Both apps are filled with difficult data to see what breaks. See [Breaking it on purpose](#breaking-it-on-purpose).
 5. **Review.** A [reviewer agent](.claude/agents/reviewer.md) reads the change. It also runs on GitHub for every pull request.
-6. **Merge.** Features went through pull requests that a person merged. The last small changes went straight to `main`, where the same checks run.
+6. **Merge.** Work went through pull requests that a person merged, up to [number 44](https://github.com/deeksharungta/mini-trading-app/pull/44). After that it went straight to `main` in small commits, including the candles, company numbers and PostHog. The same checks ran there, but not the review on GitHub. In a team, everything would go through a pull request.
 
 [docs/ai-log.md](docs/ai-log.md) has the prompts, what AI got wrong, and what changed because of it.
 
@@ -282,7 +288,8 @@ The [design page](https://mini-trading-app.vercel.app/design#difficult-data) sho
 
 ## What I'd do next
 
-- **Readable crash reports.** Crashes reach PostHog, but they point at the built code. Uploading source maps would point them at ours.
+- **More than one server.** Prices are kept in memory, so one server runs today. To run several, one price service would send prices to all of them through Redis.
+- **Better crash reports.** Crashes on the website and server reach PostHog, but they point at the built code. Uploading source maps would point them at ours. A crash on a phone still has to be tested.
 - **Automatic tests on a phone.** I tested the app by hand on an iPhone and a Samsung phone. Its automatic tests run without a phone, so they can't see the drawn chart, the animations or the vibration. I would add Maestro, which taps through the real app.
 - **An alert on `/health`.** If the market is open and the last trade is a few minutes old, someone should be told.
 
