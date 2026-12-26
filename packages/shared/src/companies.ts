@@ -89,7 +89,7 @@ export const COMPANIES: Record<string, Company> = {
   JPM: company(
     'Banking',
     'New York, NY',
-    '2000',
+    '1799',
     'JPMorgan Chase is a financial services company and the largest bank in the United States. Under the Chase brand, it offers accounts, credit cards, mortgages and loans to consumers and small businesses. Under the J.P. Morgan brand, it provides investment banking, trading and payment services to companies and governments, and manages money for institutions and wealthy clients. The company traces its history back to 1799.',
   ),
   V: company(
