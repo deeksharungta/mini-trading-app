@@ -100,7 +100,7 @@ Each row used to load its own small chart, which was fine for 20 stocks but mean
 
 ## 23. PostHog for usage and crashes
 
-One tool answers both "is this used?" and "did it break?", on the website, phone app and server. The apps send six named events instead of every click, because each one answers a question. Most of them are sent from one listener on Redux, so no component knows about analytics. PostHog saves nothing in the browser, and it loads after the page, so the page shows just as fast.
+One tool answers both "is this used?" and "did it break?", on the website, phone app and server. The apps send seven named events instead of every click, because each one answers a question. Together they make funnels in PostHog, which show where people stop between opening the app, opening a stock and starring it. They are sent from one file that listens to Redux and to failed requests, so no component knows about PostHog. PostHog saves nothing in the browser, and it loads after the page, so the page shows just as fast.
 
 ## 24. A limit on requests
 

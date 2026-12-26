@@ -1,5 +1,5 @@
 import type { Period, Stock } from '@mini-trading/shared';
-import { COLORS } from '@mini-trading/shared/client';
+import { COLORS, type OpenedFrom } from '@mini-trading/shared/client';
 import { memo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '@/components/ui/text';
@@ -13,6 +13,7 @@ import { StockLogo } from './stock-logo';
 
 interface StockRowProps {
   stock: Stock;
+  from: OpenedFrom;
   period?: Period;
   chart?: SparklineSize;
   onOpen?: (symbol: string) => void;
@@ -20,6 +21,7 @@ interface StockRowProps {
 
 export const StockRow = memo(function StockRow({
   stock,
+  from,
   period = '1D',
   chart,
   onOpen,
@@ -27,7 +29,13 @@ export const StockRow = memo(function StockRow({
   const { price: minWidth } = useRowSpace();
   const { quote, change, isLoading, label } = useStockSummary(stock, period);
   return (
-    <StockLink symbol={stock.symbol} label={label} onOpen={onOpen} style={rowStyles.row}>
+    <StockLink
+      symbol={stock.symbol}
+      label={label}
+      from={from}
+      onOpen={onOpen}
+      style={rowStyles.row}
+    >
       <StockLogo symbol={stock.symbol} size={LOGO_SIZE} />
       <View style={rowStyles.name}>
         <Text size="link" font="semibold" numberOfLines={1}>

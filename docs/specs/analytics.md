@@ -22,16 +22,19 @@ What we take from this: a short list of named events, nothing private, and error
 1. The event names and their types live in one file, so both apps send the same thing.
 2. `AppProvider` takes an optional `analytics` object, the same way it takes `storage` today. The shared code never imports PostHog, so changing the tool later doesn't touch it.
 3. Stars, periods and chart type already go through Redux, so one listener there sends them for both apps. No component changes for these.
+4. `stock:open` says where the stock was opened from: the list, search, recent searches, biggest moves or the watchlist.
+5. `load:fail` is sent once for each thing that fails before it has anything to show. A failed refresh keeps the old data on screen, and is not sent.
 
-| Event                    | Sent with              | Question it answers            |
-| ------------------------ | ---------------------- | ------------------------------ |
-| page or screen view      | page                   | Do people go past the list?    |
-| `watchlist:stock_add`    | symbol, watchlist size | Is the watchlist used?         |
-| `watchlist:stock_remove` | symbol, watchlist size | Do people clean it up?         |
-| `chart:period_select`    | period                 | Which periods matter?          |
-| `chart:type_select`      | line or candles        | Are candles worth keeping?     |
-| `search:stock_open`      | symbol                 | Do people search or scroll?    |
-| `prices:connection_lose` | nothing                | How often do live prices drop? |
+| Event                    | Sent with                  | Question it answers            |
+| ------------------------ | -------------------------- | ------------------------------ |
+| page or screen view      | page                       | Do people go past the list?    |
+| `watchlist:stock_add`    | symbol, watchlist size     | Is the watchlist used?         |
+| `watchlist:stock_remove` | symbol, watchlist size     | Do people clean it up?         |
+| `chart:period_select`    | period                     | Which periods matter?          |
+| `chart:type_select`      | line or candles            | Are candles worth keeping?     |
+| `stock:open`             | symbol, where from         | How do people find a stock?    |
+| `load:fail`              | stocks, history or details | Do people see loading errors?  |
+| `prices:connection_lose` | nothing                    | How often do live prices drop? |
 
 **Website:** `posthog-js`
 
@@ -51,6 +54,8 @@ What we take from this: a short list of named events, nothing private, and error
 1. Sends errors from routes and the price socket, plus one event when prices switch between real and simulated. There is no ready-made Fastify plugin in their docs, so it is one small `onError` hook.
 2. Sends what is left before the server stops.
 3. Never sends each price change. That would be thousands of events an hour that tell us nothing.
+
+**Dashboard:** in PostHog, one page called "How people use the app". It has a funnel for the website and one for the phone app, from opening it to opening a stock to starring it. It also shows people each day, who comes back to the phone app, how people find a stock, the stocks opened and starred most, chart periods and types, and problems. The website has no chart of who comes back, because it saves nothing that could recognise someone the next day.
 
 **Key:** one project key, set as an environment variable in each app. Without it nothing is sent, so development and tests stay silent. This key can only send events, so it is fine that visitors can see it. The project is hosted in the EU.
 
@@ -79,6 +84,8 @@ What we take from this: a short list of named events, nothing private, and error
 - [x] A test crash outside a screen shows up from both phones, including one that closes the app
 - [x] Without a key, no app sends anything
 - [x] The website sets no PostHog cookie, and opens as fast as before
+- [x] The dashboard shows where people stop, on the website and the phone app
+- [ ] `stock:open` and `load:fail` show up from the live website and both phones
 - [x] Tests cover the event list without using the internet
 - [x] The README lists PostHog and says what is sent
 

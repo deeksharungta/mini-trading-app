@@ -1,4 +1,5 @@
 import type { Stock } from '@mini-trading/shared';
+import type { OpenedFrom } from '@mini-trading/shared/client';
 import { memo, type ReactElement } from 'react';
 import { FlatList, StyleSheet } from 'react-native';
 import { Text } from '@/components/ui/text';
@@ -11,18 +12,19 @@ import { StockLogo } from './stock-logo';
 interface StockStripProps {
   title: string;
   stocks?: Stock[];
+  from: OpenedFrom;
   text: 'name' | 'symbol';
   empty?: ReactElement;
 }
 
-export function StockStrip({ title, stocks, text, empty }: StockStripProps) {
+export function StockStrip({ title, stocks, from, text, empty }: StockStripProps) {
   return (
     <FlatList
       horizontal
       accessibilityLabel={title}
       data={stocks}
       keyExtractor={(stock) => stock.symbol}
-      renderItem={({ item }) => <StripItem stock={item} text={text} />}
+      renderItem={({ item }) => <StripItem stock={item} from={from} text={text} />}
       ListEmptyComponent={empty}
       showsHorizontalScrollIndicator={false}
       // iOS scrolls a screen to the top on a status bar tap only if one list allows it.
@@ -35,13 +37,19 @@ export function StockStrip({ title, stocks, text, empty }: StockStripProps) {
 
 interface StripItemProps {
   stock: Stock;
+  from: OpenedFrom;
   text: 'name' | 'symbol';
 }
 
-const StripItem = memo(function StripItem({ stock, text }: StripItemProps) {
+const StripItem = memo(function StripItem({ stock, from, text }: StripItemProps) {
   const { change, label } = useStockSummary(stock);
   return (
-    <StockLink symbol={stock.symbol} label={label} style={[stripStyles.item, stripStyles[text]]}>
+    <StockLink
+      symbol={stock.symbol}
+      label={label}
+      from={from}
+      style={[stripStyles.item, stripStyles[text]]}
+    >
       <StockLogo symbol={stock.symbol} size={LARGE_LOGO_SIZE} />
       <Text font="semibold" numberOfLines={1} style={stripStyles.text}>
         {stock[text]}

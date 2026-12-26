@@ -26,7 +26,13 @@ test('sends what people use and what breaks, and saves nothing about them', asyn
     });
   });
 
-  for (const part of ['watchlist:stock_add', 'search:stock_open', '/stock/MSFT', 'Test crash']) {
+  for (const part of [
+    'watchlist:stock_add',
+    'stock:open',
+    '"from":"search"',
+    '/stock/MSFT',
+    'Test crash',
+  ]) {
     await expect.poll(() => sent).toContain(part);
   }
   expect(sent).not.toContain('"microso"');

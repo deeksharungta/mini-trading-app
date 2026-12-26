@@ -39,6 +39,7 @@ export function SearchScreen() {
         renderRow={(stock) => (
           <StockRow
             stock={stock}
+            from={isSearching ? 'search' : 'moves'}
             chart={isSearching ? SPARKLINE : undefined}
             onOpen={isSearching ? saveSearch : undefined}
           />
@@ -90,7 +91,7 @@ function RecentSearches() {
           </Text>
         </Tappable>
       </SectionTitle>
-      <StockStrip title={RECENT_TITLE} stocks={stocks} text="symbol" />
+      <StockStrip title={RECENT_TITLE} stocks={stocks} from="recent" text="symbol" />
     </View>
   );
 }

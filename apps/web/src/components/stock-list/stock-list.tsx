@@ -1,11 +1,15 @@
 'use client';
 
-import { searchStocks, useStocks, useWatchedStocks } from '@mini-trading/shared/client';
+import {
+  searchStocks,
+  useStockOpened,
+  useStocks,
+  useWatchedStocks,
+} from '@mini-trading/shared/client';
 import { useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
 import { CrashGuard, Message } from '@/components/ui/message';
 import { HeadShake, TapTheStar, WaitingRows } from '@/components/ui/pictures';
 import { useAddress } from '@/hooks/use-address';
-import { analytics } from '@/lib/analytics';
 import { moveWithArrowKeys } from '@/lib/browser';
 import { DEFAULT_SYMBOL } from '@/lib/constants';
 import { ListSkeleton } from './list-skeleton';
@@ -18,6 +22,7 @@ export function StockList() {
   const isHome = !symbol;
   const { stocks, problem } = useStocks();
   const watched = useWatchedStocks();
+  const stockOpened = useStockOpened();
   const [query, setQuery] = useState('');
   const [tab, setTab] = useState<ListTab>('all');
   const savedScroll = useRef(0);
@@ -45,8 +50,9 @@ export function StockList() {
 
   function leaveList({ target }: MouseEvent) {
     savedScroll.current = window.scrollY;
-    if (!query || !(target instanceof HTMLAnchorElement)) return;
-    analytics.capture('search:stock_open', { symbol: target.pathname.split('/')[2]! });
+    if (!(target instanceof HTMLAnchorElement)) return;
+    const tabName = tab === 'watchlist' ? 'watchlist' : 'list';
+    stockOpened(target.pathname.split('/')[2]!, query ? 'search' : tabName);
   }
 
   const matches = searchStocks(stocks ?? [], query);

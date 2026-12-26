@@ -17,7 +17,9 @@ export function WatchlistScreen() {
   return (
     <StockList
       stocks={stocks}
-      renderRow={(stock) => <StockRow stock={stock} period={period} chart={WIDE_SPARKLINE} />}
+      renderRow={(stock) => (
+        <StockRow stock={stock} from="watchlist" period={period} chart={WIDE_SPARKLINE} />
+      )}
       header={stocks?.length ? <WatchlistTop stocks={stocks} period={period} /> : undefined}
       empty={
         <Message

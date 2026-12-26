@@ -16,5 +16,6 @@ test('sends the screens and what people use on them', async () => {
     ['Home', {}],
     ['Stock', { symbol: 'AAPL' }],
   ]);
+  expect(posthog!.capture).toHaveBeenCalledWith('stock:open', { symbol: 'AAPL', from: 'list' });
   expect(posthog!.capture).toHaveBeenCalledWith('chart:period_select', { period: '1W' });
 });

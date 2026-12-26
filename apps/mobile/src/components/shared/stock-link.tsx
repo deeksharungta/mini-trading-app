@@ -1,3 +1,4 @@
+import { useStockOpened, type OpenedFrom } from '@mini-trading/shared/client';
 import type { ReactNode } from 'react';
 import { StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 import Animated from 'react-native-reanimated';
@@ -8,15 +9,18 @@ import { ENTER } from '@/theme';
 interface StockLinkProps {
   symbol: string;
   label: string;
+  from: OpenedFrom;
   onOpen?: (symbol: string) => void;
   style: StyleProp<ViewStyle>;
   children: ReactNode;
 }
 
-export function StockLink({ symbol, label, onOpen, style, children }: StockLinkProps) {
+export function StockLink({ symbol, label, from, onOpen, style, children }: StockLinkProps) {
   const navigation = useAppNavigation();
+  const stockOpened = useStockOpened();
   function open() {
     onOpen?.(symbol);
+    stockOpened(symbol, from);
     navigation.navigate('Stock', { symbol });
   }
   return (

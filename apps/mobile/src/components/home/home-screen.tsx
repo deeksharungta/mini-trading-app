@@ -31,7 +31,7 @@ export function HomeScreen() {
     <StockList
       name={filter}
       stocks={useMovingStocks(stocks, DIRECTIONS[filter])}
-      renderRow={(stock) => <StockRow stock={stock} chart={SPARKLINE} />}
+      renderRow={(stock) => <StockRow stock={stock} from="list" chart={SPARKLINE} />}
       header={
         <>
           <WatchlistStrip />
@@ -67,6 +67,7 @@ function WatchlistStrip() {
       <StockStrip
         title="Your watchlist"
         stocks={stocks}
+        from="watchlist"
         text="name"
         empty={<LoadingItems count={symbols.length} />}
       />

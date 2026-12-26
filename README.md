@@ -84,7 +84,7 @@ The phone and browser tests go through the main steps: prices change, a chart ch
 - **Built to grow.** One request brings the history for every small chart, instead of one for each row. A new stock is one entry in `companies.json`, and a new price provider is one new folder, connected in `index.ts`.
 - **Limits on the server.** One address can make 1,000 requests a minute. The socket limits how big a message is, how many it accepts, and how many stocks one app can follow. A slow connection gets no new prices until it has received the last ones.
 - **A link for every stock.** Each has its own address, title and description, and a shared link shows a picture. A sitemap lists them for search engines.
-- **Usage and crashes.** Both apps and the server send them to PostHog. Six named events show what people use: adding or removing a star, changing the period or the chart type, opening a stock from search, and losing the connection.
+- **Usage and crashes.** Both apps and the server send them to PostHog. Seven named events show what people use and where they get stuck: opening a stock and where from, adding or removing a star, changing the period or the chart type, a failed load, and a lost connection.
 
 ### Folders
 

@@ -7,7 +7,7 @@ import { ServerUrlContext, useServerUrl } from './hooks/use-server-url';
 import { useStocks } from './hooks/use-stocks';
 import { startPriceFeed } from './server/price-feed';
 import { createQueryClient } from './server/queries';
-import { sendEvents, type Analytics } from './store/analytics';
+import { sendEvents, sendLoadErrors, type Analytics } from './store/analytics';
 import { loadLists, syncLists, type DeviceStorage } from './store/saved-lists';
 import { createStore } from './store/store';
 
@@ -40,6 +40,7 @@ export function AppProvider({
   }, [storage]);
 
   useEffect(() => analytics && sendEvents(store, analytics), [analytics]);
+  useEffect(() => analytics && sendLoadErrors(queryClient, analytics), [analytics]);
 
   return (
     <ServerUrlContext value={serverUrl}>

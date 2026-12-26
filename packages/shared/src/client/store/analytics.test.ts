@@ -1,9 +1,8 @@
-import { focusManager } from '@tanstack/react-query';
+import { focusManager, QueryClient } from '@tanstack/react-query';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
-import { sendEvents } from './analytics';
+import { sendEvents, sendLoadErrors, stockOpened } from './analytics';
 import { chartTypeToggled, periodChanged } from './chart-slices';
 import { connectionLost, pricesReceived } from './prices-slice';
-import { stockSearched } from './recent-searches-slice';
 import { createStore } from './store';
 import { watchlistLoaded, watchToggled } from './watchlist-slice';
 
@@ -30,13 +29,13 @@ test('sends each thing someone does once', () => {
   store.dispatch(watchToggled('AAPL'));
   store.dispatch(periodChanged('1W'));
   store.dispatch(chartTypeToggled());
-  store.dispatch(stockSearched('NVDA'));
+  store.dispatch(stockOpened({ symbol: 'NVDA', from: 'search' }));
   expect(capture.mock.calls).toEqual([
     ['watchlist:stock_add', { symbol: 'AAPL', watchlist_size: 2 }],
     ['watchlist:stock_remove', { symbol: 'AAPL', watchlist_size: 1 }],
     ['chart:period_select', { period: '1W' }],
     ['chart:type_select', { type: 'candles' }],
-    ['search:stock_open', { symbol: 'NVDA' }],
+    ['stock:open', { symbol: 'NVDA', from: 'search' }],
   ]);
 });
 
@@ -53,4 +52,21 @@ test('leaving the app is not a lost connection', () => {
   receivePrices();
   store.dispatch(connectionLost());
   expect(capture).not.toHaveBeenCalled();
+});
+
+test('a failed load is sent once, and only when there is nothing to show', async () => {
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  const stopErrors = sendLoadErrors(client, { capture });
+  const load = (key: string) =>
+    client
+      .fetchQuery({ queryKey: [key, 'AAPL'], queryFn: () => Promise.reject(new Error('down')) })
+      .catch(() => {});
+
+  client.setQueryData(['stocks', 'AAPL'], [], { updatedAt: 1 });
+  await load('stocks');
+  await load('history');
+  await load('history');
+  stopErrors();
+  await load('details');
+  expect(capture.mock.calls).toEqual([['load:fail', { what: 'history' }]]);
 });
