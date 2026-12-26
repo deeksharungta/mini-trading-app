@@ -7,6 +7,7 @@ import Svg, { Path } from 'react-native-svg';
 import { Tappable } from '@/components/ui/tappable';
 import { Text } from '@/components/ui/text';
 import { useTabBarSpace } from '@/hooks/use-space';
+import { useTransitionTime } from '@/hooks/use-transition-time';
 import {
   FLOATING_SHADOW,
   ICON_SIZE,
@@ -19,13 +20,13 @@ import {
 
 const SLIDE = {
   transitionProperty: 'transform',
-  transitionDuration: 250,
   transitionTimingFunction: cubicBezier(...SMOOTH_CURVE),
 } as const;
 const HAS_GLASS = isLiquidGlassAvailable();
 
 export function TabBar({ state, navigation }: BottomTabBarProps) {
   const { bottom } = useTabBarSpace();
+  const transitionDuration = useTransitionTime(250);
   const width = 100 / state.routes.length;
   function open(name: string, key: string, isActive: boolean) {
     const event = navigation.emit({ type: 'tabPress', target: key, canPreventDefault: true });
@@ -39,7 +40,11 @@ export function TabBar({ state, navigation }: BottomTabBarProps) {
           style={[
             styles.mark,
             SLIDE,
-            { width: `${width}%`, transform: [{ translateX: `${state.index * 100}%` }] },
+            {
+              transitionDuration,
+              width: `${width}%`,
+              transform: [{ translateX: `${state.index * 100}%` }],
+            },
           ]}
         />
         {state.routes.map(({ key, name }, index) => {

@@ -1,7 +1,8 @@
 import { COLORS, splitText } from '@mini-trading/shared/client';
 import { useRef, useState } from 'react';
 import { StyleSheet, type HostInstance, type LayoutChangeEvent } from 'react-native';
-import Animated, { cubicBezier, useReducedMotion } from 'react-native-reanimated';
+import Animated, { cubicBezier } from 'react-native-reanimated';
+import { useTransitionTime } from '@/hooks/use-transition-time';
 import { tapLightly } from '@/lib/haptics';
 import { SMOOTH_CURVE, space } from '@/theme';
 import { Text } from './text';
@@ -21,7 +22,7 @@ export function ReadMore({ text, onOpen }: ReadMoreProps) {
   const viewRef = useRef<HostInstance>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [height, setHeight] = useState<number>();
-  const isMotionReduced = useReducedMotion();
+  const transitionDuration = useTransitionTime(400);
   const { start, rest } = splitText(text);
 
   const toggle = () => {
@@ -36,10 +37,7 @@ export function ReadMore({ text, onOpen }: ReadMoreProps) {
   };
 
   return (
-    <Animated.View
-      ref={viewRef}
-      style={[UNFOLD, { height, transitionDuration: isMotionReduced ? 0 : 400 }]}
-    >
+    <Animated.View ref={viewRef} style={[UNFOLD, { height, transitionDuration }]}>
       <Text
         size="link"
         color={COLORS.muted}
