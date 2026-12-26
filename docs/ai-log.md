@@ -237,3 +237,9 @@ The website's server sent grey shapes, and the prices came only after the JavaSc
 ### Numbers saved for the wrong page
 
 The home page logged a React error after someone opened Apple's page. The server had saved Apple's numbers in memory that all visitors share, so it added them to the home page too, and the browser didn't expect them. All the tests had passed. It was found by comparing the old and new versions side by side. Fixed, with a test.
+
+### A description that opened by itself
+
+> On a small screen, "Read more" seems to press itself when I open a stock.
+
+Next.js keeps the page you leave, so a description opened once was still open on the next visit, and the page scrolled down to it. It now closes when you leave the stock. A test covers it, and `apps/web/AGENTS.md` has a rule for it.

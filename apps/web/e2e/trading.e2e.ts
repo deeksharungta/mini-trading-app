@@ -54,6 +54,17 @@ test('a description opens in full, and scrolls into view', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Read less' })).toBeInViewport();
 });
 
+test('a description is closed again when its stock is opened again', async ({ page }) => {
+  await page.goto('/stock/MSFT');
+  await page.getByRole('button', { name: 'Read more' }).click();
+  await expect(page.getByRole('button', { name: 'Read less' })).toBeVisible();
+
+  await page.getByRole('link', { name: 'Sarwa Trade' }).click();
+  await expect(page).toHaveURL('/');
+  await page.getByRole('link', { name: 'Microsoft' }).click();
+  await expect(page.getByRole('button', { name: 'Read more' })).toBeVisible();
+});
+
 test('a starred stock is still in the watchlist after a refresh', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Microsoft in watchlist' }).click();

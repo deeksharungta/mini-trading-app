@@ -23,7 +23,12 @@ export function ReadMore({ text }: { text: string }) {
       setHeight(paragraph.offsetHeight);
     });
     observer.observe(paragraph);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      // Next.js keeps the page you leave, so it would still be open when you come back.
+      setIsOpen(false);
+      setHeight(undefined);
+    };
   }, []);
 
   useEffect(() => {
