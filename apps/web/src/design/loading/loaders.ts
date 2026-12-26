@@ -1,17 +1,7 @@
 import type { Option } from '../picker';
 
 export type Loader =
-  | 'pulse'
-  | 'squiggle'
-  | 'beat'
-  | 'draw'
-  | 'current'
-  | 'dots'
-  | 'bars'
-  | 'scan'
-  | 'tide'
-  | 'ticker'
-  | 'travel';
+  'pulse' | 'squiggle' | 'beat' | 'draw' | 'current' | 'dots' | 'bars' | 'scan' | 'tide' | 'ticker';
 
 export const LOADERS: Option<Loader>[] = [
   { id: 'pulse', name: 'Pulse', about: 'Everything fades in and out together.' },
@@ -57,25 +47,13 @@ export const LOADERS: Option<Loader>[] = [
     name: 'Ticker',
     about: 'A line keeps moving like a live price, and the rows change width like numbers.',
   },
-  {
-    id: 'travel',
-    name: 'Travelling dot',
-    about: 'A dot runs along a pale line, and a ring spins around each logo.',
-  },
 ];
 
 export const LIST_LOADERS = [
   { id: 'pulse', name: 'Pulse', about: 'Grey blocks that fade in and out together.' },
-  { id: 'wave', name: 'Waves', about: 'Little squiggles ripple where the text goes.' },
-  { id: 'beat', name: 'Heartbeat', about: 'A green beat runs across each row in turn.' },
-  { id: 'outline', name: 'Outlines', about: 'Each row draws its own outline.' },
   { id: 'current', name: 'Shimmer', about: 'One band of light crosses the whole list.' },
-  { id: 'dots', name: 'Typing dots', about: 'Dots bob where the text goes.' },
-  { id: 'deal', name: 'Dealt cards', about: 'Rows slide in from the right one by one.' },
-  { id: 'scan', name: 'Scan', about: 'A green line moves up and down the list.' },
   { id: 'progress', name: 'Progress bars', about: 'Each row fills from left to right.' },
   { id: 'roll', name: 'Rolling list', about: 'The list keeps rolling upwards.' },
-  { id: 'orbit', name: 'Orbit', about: 'Circles go round in the middle, with no rows.' },
 ] as const;
 
 export type ListLoader = (typeof LIST_LOADERS)[number]['id'];

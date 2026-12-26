@@ -1,31 +1,15 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import styles from './list-loaders.module.css';
 import type { ListLoader } from './loaders';
-import { BeatRow, BlockRow, DotsRow, OutlineRow, ProgressRow, Row, WaveRow } from './row-shapes';
 
 const ROWS = [0, 1, 2, 3, 4, 5];
-const ORBIT = [0, 72, 144, 216, 288];
-
-const SHAPES: Partial<Record<ListLoader, () => ReactNode>> = {
-  wave: WaveRow,
-  beat: BeatRow,
-  outline: OutlineRow,
-  dots: DotsRow,
-  progress: ProgressRow,
-};
+const BAR = 'block rounded bg-tint';
 
 export function ListLoading({ loader }: { loader: ListLoader }) {
-  if (loader === 'orbit') return <Orbit />;
-  const Shape = SHAPES[loader] ?? BlockRow;
+  const Shape = loader === 'progress' ? ProgressRow : BlockRow;
   const rows = ROWS.map((index) => (
     <Row key={index} index={index}>
-      {loader === 'deal' ? (
-        <div className={`flex flex-1 items-center gap-3 ${styles.deal}`}>
-          <Shape />
-        </div>
-      ) : (
-        <Shape />
-      )}
+      <Shape />
     </Row>
   ));
 
@@ -34,15 +18,7 @@ export function ListLoading({ loader }: { loader: ListLoader }) {
     return (
       <div className="relative overflow-hidden">
         {rows}
-        <Shine />
-      </div>
-    );
-  }
-  if (loader === 'scan') {
-    return (
-      <div className="relative overflow-hidden">
-        {rows}
-        <div className={`absolute inset-x-0 h-0.5 bg-gain ${styles.scan}`} />
+        <div className={`absolute inset-y-0 w-1/2 skew-x-12 ${styles.shine}`} />
       </div>
     );
   }
@@ -59,24 +35,34 @@ export function ListLoading({ loader }: { loader: ListLoader }) {
   return <div>{rows}</div>;
 }
 
-function Shine() {
-  return <div className={`absolute inset-y-0 w-1/2 skew-x-12 ${styles.shine}`} />;
+function Row({ index, children }: { index: number; children: ReactNode }) {
+  return (
+    <div
+      className={`flex h-16 items-center gap-3 overflow-hidden border-b border-line px-4 ${styles.row}`}
+      style={{ '--row': index } as CSSProperties}
+    >
+      {children}
+    </div>
+  );
 }
 
-function Orbit() {
+function BlockRow() {
   return (
-    <div className="grid h-96 place-items-center">
-      <div className={`relative size-32 ${styles.orbit}`}>
-        {ORBIT.map((angle, index) => (
-          <span
-            key={angle}
-            className="absolute inset-0"
-            style={{ transform: `rotate(${angle}deg)`, opacity: 0.35 + index * 0.15 }}
-          >
-            <span className="mx-auto block size-8 rounded-full bg-gain/40" />
-          </span>
-        ))}
-      </div>
-    </div>
+    <>
+      <span className="size-9 shrink-0 rounded-full bg-tint" />
+      <span className="grid flex-1 gap-1.5">
+        <span className={`${BAR} h-3.5 w-20`} />
+        <span className={`${BAR} h-2.5 w-10`} />
+      </span>
+      <span className={`${BAR} h-3.5 w-14`} />
+    </>
+  );
+}
+
+function ProgressRow() {
+  return (
+    <span className="relative block h-10 flex-1 overflow-hidden rounded-lg bg-page">
+      <span className={`absolute inset-0 rounded-lg bg-tint ${styles.progress}`} />
+    </span>
   );
 }

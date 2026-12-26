@@ -4,7 +4,7 @@ const COUNT = 100;
 const STEPS = Array.from({ length: COUNT }, (_, index) => index / (COUNT - 1));
 const BARS = Array.from({ length: 20 }, (_, index) => (index + 0.5) / 20);
 
-export const priceAt = (x: number) =>
+const priceAt = (x: number) =>
   95 - 50 * x + 12 * Math.sin(x * 9) + 6 * Math.sin(x * 31) + 3 * Math.sin(x * 67);
 
 function loadingPoint(loader: Loader, x: number, seconds: number) {
@@ -50,7 +50,6 @@ export function barsAt(seconds: number, amount: number) {
 }
 
 export function markerAt(loader: Loader, seconds: number) {
-  if (loader === 'travel') return 0.5 - 0.5 * Math.cos(seconds * 2);
   if (loader === 'scan') return (seconds * 0.6) % 1;
   return 300 / 320;
 }

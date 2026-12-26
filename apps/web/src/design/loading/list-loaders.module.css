@@ -2,31 +2,6 @@
   --delay: calc(var(--row) * 140ms);
 }
 
-.wave {
-  animation: slide 1.2s linear var(--delay) infinite;
-}
-
-.beat {
-  animation: run 1.8s linear var(--delay) infinite;
-}
-
-.outline {
-  stroke-dasharray: 1 1;
-  animation: outline 2.4s ease-in-out var(--delay) infinite backwards;
-}
-
-.dot {
-  animation: bob 900ms ease-in-out calc(var(--delay) + var(--dot) * 90ms) infinite;
-}
-
-.deal {
-  animation: deal 2.8s cubic-bezier(0.23, 1, 0.32, 1) var(--delay) infinite backwards;
-}
-
-.scan {
-  animation: scan 1.8s ease-in-out infinite alternate;
-}
-
 .progress {
   transform-origin: left;
   animation: progress 2.2s ease-in-out var(--delay) infinite backwards;
@@ -34,69 +9,6 @@
 
 .roll {
   animation: roll 6s linear infinite;
-}
-
-.orbit {
-  animation: turn 4s linear infinite;
-}
-
-@keyframes slide {
-  to {
-    transform: translateX(-24px);
-  }
-}
-
-@keyframes run {
-  from {
-    transform: translateX(-100%);
-  }
-  to {
-    transform: translateX(100%);
-  }
-}
-
-@keyframes outline {
-  from {
-    stroke-dashoffset: 1;
-  }
-  45%,
-  70% {
-    stroke-dashoffset: 0;
-  }
-  to {
-    stroke-dashoffset: -1;
-  }
-}
-
-@keyframes bob {
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
-@keyframes deal {
-  from {
-    transform: translateX(60%);
-    opacity: 0;
-  }
-  25%,
-  80% {
-    transform: none;
-    opacity: 1;
-  }
-  to {
-    transform: translateX(-30%);
-    opacity: 0;
-  }
-}
-
-@keyframes scan {
-  from {
-    top: 0;
-  }
-  to {
-    top: 100%;
-  }
 }
 
 @keyframes progress {
@@ -116,12 +28,6 @@
 @keyframes roll {
   to {
     transform: translateY(-50%);
-  }
-}
-
-@keyframes turn {
-  to {
-    transform: rotate(360deg);
   }
 }
 

@@ -4,14 +4,14 @@ import { useEffect, useRef } from 'react';
 import { ChartSkeleton } from '@/components/stock-detail/skeletons';
 import { isMotionReduced } from '@/lib/browser';
 import type { Loader } from './loaders';
-import { barsAt, markerAt, priceAt, shapeAt } from './loading-shapes';
+import { barsAt, markerAt, shapeAt } from './loading-shapes';
 
 const PULSE_LINE = 'M0 28C8 28 10 20 18 21S30 32 38 30 48 14 56 15 68 26 76 23 88 8 100 10';
 
 const FINISH_TIME = 450;
 const LINE = { strokeWidth: 2.5, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
-const PALE: Loader[] = ['squiggle', 'scan', 'travel', 'bars'];
-const WITH_DOT: Loader[] = ['beat', 'ticker', 'travel'];
+const PALE: Loader[] = ['squiggle', 'scan', 'bars'];
+const WITH_DOT: Loader[] = ['beat', 'ticker'];
 
 interface LoadingTileProps {
   loader: Loader;
@@ -48,10 +48,8 @@ function drawFrame(svg: SVGSVGElement, loader: Loader, seconds: number, amount: 
   part('scan')?.setAttribute('d', `M${marker * 320} 8V132`);
   if (part('scan')) part('scan')!.style.opacity = `${1 - amount}`;
   const dot = part('dot');
-  const x = marker * 320 * (1 - amount) + 312 * amount;
-  const end = Number(shape.split(' ').at(-1));
-  dot?.setAttribute('cx', `${x}`);
-  dot?.setAttribute('cy', `${loader === 'travel' ? priceAt(x / 320) : end}`);
+  dot?.setAttribute('cx', `${marker * 320 * (1 - amount) + 312 * amount}`);
+  dot?.setAttribute('cy', shape.split(' ').at(-1)!);
 }
 
 function MovingChart({ loader, isLoaded }: LoadingTileProps) {

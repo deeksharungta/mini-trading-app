@@ -54,20 +54,6 @@
   animation: resize 1.6s steps(1) var(--delay) infinite;
 }
 
-[data-loader='travel'] .logo {
-  overflow: visible;
-}
-
-[data-loader='travel'] .logo::after {
-  content: '';
-  position: absolute;
-  inset: -3px;
-  border: 2px solid var(--line);
-  border-top-color: var(--gain);
-  border-radius: 50%;
-  animation: spin 1s linear var(--delay) infinite;
-}
-
 @keyframes breathe {
   50% {
     opacity: 0.45;
@@ -159,11 +145,5 @@
   }
   75% {
     transform: scaleX(0.6);
-  }
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
   }
 }
