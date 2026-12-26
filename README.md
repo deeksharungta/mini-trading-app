@@ -4,6 +4,8 @@ A small trading app for the web and for phones, with 20 US stocks.
 
 **Try it:** https://mini-trading-app.vercel.app
 
+**Watch the demo:** https://www.loom.com/share/25768c60824f4d628c36931258ecb7ad (3 minutes, the website and the phone app)
+
 ![The website: the stock list beside Apple's page, with its live price and chart](apps/web/src/components/design/screens/web.webp)
 
 ![The phone app: the stock list, a stock with candles, and the watchlist](apps/web/src/components/design/screens/phone.webp)
