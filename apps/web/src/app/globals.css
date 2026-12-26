@@ -69,6 +69,11 @@
   @apply col-span-full grid grid-cols-subgrid items-center border-b border-line py-2.5 pr-3 pl-4 lg:pl-5;
 }
 
+/* Key numbers and Performance share these columns, so they line up. */
+@utility number-grid {
+  @apply grid grid-cols-2 gap-4 @2xl:grid-cols-5 @max-tight:grid-cols-1;
+}
+
 /* The browser's own scrollbar takes a strip of its own. This one lies on top of the content. */
 @utility floating-scrollbar {
   @supports (timeline-scope: --scroll) {

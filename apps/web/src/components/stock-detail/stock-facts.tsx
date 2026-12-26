@@ -3,10 +3,6 @@ import { useStockFacts } from '@mini-trading/shared/client';
 import { Suspense, use, type ReactNode } from 'react';
 import { PercentChange } from '@/components/shared/price';
 import { Skeleton } from '@/components/ui/skeleton';
-import { DIRECTION_COLORS } from '@/lib/constants';
-
-// Bigger moves get a stronger colour, kept pale so the text on it stays readable.
-const tint = (share: number) => `color-mix(in srgb, currentColor ${4 + share * 8}%, transparent)`;
 
 interface StockFactsProps {
   stock: Stock;
@@ -47,26 +43,20 @@ function Facts({ stock, details }: { stock: Stock; details?: DetailsResponse }) 
         </Section>
       )}
       <Section title="Key numbers">
-        <dl className="grid grid-cols-2 gap-4 @2xl:grid-flow-col @2xl:grid-cols-5 @2xl:grid-rows-2 @max-tight:grid-cols-1">
+        <dl className="number-grid @2xl:grid-flow-col @2xl:grid-rows-2">
           {numbers.map(({ label, value }) => (
-            <div key={label}>
-              <dt className="text-label text-muted">{label}</dt>
-              <Value isLoading={areNumbersLoading}>{value}</Value>
-            </div>
+            <NumberItem key={label} label={label} isLoading={areNumbersLoading}>
+              {value}
+            </NumberItem>
           ))}
         </dl>
       </Section>
       <Section title="Performance">
-        <dl className="grid grid-cols-2 gap-2 @2xl:grid-cols-5 @max-tight:grid-cols-1">
-          {bars.map(({ period, label, change, share, isPending }) => (
-            <div
-              key={period}
-              style={{ backgroundColor: tint(share) }}
-              className={`rounded-xl px-4 py-3 first:col-span-full @2xl:first:col-span-1 ${DIRECTION_COLORS[change?.direction ?? 'flat']}`}
-            >
-              <dt className="text-label text-ink">{label}</dt>
-              <Value isLoading={isPending}>{change && <PercentChange change={change} />}</Value>
-            </div>
+        <dl className="number-grid">
+          {bars.map(({ period, label, change, isPending }) => (
+            <NumberItem key={period} label={label} isLoading={isPending}>
+              {change && <PercentChange change={change} />}
+            </NumberItem>
           ))}
         </dl>
       </Section>
@@ -83,10 +73,19 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-function Value({ isLoading, children }: { isLoading: boolean; children?: ReactNode }) {
+interface NumberItemProps {
+  label: string;
+  isLoading: boolean;
+  children?: ReactNode;
+}
+
+function NumberItem({ label, isLoading, children }: NumberItemProps) {
   return (
-    <dd className="mt-0.5 flex text-stat font-semibold">
-      {!children && isLoading ? <Skeleton className="h-6 w-20 rounded" /> : (children ?? '–')}
-    </dd>
+    <div>
+      <dt className="text-label text-muted">{label}</dt>
+      <dd className="mt-0.5 flex text-stat font-semibold">
+        {!children && isLoading ? <Skeleton className="h-6 w-20 rounded" /> : (children ?? '–')}
+      </dd>
+    </div>
   );
 }
