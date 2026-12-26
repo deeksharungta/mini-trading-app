@@ -68,11 +68,9 @@ This opens the website in a real browser, on a computer-sized and a phone-sized 
 
 ## How it works
 
-```
-Alpaca (real prices) ──┐
-                       ├── server ── REST: stock list and chart history ──┬── website
-Simulated prices ──────┘         └── socket: live prices ─────────────────┴── phone app
-```
+![Alpaca and Finnhub send data to the server. The server sends live prices over a socket and everything else over REST. The shared package keeps both, and the website and phone app show them.](docs/architecture.excalidraw.png)
+
+To change this drawing, open the picture in [Excalidraw](https://excalidraw.com).
 
 | Folder            | What it is                                                      |
 | ----------------- | --------------------------------------------------------------- |
