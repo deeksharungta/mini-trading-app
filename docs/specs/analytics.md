@@ -78,3 +78,7 @@ What we take from this: a short list of named events, nothing private, and error
 - [x] The website sets no PostHog cookie, and opens as fast as before
 - [x] Tests cover the event list without using the internet
 - [x] The README says PostHog where it suggests Sentry today
+
+## Result
+
+Built for the website, phone app and server. On the live website and on two real phones, screens, stars and chart periods reach PostHog in about three minutes. Test crashes from the website and the server arrive too. A crash on a phone is still to be tested, because it needs a build that crashes on purpose. One change from the plan: the website loads PostHog after the page instead of in `instrumentation-client.ts`, because loading it first held the page back.
