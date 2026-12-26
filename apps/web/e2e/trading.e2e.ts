@@ -65,6 +65,12 @@ test('a description is closed again when its stock is opened again', async ({ pa
   await expect(page.getByRole('button', { name: 'Read more' })).toBeVisible();
 });
 
+test('the list shows after leaving a stock before it is ready', async ({ page }) => {
+  await page.goto('/stock/MSFT');
+  await page.getByRole('link', { name: 'Sarwa Trade' }).click();
+  await expect(page.getByRole('link', { name: 'Microsoft' })).toBeVisible();
+});
+
 test('a starred stock is still in the watchlist after a refresh', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Microsoft in watchlist' }).click();

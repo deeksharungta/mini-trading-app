@@ -1,10 +1,10 @@
 'use client';
 
 import { searchStocks, useStocks, useWatchedStocks } from '@mini-trading/shared/client';
-import { useParams, usePathname } from 'next/navigation';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { CrashGuard, Message } from '@/components/ui/message';
 import { HeadShake, TapTheStar, WaitingRows } from '@/components/ui/pictures';
+import { useAddress } from '@/hooks/use-address';
 import { moveWithArrowKeys } from '@/lib/browser';
 import { DEFAULT_SYMBOL } from '@/lib/constants';
 import { ListSkeleton } from './list-skeleton';
@@ -13,8 +13,8 @@ import { SearchBox } from './search-box';
 import { StockRow } from './stock-row';
 
 export function StockList() {
-  const symbol = useParams<{ symbol?: string }>().symbol?.toUpperCase();
-  const isHome = usePathname() === '/';
+  const symbol = useAddress().split('/')[2]?.toUpperCase();
+  const isHome = !symbol;
   const { stocks, problem } = useStocks();
   const watched = useWatchedStocks();
   const [query, setQuery] = useState('');
