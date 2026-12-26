@@ -1,5 +1,16 @@
 import { expect, test } from '@playwright/test';
 
+const crashes: string[] = [];
+
+test.beforeEach(({ page }) => {
+  crashes.length = 0;
+  page.on('console', (message) => {
+    if (message.text().includes('TypeError')) crashes.push(message.text());
+  });
+});
+
+test.afterEach(() => expect(crashes).toEqual([]));
+
 test('the list shows 20 stocks and their prices move', async ({ page }) => {
   await page.goto('/');
   const rows = page.getByRole('region', { name: 'Stocks' }).getByRole('listitem');
@@ -20,6 +31,24 @@ test('a stock opens, and its chart changes period', async ({ page }) => {
   await page.getByRole('button', { name: '5Y' }).click();
   const chart = page.getByRole('img', { name: 'Microsoft chart, past 5 years' });
   await expect(chart).toContainText(/[A-Z][a-z]{2} 20\d\d/);
+});
+
+test('a stock opens from the list without waiting for the server', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('link', { name: 'Microsoft' })).toBeVisible();
+  // Only pages asked for ahead of time get an answer.
+  await page.route('**/stock/MSFT*', (route) =>
+    route.request().headers()['next-router-prefetch'] ? route.continue() : undefined,
+  );
+  await page.getByRole('link', { name: 'Microsoft' }).click();
+  await expect(page.getByRole('heading', { name: 'Microsoft' })).toBeVisible();
+});
+
+test('the list shows grey rows until its stocks arrive', async ({ browser, baseURL }) => {
+  // Without JavaScript, the page stays as it first arrives.
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  await page.goto(baseURL!);
+  await expect(page.getByRole('status', { name: 'Loading stocks' })).toBeVisible();
 });
 
 test('a chart switches to candles, which show their prices, and back', async ({ page }) => {

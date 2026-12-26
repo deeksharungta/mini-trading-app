@@ -65,7 +65,7 @@ function Facts({ stock, details }: { stock: Stock; details?: DetailsResponse }) 
   );
 }
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+export function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="@container">
       <h2 className="mb-3 text-stat font-semibold">{title}</h2>

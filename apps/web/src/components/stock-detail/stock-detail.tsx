@@ -2,6 +2,8 @@
 
 import type { DetailsResponse } from '@mini-trading/shared';
 import { useStocks } from '@mini-trading/shared/client';
+import { useParams } from 'next/navigation';
+import { useState } from 'react';
 import { StarIcon } from '@/components/shared/star-icon';
 import { StockLogo } from '@/components/shared/stock-logo';
 import { Message } from '@/components/ui/message';
@@ -17,6 +19,14 @@ const WATCH_LABEL = 'col-start-1 row-start-1 transition duration-300';
 interface StockDetailProps {
   symbol: string;
   firstDetails?: Promise<DetailsResponse | undefined>;
+}
+
+// A stock opened from the list is already known, so it shows without waiting for the server.
+export function StockFromAddress({ firstDetails }: Pick<StockDetailProps, 'firstDetails'>) {
+  const params = useParams<{ symbol: string }>();
+  // Next.js keeps the page you leave, so it would read the next page's address.
+  const [symbol] = useState(() => params.symbol.toUpperCase());
+  return <StockDetail symbol={symbol} firstDetails={firstDetails} />;
 }
 
 export function StockDetail({ symbol, firstDetails }: StockDetailProps) {

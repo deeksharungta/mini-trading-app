@@ -3,7 +3,7 @@ import { DEFAULT_SYMBOL } from '@/lib/constants';
 
 export default function HomePage() {
   return (
-    <div className="hidden h-full split:block">
+    <div data-home className="hidden h-full split:block">
       <StockDetail symbol={DEFAULT_SYMBOL} />
     </div>
   );

@@ -13,7 +13,7 @@ import { LivePrice, PercentChange } from '@/components/shared/price';
 import { StarIcon } from '@/components/shared/star-icon';
 import { StockLogo } from '@/components/shared/stock-logo';
 import { FadeFill } from '@/components/ui/fade-fill';
-import { Skeleton } from '@/components/ui/skeleton';
+import { LineSkeleton, Shimmer } from '@/components/ui/skeleton';
 import { useStarPress } from '@/hooks/use-star-press';
 import { stockPath } from '@/lib/constants';
 
@@ -79,7 +79,14 @@ function StarToggle({ stock }: { stock: Stock }) {
 
 function Sparkline({ quote, change }: { quote: Quote; change: Change }) {
   const { points, isPending } = useListHistory(quote.symbol, '1D');
-  if (isPending) return <Skeleton className="h-5 rounded" />;
+  if (isPending) {
+    return (
+      <div className="relative overflow-hidden">
+        <LineSkeleton className="h-7 w-full text-line group-even:-scale-x-100" />
+        <Shimmer />
+      </div>
+    );
+  }
   if (!points?.length) return <span />;
   const prices = [...points.map((point) => point.price), quote.price];
   const line = sparklinePath(prices, SPARKLINE_WIDTH, SPARKLINE_LINE);

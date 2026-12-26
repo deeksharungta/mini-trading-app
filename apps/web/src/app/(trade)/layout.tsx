@@ -13,7 +13,7 @@ export default function TradeLayout({ children }: { children: ReactNode }) {
   // Connecting is most of the time a logo takes.
   preconnect(LOGO_SERVER);
   const main = (
-    <main className="flex min-h-0 flex-1 flex-col split:grid split:grid-cols-page split:grid-rows-1">
+    <main className="group/page flex min-h-0 flex-1 flex-col split:grid split:grid-cols-page split:grid-rows-1">
       <div className="min-h-0 border-line bg-card not-has-[>.hidden]:grow split:border-r">
         <Suspense fallback={<ListFallback />}>
           <StockList />

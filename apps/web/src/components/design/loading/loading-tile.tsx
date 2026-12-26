@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { ChartSkeleton } from '@/components/stock-detail/skeletons';
+import { LoadingLine } from '@/components/stock-detail/skeletons';
 import { isMotionReduced } from '@/lib/browser';
 import type { Loader } from './loaders';
 import { barsAt, markerAt, shapeAt } from './loading-shapes';
@@ -19,7 +19,13 @@ interface LoadingTileProps {
 }
 
 export function LoadingTile({ loader, isLoaded }: LoadingTileProps) {
-  if (loader === 'current' && !isLoaded) return <ChartSkeleton />;
+  if (loader === 'current' && !isLoaded) {
+    return (
+      <div className="size-full px-3 py-6">
+        <LoadingLine />
+      </div>
+    );
+  }
   if (loader === 'pulse' && !isLoaded) return <PulsingChart />;
   return <MovingChart loader={loader} isLoaded={isLoaded} />;
 }
