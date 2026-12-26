@@ -28,10 +28,12 @@ export const ANIMATION_SKILLS: Tool[] = [
   },
 ];
 
+export const BREAK_UI_URL = 'https://www.ui-skills.com/skills/emilkowalski/break-ui';
+
 export const OTHER_SKILLS: Tool[] = [
   {
     name: 'break-ui',
-    url: 'https://www.ui-skills.com/skills/emilkowalski/break-ui',
+    url: BREAK_UI_URL,
     text: 'Fills the app with difficult data to see what breaks. Long prices and names, prices under a cent, flat charts and very large text now fit.',
   },
   {

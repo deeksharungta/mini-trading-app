@@ -1,18 +1,17 @@
 import { LinkList } from './tools/link-list';
 import { INSPIRATION } from './tools/inspiration';
-import { APP_PACKAGES, DESIGN_PACKAGES, NOT_CHOSEN } from './tools/packages';
+import { APP_PACKAGES, DESIGN_PACKAGES } from './tools/packages';
 import { ANIMATION_SKILLS, OTHER_SKILLS } from './tools/skills';
 
 export const MADE_WITH = [
   {
     id: 'packages',
     title: 'Packages',
-    text: 'Everything the two apps are made with, and what was left out.',
+    text: 'Everything the two apps are made with.',
     demo: (
       <>
         <LinkList title="Design" tools={DESIGN_PACKAGES} />
         <LinkList title="The rest of the app" tools={APP_PACKAGES} />
-        <LinkList title="Looked at, not used" tools={NOT_CHOSEN} />
       </>
     ),
   },

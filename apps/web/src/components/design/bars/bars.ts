@@ -1,6 +1,6 @@
 import type { Source } from '../source-link';
 
-export type BarLook = 'flat' | 'glass' | 'icons' | 'line' | 'tint' | 'pill' | 'dark';
+export type BarLook = 'flat' | 'glass' | 'icons' | 'line' | 'tint' | 'pill';
 export type IconStyle = (typeof ICON_STYLES)[number]['id'];
 
 export const ICON_STYLES = [
@@ -66,11 +66,5 @@ export const BARS: Bar[] = [
     name: 'Opens up',
     about: 'Only icons, until the chosen one opens to show its name.',
     icons: 'solid',
-  },
-  {
-    id: 'dark',
-    name: 'Dark green',
-    about: 'Sarwa’s green, with their lime for the dot in the chosen icon.',
-    icons: 'dot',
   },
 ];

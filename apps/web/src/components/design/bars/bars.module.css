@@ -1,7 +1,5 @@
 .bar {
   --tab: calc((100% - 24px) / 3);
-  --on: var(--brand);
-  --dot: var(--gain);
   --time: 250ms;
   --curve: cubic-bezier(0.23, 1, 0.32, 1);
   position: absolute;
@@ -14,7 +12,7 @@
   font-weight: 500;
 }
 
-.bar:not(.glass, .icons, .dark) {
+.bar:not(.glass, .icons) {
   border-top: 1px solid var(--line);
 }
 
@@ -51,7 +49,7 @@
 }
 
 .tab[aria-pressed='true'] {
-  color: var(--on);
+  color: var(--brand);
   font-weight: 600;
 }
 
@@ -61,7 +59,7 @@
 }
 
 .tab[aria-pressed='true'] .dot {
-  stroke: var(--dot);
+  stroke: var(--gain);
 }
 
 .line .mark::before {
@@ -158,11 +156,4 @@
 .icons .label {
   position: absolute;
   opacity: 0;
-}
-
-.dark {
-  --on: var(--card);
-  --dot: #adfb69;
-  background: var(--brand);
-  color: color-mix(in srgb, var(--card) 62%, var(--brand));
 }

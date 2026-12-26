@@ -4,6 +4,7 @@ import { Fonts } from './brand/fonts';
 import { DifficultData } from './difficult/difficult-data';
 import { EmptyDemos, OfflineDemo } from './empty/empty-demo';
 import { LoadingDemos } from './loading/loading-demos';
+import { BREAK_UI_URL } from './tools/skills';
 import { ChartLabels } from './tried/chart-labels';
 import { WatchDemos } from './watchlist/watch-demos';
 import { Changes } from './changes';
@@ -112,7 +113,21 @@ const ELEMENTS = [
   {
     id: 'difficult-data',
     title: 'Difficult data',
-    text: 'Both apps were filled with the worst data they could get, to see what breaks. This is what broke, and what changed.',
+    text: (
+      <>
+        I used the{' '}
+        <a
+          href={BREAK_UI_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="text-brand underline decoration-line underline-offset-4 hover:decoration-brand"
+        >
+          break-ui
+        </a>{' '}
+        skill, by Emil Kowalski, to fill both apps with the worst data they could get. This is what
+        broke, and how I then fixed it.
+      </>
+    ),
     demo: <DifficultData />,
   },
 ];

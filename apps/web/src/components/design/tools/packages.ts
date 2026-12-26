@@ -89,16 +89,3 @@ export const APP_PACKAGES: Tool[] = [
     text: 'Shows which features people use, and what crashes.',
   },
 ];
-
-export const NOT_CHOSEN: Tool[] = [
-  {
-    name: 'Expo Router',
-    url: 'https://docs.expo.dev/router/introduction/',
-    text: 'Expo’s default. React Navigation is simpler to follow for a few screens.',
-  },
-  {
-    name: 'Zustand',
-    url: 'https://zustand.docs.pmnd.rs',
-    text: 'Smaller than Redux. Redux won because it is part of the stack this app is built for.',
-  },
-];
