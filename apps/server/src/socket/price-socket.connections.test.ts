@@ -1,7 +1,7 @@
 import { describe, expect, test, vi } from 'vitest';
 import WebSocket from 'ws';
 import { PriceClient } from './price-client';
-import { closed, pause, startTestServer, symbolsIn } from './price-socket.fixture';
+import { PING_MS, closed, pause, startTestServer, symbolsIn } from './price-socket.fixture';
 
 interface Connection {
   server: Awaited<ReturnType<typeof startTestServer>>;
@@ -46,7 +46,7 @@ describe('price socket connections', () => {
   test('keeps a quiet connection that answers pings', async () => {
     const server = await startTestServer();
     const { socket } = await server.connect();
-    await pause(150);
+    await pause(3 * PING_MS);
     expect(socket.readyState).toBe(WebSocket.OPEN);
   });
 
@@ -64,7 +64,7 @@ describe('price socket connections', () => {
 
     server.getQuotes.mockClear();
     checkAlive.mockClear();
-    await pause(60);
+    await pause(1.5 * PING_MS);
     expect(server.getQuotes).not.toHaveBeenCalled();
     expect(checkAlive).not.toHaveBeenCalled();
   });

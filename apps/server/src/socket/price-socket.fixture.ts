@@ -7,6 +7,9 @@ import { expect, onTestFinished, vi } from 'vitest';
 import WebSocket, { type ClientOptions } from 'ws';
 import { buildServer } from '../server';
 
+// Long enough that a busy computer isn't taken for a lost connection.
+export const PING_MS = 200;
+
 export async function startTestServer() {
   const market = { price: 100, previousClose: 90, source: 'simulated' as PriceSourceName };
   const getQuotes = vi.fn((symbols: readonly string[]) => ({
@@ -22,7 +25,7 @@ export async function startTestServer() {
   const getHistory = async () => ({ source: market.source, points: [] });
   const server = buildServer({
     prices: { getQuotes, getHistory },
-    socket: { updateMs: 10, pingMs: 40 },
+    socket: { updateMs: 10, pingMs: PING_MS },
   });
   onTestFinished(() => server.close());
   const address = await server.listen({ port: 0, host: '127.0.0.1' });
