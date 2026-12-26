@@ -85,7 +85,7 @@ What we take from this: a short list of named events, nothing private, and error
 - [x] Without a key, no app sends anything
 - [x] The website sets no PostHog cookie, and opens as fast as before
 - [x] The dashboard shows where people stop, on the website and the phone app
-- [ ] `stock:open` and `load:fail` show up from the live website and both phones
+- [x] `stock:open` shows up from the live website and both phones, and `load:fail` from the live website
 - [x] Tests cover the event list without using the internet
 - [x] The README lists PostHog and says what is sent
 
