@@ -4,6 +4,7 @@ import type { PriceSource } from './prices/price-source';
 import { SimulatedSource } from './prices/simulated-source';
 import { registerPriceSocket, type PriceSocketOptions } from './socket/price-socket';
 import { detailsFrom, type LoadDetails } from './stocks/details';
+import { limitRequests } from './stocks/request-limit';
 import { registerStockRoutes } from './stocks/routes';
 
 interface ServerOptions {
@@ -29,7 +30,11 @@ export function buildServer({
     if ((error.statusCode ?? 500) >= 500) onError?.(error);
   });
   registerHealthRoute(server, prices);
-  registerStockRoutes(server, prices, loadDetails);
+  // The limit only covers routes added after it, so they are registered together.
+  server.register(async (routes) => {
+    await limitRequests(routes);
+    registerStockRoutes(routes, prices, loadDetails);
+  });
   registerPriceSocket(server, prices, socket);
   return server;
 }
