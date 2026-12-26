@@ -25,7 +25,7 @@
 - **Recent searches:** the last five stocks opened from the search results, newest first, saved on the phone. Hidden until there is one. "Clear" removes them all.
 - **The chosen period** is shared by the watchlist and the stock pages.
 - **Key numbers:** see `stock-info.md`.
-- **Description:** one or two sentences on what the company does, written by us and kept in `packages/shared`. A stock without one doesn't show the section.
+- **Description:** a short paragraph on what the company does, written by us and kept in `packages/shared`. About three lines show, and "Read more" opens the rest. A stock without one doesn't show the section.
 - **Scrolling a stock page:** once the price is off the screen, a small one shows at the top.
 
 **Bottom bar:** floats over the list, with a pale shape that slides to the chosen tab. The icons are simple shapes with bold lines. The chosen one fills in, or gets thicker lines if it is Search. It is made of Apple's glass on iOS 26 and later. Other phones get the same bar in white.

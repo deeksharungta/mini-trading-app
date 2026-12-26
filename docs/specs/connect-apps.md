@@ -28,7 +28,7 @@
 - The connection is lost while prices are on screen: they stay, and the label says "Reconnecting", or "Simulated, reconnecting"
 - A socket message in the wrong shape: it is ignored, and the app keeps working
 
-**Not included:** real prices, which come next.
+**Not included:** real prices, which came [in the next step](real-prices.md).
 
 **Tests:** the shared code gets tests with a fake server, a fake socket and a fake clock, so they need no internet and no waiting. The screens are checked by hand in both apps.
 
@@ -41,7 +41,7 @@
 - [ ] Each row in the table, and each failure above, has a test
 - [x] No dummy data is left
 
-**Result:** checked by hand on the website and an Android emulator, not on an iPhone. The loading shape when prices switch between real and simulated has no test yet, because the switch can only be seen once real prices are in.
+**Result:** checked by hand on the website and an Android emulator, and later on an iPhone and a Samsung phone. The loading shape when prices switch between real and simulated still has no test.
 
 **Pull requests:** the shared code with its tests first, then both apps using it.
 

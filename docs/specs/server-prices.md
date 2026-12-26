@@ -21,7 +21,7 @@ On the socket, the app sends the list of symbols it wants and can change it at a
 
 **Limits:** 50 stocks and 4 KB per message, 20 messages in 10 seconds, and a ping every 30 seconds.
 
-**Not included:** volume and market cap, login, a database.
+**Not included:** login and a database. Volume, market cap and the other company numbers came later, with their own address. See [Company info and numbers](stock-info.md).
 
 **What can go wrong:**
 

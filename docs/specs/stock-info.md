@@ -6,7 +6,7 @@
 
 1. A longer description, the industry, headquarters and founding year of each company are kept in the shared package. The description starts shortened, and "Read more" opens the rest. The page scrolls down to show all of it.
 2. A new address on the server, `/stocks/:symbol/details`, sends the company's numbers. The other addresses and the socket messages stay as they are.
-3. The volume comes from Alpaca, with the key we already use. It is counted over every US exchange and up to 15 minutes old. Beta is worked out from five years of monthly prices, compared with a fund that follows the 500 largest US companies. Market cap, P/E ratio and dividend yield come from Finnhub, with a second free key.
+3. The volume comes from Alpaca, with the key we already use. It is counted over every US exchange, and is 15 to 30 minutes old. Beta is worked out from five years of monthly prices, compared with a fund that follows the 500 largest US companies. Market cap, P/E ratio and dividend yield come from Finnhub, with a second free key.
 4. The server keeps volume for 10 minutes and the other numbers for a day, so the free plans' limits are never close.
 5. Key numbers shows the ten numbers most trading apps show, in two columns. On a wide screen the website uses five.
 

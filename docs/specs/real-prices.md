@@ -34,11 +34,13 @@
 
 - [ ] Each row in the table, and each failure above, has a test
 - [x] No test needs the internet or a key
-- [ ] With a real key and an open market, both apps show "Live from IEX", and every chart ends at the live price
+- [x] With a real key and an open market, both apps show "Live from IEX", and every chart ends at the live price
 - [ ] The label and charts change when the market closes, without a reload
 - [ ] The key never appears in a log or a response
 
-**To check first with the key:** whether free history includes the last 15 minutes. If not, the chart joins its last point to the live price with a straight line.
+**Still to check with an open market:** whether free history includes the last 15 minutes. If not, the chart joins its last point to the live price with a straight line.
+
+**Result:** built as planned, and running on the live server with a real key. Real prices were tested in the app while the market was open. While it is closed, the simulated prices carry on from the last real ones. The boxes left open are partly covered by tests, but not every case is.
 
 **Pull requests:** the Alpaca client and live source first, then choosing between the two.
 

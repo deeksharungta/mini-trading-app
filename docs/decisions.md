@@ -48,7 +48,7 @@ Vercel is made for Next.js. The price server has to keep running, with its socke
 
 ## 12. Vitest for most tests, Jest for the phone app
 
-Vitest runs our TypeScript with no setup, so it tests the server, the shared logic and the website. Expo's own test setup is made for Jest, so the phone app uses that with React Native Testing Library. **Cost:** two test tools. `npm test` runs both, and their tests are written almost the same way.
+Vitest runs our TypeScript with no setup, so it tests the server, the shared logic and the website. Expo's own test setup is made for Jest, so the phone app uses that with React Native Testing Library. **Cost:** two test tools. `npm test` runs both, and their tests are written almost the same way. Playwright is a third, for what only a real browser shows, such as a page that arrives with its prices in it.
 
 ## 13. Our own candles on both charts
 
@@ -76,7 +76,7 @@ Charts are thin lines, and the brand's dark green looked nearly black on them. S
 
 ## 19. The first prices come with the page
 
-The website's server asks the price server for the stocks on every visit and sends them inside the page. The browser starts its own requests before its JavaScript has loaded. On a slow phone connection, prices now show after 0.7 seconds instead of 2.9, and search engines can read them. They are never cached, because an old price is worse than a short wait. **Cost:** each visit makes one more request to the price server. After 1.5 seconds the page stops waiting and loads the way it did before.
+The website's server asks the price server for the stocks on every visit and sends them inside the page. The browser starts its own requests before its JavaScript has loaded. On a slow phone connection, prices now show after 0.7 seconds instead of 2.9, and search engines can read them. They are never cached, because an old price is worse than a short wait. **Cost:** each visit makes one more request to the price server, or two on a stock's page. After 1.5 seconds the page stops waiting and loads the way it did before.
 
 ## 20. Company numbers are extras
 
@@ -92,4 +92,4 @@ Each row used to load its own small chart, which was fine for 20 stocks but mean
 
 ## 23. PostHog for usage and crashes
 
-One tool answers both "is this used?" and "did it break?", on the website, phone app and server. The apps send six named events instead of every click, because each one answers a question. Most of them are sent from one listener on Redux, so no component knows about analytics. The website saves nothing in the browser, and PostHog loads after the page, so the page shows just as fast. **Cost:** three more packages, and crashes that happen before the website has loaded are missed.
+One tool answers both "is this used?" and "did it break?", on the website, phone app and server. The apps send six named events instead of every click, because each one answers a question. Most of them are sent from one listener on Redux, so no component knows about analytics. PostHog saves nothing in the browser, and it loads after the page, so the page shows just as fast. **Cost:** three more packages, and crashes that happen before the website has loaded are missed.
