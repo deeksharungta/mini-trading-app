@@ -19,7 +19,7 @@ export function Changes({ items }: { items: Change[] }) {
               {before}
             </p>
             <p className="font-semibold">
-              <span className="block text-xs text-gain">Now</span>
+              <span className="block text-xs text-brand">Now</span>
               {now}
             </p>
             <p className="text-sm text-muted">{why}</p>

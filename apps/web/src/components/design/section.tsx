@@ -22,7 +22,7 @@ export function Section({ id, title, text, children }: SectionProps) {
 const TAG = 'rounded-full px-2 py-0.5 text-xs font-semibold whitespace-nowrap';
 
 export function InTheApp() {
-  return <span className={`${TAG} bg-gain/10 text-gain`}>In the app</span>;
+  return <span className={`${TAG} bg-gain/10 text-brand`}>In the app</span>;
 }
 
 export function Dropped() {
