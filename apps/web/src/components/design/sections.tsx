@@ -9,7 +9,7 @@ import { WatchDemos } from './watchlist/watch-demos';
 import { Changes } from './changes';
 import { ChartDemo } from './chart-demo';
 import { ChartErrorDemo } from './chart-error-demo';
-import { CHART_CHANGES } from './history';
+import { CHART_CHANGES, DETAIL_CHANGES } from './history';
 import { ListDemo } from './list-demo';
 import { MADE_WITH } from './made-with';
 import { PeriodDemos } from './periods/period-demos';
@@ -61,6 +61,12 @@ const ELEMENTS = [
     title: 'Period tabs',
     text: 'Ten looks, most of them from real trading apps. Press a period in any of them to try it on the chart, then change how it moves and where it sits.',
     demo: <PeriodDemos />,
+  },
+  {
+    id: 'stock-details',
+    title: 'Stock details',
+    text: 'What the company does and how it is doing, below the chart. It should help without getting in the way of the price.',
+    demo: <Changes items={DETAIL_CHANGES} />,
   },
   {
     id: 'list',

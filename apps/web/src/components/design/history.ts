@@ -42,3 +42,21 @@ export const CHART_CHANGES: Change[] = [
     why: 'The previous close is already next to the price, and the rest was noise.',
   },
 ];
+
+export const DETAIL_CHANGES: Change[] = [
+  {
+    before: 'The whole description, always open.',
+    now: 'The first lines, with “Read more” in the text.',
+    why: 'The numbers below stay close to the chart. Opening it scrolls the page, so all of the text is on the screen.',
+  },
+  {
+    before: 'Fourteen key numbers.',
+    now: 'The ten that most trading apps show.',
+    why: 'A shorter list is quicker to read. The exchange, for example, is already next to the stock’s name.',
+  },
+  {
+    before: 'Bars for the performance on the website.',
+    now: 'Green and red percentages, in the same columns as the key numbers.',
+    why: 'The colour already shows up or down, and the numbers line up with the ones above. The phone app keeps its bars.',
+  },
+];
