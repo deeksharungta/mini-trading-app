@@ -1,5 +1,5 @@
+import { SYMBOLS } from '@mini-trading/shared';
 import { describe, expect, test, vi } from 'vitest';
-import { SYMBOLS } from '../stocks/catalog';
 import { SimulatedSource } from './simulated-source';
 
 const NOW = Date.UTC(2026, 11, 25, 9, 30, 12);

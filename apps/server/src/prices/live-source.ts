@@ -1,6 +1,5 @@
-import type { HistoryPoint, Period, Quote } from '@mini-trading/shared';
+import { SYMBOLS, type HistoryPoint, type Period, type Quote } from '@mini-trading/shared';
 import { remember } from '../remember';
-import { SYMBOLS } from '../stocks/catalog';
 import type { Histories, MarketData } from './market-data';
 import { isToday } from './market-day';
 import { PERIOD_STEPS } from './periods';

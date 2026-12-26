@@ -3,6 +3,7 @@ import {
   historiesResponseSchema,
   historyResponseSchema,
   stocksResponseSchema,
+  SYMBOLS,
 } from '@mini-trading/shared';
 import { afterAll, describe, expect, test } from 'vitest';
 import { buildServer } from '../server';
@@ -11,12 +12,12 @@ const server = buildServer();
 afterAll(() => server.close());
 
 describe('stock routes', () => {
-  test('GET /stocks returns 20 stocks and says where prices come from', async () => {
+  test('GET /stocks returns every stock and says where prices come from', async () => {
     const response = await server.inject('/stocks');
     const body = stocksResponseSchema.parse(response.json());
 
     expect(body.source).toBe('simulated');
-    expect(new Set(body.stocks.map((stock) => stock.symbol)).size).toBe(20);
+    expect(body.stocks.map((stock) => stock.symbol)).toEqual(SYMBOLS);
   });
 
   test('returns the history for a stock and period', async () => {
@@ -34,7 +35,7 @@ describe('stock routes', () => {
     );
 
     expect(source).toBe('simulated');
-    expect(Object.keys(histories)).toHaveLength(20);
+    expect(Object.keys(histories)).toEqual(SYMBOLS);
     expect(histories.AAPL).toHaveLength(one.points.length);
   });
 

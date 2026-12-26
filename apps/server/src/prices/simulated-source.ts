@@ -1,5 +1,4 @@
-import type { Period, Quote } from '@mini-trading/shared';
-import { CATALOG } from '../stocks/catalog';
+import { COMPANIES, type Period, type Quote } from '@mini-trading/shared';
 import { PERIOD_STEPS, periodTimes } from './periods';
 import { curveAt, seedFrom } from './price-curve';
 import type { History, PriceSource, Quotes } from './price-source';
@@ -11,9 +10,9 @@ interface Start {
 
 const LOOKS = 2;
 
-const CATALOG_START: Start = {
+const LISTED_START: Start = {
   time: Date.UTC(2026, 11, 23),
-  prices: new Map(CATALOG.map((stock) => [stock.symbol, stock.startPrice])),
+  prices: new Map(COMPANIES.map((stock) => [stock.symbol, stock.startPrice])),
 };
 
 interface Range {
@@ -34,7 +33,7 @@ export class SimulatedSource implements PriceSource {
 
   constructor(
     private readonly now: () => number = Date.now,
-    private readonly start: Start = CATALOG_START,
+    private readonly start: Start = LISTED_START,
   ) {}
 
   getQuotes(symbols: readonly string[]): Quotes {
@@ -79,7 +78,7 @@ export class SimulatedSource implements PriceSource {
     const startCurve = this.startCurves.get(symbol) ?? curveAt(seed, this.start.time);
     this.startCurves.set(symbol, startCurve);
     const change = Math.exp(curveAt(seed, time) - startCurve);
-    const startPrice = this.start.prices.get(symbol) ?? CATALOG_START.prices.get(symbol)!;
+    const startPrice = this.start.prices.get(symbol) ?? LISTED_START.prices.get(symbol)!;
     return Math.round(startPrice * change * 100) / 100;
   }
 

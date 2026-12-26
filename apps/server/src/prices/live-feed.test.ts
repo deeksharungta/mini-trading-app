@@ -1,5 +1,5 @@
+import { SYMBOLS } from '@mini-trading/shared';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
-import { SYMBOLS } from '../stocks/catalog';
 import { startPrices } from './start-prices.fixture';
 
 const quoteAt = (symbol: string, price: number) => ({

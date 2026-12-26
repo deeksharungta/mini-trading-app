@@ -1,4 +1,4 @@
-import { SYMBOLS } from '../stocks/catalog';
+import { SYMBOLS } from '@mini-trading/shared';
 import { LiveSource } from './live-source';
 import type { MarketData } from './market-data';
 

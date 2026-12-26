@@ -1,6 +1,5 @@
-import type { Quote } from '@mini-trading/shared';
+import { SYMBOLS, type Quote } from '@mini-trading/shared';
 import { vi } from 'vitest';
-import { SYMBOLS } from '../stocks/catalog';
 import { AvailableSource } from './available-source';
 import { LiveFeed } from './live-feed';
 import type { MarketData } from './market-data';

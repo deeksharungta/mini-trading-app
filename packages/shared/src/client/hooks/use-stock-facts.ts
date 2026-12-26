@@ -1,7 +1,7 @@
 'use client';
 
 import { useQueries, useQuery } from '@tanstack/react-query';
-import { COMPANIES } from '../../companies';
+import { findCompany } from '../../companies';
 import { PERIODS } from '../../history';
 import type { DetailsResponse } from '../../details';
 import type { Stock } from '../../stocks';
@@ -28,7 +28,7 @@ export function useStockFacts(stock: Stock, firstDetails?: DetailsResponse) {
     // No `initialData`, because the website's server would keep it for the next visitor.
     staleTime: DETAILS_MAX_AGE_MS,
   });
-  const company = COMPANIES[stock.symbol];
+  const company = findCompany(stock.symbol);
   const histories = useQueries({ queries: useHistoryQueries(stock.symbol) });
   const changes = PERIODS.map((period, index) => {
     const { data, isPending } = histories[index]!;

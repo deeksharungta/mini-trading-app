@@ -1,3 +1,4 @@
+import { SYMBOLS } from '@mini-trading/shared';
 import { expect, test } from '@playwright/test';
 
 const crashes: string[] = [];
@@ -11,14 +12,14 @@ test.beforeEach(({ page }) => {
 
 test.afterEach(() => expect(crashes).toEqual([]));
 
-test('the list shows 20 stocks and their prices move', async ({ page }) => {
+test('the list shows every stock and their prices move', async ({ page }) => {
   await page.goto('/');
   const rows = page.getByRole('region', { name: 'Stocks' }).getByRole('listitem');
-  await expect(rows).toHaveCount(20);
+  await expect(rows).toHaveCount(SYMBOLS.length);
 
   const prices = rows.getByText(/^\$[\d,.]+$/);
   const before = await prices.allTextContents();
-  expect(before).toHaveLength(20);
+  expect(before).toHaveLength(SYMBOLS.length);
   await expect.poll(() => prices.allTextContents()).not.toEqual(before);
 });
 

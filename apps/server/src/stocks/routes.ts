@@ -1,13 +1,14 @@
 import {
+  findCompany,
   PERIODS,
   periodSchema,
+  SYMBOLS,
   type HistoriesResponse,
   type HistoryResponse,
   type StocksResponse,
 } from '@mini-trading/shared';
 import type { FastifyInstance, FastifyReply } from 'fastify';
 import type { PriceSource } from '../prices/price-source';
-import { findStock, SYMBOLS } from './catalog';
 import type { LoadDetails } from './details';
 
 interface StockRoute {
@@ -28,7 +29,7 @@ export function registerStockRoutes(
   server.get('/stocks', async (): Promise<StocksResponse> => {
     const { source, quotes } = prices.getQuotes(SYMBOLS);
     const stocks = quotes.map((quote) => {
-      const { name, exchange } = findStock(quote.symbol)!;
+      const { name, exchange } = findCompany(quote.symbol)!;
       return { ...quote, name, exchange };
     });
     return { source, stocks };
@@ -54,7 +55,7 @@ export function registerStockRoutes(
 
   server.get<HistoryRoute>('/stocks/:symbol/history', async (request, reply) => {
     const { symbol } = request.params;
-    if (!findStock(symbol)) return unknownStock(reply, symbol);
+    if (!findCompany(symbol)) return unknownStock(reply, symbol);
     const period = periodSchema.safeParse(request.query.period);
     if (!period.success) return badPeriod(reply);
     const history = await prices.getHistory(symbol, period.data);
@@ -63,7 +64,7 @@ export function registerStockRoutes(
 
   server.get<StockRoute>('/stocks/:symbol/details', async (request, reply) => {
     const { symbol } = request.params;
-    if (!findStock(symbol)) return unknownStock(reply, symbol);
+    if (!findCompany(symbol)) return unknownStock(reply, symbol);
     return loadDetails(symbol);
   });
 }

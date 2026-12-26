@@ -1,8 +1,9 @@
 import { once } from 'node:events';
 import type { AddressInfo } from 'node:net';
+import { MAX_SUBSCRIBED_SYMBOLS, SYMBOLS } from '@mini-trading/shared';
 import { afterEach, expect, onTestFinished, test, vi } from 'vitest';
 import { WebSocketServer, type WebSocket as ServerSocket } from 'ws';
-import { openTradeStream } from './trade-stream';
+import { MAX_LIVE_STOCKS, openTradeStream } from './trade-stream';
 
 const keys = { id: 'my-id', secret: 'my-secret' };
 
@@ -74,4 +75,9 @@ test('counts 30 seconds without a message as a lost connection', () => {
   vi.advanceTimersByTime(1);
   expect(onLost).toHaveBeenCalledOnce();
   expect(socket.close).toHaveBeenCalledOnce();
+});
+
+test('there are few enough stocks to get live prices for all of them', () => {
+  expect(SYMBOLS.length).toBeLessThanOrEqual(MAX_LIVE_STOCKS);
+  expect(SYMBOLS.length).toBeLessThanOrEqual(MAX_SUBSCRIBED_SYMBOLS);
 });

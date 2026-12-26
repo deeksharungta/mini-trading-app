@@ -2,12 +2,12 @@ import { isDeepStrictEqual } from 'node:util';
 import type { WebSocket } from '@fastify/websocket';
 import {
   clientMessageSchema,
+  findCompany,
   type PriceSourceName,
   type Quote,
   type ServerMessage,
 } from '@mini-trading/shared';
 import type { PriceSource } from '../prices/price-source';
-import { findStock } from '../stocks/catalog';
 import { parseJson } from './parse-json';
 
 const MAX_MESSAGES = 20;
@@ -65,7 +65,7 @@ export class PriceClient {
     if (this.isSendingTooMuch()) return this.socket.terminate();
     const message = clientMessageSchema.safeParse(parseJson(text));
     if (!message.success) return this.send({ type: 'error', message: 'Invalid message' });
-    const unknown = message.data.symbols.find((symbol) => !findStock(symbol));
+    const unknown = message.data.symbols.find((symbol) => !findCompany(symbol));
     if (unknown !== undefined) {
       return this.send({ type: 'error', message: `Unknown stock: ${unknown}` });
     }
