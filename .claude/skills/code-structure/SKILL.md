@@ -27,7 +27,7 @@ description: Use whenever writing, editing or reviewing code in this repo. Cover
 - `components/shared/`: stock pieces used by two or more features, such as a live price or a logo
 - `components/<feature>/`: code used by one feature
 - `components/layout/`: page shells
-- `apps/web/src/design/`: the design page. The app never imports from it
+- `components/design/`: the website's design page. It may use any feature, but the app never imports from it
 - `lib/constants.ts`: an app's addresses, colours and other fixed values that several files use. Calculations get their own file, next to their tests
 - `packages/shared`: code used by both apps, grouped into `server/`, `store/`, `hooks/`, `lib/` and `theme/`. When a folder holds many files about one subject, they get their own folder, like `lib/chart/`
 

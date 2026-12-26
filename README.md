@@ -81,8 +81,7 @@ This opens the website in a real browser, on a computer-sized and a phone-sized 
 apps/
 ├── web/                  Website: Next.js, Tailwind, Liveline
 │   ├── src/app/          Pages
-│   ├── src/components/   One folder per feature, plus shared/ and ui/
-│   ├── src/design/       The design page, kept apart from the app
+│   ├── src/components/   One folder per feature, plus shared/, ui/ and the design page
 │   └── e2e/              Browser tests
 ├── mobile/               Phone app: Expo, React Native, React Navigation
 │   ├── src/components/   One folder per feature, plus shared/ and ui/
@@ -107,7 +106,7 @@ docs/                     Decisions, the spec for each feature, and how AI was u
 .claude/                  AI setup: skills, a reviewer agent and settings
 ```
 
-A feature gets its own folder. Code two features need moves to `shared/`, and code both apps need moves to `packages/shared`. Features never import from each other.
+A feature gets its own folder. Code two features need moves to `shared/`, and code both apps need moves to `packages/shared`. Features never import from each other. Only the design page does, to show them.
 
 ## Everything used
 
@@ -264,15 +263,15 @@ The website and the phone app were tested with data they would rarely get: a $1,
 
 **Website:** the longest price ran under the star, and a price of $0.0042 showed as $0.00.
 
-| Before                                                                              | Now                                                                             |
-| ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| ![Website list before](apps/web/src/design/difficult/pictures/web-list-before.webp) | ![Website list now](apps/web/src/design/difficult/pictures/web-list-after.webp) |
+| Before                                                                                         | Now                                                                                        |
+| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| ![Website list before](apps/web/src/components/design/difficult/pictures/web-list-before.webp) | ![Website list now](apps/web/src/components/design/difficult/pictures/web-list-after.webp) |
 
 **Phone app, with the largest text:** names were cut to one letter, and symbols broke in two.
 
-| Before                                                                              | Now                                                                             |
-| ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| ![Phone list before](apps/web/src/design/difficult/pictures/phone-list-before.webp) | ![Phone list now](apps/web/src/design/difficult/pictures/phone-list-after.webp) |
+| Before                                                                                         | Now                                                                                        |
+| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| ![Phone list before](apps/web/src/components/design/difficult/pictures/phone-list-before.webp) | ![Phone list now](apps/web/src/components/design/difficult/pictures/phone-list-after.webp) |
 
 The [design page](https://mini-trading-app.vercel.app/design#difficult-data) shows more of what broke and how it was fixed.
 
