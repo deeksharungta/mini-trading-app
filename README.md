@@ -45,6 +45,10 @@ cp apps/server/.env.example apps/server/.env
 
 Put your key and secret in `apps/server/.env`, then restart the server. The same key brings the volume and beta on the stock page. For market cap, P/E ratio and other company numbers, add a free [Finnhub](https://finnhub.io) key to the same file. Anything without a key is left out, never made up. Real prices show while the US market is open: 9:30 am to 4:00 pm in New York on trading days, and shorter on a few days such as Christmas Eve.
 
+### Analytics (optional)
+
+Usage and crashes can go to [PostHog](https://posthog.com). Set the project's key as `NEXT_PUBLIC_POSTHOG_KEY` for the website, `EXPO_PUBLIC_POSTHOG_KEY` for the phone app and `POSTHOG_KEY` for the server. Without a key, nothing is sent. The full list of events is in [`analytics.ts`](packages/shared/src/client/store/analytics.ts). No names, search text or cookies.
+
 ### Checks
 
 ```bash
@@ -119,6 +123,7 @@ A feature gets its own folder. Code two features need moves to `shared/`, and co
 | [Redux Toolkit](https://redux-toolkit.js.org) | Live prices, the watchlist, the connection status and the chosen chart. Each row reads only its own price |
 | [TanStack Query](https://tanstack.com/query)  | Loading, errors and caching for the stock list and price history                                          |
 | [zod](https://zod.dev)                        | Checks what the server sends, because TypeScript can't check data that arrives while the app is running   |
+| [PostHog](https://posthog.com)                | Which features people use, and crashes in the apps and the server. Off without a key                      |
 | [Heroicons](https://heroicons.com)            | One set of icons, so a star looks the same everywhere                                                     |
 | Figtree and Newsreader                        | Free Google fonts: Figtree for text and prices, Newsreader for headings                                   |
 | [Elbstream](https://elbstream.com)            | Company logos. If one doesn't load, the first letter of the symbol takes its place                        |
@@ -160,9 +165,9 @@ A feature gets its own folder. Code two features need moves to `shared/`, and co
 
 | Tool                                  | What it does here                                                  |
 | ------------------------------------- | ------------------------------------------------------------------ |
-| Vitest                                | 236 tests for the server, the shared logic and some of the website |
-| Jest and React Native Testing Library | 11 tests that open the whole phone app and press its buttons       |
-| Playwright                            | 11 tests in a real browser, each on two screen sizes               |
+| Vitest                                | 241 tests for the server, the shared logic and some of the website |
+| Jest and React Native Testing Library | 12 tests that open the whole phone app and press its buttons       |
+| Playwright                            | 12 tests in a real browser, each on two screen sizes               |
 | ESLint, Prettier and jscpd            | Find mistakes, keep one code style, and stop duplicate code        |
 | GitHub Actions                        | Runs all of the above, and the AI review on pull requests          |
 
@@ -277,7 +282,7 @@ The [design page](https://mini-trading-app.vercel.app/design#difficult-data) sho
 
 ## What I'd do next
 
-- **Error tracking.** The server logs its problems, but a crash in someone's browser or phone is not reported anywhere. I would add Sentry to both apps.
+- **Readable crash reports.** Crashes reach PostHog, but they point at the built code. Uploading source maps would point them at ours.
 - **Automatic tests on a phone.** I tested the app by hand on an iPhone and a Samsung phone. Its automatic tests run without a phone, so they can't see the drawn chart, the animations or the vibration. I would add Maestro, which taps through the real app.
 - **An alert on `/health`.** If the market is open and the last trade is a few minutes old, someone should be told.
 

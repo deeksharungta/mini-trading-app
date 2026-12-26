@@ -89,3 +89,7 @@ Each row used to load its own small chart, which was fine for 20 stocks but mean
 ## 22. Providers of real prices share one interface
 
 `MarketData` lists what the server needs from a provider: market hours, prices, history and live trades. Alpaca is one version of it, so another provider would be one new folder and one line in `index.ts`. **Cost:** none yet with one provider, but the interface is a guess until there is a second one. Volume and beta still come straight from Alpaca, and the "Live from IEX" label has to change with the provider.
+
+## 23. PostHog for usage and crashes
+
+One tool answers both "is this used?" and "did it break?", on the website, phone app and server. The apps send six named events instead of every click, because each one answers a question. Most of them are sent from one listener on Redux, so no component knows about analytics. The website saves nothing in the browser, and PostHog loads after the page, so the page shows just as fast. **Cost:** three more packages, and crashes that happen before the website has loaded are missed.
