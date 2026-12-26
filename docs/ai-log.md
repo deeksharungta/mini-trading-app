@@ -22,7 +22,21 @@ Built with Claude Code. This log shows how the work was directed, what AI got wr
 
 ## Prompts and corrections
 
-### Real prices left out of the spec
+In the order they happened.
+
+### A website and a phone app
+
+> The brief doesn't say web or mobile. Build both: a Next.js website and a React Native app with Expo, using the tools in Sarwa's tech stack.
+
+AI had suggested one Expo app for both. Two apps let each one feel right on its own screen, and everything that isn't a screen lives in a shared package.
+
+### Redux and TanStack Query
+
+> Why do we need Redux? Can TanStack Query do the same thing?
+
+It could, so each one got a clear job. TanStack Query holds data the apps ask for, such as price history. Redux holds what is pushed to them or chosen by the user, such as live prices and the watchlist.
+
+### Real prices, or simulated ones
 
 AI's first server spec moved real prices to "later", although this was already decided.
 
@@ -59,10 +73,6 @@ The design went through six versions before any website code.
 > Keep Sarwa's branding, add a logo for each stock, and use Liveline for the chart.
 
 The approved version became the website. Why Liveline was chosen is in `docs/decisions.md`.
-
-### A bug only the browser showed
-
-The saved watchlist loaded before the page was ready, so the browser's first render didn't match the server's and React reported an error. No test caught it. Saved data now waits until the page is ready, and `apps/web/AGENTS.md` has a rule for it.
 
 ### Better loading and empty screens
 
@@ -115,31 +125,6 @@ AI had put all 22 client files in one flat folder, with every hook in one file. 
 
 The `ui-build` skill already banned raw values, but AI had still written them in 17 places. They now come from Tailwind's scale or the theme, and the rule has an example.
 
-### A second review of the website
-
-> Review the website code once more, and fix the problems you find.
-
-All 53 tests passed, but the reviewer agent still found smaller problems, including:
-
-- When a chart failed to load, its loading shape kept moving, in the list and under the price.
-- On a phone, swiping up or down on the chart didn't scroll the page.
-- The tab said "Watchlist 0" until the stocks had loaded.
-- A star added before the saved watchlist had loaded was lost.
-
-All four were fixed. The rule for the live and simulated labels is now a plain function with tests, and the `ui-build` skill says to stop the loading state when a request fails.
-
-### First mobile screens
-
-> The mobile spec looks good. Build it in small pull requests, one part at a time.
-
-Every check passed, but the reviewer agent still found real problems, including:
-
-- The logo credit link was too small to tap easily.
-- The end of the list sat under the phone's system bar.
-- The loading screen was shorter than the real list, so rows jumped when prices arrived.
-
-All three were fixed. The work had also grown to about 500 lines, so it was split into two pull requests.
-
 ### A missing digit looks like a real price
 
 > Improve the empty screens and add animations, the same as our web version.
@@ -155,12 +140,6 @@ The first fix kept digits visible while they moved, but on a busy phone one coul
 The tests passed, but the reviewer agent found that Android ignores a request to close a socket that is still connecting. It would open late and stay open next to the new one.
 
 The app now closes it as soon as it opens, and the fake socket in the tests behaves like Android. `apps/mobile/AGENTS.md` has a rule for it.
-
-### Testing an old copy of the app
-
-A check of the production build looked fine, but its prices didn't match the server's. Expo Go had reused a saved copy from before the change.
-
-The check was run again with the new code, and `apps/mobile/AGENTS.md` has a rule for it.
 
 ### Tests that passed without checking the rule
 
@@ -196,11 +175,53 @@ The chart libraries can't fade their labels, and they left too many after zoomin
 
 Every stock row slid in each time, so deleting one letter in the search moved 8 rows. Opening a stock took 0.38 seconds, and 0.3 of that was animation. Both were changed to appear at once. The list felt flat without it, so its rows ease in again, and only the stock page appears at once.
 
+### A design page to compare ideas
+
+> Create a page with different animations for adding and removing a stock from the watchlist. Keep the current one, so we can compare them.
+
+It worked so well that loading, empty screens, period tabs and the bottom bar were chosen the same way. The page is part of the website, at `/design`.
+
+### Starring a stock
+
+> When I press the star, send the stock's logo to the Watchlist tab.
+
+On the website, the logo now flies to the tab, so it is clear where the stock went.
+
+### Choosing the phone app from real options
+
+> Look at how other trading apps work first. Then make a page with five different designs for the phone app, showing the watchlist tab in each.
+
+Seeing them side by side made the choice easy. The open design, with no boxes or lines, was picked and developed further, and its Search and Watchlist screens came from another version.
+
+### Recent searches
+
+> Search should start empty, and only save a stock after someone searches for it.
+
+The phone's search used to list every stock again. It now shows the last five stocks opened from the results, and the day's biggest moves.
+
+### Haptics
+
+> The phone app has no haptics. Every tap should give feedback.
+
+Every tap is now light, adding a star is firmer, and holding the chart gives a light tap when a price appears.
+
 ### A colour that was still in use
 
 > The "In your watchlist" button can look better. Improve how it looks once a stock is starred.
 
 The watchlist button had lost its yellow fill. A cleanup had removed the colour as unused, because the website only uses it by name in its CSS file. The colour is back, and `apps/web/AGENTS.md` has a rule for it.
+
+### Difficult data
+
+> Run the break-ui skill on both apps and fix everything it finds.
+
+The skill fills an app with the worst data it could get. A long price ran under the star, and $0.0042 showed as $0.00. The pictures from before and after are on the design page.
+
+### Candles
+
+> Add a candlestick chart to both apps. The line should morph smoothly into the candles and back.
+
+Candles need the open, high and low prices, which the server didn't send. AI asked before changing the API, and they now come with the price history. Neither chart library could do this morph, so the candles are drawn by our own shared code.
 
 ### Candles that didn't look like one chart
 
@@ -213,10 +234,6 @@ AI's first versions passed every check and still looked wrong. One faded between
 > Keep the labels and the chart's height still when I switch between the line and the candles. Only the chart itself should change.
 
 The line and the candles each worked out their own height, so everything jumped. They now share one. The phone still moved a little, because its chart library adds space while the live dot pulses. That space is now fixed.
-
-### A test that couldn't fail
-
-Before the candles were committed, the code was broken on purpose. One test still passed, because it rounded too loosely to notice. It now checks exact positions, and fails when it should.
 
 ### A phone app looking for the wrong server
 
@@ -234,15 +251,11 @@ AI had given almost every small piece its own file, so reading one screen meant 
 
 The website's server sent grey shapes, and the prices came only after the JavaScript. The old and new versions were built side by side and timed on a slow connection, instead of assuming the change helped.
 
-### Numbers saved for the wrong page
+### Company information and key numbers
 
-The home page logged a React error after someone opened Apple's page. The server had saved Apple's numbers in memory that all visitors share, so it added them to the home page too, and the browser didn't expect them. All the tests had passed. It was found by comparing the old and new versions side by side. Fixed, with a test.
+> Add a better description and more numbers for each stock. The data has to be correct and come from a proper API.
 
-### A description that opened by itself
-
-> On a small screen, "Read more" seems to press itself when I open a stock.
-
-Next.js keeps the page you leave, so a description opened once was still open on the next visit, and the page scrolled down to it. It now closes when you leave the stock. A test covers it, and `apps/web/AGENTS.md` has a rule for it.
+Volume comes from Alpaca, and market cap, P/E ratio and dividend yield come from Finnhub. The first version showed 14 numbers. After a look at what other trading apps show, it was cut to 10.
 
 ### News that was built, then removed
 
@@ -250,7 +263,23 @@ Next.js keeps the page you leave, so a description opened once was still open on
 
 AI added news with pictures to the stock page. Few companies had recent articles with a picture, so the row was often old or half empty. After two hours of fixing it, all of it was removed. The brief never asked for news.
 
-### Analytics that held the page back
+### Numbers saved for the wrong page
+
+The home page logged a React error after someone opened Apple's page. The server had saved Apple's numbers in memory that all visitors share, so it added them to the home page too, and the browser didn't expect them. All the tests had passed. It was found by comparing the old and new versions side by side. Fixed, with a test.
+
+### Company details, in more than 20 versions
+
+> This section looks weird to me. Give me 10 variants on a local page.
+
+The one closest to right was changed a few more times: titles below the values, no lines, and performance as plain coloured numbers. The last version is on the stock page.
+
+### Read more
+
+> Shorten the description, with "Read more" inside the text and "Read less" at the end. Opening it should scroll the page to show all of it.
+
+Both apps do this. On a small screen it then seemed to press itself: Next.js keeps the page you leave, so a description opened once was still open on the next visit. It now closes when you leave the stock, with a test and a rule in `apps/web/AGENTS.md`.
+
+### PostHog, starting with a spec
 
 > Add PostHog to the website, the phone app and the server. First, research how teams use it in production. Then use what you find to write a spec that explains how it would work in each of the three, what it should track, and what it should leave out. We'll decide from the spec before any code is written.
 
