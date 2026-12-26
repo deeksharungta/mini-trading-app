@@ -1,5 +1,6 @@
 import { SHORT_TEXT, splitText } from '@mini-trading/shared/client';
 import { useEffect, useRef, useState } from 'react';
+import { isMotionReduced } from '@/lib/browser';
 
 // The average width of a letter, as a share of the font size.
 const LETTER = 0.45;
@@ -25,9 +26,15 @@ export function ReadMore({ text }: { text: string }) {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    const behavior = isMotionReduced() ? 'instant' : 'smooth';
+    if (isOpen) textRef.current!.scrollIntoView({ block: 'nearest', behavior });
+  }, [isOpen]);
+
   return (
-    <div style={{ height }} className="-mb-2.5 overflow-hidden transition-[height] duration-400">
-      <p ref={textRef} className="pb-2.5 text-muted">
+    // Clipped, because a box with hidden overflow would scroll its text instead of the page.
+    <div style={{ height }} className="-mb-2.5 overflow-clip transition-[height] duration-400">
+      <p ref={textRef} className="scroll-mb-4 pb-2.5 text-muted">
         {start}
         {/* Always in the page, so search engines can read all of it. */}
         <span hidden={!isOpen} className="animate-enter">

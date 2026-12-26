@@ -8,21 +8,26 @@ import {
 } from '@mini-trading/shared/client';
 import { StyleSheet, View } from 'react-native';
 import { OptionalChange } from '@/components/shared/price';
-import { ReadMore } from '@/components/ui/read-more';
+import { ReadMore, type ReadMoreProps } from '@/components/ui/read-more';
 import { SectionTitle } from '@/components/ui/section-title';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Text } from '@/components/ui/text';
 import { useTextScale } from '@/hooks/use-space';
 import { DIRECTION_COLORS, RADII, SCREEN_MARGIN, space } from '@/theme';
 
-export function StockFacts({ stock }: { stock: Stock }) {
+interface StockFactsProps {
+  stock: Stock;
+  onOpenText: ReadMoreProps['onOpen'];
+}
+
+export function StockFacts({ stock, onOpenText }: StockFactsProps) {
   const { description, companyFacts, numbers, areNumbersLoading, bars } = useStockFacts(stock);
   return (
     <View style={styles.facts}>
       {description && (
         <View>
           <SectionTitle title="About" />
-          <ReadMore text={description} />
+          <ReadMore text={description} onOpen={onOpenText} />
           <View style={styles.company}>
             <FactGrid facts={companyFacts} />
           </View>

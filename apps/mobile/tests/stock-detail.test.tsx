@@ -1,4 +1,5 @@
-import { screen, userEvent } from '@testing-library/react-native';
+import { fireEvent, screen, userEvent } from '@testing-library/react-native';
+import { ScrollView, View } from 'react-native';
 import { openApp, sendPrice, server } from './open-app';
 
 beforeEach(openApp);
@@ -28,6 +29,26 @@ test('a description opens in full and closes again', async () => {
   await user.press(await screen.findByRole('button', { name: 'Read more' }));
   await user.press(await screen.findByRole('button', { name: 'Read less' }));
   expect(screen.getByRole('button', { name: 'Read more' })).toBeOnTheScreen();
+});
+
+test('a description that opens below the screen is scrolled into view', async () => {
+  const scrollTo = jest.fn();
+  // Tests have no real layout, so this one says where things are.
+  Object.assign(View.prototype, { getBoundingClientRect: () => ({ top: 500 }) });
+  Object.assign(ScrollView.prototype, {
+    getBoundingClientRect: () => ({ top: 0, bottom: 600 }),
+    scrollTop: 30,
+    scrollTo,
+  });
+  const user = userEvent.setup();
+  await user.press(await screen.findByRole('button', { name: /^Apple/ }));
+  await user.press(await screen.findByRole('button', { name: 'Read more' }));
+  const layout = (height: number) => ({ nativeEvent: { layout: { height } } });
+
+  await fireEvent(screen.getByText(/^Apple designs/), 'layout', layout(50));
+  expect(scrollTo).not.toHaveBeenCalled();
+  await fireEvent(screen.getByText(/^Apple designs/), 'layout', layout(200));
+  expect(scrollTo.mock.lastCall[0].y).toBeGreaterThanOrEqual(130);
 });
 
 test('a chart that fails to load can be tried again', async () => {

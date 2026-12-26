@@ -1,6 +1,6 @@
 import { COLORS, splitText } from '@mini-trading/shared/client';
-import { useState } from 'react';
-import { StyleSheet } from 'react-native';
+import { useRef, useState } from 'react';
+import { StyleSheet, type HostInstance, type LayoutChangeEvent } from 'react-native';
 import Animated, { cubicBezier, useReducedMotion } from 'react-native-reanimated';
 import { tapLightly } from '@/lib/haptics';
 import { SMOOTH_CURVE, space } from '@/theme';
@@ -12,7 +12,13 @@ const UNFOLD = {
   transitionTimingFunction: cubicBezier(...SMOOTH_CURVE),
 } as const;
 
-export function ReadMore({ text }: { text: string }) {
+export interface ReadMoreProps {
+  text: string;
+  onOpen: (view: HostInstance, height: number) => void;
+}
+
+export function ReadMore({ text, onOpen }: ReadMoreProps) {
+  const viewRef = useRef<HostInstance>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [height, setHeight] = useState<number>();
   const isMotionReduced = useReducedMotion();
@@ -23,15 +29,24 @@ export function ReadMore({ text }: { text: string }) {
     setIsOpen(!isOpen);
   };
 
+  const measure = ({ nativeEvent }: LayoutChangeEvent) => {
+    setHeight(nativeEvent.layout.height);
+    // The view is still growing, so it goes with the height it will have.
+    if (isOpen && viewRef.current) onOpen(viewRef.current, nativeEvent.layout.height);
+  };
+
   return (
-    <Animated.View style={[UNFOLD, { height, transitionDuration: isMotionReduced ? 0 : 400 }]}>
+    <Animated.View
+      ref={viewRef}
+      style={[UNFOLD, { height, transitionDuration: isMotionReduced ? 0 : 400 }]}
+    >
       <Text
         size="link"
         color={COLORS.muted}
         // The words are too small to tap easily, so the whole text can be tapped.
         onPress={rest ? toggle : undefined}
         suppressHighlighting
-        onLayout={({ nativeEvent }) => setHeight(nativeEvent.layout.height)}
+        onLayout={measure}
         style={[styles.text, height !== undefined && styles.measured]}
       >
         {start}
