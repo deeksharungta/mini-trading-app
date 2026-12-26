@@ -17,7 +17,7 @@ import { HeadShake } from '@/components/ui/pictures/head-shake';
 import { SectionTitle } from '@/components/ui/section-title';
 import { Tappable } from '@/components/ui/tappable';
 import { Text } from '@/components/ui/text';
-import { space } from '@/theme';
+import { space, SPARKLINE } from '@/theme';
 import { SearchBox } from './search-box';
 
 const RECENT_TITLE = 'Recent searches';
@@ -39,7 +39,7 @@ export function SearchScreen() {
         renderRow={(stock) => (
           <StockRow
             stock={stock}
-            hasChart={isSearching}
+            chart={isSearching ? SPARKLINE : undefined}
             onOpen={isSearching ? saveSearch : undefined}
           />
         )}

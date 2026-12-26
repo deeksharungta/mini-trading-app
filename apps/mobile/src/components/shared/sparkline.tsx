@@ -12,22 +12,21 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { useRowSpace } from '@/hooks/use-space';
 import { SPARKLINE } from '@/theme';
 
+export interface SparklineSize {
+  width: number;
+  height: number;
+}
+
 interface SparklineProps {
   quote: Quote;
   change?: Change;
-  period?: Period;
-  width?: number;
-  height?: number;
+  period: Period;
+  size: SparklineSize;
 }
 
-export function Sparkline({
-  quote,
-  change,
-  period = '1D',
-  width: widest = SPARKLINE.width,
-  height = SPARKLINE.height,
-}: SparklineProps) {
-  const width = Math.min(widest, useRowSpace().chart);
+export function Sparkline({ quote, change, period, size }: SparklineProps) {
+  const { height } = size;
+  const width = Math.min(size.width, useRowSpace().chart);
   // Leaves room for the colour below the lowest price.
   const lineHeight = height * SPARKLINE.lineShare;
   const { points, isPending } = useListHistory(quote.symbol, period);

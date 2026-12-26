@@ -4,7 +4,7 @@ import { FlatList, StyleSheet } from 'react-native';
 import { Text } from '@/components/ui/text';
 import { useStockSummary } from '@/hooks/use-stock-summary';
 import { LARGE_LOGO_SIZE, SCREEN_MARGIN, space } from '@/theme';
-import { PercentChange } from './price';
+import { OptionalChange } from './price';
 import { StockLink } from './stock-link';
 import { StockLogo } from './stock-logo';
 
@@ -46,7 +46,7 @@ const StripItem = memo(function StripItem({ stock, text }: StripItemProps) {
       <Text font="semibold" numberOfLines={1} style={stripStyles.text}>
         {stock[text]}
       </Text>
-      <PercentChange change={change} />
+      <OptionalChange change={change} />
     </StockLink>
   );
 });

@@ -14,7 +14,7 @@ import { Message } from '@/components/ui/message';
 import { PillTabs } from '@/components/ui/pill-tabs';
 import { SectionTitle } from '@/components/ui/section-title';
 import { Skeleton } from '@/components/ui/skeleton';
-import { LARGE_LOGO_SIZE, RADII, space } from '@/theme';
+import { LARGE_LOGO_SIZE, RADII, space, SPARKLINE } from '@/theme';
 
 const FILTERS = ['All', 'Rising', 'Falling'] as const;
 type Filter = (typeof FILTERS)[number];
@@ -31,7 +31,7 @@ export function HomeScreen() {
     <StockList
       name={filter}
       stocks={useMovingStocks(stocks, DIRECTIONS[filter])}
-      renderRow={(stock) => <StockRow stock={stock} hasChart />}
+      renderRow={(stock) => <StockRow stock={stock} chart={SPARKLINE} />}
       header={
         <>
           <WatchlistStrip />
